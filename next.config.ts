@@ -61,6 +61,12 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      /* Les adresses techniques en .vercel.app (aperçus, production) restent consultables, mais seul datlas.world est référencé. */
+      {
+        source: "/(.*)",
+        has: [{ type: "host", value: "(?<sous>.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
 };
