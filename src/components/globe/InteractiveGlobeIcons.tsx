@@ -28,7 +28,7 @@ export interface GlobeMarker {
   /** Présent : le marqueur se dessine en rectangle dépoli, pas en rond. Le
       contenu suit le globe exactement comme une icône, même projection,
       même rotation, mais rien ne s'y clique. */
-  texte?: { chiffre: string; label: string };
+  texte?: { chiffre: string; label: string; source?: string };
 }
 
 // Country-anchored icon badges, positioned by real lat/lon so they travel with globe rotation.
@@ -115,7 +115,15 @@ function isLand(lat: number, lon: number, mask: ImageData): boolean {
   return mask.data[idx] < 128;
 }
 
+/** Orientation en radians pour une séquence pilotée au défilement. */
+export interface VuePilotee {
+  lat: number;
+  lon: number;
+  etiquettes: number;
+}
+
 export interface InteractiveGlobeIconsProps {
+  vue?: React.RefObject<VuePilotee>;
   /** Category icon badges anchored to real coordinates. */
   markers?: GlobeMarker[];
   /** Category colour, drives land dots, coastlines, atmosphere and badges. */
@@ -143,6 +151,7 @@ export interface InteractiveGlobeIconsProps {
 const CARTE_SOMBRE = { fond: "rgba(10,16,24,0.42)", bord: "rgba(255,255,255,0.14)", ombre: "0 12px 28px rgba(0,0,0,0.3)", chiffre: "#fff", label: "rgba(255,255,255,0.62)" };
 
 export default function InteractiveGlobeIcons({
+  vue,
   markers = DEFAULT_MARKERS,
   accent = DEFAULT_ACCENT,
   markerSize = "clamp(38px, 5.2vw, 56px)",
@@ -434,7 +443,9 @@ export default function InteractiveGlobeIcons({
 
       const t = performance.now();
 
-      if (!isDragging) {
+      if (vue) {
+        globeGroup.rotation.set(vue.current.lat, Math.PI / 2 - vue.current.lon, 0);
+      } else if (!isDragging) {
         // Inertia bleeds off, then an almost imperceptible drift keeps the
         // globe alive; the tilt eases back to its resting horizon.
         velX *= 0.94;
@@ -457,7 +468,7 @@ export default function InteractiveGlobeIcons({
           const ndc = world.clone().project(camera);
           const x = (ndc.x * 0.5 + 0.5) * W;
           const y = (-ndc.y * 0.5 + 0.5) * H;
-          const opacity = smoothstep(-0.32, 0.05, front);
+          const opacity = smoothstep(-0.32, 0.05, front) * (vue?.current.etiquettes ?? 1);
 
           // Barely-there float, phase-shifted per badge.
           const floatY = prefersReduced ? 0 : Math.sin(t / 2600 + i * 1.7) * 2.6;
@@ -534,7 +545,7 @@ export default function InteractiveGlobeIcons({
     };
     // `markers` / `accent` are expected to be module-level constants (see
     // src/data/categoryHeroes.ts) so the scene is built once per category.
-  }, [markers, accent, sphereColor]);
+  }, [markers, accent, sphereColor, vue]);
 
   return (
     <div
@@ -572,6 +583,7 @@ export default function InteractiveGlobeIcons({
               </div>
               <div style={{ fontSize: 10.5, color: carte.label, marginTop: 2 }}>
                 {marker.texte.label}
+                {marker.texte.source && <div style={{ fontSize: "0.92em" }}>{marker.texte.source}</div>}
               </div>
             </div>
           );

@@ -3,6 +3,7 @@ import type * as GeoJSON from "geojson";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MousePointer2 } from "lucide-react";
+import { webglDisponible } from "@/components/globe/webgl";
 import { GlobeCompact, type InfoBulle } from "@/components/explorer/GlobeCompact";
 import type { Coloration } from "@/components/explorer/GlobeExplorer";
 import { usePretGlobe } from "@/components/concept/ouverture";
@@ -98,9 +99,14 @@ export function GlobesCarrousel({ globes }: { globes: GlobeAccueil[] }) {
 
   /* Le globe ne se monte qu'à l'approche de la section. */
   const pret = usePretGlobe(scene);
+  const [sansGlobe, setSansGlobe] = useState(false);
   const [geo, setGeo] = useState<GeoJSON.FeatureCollection | null>(null);
   useEffect(() => {
     if (!pret) return;
+    if (!webglDisponible()) {
+      setSansGlobe(true);
+      return;
+    }
     let vivant = true;
     fetch("/geo/ne_50m_countries.simplified.geojson")
       .then((r) => r.json())
@@ -196,9 +202,9 @@ export function GlobesCarrousel({ globes }: { globes: GlobeAccueil[] }) {
                   </span>
                   <span>{x.echelle[1]}</span>
                 </div>
-                <p className="gc2-aide">
+                {!sansGlobe && <p className="gc2-aide">
                   <MousePointer2 size={14} aria-hidden="true" /> Survolez un pays pour ses chiffres clés
-                </p>
+                </p>}
                 <a className="gc2-cta" href={x.href} tabIndex={i === actif ? undefined : -1} onPointerDown={(e) => e.stopPropagation()}>
                   Ouvrir la page {x.titre} <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
@@ -210,7 +216,13 @@ export function GlobesCarrousel({ globes }: { globes: GlobeAccueil[] }) {
 
         {/* Le vrai globe, posé sur la place du rectangle actif et qui le suit pendant le glissement. */}
         <div className={`gc2-globe gc2-${g.id}`} ref={calque}>
-          <GlobeCompact geo={geo} nuit={nuit} colorations={colorations} contours={[]} vue={null} onPays={RIEN} infoBulle={infoBulle} className="gc2-gc" />
+          {sansGlobe ? (
+            <svg viewBox="0 0 100 100" fill="none" stroke="var(--gc2-c)" strokeWidth="1.5" aria-hidden>
+              <circle cx="50" cy="50" r="37" />
+              <ellipse cx="50" cy="50" rx="18" ry="37" />
+              <path d="M13 50h74M19 30q31 12 62 0M19 70q31-12 62 0" />
+            </svg>
+          ) : <GlobeCompact geo={geo} nuit={nuit} colorations={colorations} contours={[]} vue={null} onPays={RIEN} infoBulle={infoBulle} className="gc2-gc" />}
         </div>
       </div>
 

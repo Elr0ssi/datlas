@@ -139,7 +139,7 @@ function debatsAccueil(): DebatAccueil[] {
     .map(({ id, question, contexte, ancre, positions, epingle }) => ({ id, question, contexte, ancre, positions: positions.map(({ id, label }) => ({ id, label })), epingle }));
 }
 
-export function PageAccueil({ variante = "globe" }: { variante?: "globe" | "texte" }) {
+export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: "globe" | "texte"; ouvertureTest?: React.ReactNode }) {
   const { annee, pays } = donneesPays();
   const { liste } = reperes();
   const pib = pibMonde();
@@ -151,6 +151,7 @@ export function PageAccueil({ variante = "globe" }: { variante?: "globe" | "text
       <JsonLd data={[schemaFaq(FAQ_ACCUEIL)]} />
       <AnalysesPage
         variante={variante}
+        ouvertureTest={ouvertureTest}
         une={cartesUne()}
         debats={debatsAccueil()}
         globes={globesAccueil(pays, annee, pib.total, c.population)}
