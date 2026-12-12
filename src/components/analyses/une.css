@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   LA UNE ET LE CARROUSEL DES GLOBES (accueil)
+   LES ARTICLES PHARES (accueil)
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* Les teintes : un dégradé pour la grande carte, une couleur vive pour les autres. */
@@ -10,9 +10,9 @@
 .ax-t-bleu { --t-a: #1442a8; --t-b: #4f8dff; --t-v: #2f6be0; }
 .ax-t-corail { --t-a: #a3283b; --t-b: #ff7a8a; --t-v: #e04a5f; }
 
-/* ── La une ─────────────────────────────────────────────────────────────── */
 
-.ax-une { padding-top: clamp(96px, 14vh, 140px); }
+
+.ax-une { padding-top: clamp(80px, 12vh, 140px); }
 .ax-une-tete { display: flex; flex-direction: column; gap: 10px; margin-bottom: clamp(20px, 3vh, 30px); }
 .ax-une-sur {
   display: inline-flex; align-items: center; gap: 8px; margin: 0; width: max-content;
@@ -21,7 +21,6 @@
 }
 .ax-une-sur::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: ax-une-pouls 2s ease-in-out infinite; }
 @keyframes ax-une-pouls { 50% { opacity: 0.3; } }
-.ax-une-h1 { margin: 0; max-width: 18ch; font-size: clamp(34px, 5.2vw, 68px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.98; }
 
 .ax-une-g {
   list-style: none; margin: 0; padding: 0;
@@ -83,7 +82,6 @@
   .ax-une-g { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a a" "b c" "d e" "f f"; }
 }
 @media (max-width: 600px) {
-  .ax-une { padding-top: 92px; }
   .ax-une-g { grid-template-columns: 1fr; grid-template-areas: "a" "b" "c" "d" "e" "f"; gap: 12px; }
   .ax-une-c > a { min-height: 0; border-radius: 22px; }
   .ax-une-c0 > a { min-height: 0; gap: 12px; }
@@ -92,75 +90,6 @@
   .ax-une-c0 .ax-une-a { display: none; }
 }
 
-/* ── Les globes ─────────────────────────────────────────────────────────── */
-
-.ax-glb { padding-top: clamp(80px, 13vh, 150px); }
-.ax-glb-tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-.ax-glb-fl { display: flex; gap: 8px; }
-.ax-glb-fl button {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--ax-ligne); background: var(--ax-carte); color: inherit; cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
-}
-.ax-glb-fl button:hover:not(:disabled) { background: var(--ax-doux); }
-.ax-glb-fl button:disabled { opacity: 0.35; cursor: default; }
-
-.ax-glb-p {
-  list-style: none; margin: 24px 0 0; padding: 6px 0 18px;
-  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-  /* Les cartes débordent jusqu'aux bords de l'écran. */
-  margin-inline: calc(-1 * clamp(20px, 4.4vw, 64px)); padding-inline: clamp(20px, 4.4vw, 64px);
-  scroll-padding-inline: clamp(20px, 4.4vw, 64px);
-}
-.ax-glb-p::-webkit-scrollbar { display: none; }
-.ax-glb-p[data-glisse] { scroll-snap-type: none; cursor: grabbing; }
-.ax-glb-p[data-glisse] a { pointer-events: none; }
-
-.ax-glb-c { flex: 0 0 clamp(270px, 34%, 420px); scroll-snap-align: start; }
-.ax-glb-c > a {
-  position: relative; display: flex; flex-direction: column; gap: 8px; height: 100%;
-  padding: 22px 24px 24px; border-radius: 30px; overflow: hidden; color: #fff; text-decoration: none; user-select: none;
-  background: radial-gradient(70% 60% at 100% 0%, rgba(255, 255, 255, 0.2), transparent 60%), linear-gradient(155deg, var(--t-a), var(--t-b));
-  transition: translate 0.4s var(--ax-ease), opacity 0.4s;
-}
-.ax-glb-c > a:hover { translate: 0 -6px; }
-.ax-glb-t { margin-top: 6px; font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.045em; }
-.ax-glb-n { font-size: 14px; color: rgba(255, 255, 255, 0.86); }
-.ax-glb-n b { font-size: 18px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
-.ax-glb-l { font-size: 14.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.86); max-width: 34ch; }
-.ax-glb-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 14px; font-size: 14.5px; font-weight: 700; }
-
-.ax-glb-pts { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
-.ax-glb-pts button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--ax-ligne); cursor: pointer; transition: width 0.3s var(--ax-ease), background 0.3s; }
-.ax-glb-pts button[aria-selected="true"] { width: 26px; background: var(--ax-vif); }
-
-/* Le globe simplifié */
-.ax-mg { display: block; width: min(62%, 210px); aspect-ratio: 1; margin: 4px auto 6px; overflow: visible; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.25)); transition: transform 0.6s var(--ax-ease); }
-.ax-glb-c > a:hover .ax-mg { transform: scale(1.05) rotate(-4deg); }
-.ax-mg-fond { fill: rgba(255, 255, 255, 0.1); }
-.ax-mg-bord { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.2; }
-.ax-mg-par ellipse, .ax-mg-mer ellipse { fill: none; stroke: rgba(255, 255, 255, 0.38); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.ax-mg-mer ellipse {
-  transform-box: fill-box; transform-origin: center;
-  animation: ax-mg-tourne 9s linear infinite; animation-delay: calc(var(--k) * -2.25s);
-}
-@keyframes ax-mg-tourne {
-  0% { transform: scaleX(1); }
-  25% { transform: scaleX(0.02); }
-  50% { transform: scaleX(-1); }
-  75% { transform: scaleX(-0.02); }
-  100% { transform: scaleX(1); }
-}
-.ax-mg-pts circle { fill: #fff; transform-box: fill-box; transform-origin: center; animation: ax-mg-point 3.2s ease-in-out infinite; animation-delay: calc(var(--k) * -0.45s); }
-@keyframes ax-mg-point { 0%, 100% { opacity: 0.95; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.6); } }
-
-@media (max-width: 600px) {
-  .ax-glb-c { flex-basis: 80%; scroll-snap-align: center; }
-  .ax-glb-c > a { padding: 18px 20px 20px; border-radius: 26px; }
-  .ax-mg { width: min(46%, 150px); }
-  .ax-glb-fl { display: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .ax-une-c0 > a::before, .ax-mg-mer ellipse, .ax-mg-pts circle, .ax-une-sur::before { animation: none; }
+  .ax-une-c0 > a::before, .ax-une-sur::before { animation: none; }
 }
