@@ -35,6 +35,8 @@ interface Compteur {
   unite: string;
   mot: "dollars" | "habitants";
   lettresParSeconde: number;
+  /** La phrase en toutes lettres, autour du montant (« Il y a … dans le monde »). */
+  phrase: (montant: string) => string;
 }
 
 function useCompteurs(pib: { total: number }, population: { total: number; parSeconde: number }): Compteur[] {
@@ -43,14 +45,16 @@ function useCompteurs(pib: { total: number }, population: { total: number; parSe
     return typeof performance === "undefined" ? 0 : performance.now() - (Date.now() - t);
   }, []);
   const departDepenses = useMemo(() => (typeof performance === "undefined" ? 0 : performance.now() - (Date.now() - EPOQUE_DEPENSES)), []);
+  return useMemo(() => {
   const rPib = pib.total / AN_SECONDES;
   return [
-    { id: "pib", nom: "PIB mondial", note: "Produit intérieur brut du monde, depuis le 1er janvier", base: 0, parSeconde: rPib, depuis: departAnnee, dec: 3, unite: " Md $", mot: "dollars", lettresParSeconde: rPib * 1e9 },
-    { id: "pop", nom: "Population mondiale", note: "Au rythme des naissances et des décès de l'année", base: population.total, parSeconde: population.parSeconde, depuis: departAnnee, dec: 0, unite: "", mot: "habitants", lettresParSeconde: population.parSeconde },
-    { id: "mil", nom: "Dépenses militaires", note: "Dans le monde, depuis le 1er janvier 2026", base: 0, parSeconde: 55_160, depuis: departDepenses, dec: 0, unite: " $", mot: "dollars", lettresParSeconde: 55_160 },
-    { id: "med", nom: "Dépenses médicales", note: "Dans le monde, depuis le 1er janvier 2026", base: 0, parSeconde: 200_130, depuis: departDepenses, dec: 0, unite: " $", mot: "dollars", lettresParSeconde: 200_130 },
-    { id: "edu", nom: "Dépenses éducatives", note: "Dans le monde, depuis le 1er janvier 2026", base: 0, parSeconde: 132_610, depuis: departDepenses, dec: 0, unite: " $", mot: "dollars", lettresParSeconde: 132_610 },
+    { id: "pib", nom: "PIB mondial", note: "Produit intérieur brut du monde, depuis le 1er janvier", base: 0, parSeconde: rPib, depuis: departAnnee, dec: 3, unite: " Md $", mot: "dollars", lettresParSeconde: rPib * 1e9, phrase: (m) => `${m} produits dans le monde depuis le 1er janvier` },
+    { id: "pop", nom: "Population mondiale", note: "Au rythme des naissances et des décès de l'année", base: population.total, parSeconde: population.parSeconde, depuis: departAnnee, dec: 0, unite: "", mot: "habitants", lettresParSeconde: population.parSeconde, phrase: (m) => `Il y a ${m} dans le monde` },
+    { id: "mil", nom: "Dépenses militaires", note: "Dans le monde, depuis le 1er janvier 2026", base: 0, parSeconde: 55_160, depuis: departDepenses, dec: 0, unite: " $", mot: "dollars", lettresParSeconde: 55_160, phrase: (m) => `${m} dépensés pour les armées depuis le 1er janvier` },
+    { id: "med", nom: "Dépenses médicales", note: "Dans le monde, depuis le 1er janvier 2026", base: 0, parSeconde: 200_130, depuis: departDepenses, dec: 0, unite: " $", mot: "dollars", lettresParSeconde: 200_130, phrase: (m) => `${m} dépensés pour la santé depuis le 1er janvier` },
+    { id: "edu", nom: "Dépenses éducatives", note: "Dans le monde, depuis le 1er janvier 2026", base: 0, parSeconde: 132_610, depuis: departDepenses, dec: 0, unite: " $", mot: "dollars", lettresParSeconde: 132_610, phrase: (m) => `${m} dépensés pour l'éducation depuis le 1er janvier` },
   ];
+  }, [pib.total, population.total, population.parSeconde, departAnnee, departDepenses]);
 }
 
 /** Sur un écran tactile : l'élément qui passe dans la bande du milieu de l'écran reçoit data-on. */
@@ -65,6 +69,37 @@ function useMilieu(racine: React.RefObject<HTMLElement | null>, selecteur: strin
     r.querySelectorAll(selecteur).forEach((n) => io.observe(n));
     return () => io.disconnect();
   }, [racine, selecteur]);
+}
+
+/** « 8,36 milliards d'habitants » : deux décimales sous dix, une sous cent, aucune au-delà. */
+function enMots(v: number, mot: string): string {
+  const de = (m: string) => (/^[aeiouyh]/i.test(m) ? `d'${m}` : `de ${m}`);
+  for (const [seuil, nom] of [[1e9, "milliards"], [1e6, "millions"]] as const) {
+    if (Math.abs(v) >= seuil) {
+      const x = v / seuil;
+      const d = x < 10 ? 2 : x < 100 ? 1 : 0;
+      return `${x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d })} ${nom} ${de(mot)}`;
+    }
+  }
+  return `${Math.round(v).toLocaleString("fr-FR")} ${mot}`;
+}
+
+/** La phrase suit le compteur à son rythme : une fois par seconde, sans repasser par React. */
+function Phrase({ c, className }: { c: Compteur; className: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let t = 0;
+    const tic = () => {
+      const v = c.base + c.lettresParSeconde * ((performance.now() - c.depuis) / 1000);
+      el.textContent = c.phrase(enMots(v, c.mot));
+      t = window.setTimeout(tic, 1000);
+    };
+    tic();
+    return () => window.clearTimeout(t);
+  }, [c]);
+  return <span className={className} ref={ref} />;
 }
 
 function Valeur({ c }: { c: Compteur }) {
@@ -168,6 +203,7 @@ function Lampe({ cs }: { cs: Compteur[] }) {
             <Valeur c={c} />
           </span>
           <span className="cle-nom">{c.nom}</span>
+          <Phrase c={c} className="cle-c-p" />
         </div>
       ))}
     </div>

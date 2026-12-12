@@ -702,7 +702,7 @@ export function AnalysesPage(props: Props) {
         <Phares cartes={props.une} />
         <GlobesDefilants globes={props.globes} />
         <Classements donnees={props.donnees} annee={props.annee} />
-        <DonneesCles pib={props.pib} population={props.population} variante="A" />
+        <DonneesCles pib={props.pib} population={props.population} variante="C" />
         <Pourquoi dette={props.dette} donnees={props.donnees} annee={props.annee} />
         {/* La presse ne s'affiche que lorsqu'au moins un vrai article y est cité. */}
         {PRESSE_MONDE.some((c) => !c.exemple) && <Rev className="ax-presse">

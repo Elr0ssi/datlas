@@ -70,3 +70,24 @@
   .cle-pt { animation: none; }
   .cle * { transition: none !important; }
 }
+
+/* ── C sur l'accueil : la section entière dans un rectangle noir ── */
+.cle-C {
+  --encre: #f4f3f8;
+  --encre-2: #c4c1d0;
+  --encre-3: #8d899c;
+  --dc-fantome: 0.1;
+  margin-top: clamp(70px, 12vh, 140px);
+  padding: clamp(28px, 5vw, 64px) !important;
+  border-radius: clamp(24px, 3vw, 36px);
+  background: #0b0b0f;
+  color: var(--encre);
+}
+.cle-C .ax-h2 { color: var(--encre); }
+.cle-C .cle-c { padding-bottom: 0; }
+/* La phrase en toutes lettres, en petit sous chaque compteur : elle reste lisible même dans la pénombre. */
+.cle-c-p { font-size: 13px; line-height: 1.45; color: var(--encre-3); max-width: 34ch; }
+.cle-c-t { gap: 8px; }
+@media (max-width: 560px) {
+  .cle-C { border-radius: 22px; }
+}
