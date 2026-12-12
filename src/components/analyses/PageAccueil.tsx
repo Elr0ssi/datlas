@@ -111,7 +111,7 @@ export function PageAccueil({ variante = "globe" }: { variante?: "globe" | "text
         annee={annee}
         pib={pib}
         population={{ total: c.population, parSeconde: c.naissancesParSeconde - c.decesParSeconde }}
-        dette={{ montant: detteDerniere.valeur, ratio: ratioDernier.valeur, deficit: Math.abs(DEFICIT_2025.valeur) }}
+        dette={{ montant: detteDerniere.valeur, ratio: ratioDernier.valeur, deficit: Math.abs(DEFICIT_2025.valeur), periode: detteDerniere.periode }}
       />
     </>
   );

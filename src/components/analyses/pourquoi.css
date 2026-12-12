@@ -1,0 +1,62 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   POURQUOI DATLAS : le comparateur « ailleurs / ici », encre et filets
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.pq { --pq-filet: color-mix(in srgb, var(--encre) 14%, transparent); padding-top: clamp(100px, 16vh, 180px); }
+.pq-tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(22px, 4vh, 36px); }
+.pq-sous { margin: 0; max-width: 40ch; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.45; color: var(--encre-2); }
+
+.pq-cadre {
+  position: relative; height: clamp(380px, 56vh, 520px); border-radius: 28px; overflow: hidden;
+  border: 1px solid var(--pq-filet); cursor: ew-resize; user-select: none; touch-action: pan-y;
+}
+.pq-face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(24px, 5vw, 72px); }
+
+/* Ailleurs : du gris, un fil de dépêche */
+.pq-ailleurs { background: color-mix(in srgb, var(--encre) 5%, var(--ax-carte, #fff)); color: var(--encre-3); }
+.pq-depeche { margin: 0; max-width: 24ch; font-size: clamp(24px, 2.8vw, 38px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; color: var(--encre-2); }
+.pq-vide { margin: 0; font-size: 15px; font-style: italic; }
+
+/* Sur Datlas : le même chiffre, à sa place. Il n'occupe que ce qui est à droite du curseur. */
+.pq-datlas { background: var(--ax-carte, #fff); clip-path: inset(0 0 0 var(--p)); padding-left: max(clamp(24px, 5vw, 72px), calc(var(--p) + 40px)); }
+.pq-n { margin: 0; font-size: clamp(56px, 7vw, 108px); font-weight: 800; letter-spacing: -0.06em; line-height: 0.92; font-variant-numeric: tabular-nums; }
+.pq-n small { font-size: 0.36em; letter-spacing: -0.02em; color: var(--encre-2); }
+.pq-contexte { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 520px; border-top: 2px solid var(--encre); }
+.pq-contexte li { padding: 10px 0; border-bottom: 1px solid var(--pq-filet); font-size: 15px; color: var(--encre-2); }
+.pq-contexte b { color: var(--encre); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.pq-contexte .pq-src { font-size: 12.5px; color: var(--encre-3); border-bottom: 0; }
+.pq-cta { display: inline-flex; align-items: center; gap: 8px; width: max-content; font-weight: 700; color: var(--encre); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.pq-cta svg { transition: transform 0.3s ease; }
+.pq-cta:hover svg { transform: translateX(4px); }
+
+.pq-badge { align-self: flex-start; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid currentColor; }
+.pq-badge-d { color: var(--ax-vif); }
+
+/* La poignée : un trait et un rond, rien de plus. */
+.pq-poignee { position: absolute; top: 0; bottom: 0; left: var(--p); width: 0; pointer-events: none; }
+.pq-poignee::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--encre); }
+.pq-poignee span {
+  position: absolute; top: 50%; left: 0; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%;
+  background: var(--ax-carte, #fff); border: 2px solid var(--encre);
+}
+.pq-poignee span::before, .pq-poignee span::after {
+  content: ""; position: absolute; top: 50%; width: 0; height: 0; translate: 0 -50%; border: 5px solid transparent;
+}
+.pq-poignee span::before { left: 8px; border-right-color: var(--encre); }
+.pq-poignee span::after { right: 8px; border-left-color: var(--encre); }
+.pq-range { position: absolute; inset: auto 0 0 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; pointer-events: none; }
+.pq-range:focus-visible + * , .pq-cadre:has(.pq-range:focus-visible) { outline: 2px solid var(--ax-vif); outline-offset: 3px; }
+
+/* Les trois engagements, en filets */
+.pq-engagements { list-style: none; counter-reset: pq; margin: clamp(28px, 5vh, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); }
+.pq-engagements li { counter-increment: pq; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid var(--pq-filet); }
+.pq-engagements b { font-size: 18px; letter-spacing: -0.02em; }
+.pq-engagements b::before { content: counter(pq, decimal-leading-zero); margin-right: 10px; font-size: 13px; color: var(--ax-vif); }
+.pq-engagements span { font-size: 14.5px; line-height: 1.5; color: var(--encre-2); }
+
+@media (max-width: 760px) {
+  .pq-cadre { height: 520px; }
+  .pq-face { justify-content: flex-start; padding-top: 28px; }
+  .pq-datlas { padding-left: max(22px, calc(var(--p) + 26px)); }
+  .pq-engagements { grid-template-columns: 1fr; }
+}

@@ -15,13 +15,13 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { MarqueDatlas, EnTete, Pied } from "@/components/concept/pieces";
+import { EnTete, Pied } from "@/components/concept/pieces";
 import { Phares, type CarteUne } from "./Une";
 import { GlobesDefilants } from "./GlobesDefilants";
 import { TexteVivant } from "./TexteVivant";
+import { DonneesCles } from "./DonneesCles";
+import { Pourquoi } from "./Pourquoi";
 import type { GlobeAccueil } from "@/data/concept/globesAccueil";
-import { Odometre } from "@/components/concept/Roulement";
-import { Lettres } from "@/components/concept/Lettres";
 import { Faq } from "@/components/seo/Elements";
 import { FAQ_ACCUEIL } from "@/data/seo/faqAccueil";
 import "@/components/seo/seo.css";
@@ -46,7 +46,7 @@ export interface Props {
   reperes: Repere[];
   donnees: Record<string, FichePays>;
   annee: number;
-  dette: { montant: number; ratio: number; deficit: number };
+  dette: { montant: number; ratio: number; deficit: number; periode: string };
   /** Le PIB mondial du dernier millésime, pour le compteur en direct. */
   pib: { total: number; n: number; annee: number };
   /** La population mondiale et son accroissement par seconde (naissances moins décès). */
@@ -114,422 +114,6 @@ function useApparitions(racine: React.RefObject<HTMLElement | null>) {
   }, [racine]);
 }
 
-/* ── Le fond de courbes : elles tournent autour du globe, nous suivent, puis tournent autour de l'horizon ──────────
-   Trois courbes. Au départ, chacune fait des tours autour du globe de l'accueil (un point lumineux la parcourt).
-   Au défilement, elle se déroule et traverse la page en nous suivant, puis, arrivée en bas, s'enroule en orbite autour
-   de l'horizon final, sur les mêmes ellipses que ses satellites. Le tracé est lissé dans le temps (il glisse au lieu
-   de sauter), et recalculé aux dimensions et aux positions réelles des deux globes. */
-interface GeoCourbe {
-  d: string;
-  /** Où la courbe quitte l'orbite du globe, et où elle rejoint celle de l'horizon. */
-  sortie: [number, number];
-  arrivee: [number, number];
-  jalons: [number, number][];
-  /** Les sommets du tracé (espacés de quelques pixels), pour le parcourir sans interroger le moteur SVG. */
-  sommets: [number, number][];
-}
-
-const DEUX_PI = Math.PI * 2;
-const norme = (x: number, y: number) => {
-  const n = Math.hypot(x, y) || 1;
-  return [x / n, y / n] as const;
-};
-
-/** Un point d'une ellipse inclinée, et sa tangente (dans le sens `sens`). */
-function ellipse(cx: number, cy: number, rx: number, ry: number, rot: number, sens: 1 | -1, t: number) {
-  const th = sens * t;
-  const ex = rx * Math.cos(th);
-  const ey = ry * Math.sin(th);
-  const tx = -sens * rx * Math.sin(th);
-  const ty = sens * ry * Math.cos(th);
-  const c = Math.cos(rot);
-  const s = Math.sin(rot);
-  return { x: cx + ex * c - ey * s, y: cy + ex * s + ey * c, tx: tx * c - ty * s, ty: tx * s + ty * c };
-}
-
-/** Comment chaque courbe se comporte dans chaque partie de la page : des repères (hauteur dans la partie, de 0 à 1 ; position horizontale, de 0 à 1).
- *  Ce sont les parties qui dictent le mouvement : des rails le long des marges quand la partie est dense, un croisement quand
- *  elle est aérée, une convergence vers le centre devant deux cartes, une diagonale devant une file qui défile. */
-const PROFILS: { sel: string; courbes: [number, number][][] }[] = [
-  { sel: "#presentation", courbes: [[[0.05, 0.1], [0.5, 0.93], [0.95, 0.12]], [[0.05, 0.9], [0.5, 0.5], [0.95, 0.88]], [[0.05, 0.5], [0.5, 0.06], [0.95, 0.5]]] },
-  { sel: "#direct", courbes: [[[0, 0.05], [0.5, 0.075], [1, 0.05]], [[0, 0.5], [0.5, 0.5], [1, 0.5]], [[0, 0.955], [0.5, 0.93], [1, 0.955]]] },
-  { sel: "#classements", courbes: [[[0, 0.1], [0.35, 0.03], [0.7, 0.14], [1, 0.06]], [[0, 0.46], [0.3, 0.3], [0.65, 0.6], [1, 0.4]], [[0, 0.96], [0.5, 0.985], [1, 0.95]]] },
-  { sel: "#phares", courbes: [[[0, 0.02], [0.5, 0.3], [1, 0.72]], [[0, 0.22], [0.5, 0.58], [1, 0.97]], [[0, 0.5], [0.5, 0.78], [1, 0.3]]] },
-  { sel: "#globes", courbes: [[[0, 0.18], [0.5, 0.49], [1, 0.16]], [[0, 0.82], [0.5, 0.51], [1, 0.84]], [[0, 0.5], [0.5, 0.5], [1, 0.5]]] },
-  { sel: "#position", courbes: [[[0, 0.92], [0.5, 0.08], [1, 0.9]], [[0, 0.08], [0.5, 0.92], [1, 0.14]], [[0, 0.5], [0.5, 0.5], [1, 0.5]]] },
-  { sel: ".ax-presse", courbes: [[[0, 0.1], [1, 0.88]], [[0, 0.9], [1, 0.12]], [[0, 0.5], [1, 0.5]]] },
-  { sel: "#fonctionnement", courbes: [[[0, 0.04], [0.5, 0.12], [1, 0.04]], [[0, 0.96], [0.5, 0.88], [1, 0.96]], [[0, 0.5], [0.5, 0.28], [1, 0.62]]] },
-  { sel: ".ax-faq", courbes: [[[0, 0.04], [1, 0.05]], [[0, 0.96], [1, 0.95]], [[0, 0.5], [0.5, 0.97], [1, 0.5]]] },
-  { sel: ".ax-fin", courbes: [[[0, 0.1], [1, 0.46]], [[0, 0.9], [1, 0.54]], [[0, 0.5], [1, 0.5]]] },
-];
-
-function construireCourbes(zone: HTMLElement): GeoCourbe[] | null {
-  const zr = zone.getBoundingClientRect();
-  const W = zr.width;
-  const H = zr.height;
-  const globe = zone.querySelector<HTMLElement>(".ax-globe-c");
-  const orb = zone.querySelector<HTMLElement>(".ax-hz-orbite-1");
-  if (!globe || !orb || W < 10) return null;
-  const gr = globe.getBoundingClientRect();
-  const or = orb.getBoundingClientRect();
-  const cx1 = gr.left - zr.left + gr.width / 2;
-  const cy1 = gr.top - zr.top + gr.height / 2;
-  const R = Math.max(60, gr.width / 2);
-  const cx2 = or.left - zr.left + or.width / 2;
-  const cy2 = or.top - zr.top + or.height / 2;
-  const rx2 = orb.offsetWidth / 2;
-  const ry2 = orb.offsetHeight / 2;
-  const etroit = W < 700;
-
-  /* Les trois courbes : inclinaison de l'orbite du globe, sens, et profil de la traversée. */
-  const profils = [
-    { rot1: (-24 * Math.PI) / 180, k1: [1.2, 0.46], sens: 1 as const, t0: -0.6, A: 0.4, ph: 0, om: 1.9, k2: [1, 1], rot2: (-6 * Math.PI) / 180 },
-    { rot1: (18 * Math.PI) / 180, k1: [1.34, 0.52], sens: -1 as const, t0: 2.2, A: 0.4, ph: Math.PI, om: 1.9, k2: [0.8, 0.72], rot2: (5 * Math.PI) / 180 },
-    { rot1: (64 * Math.PI) / 180, k1: [1.1, 0.4], sens: 1 as const, t0: 4.1, A: 0.2, ph: 1.2, om: 2.3, k2: [0.62, 0.52], rot2: (-2 * Math.PI) / 180 },
-  ];
-
-  const yDebut = cy1 + R * 1.05;
-  const yFin = cy2 - ry2 * 1.7;
-  const n = Math.max(6, Math.min(20, Math.round((yFin - yDebut) / 650)));
-
-  return profils.map((pf, c) => {
-    const rx1 = R * pf.k1[0];
-    const ry1 = R * pf.k1[1];
-    const jal: [number, number][] = [];
-    const etapes: [number, number][] = [];
-    /* Les repères viennent des parties de la page, à leurs vraies positions. */
-    for (const pr of PROFILS) {
-      const el = zone.querySelector<HTMLElement>(pr.sel);
-      if (!el) continue;
-      const r = el.getBoundingClientRect();
-      const top = r.top - zr.top;
-      if (top + r.height < yDebut || top > yFin) continue;
-      for (const [u, x] of pr.courbes[c]) {
-        const y = top + r.height * u;
-        if (y < yDebut + 40 || y > yFin - 20) continue;
-        /* Sur petit écran, tout se rapproche du centre : les marges n'existent plus. */
-        etapes.push([(etroit ? 0.5 + (x - 0.5) * 0.7 : x) * W, y]);
-      }
-    }
-    etapes.sort((p, q) => p[1] - q[1]);
-    /* Deux repères trop proches en hauteur feraient une boucle : on garde le premier. */
-    for (let i = etapes.length - 1; i > 0; i--) if (etapes[i][1] - etapes[i - 1][1] < 70) etapes.splice(i, 1);
-    if (etapes.length < 2) {
-      etapes.length = 0;
-      for (let k = 0; k < n; k++) {
-        const u = k / (n - 1);
-        etapes.push([(0.5 + 0.35 * Math.sin(pf.ph + k * pf.om)) * W, yDebut + (yFin - yDebut) * u]);
-      }
-    }
-    /* Le point de sortie de l'orbite du globe : celui dont la tangente vise la première étape. */
-    let t1 = DEUX_PI + 0.4;
-    let meilleur = -2;
-    for (let t = DEUX_PI + 0.3; t < 2 * DEUX_PI; t += 0.04) {
-      const e = ellipse(cx1, cy1, rx1, ry1, pf.rot1, pf.sens, pf.t0 + t);
-      const [tx, ty] = norme(e.tx, e.ty);
-      const [dx, dy] = norme(etapes[0][0] - e.x, etapes[0][1] - e.y);
-      const sc = tx * dx + ty * dy;
-      if (sc > meilleur) {
-        meilleur = sc;
-        t1 = t;
-      }
-    }
-    const orbite1: [number, number][] = [];
-    for (let t = 0; t <= t1; t += 0.07) {
-      const e = ellipse(cx1, cy1, rx1, ry1, pf.rot1, pf.sens, pf.t0 + t);
-      orbite1.push([e.x, e.y]);
-    }
-    const sE = ellipse(cx1, cy1, rx1, ry1, pf.rot1, pf.sens, pf.t0 + t1);
-    orbite1.push([sE.x, sE.y]);
-
-    /* Le point d'arrivée sur l'orbite de l'horizon : celui dont la tangente prolonge la dernière étape. */
-    const sens2: 1 | -1 = pf.sens === 1 ? -1 : 1;
-    const dern = etapes[etapes.length - 1];
-    let psi = 0;
-    let m2 = -2;
-    const rx = rx2 * pf.k2[0];
-    const ry = ry2 * pf.k2[1];
-    for (let t = 0; t < DEUX_PI; t += 0.04) {
-      const e = ellipse(cx2, cy2, rx, ry, pf.rot2, sens2, t);
-      const [tx, ty] = norme(e.tx, e.ty);
-      const [dx, dy] = norme(e.x - dern[0], e.y - dern[1]);
-      const sc = tx * dx + ty * dy;
-      if (sc > m2) {
-        m2 = sc;
-        psi = t;
-      }
-    }
-    const aE = ellipse(cx2, cy2, rx, ry, pf.rot2, sens2, psi);
-    const orbite2: [number, number][] = [];
-    for (let t = 0.07; t <= DEUX_PI * 1.15; t += 0.07) {
-      const e = ellipse(cx2, cy2, rx, ry, pf.rot2, sens2, psi + t);
-      orbite2.push([e.x, e.y]);
-    }
-
-    /* La traversée : une courbe de Hermite qui part tangente à l'orbite et arrive tangente à l'autre. */
-    const ctrl: [number, number][] = [[sE.x, sE.y], ...etapes, [aE.x, aE.y]];
-    const m: [number, number][] = ctrl.map((p, i) => {
-      if (i === 0) {
-        const [tx, ty] = norme(sE.tx, sE.ty);
-        const L = Math.hypot(ctrl[1][0] - p[0], ctrl[1][1] - p[1]);
-        return [tx * L, ty * L];
-      }
-      if (i === ctrl.length - 1) {
-        const [tx, ty] = norme(aE.tx, aE.ty);
-        const L = Math.hypot(p[0] - ctrl[i - 1][0], p[1] - ctrl[i - 1][1]);
-        return [tx * L, ty * L];
-      }
-      return [(ctrl[i + 1][0] - ctrl[i - 1][0]) / 2, (ctrl[i + 1][1] - ctrl[i - 1][1]) / 2];
-    });
-    const trav: [number, number][] = [];
-    for (let i = 0; i < ctrl.length - 1; i++) {
-      const p0 = ctrl[i];
-      const p1 = ctrl[i + 1];
-      const pas = Math.max(6, Math.ceil(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 26));
-      for (let j = 0; j < pas; j++) {
-        const u = j / pas;
-        const u2 = u * u;
-        const u3 = u2 * u;
-        const h00 = 2 * u3 - 3 * u2 + 1;
-        const h10 = u3 - 2 * u2 + u;
-        const h01 = -2 * u3 + 3 * u2;
-        const h11 = u3 - u2;
-        trav.push([h00 * p0[0] + h10 * m[i][0] + h01 * p1[0] + h11 * m[i + 1][0], h00 * p0[1] + h10 * m[i][1] + h01 * p1[1] + h11 * m[i + 1][1]]);
-      }
-    }
-    trav.push([aE.x, aE.y]);
-    for (let k = 1; k <= 7; k++) jal.push(trav[Math.round(((trav.length - 1) * k) / 8)]);
-
-    /* Tout le tracé, lissé en courbes de Bézier. */
-    const pts = [...orbite1, ...trav.slice(1), ...orbite2];
-    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[Math.max(0, i - 1)];
-      const p1 = pts[i];
-      const p2 = pts[i + 1];
-      const p3 = pts[Math.min(pts.length - 1, i + 2)];
-      d += ` C ${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)}, ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
-    }
-    void H;
-    return { d, sortie: [sE.x, sE.y] as [number, number], arrivee: [aE.x, aE.y] as [number, number], jalons: jal, sommets: pts };
-  });
-}
-
-/** Le temps que le globe d'accueil met à grossir jusqu'à sa taille finale, avant que les orbites ne se déploient. */
-const ATTENTE_GLOBE = 1500;
-
-const CLASSES_COURBES = ["a", "b", "c"] as const;
-
-function FondCourbes({ racine }: { racine: React.RefObject<HTMLElement | null> }) {
-  const chemins = useRef<(SVGPathElement | null)[]>([]);
-  const lueurs = useRef<(SVGPathElement | null)[]>([]);
-  const pointes = useRef<(HTMLSpanElement | null)[]>([]);
-  const jalonsEls = useRef<(HTMLSpanElement | null)[]>([]);
-  const [taille, setTaille] = useState({ w: 0, h: 0 });
-  const [geo, setGeo] = useState<GeoCourbe[] | null>(null);
-
-  /* Les dimensions de la page, et la géométrie qui en découle (après le chargement des polices et des globes). */
-  useEffect(() => {
-    const zone = racine.current;
-    if (!zone) return;
-    const lire = () => {
-      const r = zone.getBoundingClientRect();
-      setTaille((t) => (Math.abs(t.w - r.width) < 2 && Math.abs(t.h - r.height) < 24 ? t : { w: Math.round(r.width), h: Math.round(r.height) }));
-    };
-    lire();
-    const ro = new ResizeObserver(lire);
-    ro.observe(zone);
-    const tard = window.setTimeout(lire, 1200);
-    return () => {
-      ro.disconnect();
-      window.clearTimeout(tard);
-    };
-  }, [racine]);
-
-  useEffect(() => {
-    const zone = racine.current;
-    if (!zone || !taille.w) return;
-    setGeo(construireCourbes(zone));
-  }, [racine, taille]);
-
-  /* Le mouvement : une boucle légère, lissée dans le temps. */
-  useEffect(() => {
-    const zone = racine.current;
-    if (!zone || !geo) return;
-    const SAMPLES = 900;
-    /* Les tables de points se calculent quand le navigateur souffle : jamais pendant l'arrivée sur la page. */
-    let tables: ({ L: number; pts: { x: number; y: number }[]; f1: number; f2: number } | null)[] | null = null;
-    const construire = () => (tables = geo.map((g) => {
-      /* Des points à intervalles réguliers le long du tracé, par abscisse curviligne sur ses sommets : un seul passage. */
-      const s = g.sommets;
-      if (s.length < 2) return null;
-      const cumul = [0];
-      for (let i = 1; i < s.length; i++) cumul.push(cumul[i - 1] + Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]));
-      const L = cumul[cumul.length - 1];
-      const pts: { x: number; y: number }[] = [];
-      let j = 1;
-      for (let i = 0; i <= SAMPLES; i++) {
-        const cible = (L * i) / SAMPLES;
-        while (j < s.length - 1 && cumul[j] < cible) j++;
-        const seg = cumul[j] - cumul[j - 1] || 1;
-        const k = Math.min(1, Math.max(0, (cible - cumul[j - 1]) / seg));
-        pts.push({ x: s[j - 1][0] + (s[j][0] - s[j - 1][0]) * k, y: s[j - 1][1] + (s[j][1] - s[j - 1][1]) * k });
-      }
-      /* La fraction du tracé qui correspond à un point connu (le plus proche, parmi les échantillons du bon voisinage). */
-      const frac = (cible: [number, number], depuis: number) => {
-        let best = depuis;
-        let dmin = Infinity;
-        for (let i = Math.floor(depuis * SAMPLES); i <= SAMPLES; i++) {
-          const dd = Math.hypot(pts[i].x - cible[0], pts[i].y - cible[1]);
-          if (dd < dmin) {
-            dmin = dd;
-            best = i / SAMPLES;
-          }
-          if (dd > dmin + 80 && dmin < 8) break;
-        }
-        return best;
-      };
-      const f1 = frac(g.sortie, 0.05);
-      const f2 = frac(g.arrivee, f1 + 0.02);
-      return { L, pts, f1, f2 };
-    }));
-    /* Le point du tracé à une fraction donnée, lu dans la table plutôt que recalculé sur le chemin. */
-    const point = (pts: { x: number; y: number }[], u: number) => {
-      const x = Math.min(SAMPLES, Math.max(0, u * SAMPLES));
-      const i = Math.min(SAMPLES - 1, Math.floor(x));
-      const k = x - i;
-      return { x: pts[i].x + (pts[i + 1].x - pts[i].x) * k, y: pts[i].y + (pts[i + 1].y - pts[i].y) * k };
-    };
-    /* La position de la zone dans la page, relue au redimensionnement seulement : rien à mesurer à chaque image. */
-    let hautZone = zone.getBoundingClientRect().top + window.scrollY;
-    let H = zone.offsetHeight;
-    const remesure = () => {
-      hautZone = zone.getBoundingClientRect().top + window.scrollY;
-      H = zone.offsetHeight;
-    };
-    window.addEventListener("resize", remesure);
-    let annule = () => {};
-    if ("requestIdleCallback" in window) {
-      const n = window.requestIdleCallback(() => construire(), { timeout: ATTENTE_GLOBE });
-      annule = () => window.cancelIdleCallback(n);
-    } else {
-      const n = setTimeout(construire, 400);
-      annule = () => clearTimeout(n);
-    }
-    const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const courant = geo.map(() => ({ f: 0, dot: 0 }));
-    let id = 0;
-    let avant = performance.now();
-    const debut = avant;
-    const boucle = (maintenant: number) => {
-      id = requestAnimationFrame(boucle);
-      if (document.hidden || !tables) {
-        avant = maintenant;
-        return;
-      }
-      const dt = Math.min(100, maintenant - avant);
-      avant = maintenant;
-      const regard = Math.min(H, Math.max(0, window.scrollY - hautZone + window.innerHeight * 0.68));
-      const lisse = 1 - Math.exp(-dt / 170);
-      const tabs = tables;
-      geo.forEach((g, c) => {
-        const tb = tabs[c];
-        const p = chemins.current[c];
-        if (!tb || !p) return;
-        const ya = g.sortie[1];
-        const yb = g.arrivee[1];
-        /* Où le tracé doit être arrivé : tout le premier tour tant qu'on est en haut, puis la traversée au rythme du regard, puis le dernier tour. */
-        let cible: number;
-        let phase: "haut" | "traverse" | "bas";
-        if (regard <= ya) {
-          /* Les orbites ne commencent à se déployer qu'une fois le globe à sa taille finale. */
-          cible = maintenant - debut < ATTENTE_GLOBE ? 0 : tb.f1;
-          phase = "haut";
-        } else if (regard < yb) {
-          let k = Math.floor(tb.f1 * SAMPLES);
-          const kmax = Math.ceil(tb.f2 * SAMPLES);
-          let dernier = k;
-          for (; k <= kmax; k++) if (tb.pts[k].y <= regard) dernier = k;
-          cible = Math.min(tb.f2, Math.max(tb.f1, dernier / SAMPLES));
-          phase = "traverse";
-        } else {
-          const u = Math.min(1, (regard - yb) / Math.max(40, H - yb));
-          const e = u * u * (3 - 2 * u);
-          cible = tb.f2 + (1 - tb.f2) * e;
-          phase = "bas";
-        }
-        if (reduit) {
-          courant[c].f = 1;
-        } else {
-          /* Au tout début, le premier tour se dessine de lui-même ; ensuite le tracé glisse vers sa cible. */
-          const v = courant[c].f + (cible - courant[c].f) * (courant[c].f < tb.f1 * 0.98 && phase === "haut" ? 1 - Math.exp(-dt / 520) : lisse);
-          courant[c].f = Math.abs(cible - v) < 0.00005 ? cible : v;
-        }
-        const f = courant[c].f;
-        p.style.strokeDashoffset = String(1 - f);
-        const g2 = lueurs.current[c];
-        if (g2) g2.style.strokeDashoffset = String(1 - f);
-
-        /* La pointe : elle tourne seule autour du globe en haut, suit le tracé au milieu, tourne autour de l'horizon en bas. */
-        let pos = f;
-        if (!reduit) {
-          const tour = ((maintenant / 9000 + c * 0.31) % 1);
-          if (phase === "haut" && f >= tb.f1 * 0.98) pos = tour * tb.f1;
-          else if (phase === "bas" && f >= 0.985) pos = tb.f2 + tour * (1 - tb.f2);
-        }
-        courant[c].dot = pos;
-        const q = point(tb.pts, pos);
-        const tip = pointes.current[c];
-        if (tip) {
-          tip.style.transform = `translate(${q.x}px, ${q.y}px)`;
-          tip.style.opacity = reduit ? "0" : f > 0.003 ? "1" : "0";
-        }
-      });
-      jalonsEls.current.forEach((j) => {
-        if (!j) return;
-        const on = Number(j.dataset.y) <= regard ? "1" : "0";
-        if (j.dataset.on !== on) j.dataset.on = on;
-      });
-    };
-    id = requestAnimationFrame(boucle);
-    return () => {
-      cancelAnimationFrame(id);
-      window.removeEventListener("resize", remesure);
-      annule();
-    };
-  }, [racine, geo]);
-
-  if (!taille.w || !geo) return <div className="ax-courbes" aria-hidden="true" />;
-  return (
-    <div className="ax-courbes" aria-hidden="true">
-      <svg viewBox={`0 0 ${taille.w} ${taille.h}`} width={taille.w} height={taille.h}>
-        {geo.map((g, i) => (
-          <g key={CLASSES_COURBES[i]} className={`ax-co ax-co-${CLASSES_COURBES[i]}`}>
-            <path d={g.d} pathLength={1} className="ax-co-fond" />
-            <path d={g.d} pathLength={1} className="ax-co-lueur" ref={(el) => { lueurs.current[i] = el; }} />
-            <path d={g.d} pathLength={1} className="ax-co-trait" ref={(el) => { chemins.current[i] = el; }} />
-          </g>
-        ))}
-      </svg>
-      {geo.map((g, i) => (
-        <span key={CLASSES_COURBES[i]} className={`ax-co-pointe ax-co-${CLASSES_COURBES[i]}`} ref={(el) => { pointes.current[i] = el; }} />
-      ))}
-      {geo.flatMap((g, c) =>
-        g.jalons.map((p, k) => (
-          <span
-            key={`${c}-${k}`}
-            className={`ax-co-jalon ax-co-${CLASSES_COURBES[c]}`}
-            data-y={p[1]}
-            data-on="0"
-            ref={(el) => { jalonsEls.current[c * 8 + k] = el; }}
-            style={{ left: p[0], top: p[1] }}
-          />
-        )),
-      )}
-    </div>
-  );
-}
-
 /** Un bloc qui se lève. `d` est le retard, en millisecondes. */
 function Rev({
   children,
@@ -594,40 +178,6 @@ function Roule({ v, f }: { v: number | null; f: (x: number) => string }) {
   return <>{aff === null ? "" : f(aff)}</>;
 }
 
-/* ── Un nombre qui monte jusqu'à sa valeur ───────────────────────────────── */
-
-function Monte({ texte }: { texte: string }) {
-  const m = texte.match(/^([^\d-]*)(-?\d[\d\s  ]*(?:,\d+)?)(.*)$/);
-  const cible = m ? parseFloat(m[2].replace(/[\s  ]/g, "").replace(",", ".")) : NaN;
-  const dec = m && m[2].includes(",") ? m[2].split(",")[1].length : 0;
-  const [v, setV] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (!Number.isFinite(cible)) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let f = 0;
-    const t0 = performance.now();
-    const pas = (t: number) => {
-      const u = Math.min(1, (t - t0) / 1100);
-      setV(cible * (1 - Math.pow(1 - u, 4)));
-      if (u < 1) f = requestAnimationFrame(pas);
-      else setV(null);
-    };
-    setV(0);
-    f = requestAnimationFrame(pas);
-    return () => cancelAnimationFrame(f);
-  }, [cible]);
-
-  if (!m || !Number.isFinite(cible)) return <>{texte}</>;
-  return (
-    <>
-      {m[1]}
-      {v === null ? m[2] : nf(v, dec)}
-      {m[3]}
-    </>
-  );
-}
-
 /* ═══════════════════════════════════════════════════════════════════════════
    1 · L'OUVERTURE, le nom, un slogan, un globe qui porte les chiffres
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -664,6 +214,15 @@ function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
 
   /* Le globe arrive après le titre ; sa teinte suit le thème du site. */
   const [globe, setGlobe] = useState(false);
+  /* Le point de départ du globe : le centre de l'écran. Il y naît tout petit, tourne, puis grandit en glissant jusqu'à sa place. */
+  const zoneGlobe = useRef<HTMLDivElement>(null);
+  const [depart, setDepart] = useState<{ x: number; y: number } | null>(null);
+  useLayoutEffect(() => {
+    const z = zoneGlobe.current;
+    if (!z) return;
+    const b = z.getBoundingClientRect();
+    setDepart({ x: Math.round(window.innerWidth / 2 - (b.left + b.width / 2)), y: Math.round(window.innerHeight / 2 - (b.top + b.height / 2)) });
+  }, []);
   const [sombre, setSombre] = useState(true);
   useEffect(() => {
     const t = window.setTimeout(() => setGlobe(true), 120);
@@ -693,7 +252,7 @@ function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
   return (
     <header className={`ax-ouv${variante === "texte" ? " ax-ouv-texte" : ""}`}>
       <div className="ax-ouv-g">
-        <div className="ax-ouv-t">
+        <div className="ax-ouv-t ax-ouv-tard">
           {variante === "texte" ? (
             <>
               <p className="ax-ouv-marque ax-in">Datlas</p>
@@ -718,9 +277,8 @@ function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
           </div>
         </div>
 
-        <div className="ax-globe-zone">
-          <div className="ax-globe-halo" aria-hidden="true" />
-          <div className="ax-globe-c" data-zoom={globe ? "1" : "0"}>
+        <div className="ax-globe-zone" ref={zoneGlobe}>
+          <div className="ax-globe-c" data-zoom={globe && depart ? "1" : "0"} style={depart ? ({ "--dx": `${depart.x}px`, "--dy": `${depart.y}px` } as React.CSSProperties) : undefined}>
             {globe && (
               <GlobePoints
                 markers={marqueurs}
@@ -805,16 +363,6 @@ function Presentation() {
    2 · EN DIRECT, la page s'arrête, les chiffres tournent, puis ce que l'on fait
    ═══════════════════════════════════════════════════════════════════════════ */
 
-const AN_SECONDES = 365.2425 * 24 * 3600;
-const EPOQUE_DEPENSES = Date.UTC(2026, 0, 1);
-const DIRECT = [
-  { nom: "PIB mondial", unite: " Md $", dec: 3, note: "Produit intérieur brut du monde, ramené à la seconde" },
-  { nom: "Dépenses militaires", parSeconde: 55_160, unite: " $", dec: 0, note: "Dans le monde, depuis le 1er janvier 2026" },
-  { nom: "Dépenses médicales", parSeconde: 200_130, unite: " $", dec: 0, note: "Dans le monde, depuis le 1er janvier 2026" },
-  { nom: "Dépenses éducatives", parSeconde: 132_610, unite: " $", dec: 0, note: "Dans le monde, depuis le 1er janvier 2026" },
-  { nom: "Population mondiale", unite: "", dec: 0, note: "Au rythme des naissances et des décès de l'année, depuis le 1er janvier" },
-] as const;
-
 /** Sur téléphone, la liste des rubriques devient un rail : la rubrique en cours
     est au centre, ses voisines s'estompent de part et d'autre, et le rail glisse
     quand elle change. Sur grand écran la liste reste une liste (le CSS ignore --dx). */
@@ -834,123 +382,6 @@ function useCentre(actif: number) {
     return () => window.removeEventListener("resize", pose);
   }, [actif]);
   return ref;
-}
-
-function EnDirect({ pib, population }: { pib: Props["pib"]; population: Props["population"] }) {
-  const zone = useRef<HTMLDivElement>(null);
-  const [n, setN] = useState(0);
-  const [p, setP] = useState(0);
-  const total = DIRECT.length;
-
-  const departAnnee = useMemo(() => {
-    const t = new Date(new Date().getFullYear(), 0, 1).getTime();
-    return performance.now() - (Date.now() - t);
-  }, []);
-  const departDepenses = useMemo(() => performance.now() - (Date.now() - EPOQUE_DEPENSES), []);
-
-  useEffect(() => {
-    let rendez = false;
-    const lis = () => {
-      rendez = false;
-      const z = zone.current;
-      if (!z) return;
-      const b = z.getBoundingClientRect();
-      const course = b.height - window.innerHeight;
-      const u = course > 0 ? Math.min(1, Math.max(0, -b.top / course)) : 0;
-      setP(u);
-      setN(Math.min(total - 1, Math.floor(u * total)));
-    };
-    const plan = () => {
-      if (!rendez) {
-        rendez = true;
-        requestAnimationFrame(lis);
-      }
-    };
-    window.addEventListener("scroll", plan, { passive: true });
-    window.addEventListener("resize", plan);
-    lis();
-    return () => {
-      window.removeEventListener("scroll", plan);
-      window.removeEventListener("resize", plan);
-    };
-  }, [total]);
-
-  const saute = (i: number) => {
-    const z = zone.current;
-    if (!z) return;
-    const course = z.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: z.offsetTop + ((i + 0.5) / total) * course, behavior: "smooth" });
-  };
-
-  const d = n < DIRECT.length ? DIRECT[n] : null;
-  const rail = useCentre(Math.min(n, DIRECT.length - 1));
-
-  return (
-    <section
-      ref={zone}
-      className="ax-cles" id="direct"
-      style={{ height: `${total * 58 + 40}vh`, "--p": p, "--t": n } as React.CSSProperties}
-      aria-label="Données en temps réel"
-    >
-      <div className="ax-cles-col">
-        {/* Le fond du direct : un panneau uni, de la couleur des cartes du site. */}
-        <div className="ax-cf" aria-hidden="true" />
-        <div className="ax-cles-g">
-          <div className="ax-cles-gauche">
-            <p className="ax-etiq">
-              <i className="ax-direct-pt" aria-hidden="true" />
-              En temps réel
-            </p>
-            <div key={n} className="ax-cles-bloc">
-              {d ? (
-                <>
-                  {(() => {
-                    const estPib = d.nom === "PIB mondial";
-                    const estPop = d.nom === "Population mondiale";
-                    const rythme = estPop ? population.parSeconde : "parSeconde" in d ? d.parSeconde : pib.total / AN_SECONDES;
-                    const base = estPop ? population.total : 0;
-                    const origine = "parSeconde" in d ? departDepenses : departAnnee;
-                    return (
-                      <>
-                        <p className="ax-cles-v ax-cles-v-d">
-                          <Odometre valeur={base} parSeconde={rythme} depuis={origine} dec={d.dec} unite={d.unite} />
-                        </p>
-                        <p className="ax-cles-n">{d.nom}</p>
-                        {/* Le même montant, dit en toutes lettres : il bouge moins vite, et se lit d'un coup d'œil. */}
-                        <Lettres
-                          className="ax-cles-lettres"
-                          base={base}
-                          parSeconde={estPib ? rythme * 1e9 : rythme}
-                          depuis={origine}
-                          mot={estPop ? "habitants" : "dollars"}
-                        />
-                        <p className="ax-cles-note">{d.note}</p>
-                      </>
-                    );
-                  })()}
-                </>
-              ) : null}
-            </div>
-          </div>
-          <div className="ax-rail-c" ref={rail}>
-          <ol className="ax-cles-liste" aria-label="Choisir un chiffre">
-            {DIRECT.map((x) => x.nom).map((nom, i) => (
-              <li key={nom}>
-                <button type="button" className={i === n ? "ax-cles-on" : undefined} onClick={() => saute(i)}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  {nom}
-                </button>
-              </li>
-            ))}
-          </ol>
-          </div>
-        </div>
-        <div className="ax-cles-rail" aria-hidden="true" style={{ opacity: p > 0.985 ? 0 : 1 }}>
-          <span style={{ transform: `scaleX(${p})` }} />
-        </div>
-      </div>
-    </section>
-  );
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -1101,66 +532,6 @@ function Classements({ donnees, annee }: { donnees: Record<string, FichePays>; a
 /* ═══════════════════════════════════════════════════════════════════════════
    5 bis · NOTRE PLACE, entre le média et le site de données
    ═══════════════════════════════════════════════════════════════════════════ */
-
-const SOURCES_FLUX = [
-  { nom: "Médias", pastilles: ["Presse", "Télévision", "Agences"] },
-  { nom: "Sites de données", pastilles: ["Worldometer", "Statista", "Bases ouvertes"] },
-  { nom: "Institutions", pastilles: ["Banque mondiale", "FMI", "ONU", "INSEE"] },
-] as const;
-
-const SORTIES = ["Interprétation et décortication des chiffres", "Globes interactifs", "Données en temps réel", "Plus de 1 000 sources fiables"];
-
-function Position() {
-  return (
-    <section className="ax-sec ax-sec-large" id="position" aria-labelledby="ax-po-t">
-      <Rev as="h2" className="ax-h2" tot>
-        <span id="ax-po-t">Pourquoi Datlas ?</span>
-      </Rev>
-      <Rev as="p" className="ax-sous ax-sous-ligne" d={40} tot>
-        Ce qui nous différencie : à la jonction des médias et des sites de données, tout arrive au même endroit, clair et condensé.
-      </Rev>
-      <Rev className="ax-flux" d={60} tot>
-        <svg className="ax-flux-svg" viewBox="0 0 1000 320" aria-hidden="true" preserveAspectRatio="none">
-          <defs>
-            <marker id="ax-fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </marker>
-          </defs>
-          <path className="ax-flux-l" style={{ "--k": 0 } as React.CSSProperties} d="M340 52 C 420 52, 420 160, 452 160" markerEnd="url(#ax-fl)" />
-          <path className="ax-flux-l" style={{ "--k": 1 } as React.CSSProperties} d="M340 160 L 452 160" markerEnd="url(#ax-fl)" />
-          <path className="ax-flux-l" style={{ "--k": 2 } as React.CSSProperties} d="M340 268 C 420 268, 420 160, 452 160" markerEnd="url(#ax-fl)" />
-          <path className="ax-flux-l" style={{ "--k": 3 } as React.CSSProperties} d="M548 160 L 652 160" markerEnd="url(#ax-fl)" />
-        </svg>
-        <div className="ax-flux-g">
-          {SOURCES_FLUX.map((g, k) => (
-            <div key={g.nom} className="ax-flux-grp" style={{ "--k": k } as React.CSSProperties}>
-              <b>{g.nom}</b>
-              <span>
-                {g.pastilles.map((x) => (
-                  <i key={x}>{x}</i>
-                ))}
-              </span>
-            </div>
-          ))}
-        </div>
-        <div className="ax-flux-v">
-          <span className="ax-flux-halo" />
-          <span className="ax-flux-logo">
-            <MarqueDatlas />
-          </span>
-          <strong>Datlas</strong>
-        </div>
-        <div className="ax-flux-s">
-          {SORTIES.map((x, k) => (
-            <span key={x} style={{ "--k": k } as React.CSSProperties}>
-              {x}
-            </span>
-          ))}
-        </div>
-      </Rev>
-    </section>
-  );
-}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    6 · NOTRE FONCTIONNEMENT, une ligne qui se remplit, des sources qui défilent
@@ -1321,7 +692,6 @@ export function AnalysesPage(props: Props) {
     <div className="cg ax" ref={racine}>
       <EnTete />
       <div className="ax-fond" aria-hidden="true" />
-      <FondCourbes racine={racine} />
 
       <Ouverture {...props} />
       <div className="ax-col ax-col-haut">
@@ -1332,12 +702,8 @@ export function AnalysesPage(props: Props) {
         <Phares cartes={props.une} />
         <GlobesDefilants globes={props.globes} />
         <Classements donnees={props.donnees} annee={props.annee} />
-      </div>
-
-      <EnDirect pib={props.pib} population={props.population} />
-
-      <div className="ax-col">
-        <Position />
+        <DonneesCles pib={props.pib} population={props.population} variante="A" />
+        <Pourquoi dette={props.dette} donnees={props.donnees} annee={props.annee} />
         {/* La presse ne s'affiche que lorsqu'au moins un vrai article y est cité. */}
         {PRESSE_MONDE.some((c) => !c.exemple) && <Rev className="ax-presse">
           <PresseCarousel

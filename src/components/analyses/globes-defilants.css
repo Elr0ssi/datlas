@@ -30,11 +30,7 @@
 .gd { --gd-taille: min(100%, calc(100svh - 300px)); --gd-plaque: #eceef4; }
 :root:not([data-concept="clair"]) .gd { --gd-plaque: #17152a; }
 /* Une plaque ronde sous chaque globe : elle accueille l'ombre de la sphère et se voit glisser pendant les transitions. */
-.gd-place i {
-  width: var(--gd-taille); aspect-ratio: 1; border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--gd-c) 14%, var(--gd-plaque)) 0 69%, transparent 70%);
-}
+.gd-place i { display: none; }
 .gd-economie { --gd-c: #7c4dff; }
 .gd-demographie { --gd-c: #10b981; }
 .gd-ressources { --gd-c: #f59e0b; }
@@ -46,13 +42,13 @@
 .gd .gd-gc.ge-scene {
   --ge-h: auto;
   height: auto; width: var(--gd-taille); aspect-ratio: 1; justify-self: center;
-  border: 0; border-radius: 50%; box-shadow: none; overflow: visible;
-  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--gd-c) 14%, var(--gd-plaque)) 0 69%, transparent 70%);
+  border: 0; border-radius: 50%; box-shadow: none; overflow: visible; background: transparent;
 }
-.gd .gd-gc.ge-scene::before, .gd .gd-gc.ge-scene::after { display: none; }
+.gd .gd-gc.ge-scene::before, .gd .gd-gc.ge-scene::after { display: none !important; }
+.gd .gd-gc.ge-scene { background: none !important; border: 0 !important; box-shadow: none !important; }
 .gd .gc-zoom { display: none; }
-/* Le dessin du globe est coupé en rond : son ombre ne déborde plus de la plaque. La bulle de survol, elle, reste libre. */
-.gd .gd-gc .xp-globe { clip-path: circle(50%); }
+/* Le dessin du globe est coupé au ras de la sphère : l'ombre et le halo, qui pendaient sous le globe, disparaissent. La bulle de survol reste libre. */
+.gd .gd-gc .xp-globe { clip-path: circle(41.5% at 50% 50%); }
 
 /* La bulle de survol : plus grande, et elle apparaît d'un petit rebond. */
 .gd .gc-tip {

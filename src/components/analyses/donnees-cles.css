@@ -1,0 +1,72 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   LES DONNÉES CLÉS : trois propositions, toutes sobres (encre, filets, pas de lueur)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.cle { --dc-filet: color-mix(in srgb, var(--encre) 14%, transparent); --dc-fantome: 0.07; }
+.cle-tete { margin-bottom: clamp(22px, 4vh, 40px); }
+.cle-sur { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--encre-3); }
+.cle-pt { width: 7px; height: 7px; border-radius: 50%; background: #e5484d; animation: cle-pt 1.6s ease-in-out infinite; }
+@keyframes cle-pt { 50% { opacity: 0.3; } }
+.cle-nom { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; }
+.cle-note { font-size: 12.5px; line-height: 1.4; color: var(--encre-3); }
+.cle :is(.cle-a-v, .cle-b-v, .cle-c-v) { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
+
+/* ── A · Révélées : le chiffre est un fantôme, il se précise au survol ── */
+.cle-a { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 34px) clamp(18px, 2.4vw, 34px); }
+.cle-a-t { grid-column: span 2; display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--encre); outline: none; cursor: default; }
+.cle-a-grand { grid-column: span 3; }
+.cle-a-v { font-size: clamp(22px, 2.1vw, 32px); line-height: 1.05; opacity: var(--dc-fantome); filter: blur(6px); transition: opacity 0.6s ease, filter 0.6s ease; }
+.cle-a-grand .cle-a-v { font-size: clamp(30px, 3.6vw, 56px); }
+.cle-a-l { font-size: 14px; font-weight: 600; color: var(--encre-2); opacity: 0; transform: translateY(6px); transition: opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s; }
+.cle-a-t:is(:hover, :focus-visible, [data-on]) .cle-a-v { opacity: 1; filter: none; }
+.cle-a-t:is(:hover, :focus-visible, [data-on]) .cle-a-l { opacity: 1; transform: none; }
+.cle-a-t:focus-visible { box-shadow: 0 -2px 0 var(--ax-vif); }
+
+/* ── B · Registre : un cache hachuré glisse et découvre le chiffre ── */
+.cle-b { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--encre); }
+.cle-b-l { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 20px 4px; border-bottom: 1px solid var(--dc-filet); outline: none; }
+.cle-b-i { font-size: 13px; font-weight: 800; color: var(--ax-vif); font-variant-numeric: tabular-nums; }
+.cle-b-n { display: flex; flex-direction: column; gap: 3px; }
+.cle-b-v { position: relative; font-size: clamp(24px, 2.8vw, 42px); line-height: 1; padding: 4px 2px; }
+.cle-b-v > :not(.cle-b-cache) { opacity: 0.15; transition: opacity 0.5s ease 0.15s; }
+.cle-b-cache {
+  position: absolute; inset: 0; border-radius: 6px; transform-origin: right;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--encre) 70%, transparent) 0 2px, transparent 2px 7px), color-mix(in srgb, var(--encre) 10%, var(--ax-carte, #fff));
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.cle-b-l:is(:hover, :focus-visible, [data-on]) .cle-b-cache { transform: scaleX(0); }
+.cle-b-l:is(:hover, :focus-visible, [data-on]) .cle-b-v > :not(.cle-b-cache) { opacity: 1; }
+.cle-b-l:focus-visible { background: color-mix(in srgb, var(--ax-vif) 6%, transparent); }
+
+/* ── C · Lampe : la pénombre, et une lampe qui suit le curseur ── */
+.cle-c { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 5vh, 56px) clamp(18px, 3vw, 40px); padding: clamp(20px, 4vh, 40px) 0; cursor: crosshair; }
+.cle-c-t { display: flex; flex-direction: column; gap: 6px; }
+.cle-c-t:nth-child(1), .cle-c-t:nth-child(2) { grid-column: span 1; }
+.cle-c-v { font-size: clamp(22px, 2.3vw, 36px); line-height: 1; opacity: var(--dc-fantome); transition: opacity 0.4s ease; }
+.cle-c .cle-nom { color: var(--encre-3); transition: color 0.4s ease; }
+.cle-c[data-lampe] .cle-c-v {
+  opacity: 1;
+  -webkit-mask-image: radial-gradient(circle 230px at calc(var(--x) - var(--ox, 0px)) calc(var(--y) - var(--oy, 0px)), #000 0, #000 40%, rgba(0, 0, 0, 0.07) 100%);
+  mask-image: radial-gradient(circle 230px at calc(var(--x) - var(--ox, 0px)) calc(var(--y) - var(--oy, 0px)), #000 0, #000 40%, rgba(0, 0, 0, 0.07) 100%);
+}
+.cle-c-tactile { cursor: default; }
+.cle-c-tactile .cle-c-t[data-on] .cle-c-v { opacity: 1; }
+.cle-c-tactile .cle-c-t[data-on] .cle-nom { color: var(--encre); }
+
+@media (max-width: 900px) {
+  .cle-a { grid-template-columns: 1fr 1fr; }
+  .cle-a-t, .cle-a-grand { grid-column: span 1; }
+  .cle-a-grand { grid-column: span 2; }
+  .cle-c { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .cle-a { grid-template-columns: 1fr; }
+  .cle-a-t, .cle-a-grand { grid-column: span 1; }
+  .cle-b-l { grid-template-columns: 28px minmax(0, 1fr); }
+  .cle-b-v { grid-column: 2; justify-self: start; }
+  .cle-c { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cle-pt { animation: none; }
+  .cle * { transition: none !important; }
+}
