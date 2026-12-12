@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { ARTICLES } from "@/data/articles";
 import { CATALOGUE_DETTE, estRedige } from "@/articles/dette/catalogue";
+import { CATALOGUE_UNE, adresseUne } from "@/articles/une/catalogue";
 import { ANALYSES } from "@/data/dettes/analyses";
 import { tousLesDossiers } from "@/data/dettes/dossiers";
 import { pairesVedettes, paysVedettes, slugPaire, tousLesPays } from "@/data/seo/pays";
@@ -19,6 +20,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(article.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.6,
+  }));
+
+  /* Les articles à la une : leurs chiffres sont recalculés à chaque construction. */
+  const articlesUne = CATALOGUE_UNE.map((a) => ({
+    url: `${siteUrl}${adresseUne(a.slug)}`,
+    lastModified: new Date(a.publie),
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
   }));
 
   /* Les articles de dette écrits à la main : une entrée chacun, à leur adresse canonique. */
@@ -100,6 +109,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...dettes,
     ...pays,
     ...paires,
+    ...articlesUne,
     ...articlesDette,
     ...rubriques,
     {

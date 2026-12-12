@@ -1,5 +1,6 @@
 import "server-only";
 import { CATALOGUE_DETTE, adresseDette, estRedige } from "@/articles/dette/catalogue";
+import { CATALOGUE_UNE, adresseUne } from "@/articles/une/catalogue";
 import { ANALYSES } from "@/data/dettes/analyses";
 import { tousLesDossiers } from "@/data/dettes/dossiers";
 import { ARTICLES } from "@/data/articles";
@@ -59,6 +60,18 @@ export function tousLesArticles(): FicheCatalogue[] {
     const p = d ? paysParNom(d.nom) : undefined;
     return p ? { slug: p.slug, fr: p.fr } : undefined;
   };
+
+  const une: FicheCatalogue[] = CATALOGUE_UNE.map((a) => ({
+    id: `une-${a.slug}`,
+    titre: a.titre,
+    chapo: a.accroche,
+    href: adresseUne(a.slug),
+    rubrique: a.rubrique,
+    type: "Article long",
+    pays: a.pays,
+    mots: norm(`${a.mots} ${a.titre}`),
+    vedette: true,
+  }));
 
   const longs: FicheCatalogue[] = CATALOGUE_DETTE.map((a) => {
     const p = paysDe(a.slug);
@@ -128,7 +141,7 @@ export function tousLesArticles(): FicheCatalogue[] {
     };
   });
 
-  cache = [...longs, ...analyses, ...lectures, ...dossiersFiches];
+  cache = [...une, ...longs, ...analyses, ...lectures, ...dossiersFiches];
   return cache;
 }
 

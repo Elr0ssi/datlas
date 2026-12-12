@@ -8,6 +8,8 @@ import { ArticleCarousel } from "@/components/articles/ArticleCarousel";
 import { ArticleBody } from "@/components/articles/ArticleBody";
 import { ARTICLES, getArticleBySlug, getArticlesByTheme } from "@/data/articles";
 import { jsonLdString } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/Elements";
+import { metaUne, pageUne, slugsUne } from "@/articles/une/registre";
 
 import { SITE_URL as siteUrl } from "@/lib/site";
 
@@ -16,11 +18,13 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return ARTICLES.map((a) => ({ slug: a.slug }));
+  return [...slugsUne(), ...ARTICLES.map((a) => a.slug)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const une = metaUne(slug);
+  if (une) return une;
   const article = getArticleBySlug(slug);
   if (!article) return { title: "Article not found" };
 
@@ -63,6 +67,17 @@ const THEME_MAP: Record<string, { label: string; backHref: string; locale: strin
 
 export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
+  /* Les articles à la une passent avant les lectures plus anciennes. */
+  const une = pageUne(slug);
+  if (une) {
+    const { Page, schema } = une;
+    return (
+      <>
+        <JsonLd data={schema as object[]} />
+        <Page />
+      </>
+    );
+  }
   const article = getArticleBySlug(slug);
   if (!article) notFound();
 
