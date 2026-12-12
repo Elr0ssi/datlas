@@ -28,7 +28,7 @@ export function FormulaireContact({ objet }: { objet?: string }) {
     );
 
   return (
-    <form action={envoyer} className="ct-form" aria-label="Écrire à Datlas">
+    <form action={envoyer} className="ct-form" aria-label="Écrire à Datlas" data-clarity-mask="true">
       <label>
         Objet
         <select name="sujet" defaultValue={initial} required>

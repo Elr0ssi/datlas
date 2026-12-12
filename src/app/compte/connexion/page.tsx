@@ -8,7 +8,7 @@ import "@/components/concept/concept.css";
 import "@/components/compte/connexion.css";
 
 export const metadata: Metadata = {
-  title: "Se connecter · Datlas",
+  title: "Se connecter",
   description: "Créez un compte pour écrire dans le forum et répondre aux articles.",
   alternates: { canonical: "/compte/connexion" },
   /* Une page de formulaire n'a rien à faire dans un index. */

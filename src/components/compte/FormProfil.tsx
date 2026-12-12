@@ -9,7 +9,7 @@ export function FormProfil({ pseudo, bio }: { pseudo: string; bio: string | null
   const [etat, action, enCours] = useActionState(majProfil, DEPART);
 
   return (
-    <form action={action} className="cp-form">
+    <form action={action} className="cp-form" data-clarity-mask="true">
       <label className="cp-champ">
         <span>Pseudo</span>
         <input

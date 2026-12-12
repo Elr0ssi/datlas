@@ -1,5 +1,6 @@
 import { SelectionApprentissage } from "@/components/apprentissage/SelectionApprentissage";
 import { Progression } from "@/components/navigation/Progression";
+import { Mesure } from "@/components/mesure/Mesure";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { jsonLdString } from "@/lib/schema";
@@ -63,6 +64,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Datlas · Maîtriser le monde en données : apprendre en s'amusant",
     description: "Géopolitique, économie, démographie : apprendre de façon ludique et interactive, et retenir dans le temps.",
+  },
+  /* La vérification de propriété des outils pour webmasters, si elle passe par une balise (la vérification DNS du domaine n'en a pas besoin).
+     Les valeurs viennent des variables d'environnement : aucun identifiant n'est écrit dans le code. */
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
   },
   robots: {
     index: true,
@@ -143,6 +150,7 @@ export default function RootLayout({
         <Progression />
         {children}
         <SelectionApprentissage />
+        <Mesure />
       </body>
     </html>
   );

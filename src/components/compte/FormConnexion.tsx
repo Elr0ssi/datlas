@@ -54,7 +54,7 @@ export function FormConnexion({ mode }: { mode: "connexion" | "inscription" }) {
         </button>
       </div>
 
-      <form action={inscription ? actionI : actionC} className="cp-form" key={onglet}>
+      <form action={inscription ? actionI : actionC} className="cp-form" key={onglet} data-clarity-mask="true">
         {inscription && (
           <label className="cp-champ">
             <span>Pseudo</span>

@@ -1,0 +1,72 @@
+/* Le bandeau de choix de la mesure détaillée : discret, en bas à gauche, deux boutons de même poids (CNIL). */
+
+.dm-bandeau {
+  --dm-fond: rgba(20, 18, 31, 0.96);
+  --dm-encre: #f4f2ee;
+  --dm-encre-2: #b3bcc4;
+  --dm-ligne: rgba(255, 255, 255, 0.12);
+  --dm-vif: #a583ff;
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 1990;
+  width: min(420px, calc(100vw - 32px));
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  border: 1px solid var(--dm-ligne);
+  background: var(--dm-fond);
+  color: var(--dm-encre);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  font-size: 14px;
+  line-height: 1.5;
+  animation: dm-entre 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root[data-concept="clair"] .dm-bandeau {
+  --dm-fond: rgba(255, 255, 255, 0.97);
+  --dm-encre: #0e1116;
+  --dm-encre-2: #3f474f;
+  --dm-ligne: rgba(30, 20, 80, 0.12);
+  --dm-vif: #5b2de0;
+  box-shadow: 0 24px 50px -24px rgba(60, 30, 140, 0.35);
+}
+@keyframes dm-entre { from { opacity: 0; transform: translateY(14px); } }
+.dm-t { margin: 0; font-weight: 750; font-size: 15px; }
+.dm-d { margin: 6px 0 0; color: var(--dm-encre-2); }
+.dm-d a { color: var(--dm-vif); }
+.dm-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.dm-b button {
+  min-height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--dm-vif);
+  background: transparent;
+  color: var(--dm-encre);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dm-b button:hover { background: color-mix(in srgb, var(--dm-vif) 14%, transparent); }
+.dm-b button:focus-visible { outline: 2px solid var(--dm-vif); outline-offset: 2px; }
+
+/* Sur téléphone, le bandeau passe au-dessus de la barre d'onglets du bas. */
+@media (max-width: 760px) {
+  .dm-bandeau { left: 12px; right: 12px; width: auto; bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-bandeau { animation: none; }
+}
+
+.dm-gerer {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

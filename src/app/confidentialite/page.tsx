@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageDoc } from "@/components/legal/PageDoc";
-import { EDITEUR, MAJ_LEGAL, SOUS_TRAITANTS } from "@/data/legal";
+import { CLARITY_ACTIF, EDITEUR, MAJ_LEGAL, SOUS_TRAITANTS } from "@/data/legal";
 
 export const metadata: Metadata = {
   title: { absolute: "Politique de confidentialité (RGPD) | Datlas" },
@@ -22,7 +22,9 @@ export default function Page() {
           titre: "L'essentiel en cinq points",
           blocs: [
             { liste: [
-              "Aucune publicité, aucun outil de mesure d'audience, aucun traceur tiers, aucune revente de données.",
+              CLARITY_ACTIF
+                ? "Aucune publicité, aucune revente de données ; une mesure d'audience sans cookie, et une mesure détaillée (Microsoft Clarity) seulement avec votre accord."
+                : "Aucune publicité, aucun traceur tiers, aucune revente de données ; une mesure d'audience sans cookie.",
               "Sans compte, rien n'est enregistré sur vous : vos préférences restent dans votre navigateur.",
               "Avec un compte : votre e-mail, votre pseudo et ce que vous publiez ou enregistrez, rien de plus.",
               "Les données de compte sont hébergées dans l'Union européenne (Francfort).",
@@ -44,6 +46,8 @@ export default function Page() {
           blocs: [
             { tableau: { entetes: ["Situation", "Données", "Finalité", "Base légale (art. 6 RGPD)"], lignes: [
               ["Consultation du site", "Adresse IP, navigateur, page demandée, date (journaux techniques de l'hébergeur)", "Servir les pages, assurer la sécurité, prévenir les abus", "Intérêt légitime : faire fonctionner et protéger le site"],
+              ["Mesure d'audience et de performance (Vercel Web Analytics, Speed Insights)", "Page consultée sans ses paramètres (sauf campagne utm_…), site d'origine, pays, type d'appareil, navigateur, temps de chargement ; sans cookie ni identifiant stocké sur votre appareil", "Savoir quelles pages sont lues et lesquelles sont lentes, pour améliorer le site", "Intérêt légitime : mesurer et améliorer le service, avec des statistiques agrégées"],
+              ...(CLARITY_ACTIF ? [["Mesure détaillée de l'usage (Microsoft Clarity)", "Clics, défilement, mouvements sur les pages, type d'appareil ; champs de saisie et formulaires masqués", "Comprendre comment les cartes et les articles sont utilisés, repérer les difficultés de navigation", "Consentement, que vous pouvez retirer à tout moment sur la page Cookies"]] : []),
               ["Création de compte et connexion", "Adresse e-mail, mot de passe (stocké sous forme chiffrée, jamais lisible), ou identifiant Google si vous choisissez cette option ; pseudo généré ou choisi", "Créer et sécuriser votre compte", "Exécution du service demandé (contrat)"],
               ["Profil", "Pseudo, courte présentation facultative", "Afficher votre nom sur le forum", "Exécution du service demandé"],
               ["Forum", "Messages, réponses, liens de source, votes, signalements", "Faire vivre les discussions, modérer", "Exécution du service demandé ; intérêt légitime pour la modération"],
@@ -66,6 +70,8 @@ export default function Page() {
               ["Messages de contact", "Le temps de traiter la demande, puis un an au plus après sa clôture"],
               ["Demandes d'exercice de droits", "Cinq ans, pour pouvoir justifier de leur traitement"],
               ["Journaux techniques de l'hébergeur", "Selon la politique de l'hébergeur, quelques jours à quelques semaines"],
+              ["Statistiques d'audience et de performance (Vercel)", "Conservées sous forme agrégée, selon la durée de rétention de l'offre Vercel du site"],
+              ...(CLARITY_ACTIF ? [["Mesure détaillée (Microsoft Clarity)", "Selon les durées de conservation fixées par Microsoft Clarity ; cookies d'une session à un an au plus"]] : []),
             ] } },
           ],
         },
@@ -91,7 +97,9 @@ export default function Page() {
           id: "navigateur",
           titre: "Cookies et stockage dans votre navigateur",
           blocs: [
-            { noeud: <p>Datlas ne dépose qu&apos;un cookie, celui de la session quand vous êtes connecté, et range quelques préférences dans le stockage local de votre navigateur. Aucun n&apos;exige de consentement, car aucun ne sert à vous suivre. Le détail, élément par élément, est sur la page <Link href="/cookies">Cookies et stockage local</Link>.</p> },
+            { noeud: CLARITY_ACTIF
+              ? <p>Datlas dépose le cookie de session quand vous êtes connecté et range quelques préférences dans le stockage local de votre navigateur, sans consentement car ils ne servent pas à vous suivre. Les cookies de Microsoft Clarity ne sont déposés qu&apos;avec votre accord. Le détail, élément par élément, et le bouton pour changer d&apos;avis sont sur la page <Link href="/cookies">Cookies et stockage local</Link>.</p>
+              : <p>Datlas ne dépose qu&apos;un cookie, celui de la session quand vous êtes connecté, et range quelques préférences dans le stockage local de votre navigateur. Aucun n&apos;exige de consentement, car aucun ne sert à vous suivre ; la mesure d&apos;audience fonctionne sans cookie. Le détail, élément par élément, est sur la page <Link href="/cookies">Cookies et stockage local</Link>.</p> },
           ],
         },
         {

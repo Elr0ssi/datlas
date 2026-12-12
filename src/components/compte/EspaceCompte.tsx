@@ -66,7 +66,7 @@ export function EspaceCompte({
   const compte = useMemo(() => ({ messages: messages.length, favoris: favoris.length }), [messages.length, favoris.length]);
 
   return (
-    <div className="es">
+    <div className="es" data-clarity-mask="true">
       <header className="es-banniere">
         <span className="es-b-lueur" aria-hidden="true" />
         <Pastille pseudo={pseudo} taille={64} />

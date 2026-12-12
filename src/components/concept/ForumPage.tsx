@@ -104,7 +104,7 @@ function Repondre({
   }
 
   return (
-    <form
+    <form data-clarity-mask="true"
       className="cg-fo-repondre"
       onSubmit={async (e) => {
         e.preventDefault();
@@ -180,7 +180,7 @@ function Signaler({
   }
 
   return (
-    <form
+    <form data-clarity-mask="true"
       className="cg-fo-signal"
       onSubmit={async (e) => {
         e.preventDefault();

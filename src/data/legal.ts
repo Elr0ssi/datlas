@@ -11,8 +11,10 @@
    les pages les afficheront d'elles-mêmes.
    ═══════════════════════════════════════════════════════════════════════════ */
 
+import { CLARITY_ID } from "@/lib/mesure/consentement";
+
 /** La date de dernière mise à jour commune aux pages légales (AAAA-MM-JJ). */
-export const MAJ_LEGAL = "2026-11-26";
+export const MAJ_LEGAL = "2026-12-12";
 
 export const EDITEUR = {
   forme: "une personne morale",
@@ -34,8 +36,8 @@ export const HEBERGEUR = {
 export const SOUS_TRAITANTS = [
   {
     nom: "Vercel Inc.",
-    role: "Hébergement et diffusion du site (serveurs, réseau de distribution).",
-    donnees: "Adresse IP et données techniques de connexion, le temps de servir la page et d'en assurer la sécurité.",
+    role: "Hébergement et diffusion du site (serveurs, réseau de distribution) ; mesure d'audience et de performance sans cookie (Vercel Web Analytics et Speed Insights).",
+    donnees: "Adresse IP et données techniques de connexion, le temps de servir la page et d'en assurer la sécurité ; pour la mesure : page consultée (sans ses paramètres), site d'origine, pays, type d'appareil, navigateur et temps de chargement, comptés de façon agrégée.",
     lieu: "Réseau mondial, siège aux États-Unis",
     garanties: "Clauses contractuelles types de la Commission européenne et Data Privacy Framework UE–États-Unis.",
     lien: "https://vercel.com/legal/privacy-policy",
@@ -66,7 +68,20 @@ export const SOUS_TRAITANTS = [
   },
 ];
 
-/** Ce que le site range dans le navigateur. Aucun de ces éléments ne sert à la publicité ni à la mesure d'audience. */
+/** Microsoft Clarity n'apparaît dans les pages légales que s'il est réellement configuré sur le site. */
+export const CLARITY_ACTIF = CLARITY_ID !== null;
+
+if (CLARITY_ACTIF)
+  SOUS_TRAITANTS.push({
+    nom: "Microsoft (Clarity)",
+    role: "Uniquement si vous l'acceptez : mesure détaillée de l'usage des pages (cartes de chaleur, profondeur de défilement, enregistrements de sessions anonymisés) pour améliorer le site.",
+    donnees: "Clics, défilement et mouvements sur les pages, type d'appareil et navigateur, identifiant aléatoire dans un cookie. Les champs de saisie et les formulaires sont masqués avant tout envoi.",
+    lieu: "États-Unis",
+    garanties: "Data Privacy Framework UE–États-Unis et clauses contractuelles types.",
+    lien: "https://privacy.microsoft.com/fr-fr/privacystatement",
+  });
+
+/** Ce que le site range dans le navigateur. Aucun de ces éléments ne sert à la publicité ; seuls les cookies Clarity, déposés après votre accord, servent à la mesure d'audience. */
 export const STOCKAGE_NAVIGATEUR = [
   { nom: "sb-…-auth-token", type: "Cookie", finalite: "Garder la session ouverte quand vous êtes connecté.", duree: "Le temps de la session, renouvelé à chaque visite connectée ; supprimé à la déconnexion.", necessaire: "Oui, strictement nécessaire" },
   { nom: "datlas-theme", type: "Stockage local", finalite: "Retenir le thème clair ou sombre choisi.", duree: "Jusqu'à ce que vous l'effaciez", necessaire: "Préférence (fonctionnelle)" },
@@ -75,3 +90,9 @@ export const STOCKAGE_NAVIGATEUR = [
   { nom: "datlas-comparateur", type: "Stockage local", finalite: "Retenir les pays choisis dans le comparateur de votre espace personnel.", duree: "Jusqu'à ce que vous l'effaciez", necessaire: "Préférence (fonctionnelle)" },
   { nom: "datlas-tableau, datlas-globe-perso", type: "Stockage local", finalite: "Retenir la disposition de votre espace personnel et de votre globe.", duree: "Jusqu'à ce que vous l'effaciez", necessaire: "Préférence (fonctionnelle)" },
 ];
+
+if (CLARITY_ACTIF)
+  STOCKAGE_NAVIGATEUR.push(
+    { nom: "datlas-consentement", type: "Stockage local", finalite: "Retenir votre choix sur la mesure détaillée (accepté ou refusé), pour ne pas vous le redemander à chaque page.", duree: "Six mois, puis le choix vous est redemandé", necessaire: "Oui, strictement nécessaire" },
+    { nom: "_clck, _clsk, CLID, ANONCHK, MR, MUID, SM", type: "Cookies (Microsoft Clarity)", finalite: "Reconnaître une visite et ses pages pour les cartes de chaleur et les enregistrements anonymisés.", duree: "De la session à un an selon le cookie ; supprimés si vous retirez votre accord", necessaire: "Non : déposés seulement si vous acceptez" },
+  );
