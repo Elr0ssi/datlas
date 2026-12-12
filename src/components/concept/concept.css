@@ -4701,3 +4701,15 @@ body:has(.cg) { background: #05080c; }
 
 /* Sur une colonne, la frise passe sous la fiche pays (voir GlobeEco / GlobeDemographie). */
 .ge-sous-bas { margin-top: 4px; }
+
+/* Sur la branche d’essai, garder la place pour Test et les réglages. */
+@media (min-width: 901px) and (max-width: 1190px) {
+  .cg-nav:has(.cg-test-v2) a { padding-inline: clamp(4px, 3.5vw - 28px, 14px); font-size: clamp(12px, 1.28vw, 13.5px); }
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  .cg-pill:has(.cg-test-v2) .cg-cnx .lc-court { display: inline; }
+  .cg-pill:has(.cg-test-v2) .cg-cnx .lc-long { display: none; }
+}
+@media (max-width: 900px) {
+  .cg-header-ouvert .cg-pill-corps:has(.cg-test-v2) { max-height: calc(100dvh - 90px); overflow-y: auto; }
+}

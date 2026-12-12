@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { aReviser, lireLocal, surChangement } from "@/lib/carnet";
-import { Newspaper, Swords, TrendingUp, Users, Wheat } from "lucide-react";
+import { ArrowUpRight, Newspaper, Swords, TrendingUp, Users, Wheat } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { LienCompte } from "@/components/compte/LienCompte";
@@ -407,6 +407,16 @@ export function EnTete({ actif }: { actif?: string }) {
             {NAV.map((n, i) => (
               <Lien key={n.label} n={n} actif={actif} rang={i} />
             ))}
+            <a
+              className="cg-test-v2"
+              href="/lab/datlas-home-v2"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Tester DATLAS V2 ↗"
+              style={{ "--i": NAV.length } as React.CSSProperties}
+            >
+              Test <ArrowUpRight size={14} aria-hidden />
+            </a>
           </nav>
 
           <span className="cg-sep" aria-hidden="true" />
