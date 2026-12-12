@@ -1,6 +1,11 @@
 import type { VuePilotee } from "@/components/globe/InteractiveGlobeIcons";
-import { chapters, cities, connections, ease, motion, passage, straits, type Point } from "./config";
+import { arrivee, chapters, cities, connections, ease, passage, presence, straits, type Point } from "./config";
 import { diameter, geography, project, rad, type View } from "./earth";
+
+const etape = (step: typeof chapters[number]["step"]) => chapters.findIndex(c => c.step === step);
+const flowIndex = etape("flow"), seaIndex = etape("sea"), economyIndex = etape("economy");
+const compareIndex = etape("compare"), figuresIndex = etape("figures"), articlesIndex = etape("articles");
+const rankingIndex = etape("ranking");
 
 export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boolean, wake: () => void) {
   const overlay = stage.querySelector<HTMLCanvasElement>("[data-overlay]")!;
@@ -18,26 +23,25 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
     })
     .catch(() => { /* Le texte et les liens restent disponibles hors ligne. */ });
 
-  function draw(progress: number, index: number, drift: number, pointer: Point, still: boolean) {
+  function draw(progress: number, drift: number, pointer: Point, still: boolean) {
 
     const w = stage.clientWidth, h = stage.clientHeight;
     const mobile = w <= 920 && h >= w;
     const dpr = Math.min(window.devicePixelRatio, mobile ? 1.6 : 1.4, Math.sqrt(3200000 / (w*h)));
     const camera = { ...chapters[0].camera };
-    const fixed = still || !gpu;
-    for (const chapter of chapters.slice(1)) {
-      const t = ease((progress - chapter.start) / (motion.transition * 3) + .5);
+    for (let i = 1; i < chapters.length; i++) {
+      const t = arrivee(progress, i);
+      if (!t) break;
       for (const k of Object.keys(camera) as (keyof typeof camera)[]) {
-        camera[k] += (chapter.camera[k] - camera[k]) * t;
+        camera[k] += (chapters[i].camera[k] - camera[k]) * t;
       }
     }
-    if (fixed) Object.assign(camera, chapters[index].camera);
-    const layer = (i: number) => fixed ? Number(i === index) :
-      ease((progress - chapters[i].start + .012) / .064) *
-      (1 - ease((progress - chapters[i+1].start + .05) / .052));
-    const sea = layer(3), economy = layer(2), compare = layer(4);
-    const intro = 1 - ease((progress - .06) / .095);
-    const exit = fixed ? Number(index === chapters.length - 1) : ease((progress - .89) / .08);
+    const layer = (i: number) => presence(progress, i);
+    const sea = layer(seaIndex), economy = layer(economyIndex), compare = layer(compareIndex);
+    const intro = layer(0);
+    const exit = layer(chapters.length - 1);
+    const figures = layer(figuresIndex), articles = layer(articlesIndex), ranking = layer(rankingIndex);
+    const centre = figures + articles + ranking + exit;
     const layout = Math.min(w, 1320);
     const compact = mobile && h < 696;
     const landscape = !mobile && w <= 900 && h <= 560;
@@ -46,22 +50,30 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
     const v: View = {
       r,
       cx: w / 2 + (mobile ? 0 : layout * (camera.x - .5)),
-      cy: h * (mobile ? .665 - exit * .17 : landscape ? .43 : camera.y),
-      lon: (camera.lon + (fixed ? 0 : (drift * intro + drift * exit * .4 + pointer[0]))) * rad,
-      lat: (camera.lat + (fixed ? 0 : pointer[1])) * rad,
+      cy: h * (mobile ? .665 - centre * .20 : landscape ? .43 : camera.y),
+      lon: (camera.lon + (still ? 0 : (drift * intro + drift * exit * .4 + pointer[0]))) * rad,
+      lat: (camera.lat + (still ? 0 : pointer[1])) * rad,
     };
     vue.lon = v.lon;
     vue.lat = v.lat;
     vue.etiquettes = intro;
+    // L’orbite et les couvertures naissent à la position exacte du globe, y compris en portrait.
+    if (figures || articles) {
+      stage.style.setProperty("--dx", (v.cx - w / 2) + "px");
+      const destination = mobile ? .465 : landscape ? .43 : chapters[figures ? figuresIndex : articlesIndex].camera.y;
+      stage.style.setProperty("--dy", (v.cy - h * destination) + "px");
+    }
     field.style.setProperty("--size", (diameter * base) + "px");
     field.style.setProperty("--scale", String(r/base));
     field.style.setProperty("--x", v.cx + "px");
     field.style.setProperty("--y", v.cy + "px");
     field.style.setProperty("--radius", r + "px");
-    field.style.setProperty("--exit", String(exit));
+    field.style.opacity = String(1 - .85 * exit - .82 * figures - .89 * articles - .90 * ranking);
+    field.style.setProperty("--eco", String(economy ** 3));
+    field.style.setProperty("--compare", String(compare ** 3));
     if (!field.dataset.ready) field.dataset.ready = "true";
     const night = !document.documentElement.dataset.concept;
-    const flow = layer(1);
+    const flow = layer(flowIndex);
     if (!flow && !sea && !economy && !compare && gpu && overlay.hidden) return;
     overlay.hidden = false;
     if (overlay.width !== Math.round(w * dpr) || overlay.height !== Math.round(h * dpr)) {

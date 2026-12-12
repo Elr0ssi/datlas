@@ -11,55 +11,69 @@ export const sections = [
 ];
 
 export const motion = {
-  scrollScreens: 4.5, transition: .038, degreesPerSecond: 1.15, parallax: 4, fps: 30,
+  scrollScreens: 7.8, transition: .068, degreesPerSecond: 1.15, parallax: 4, fps: 30,
 };
 
+type Step = "intro" | "flow" | "economy" | "figures" | "sea" | "articles" | "compare" | "ranking" | "end";
 type Chapter = {
+  step: Step;
   start: number;
   name: string;
-  label: string;
-  title: string[];
-  text: string;
+  label?: string;
+  title?: string[];
+  text?: string;
   camera: { lon: number; lat: number; zoom: number; x: number; y: number };
   action?: [string, string];
 };
 
 export const chapters: Chapter[] = [
   {
-    start: 0, name: "Introduction", label: "DATLAS — LE MONDE EN PERSPECTIVE",
+    step: "intro", start: 0, name: "Introduction", label: "DATLAS — LE MONDE EN PERSPECTIVE",
     title: ["Le monde est", "complexe.", "Comprenons-le."],
     text: "Économie, géopolitique, conflits, échanges : explorez les données qui façonnent notre monde.",
     camera: { lon: 9, lat: 15, zoom: 1, x: .737, y: .509 },
   },
   {
-    start: .15, name: "Les connexions", label: "01 / LES CONNEXIONS",
+    step: "flow", start: .10, name: "Les connexions", label: "01 / LES CONNEXIONS",
     title: ["Rien ne se passe", "isolément."],
     text: "Une décision politique, une route commerciale, une variation des prix : les événements se répondent, parfois à des milliers de kilomètres.",
     camera: { lon: -27, lat: 24, zoom: 1.08, x: .733, y: .52 },
   },
   {
-    start: .35, name: "Économie", label: "02 / ÉCONOMIE",
+    step: "economy", start: .21, name: "Économie", label: "02 / ÉCONOMIE",
     title: ["Derrière les chiffres,", "des réalités."],
     text: "Croissance, dette, inflation, pouvoir d'achat : comparez les pays, explorez les indicateurs et comprenez ce qu'ils mesurent réellement.",
     camera: { lon: 16, lat: 23, zoom: 1.02, x: .74, y: .52 },
     action: ["Explorer l'économie", links.economy],
   },
   {
-    start: .55, name: "Géopolitique", label: "03 / GÉOPOLITIQUE",
+    step: "figures", start: .305, name: "Chiffres clés",
+    camera: { lon: 25, lat: 20, zoom: 1.08, x: .5, y: .49 },
+  },
+  {
+    step: "sea", start: .45, name: "Géopolitique", label: "04 / GÉOPOLITIQUE",
     title: ["Chaque événement", "a sa géographie."],
     text: "Territoires, ressources, frontières et routes stratégiques : replacez les tensions internationales dans leur contexte.",
     camera: { lon: 38, lat: 21, zoom: 1.58, x: .746, y: .5 },
     action: ["Comprendre les conflits", links.conflicts],
   },
   {
-    start: .75, name: "Comparer", label: "04 / COMPARER",
+    step: "articles", start: .56, name: "Articles",
+    camera: { lon: 29, lat: 37, zoom: 1.28, x: .5, y: .55 },
+  },
+  {
+    step: "compare", start: .69, name: "Comparer", label: "06 / COMPARER",
     title: ["Changer d'échelle.", "Changer de perspective."],
     text: "Comparer les pays, suivre les évolutions, confronter les indicateurs : les données prennent du sens lorsqu'on les met en perspective.",
     camera: { lon: -24, lat: 16, zoom: .95, x: .731, y: .51 },
     action: ["Comparer des pays", links.compare],
   },
   {
-    start: .9, name: "Explorer", label: "DATLAS",
+    step: "ranking", start: .79, name: "Classements",
+    camera: { lon: -13, lat: 20, zoom: 1.12, x: .73, y: .49 },
+  },
+  {
+    step: "end", start: .915, name: "Explorer", label: "DATLAS",
     title: ["Le monde ne se résume pas", "à un chiffre."],
     text: "Explorez les faits. Comparez les perspectives. Faites-vous votre propre idée.",
     camera: { lon: 8, lat: 27, zoom: .82, x: .5, y: .5 },
@@ -98,7 +112,18 @@ export function stopAt(index: number) {
 }
 
 export const escales = [
-  { id: "chiffres-cles", nom: "Chiffres clés", position: .04 },
-  { id: "articles", nom: "Articles", position: .56 },
-  { id: "top-pays", nom: "Classements", position: .95 },
-];
+  { id: "chiffres-cles", step: "figures" },
+  { id: "articles", step: "articles" },
+  { id: "top-pays", step: "ranking" },
+].map(({ id, step }) => {
+  const index = chapters.findIndex(c => c.step === step);
+  return { id, nom: chapters[index].name, position: stopAt(index) };
+});
+
+// Même courbe pour la caméra, le texte et les éléments interactifs.
+export function arrivee(p: number, i: number) {
+  return i === 0 ? 1 : i >= chapters.length ? 0 : ease((p - chapters[i].start) / motion.transition + .5);
+}
+export function presence(p: number, i: number) {
+  return arrivee(p, i) - arrivee(p, i + 1);
+}

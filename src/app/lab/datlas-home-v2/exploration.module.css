@@ -1,15 +1,14 @@
-.rail { position: relative; --course: 340svh; height: calc(var(--course) + 100svh); }
-.cibles > div { position: absolute; top: calc(var(--position) * var(--course)); width: 1px; height: 1px; }
 .cadre {
-  --entree: 1; --tour: 0; --cartes: 0; --rangs: 0;
-  position: sticky; top: 0; height: 100svh; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 50%, var(--ax-doux), transparent 68%);
+  --shift: 1; --amount: 0; --tour: 0;
+  position: absolute; inset: 0; visibility: hidden; pointer-events: none;
 }
+.cadre :is(button,a) { pointer-events: auto; }
+.cadre[inert] :is(button,a) { pointer-events: none; }
 .cadre section {
   position: absolute; inset: 10svh 0 11svh;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
 }
-.cadre section[inert] { pointer-events: none; }
+
 .cadre h2:not(:global(.ax-etiq)) {
   font-size: min(4.2vw, 6.6svh, 70px); letter-spacing: -.055em; font-weight: 800;
   line-height: 1.04; text-wrap: balance;
@@ -17,29 +16,24 @@
 .cadre em { font-style: normal; color: var(--violet); }
 .cadre small { color: var(--encre-2); font-size: 13px; }
 .cadre a, .cadre button { touch-action: manipulation; }
-.nav, .options { display: flex; align-items: center; gap: 4px; }
-.nav {
-  position: absolute; bottom: 4svh; left: 50%; transform: translateX(-50%);
-  background: var(--ax-carte); border: 1px solid var(--ax-ligne);
-  padding: 5px; border-radius: 40px; box-shadow: var(--ax-ombre);
-}
-.nav a, .options button {
+.options { display: flex; align-items: center; gap: 4px; }
+.options button {
   display: flex; align-items: center; justify-content: center;
-  font-size: 14px; font-weight: 650; color: var(--encre-2);
-  padding: 0 17px; height: 38px; border-radius: 50px; white-space: nowrap;
+  font-weight: 650; color: var(--encre-2);
+  height: 38px; border-radius: 50px; white-space: nowrap;
   transition: background .25s, color .25s;
 }
-.nav a:hover, .options button:hover { background: var(--ax-doux); }
-.nav [aria-current], .options [aria-pressed=true], .nav [aria-current]:hover,
-.options [aria-pressed=true]:hover { color: white; background: var(--ax-vif); }
-.nav a:last-child { padding: 0 11px; color: var(--violet); }
+.options button:hover { background: var(--ax-doux); }
+.options [aria-pressed=true] { color: white; background: var(--ax-vif); }
 
-/* Les repères se rapprochent du centre avant de céder la place aux couvertures. */
-.orbite { opacity: calc(1 - var(--cartes)*1.25); }
+/* Le centre de l’orbite suit la caméra du globe à l’entrée comme au retour. */
+.orbite, .jeu {
+  transform: translate(var(--dx, 0px),var(--dy, 0px));
+}
 .systeme {
   position: relative; width: min(72vw, 1000px); height: min(56svh, 630px);
   display: grid; place-items: center;
-  transform: scale(calc(.78 + var(--entree)*.22 - var(--cartes)*.38));
+  transform: scale(calc(.34 + var(--amount)*.66));
 }
 .systeme::before, .piste {
   content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
@@ -49,12 +43,12 @@
 .piste i {
   position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--violet);
   offset-path: ellipse(50% 50% at center);
-  offset-distance: calc(var(--depart, 6%) + 30% * var(--tour) + 35% * var(--cartes));
+  offset-distance: calc(var(--depart, 6%) + 30% * var(--tour) + -30% * var(--shift));
   box-shadow: 0 0 0 5px var(--ax-doux);
 }
 .piste i:nth-child(2) { --depart: 39%; background: var(--ax-corail); }
 .piste i:nth-child(3) { --depart: 78%; background: var(--ax-menthe); }
-.centre { text-align: center; width: 62%; position: relative; z-index: 1; }
+.centre { opacity: var(--text); text-align: center; width: 62%; position: relative; z-index: 1; }
 .centre h2 { margin: 0; }
 .centre > div { animation: lever .55s var(--ax-ease); }
 .centre strong {
@@ -67,10 +61,10 @@
 .centre a { display: flex; justify-content: center; align-items: center; gap: 6px; color: var(--violet); font-size: 14px; font-weight: 700; margin-top: 1.8svh; }
 .centre a:hover { text-decoration: underline; }
 .systeme button {
-  --a: calc(var(--angle) - 10deg + var(--tour)*20deg + (var(--entree) - 1)*50deg + var(--cartes)*60deg);
+  --a: calc(var(--angle) - 10deg + var(--tour)*20deg - var(--shift)*50deg);
   position: absolute;
   left: calc(50% + 50% * cos(var(--a))); top: calc(50% + 50% * sin(var(--a)));
-  transform: translate(-50%, -50%) scale(calc(1 - var(--cartes)*.4));
+  transform: translate(-50%, -50%) scale(calc(.6 + var(--amount)*.4));
   z-index: 2; display: flex; align-items: center; gap: 12px; text-align: left;
   border-radius: 19px; background: var(--ax-carte); border: 1px solid var(--ax-ligne);
   padding: 14px 20px; box-shadow: var(--ax-ombre);
@@ -84,22 +78,25 @@
 .systeme button[aria-pressed=true] :is(b, svg) { color: white; }
 
 /* Les trois affiches se déploient depuis une pile centrale. */
-.magazine { opacity: min(calc(var(--cartes)*1.5 - .3),calc(1.2 - var(--rangs)*1.4)); gap: 4svh; text-align: center; }
-.magazine h2 { transform: translateY(calc(50px * (1 - var(--cartes) - var(--rangs)))); }
+.magazine { gap: 4svh; text-align: center; }
+.magazine h2, .magazine > a {
+  opacity: var(--text); transform: translateY(calc(50px * var(--shift)));
+}
 .jeu { display: grid; grid-template-columns: repeat(3,1fr); gap: 2.4%; width: min(88vw, 142svh, 1160px); }
 .jeu > a {
-  --deplie: calc(var(--cartes) - var(--rangs));
+  --deplie: var(--amount);
   display: flex; flex-direction: column; text-align: left; position: relative;
   color: white; border-radius: 24px; padding: min(1.7vw, 2.7svh, 25px);
   box-shadow: var(--ax-ombre); overflow: hidden;
-  transform: translate(calc(var(--i)* -107% * (1 - var(--deplie))),calc((1 - var(--cartes))*36svh - var(--rangs)*35svh + var(--i)*var(--i)*1.6svh))
-    rotate(calc(var(--i) * (18deg - 14deg * var(--deplie)))) scale(calc(.65 + .35 * var(--deplie)));
+  transform: translate(calc(var(--i)* -107% * (1 - var(--deplie))),calc(var(--shift)*6svh + var(--i)*var(--i)*1.6svh))
+    rotate(calc(var(--i) * (18deg - 14deg * var(--deplie)))) scale(calc(.20 + .80 * var(--deplie)));
   transition: translate .4s var(--ax-ease), box-shadow .4s;
 }
 .jeu > a[data-theme=ukraine] { background: linear-gradient(145deg,#2271f5,#1236ad); }
 .jeu > a[data-theme=alliances] { background: linear-gradient(135deg,#8152ff,#4b20bc); }
 .jeu > a[data-theme=dette] { background: linear-gradient(150deg,#ff9a76,#ff776e); color: #381228; }
 .jeu > a:is(:hover,:focus-visible) { z-index: 2; translate: 0 -12px; box-shadow: 0 22px 50px -22px #36187b98; }
+.jeu h3, .jeu p, .jeu a > div { opacity: var(--text); }
 .jeu a > div { display: flex; justify-content: space-between; align-items: center; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; font-weight: 750; }
 .jeu h3 { font-size: min(2.05vw,3.35svh,30px); line-height: 1.08; letter-spacing: -.04em; font-weight: 780; text-wrap: balance; margin-bottom: .6em; }
 .jeu p { font-size: clamp(12px,1.05vw,16px); line-height: 1.3; margin-top: auto; }
@@ -109,7 +106,13 @@
 .jeu a:hover .anneau { transform: rotate(24deg); }
 .jeu a:hover .fleur { transform: rotate(45deg) scale(1.1); }
 .jeu a:hover .temple { transform: scale(.85); }
-.palmares { opacity: calc(1.55*var(--rangs) - .48); transform: translateY(calc((1 - var(--rangs))*25svh)); }
+.palmares { --rangs: var(--amount); }
+.ranking > div:first-child, .ranking > a {
+  opacity: var(--text); transform: translateY(calc(var(--shift) * 55px));
+}
+.ranking > div:nth-child(2) {
+  transform: translateY(calc(10svh * var(--shift))) scale(calc(.35 + .65 * var(--amount)));
+}
 .ranking {
   display: grid; grid-template-columns: 41% 53%; gap: 4svh 6%; align-items: end;
   width: min(88vw, 1150px);
@@ -140,9 +143,7 @@
 @keyframes lever { from { opacity: 0; transform: translateY(18px); } }
 @media (max-width: 900px) {
   .cadre section { inset: max(72px,10svh) 0 max(155px,17svh); }
-  .nav { bottom: calc(86px + env(safe-area-inset-bottom)); gap: 1px; }
-  .nav a, .options button { font-size: clamp(11px,3vw,14px); height: 35px; padding: 0 2.4vw; }
-  .nav a:last-child { padding: 0 7px; }
+  .options button { font-size: clamp(11px,3vw,14px); height: 35px; padding: 0 2.4vw; }
   .systeme { width: 79vw; height: 51svh; }
   .systeme button { padding: 9px 12px; font-size: 11px; }
   .systeme button svg { display: none; }
@@ -161,7 +162,7 @@
   .systeme { width: 84vw; height: min(48svh,97vw); }
   .piste { inset: 4% -4%; }
   .systeme button {
-    --a: calc(var(--angle) - 6deg + var(--tour)*12deg + (var(--entree) - 1)*40deg + var(--cartes)*45deg);
+    --a: calc(var(--angle) - 6deg + var(--tour)*12deg - var(--shift)*40deg);
     left: calc(50% + 45% * cos(var(--a))); padding: 9px; gap: 0; border-radius: 13px; text-align: center;
   }
   .systeme button b { font-size: 14px; }
@@ -178,7 +179,7 @@
   .jeu > a {
     padding: 1.6svh 4vw; border-radius: 17px;
     display: grid; grid-template-columns: 29% 1fr; gap: .6svh 3vw;
-    transform: translateX(calc(var(--i)*(1 - var(--deplie))*100%)) rotate(calc(var(--i)*(12deg - 10deg*var(--deplie))));
+    transform: translateY(calc(var(--i)*(var(--deplie) - 1)*110%)) rotate(calc(var(--i)*(12deg - 10deg*var(--deplie)))) scale(calc(.35 + .65 * var(--deplie)));
   }
   .jeu a > div { font-size: 10px; }
   .jeu a > div svg { height: 15px; }
@@ -188,21 +189,48 @@
   .ranking li a { font-size: clamp(13px,3.8vw,19px); gap: .45em; }
   .ranking small { font-size: 10px; }
 }
-@media (prefers-reduced-motion: reduce), (max-height: 570px) {
-  .rail { height: auto; --bloc: max(100svh, 680px); }
-  .cadre { position: relative; height: auto; overflow: clip; }
-  .cadre section {
-    position: relative; inset: auto; min-height: var(--bloc); padding-block: 85px 130px;
-    opacity: 1; transform: none;
-  }
-  .cadre *, .jeu > a { animation: none !important; transition: none !important; }
-  .magazine, .palmares { --cartes: 1; --rangs: 0; }
-  .palmares { --rangs: 1; }
-  .systeme { height: max(340px,50svh); }
-  .jeu .illustration { min-height: 60px; }
-  .nav { display: none; }
-  .cibles > div:nth-child(1) { top: 0; }
-  .cibles > div:nth-child(2) { top: var(--bloc); }
-  .cibles > div:nth-child(3) { top: calc(2*var(--bloc)); }
+@media (max-height: 570px) and (orientation: landscape) {
+  .cadre section { inset: 46px 0 108px; }
+  .systeme { height: 39svh; width: 73vw; }
+  .centre strong { font-size: 8svh; }
+  .centre h2, .centre p, .centre small, .centre a { font-size: 11px; margin: 0; }
+  .systeme button { padding: 4px 8px; }
+  .systeme button b { font-size: 12px; }
+  .magazine { gap: 1.8svh; }
+  .cadre h2:not(:global(.ax-etiq)) { font-size: 5.4svh; }
+  .jeu { display: grid; width: 85vw; gap: 12px; }
+  .jeu > a { display: flex; border-radius: 12px; padding: 8px; }
+  .jeu .illustration { height: 11svh; width: 100%; margin: 0; }
+  .jeu a > div { font-size: 9px; }
+  .jeu a > div svg { height: 13px; }
+  .jeu h3 { font-size: min(1.9vw,3.8svh); margin: 0; }
+  .jeu p { display: none; }
+  .ranking { display: grid; grid-template-columns: 39% 57%; gap: 2svh 4%; }
+  .ranking > div:nth-child(2) { grid-row: span 2; }
+  .ranking li a { font-size: 12px; }
+  .ranking ol { gap: 1svh; }
+  .ranking small { font-size: 9px; }
+  .options button, .cadre a:global(.ax-bouton) { padding: 3px 8px; height: 24px; font-size: 11px; }
+  .ranking > a { justify-self: center; }
+}
+@media (max-height: 570px) and (min-width: 901px) {
+  .cadre section { bottom: 56px; }
+}
+
+@media (max-height: 640px) and (orientation: portrait) {
+  .cadre section { inset: 62px 0 126px; }
+  .jeu a { padding-block: 1svh; }
+  .magazine { gap: 1.8svh; }
+  .ranking { gap: 1.25svh; }
+  .ranking ol { gap: 1.25svh; }
+}
+@media (max-width: 760px) and (max-height: 640px) and (orientation: portrait) {
+  .magazine > h2 { flex: none; }
+  .jeu > a { gap: 2px 3vw; padding: 1.15svh 3vw; grid-template-columns: 24% 1fr; }
+  .jeu h3 { font-size: min(4vw, 2.4svh); }
+  .jeu .illustration { height: 8svh; }
+
+}
+@media (max-width: 760px) {
   .jeu > a:is(:hover,:focus-visible) { translate: none; }
 }

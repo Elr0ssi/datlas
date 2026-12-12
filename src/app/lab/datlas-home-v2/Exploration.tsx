@@ -1,10 +1,9 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight, Baby, ChartNoAxesCombined, Globe2, Landmark, Sun, Users } from "lucide-react";
+import { ArrowUpRight, Baby, ChartNoAxesCombined, Globe2, Landmark, Sun, Users } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import type { CarteUne } from "@/components/analyses/Une";
-import { clamp, ease, escales } from "./config";
 import s from "./exploration.module.css";
 
 type Repere = { chiffre: string; label: string; source: string; href: string };
@@ -55,7 +54,7 @@ function Classement({ palmares }: { palmares: Palmares[] }) {
   const actuel = palmares[indice];
   return <div className={s.ranking}>
     <div>
-      <div className="ax-etiq">Classements · Top 5</div>
+      <div className="ax-etiq">07 / Classements · Top 5</div>
       <h2>Qui arrive <em>en tête ?</em></h2>
       <div className={s.options}>
         {palmares.map(({titre}, i) =>
@@ -79,12 +78,14 @@ function Classement({ palmares }: { palmares: Palmares[] }) {
   </div>;
 }
 
-export function Exploration({ reperes, articles, palmares }: {
+export type ExplorationProps = {
   reperes: Repere[]; articles: CarteUne[]; palmares: Palmares[];
+};
+
+export function Exploration({ reperes, articles, palmares, step, index, actif, choisir }: ExplorationProps & {
+  step: "figures" | "articles" | "ranking"; index: number;
+  actif: number; choisir: (i: number) => void;
 }) {
-  const rail = useRef<HTMLDivElement>(null);
-  const [scene, setScene] = useState(0);
-  const [actif, choisir] = useState(0);
   const chiffres = [
     ...reperes.map((r,i) => ({...r, Icon: icones[i], titre: ["PIB mondial","Population","Naissances"][i]})),
     ...articles.map(a => {
@@ -95,62 +96,13 @@ export function Exploration({ reperes, articles, palmares }: {
   ];
   const focus = chiffres[actif];
 
-  useEffect(() => {
-    const zone = rail.current!;
-    const cadre = zone.querySelector<HTMLElement>("[data-cadre]")!;
-    const scenes = Array.from(cadre.querySelectorAll<HTMLElement>("[data-scene]"));
-    const statique = matchMedia("(prefers-reduced-motion: reduce), (max-height: 570px)");
-    let frame = 0, precedent = -2, etape = -1, chiffre = -1;
-    function afficher() {
-      frame = 0;
-      const hauteur = cadre.offsetHeight;
-      const y = -zone.getBoundingClientRect().top;
-      const p = statique.matches ? 0 : clamp(y / (zone.offsetHeight - hauteur));
-      const entree = statique.matches ? 1 : ease(1 + y / hauteur);
-      const position = p + entree - 1;
-      if (precedent === position) return;
-      precedent = position;
-      const cartes = ease((p - .31) / .16);
-      const rangs = ease((p - .66) / .17);
-      const index = rangs >= .5 ? 2 : cartes >= .5 ? 1 : 0;
-      if (etape !== index) {
-        setScene(index);
-        etape = index;
-        scenes.forEach((el,i) => { el.inert = !statique.matches && index !== i; });
-      }
-      const prochain = p < .13 ? 0 : p < .23 ? 1 : 2;
-      if (chiffre !== prochain) {
-        choisir(prochain);
-        chiffre = prochain;
-      }
-      cadre.style.setProperty("--entree", String(entree));
-      cadre.style.setProperty("--tour", String(clamp(p / .35)));
-      cadre.style.setProperty("--cartes", String(cartes));
-      cadre.style.setProperty("--rangs", String(rangs));
-    }
-    function planifier() { if (!frame) frame = requestAnimationFrame(afficher); }
-    function adapter() { etape = precedent = -2; planifier(); }
-    const taille = new ResizeObserver(planifier);
-    taille.observe(cadre);
-    statique.addEventListener("change", adapter);
-    window.addEventListener("scroll", planifier, { passive: true });
-    afficher();
-    return () => {
-      cancelAnimationFrame(frame);
-      taille.disconnect();
-      statique.removeEventListener("change", adapter);
-      window.removeEventListener("scroll", planifier);
-    };
-  }, []);
-
-  return <div ref={rail} className={s.rail}>
-    <div className={s.cibles}>{escales.map(({id,position}) => <div key={id} id={id} style={{ "--position": position } as CSSProperties}/>)}</div>
-    <div className={s.cadre} data-cadre>
-      <section data-scene="0" aria-label="Chiffres clés" className={s.orbite}>
+  return (
+    <div data-chapter={index} data-step={step} className={s.cadre} inert>
+      {step === "figures" && <section aria-label="Chiffres clés" className={s.orbite}>
         <div className={s.systeme}>
           <div className={s.piste} aria-hidden="true"><i/><i/><i/></div>
           <div className={s.centre}>
-            <h2 className="ax-etiq">Chiffres clés</h2>
+            <h2 className="ax-etiq">03 / Chiffres clés</h2>
             <div key={actif} aria-live="polite">
               <strong>{focus.chiffre}</strong>
               <p>{focus.label}</p>
@@ -164,8 +116,8 @@ export function Exploration({ reperes, articles, palmares }: {
               <Icon size={20}/><span>{titre}<b>{chiffre}</b></span>
             </button>)}
         </div>
-      </section>
-      <section data-scene="1" className={s.magazine} aria-label="Articles à la une">
+      </section>}
+      {step === "articles" && <section className={s.magazine} aria-label="Articles à la une">
         <h2>Derrière les chiffres, <em>les histoires.</em></h2>
         <div className={s.jeu}>
           {articles.map((a,i) =>
@@ -178,15 +130,10 @@ export function Exploration({ reperes, articles, palmares }: {
             </Link>)}
         </div>
         <Link className="ax-bouton" href="/articles" prefetch={false}>Tous les articles <ArrowUpRight size={16}/></Link>
-      </section>
-      <section data-scene="2" aria-label="Classements" className={s.palmares}>
+      </section>}
+      {step === "ranking" && <section aria-label="Classements" className={s.palmares}>
         <Classement palmares={palmares}/>
-      </section>
-      <nav className={s.nav} aria-label="Parcours">
-        {escales.map(({id, nom},i) => <a href={`#${id}`} key={id} aria-current={scene === i ? "step" : undefined}>{nom}</a>)}
-        <a href={`#${escales[scene+1]?.id ?? "explorer"}`} aria-label="Suite du parcours"><ArrowDown size={16}/></a>
-      </nav>
+      </section>}
     </div>
-
-  </div>;
+  );
 }

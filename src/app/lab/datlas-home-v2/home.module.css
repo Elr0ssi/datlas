@@ -7,7 +7,8 @@
 }
 :global(:root[data-concept="clair"]) .home { --violet: var(--ax-vif); }
 .home :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
-.track { height: calc((var(--screens) + 1) * 100svh); }
+.anchor { position: absolute; width: 1px; height: 1px; pointer-events: none; }
+.track { position: relative; height: calc((var(--screens) + 1) * 100svh); }
 .stage {
   position: sticky;
   top: 0;
@@ -22,7 +23,7 @@
   height: 100%;
   pointer-events: none;
 }
-.field { opacity: calc(1 - var(--exit, 0) * .85); }
+
 .field[data-ready] { animation: arrivee 1.4s var(--ax-ease) backwards; }
 .globe {
   width: var(--size);
@@ -96,7 +97,7 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
 .chapter > div:first-child { transform: translateY(calc(var(--shift) * 26px)); }
 .chapter h1, .chapter h2 { font-size: min(5.92vw, 9.5svh, 78px); line-height: 1.02; letter-spacing: -.06em; margin-left: -.04em; }
 .chapter h2 { font-size: min(4.5vw,7.6svh,60px); }
-.chapter[data-chapter="4"] h2 { font-size: min(4vw,7svh,53px); }
+.chapter[data-chapter="6"] h2 { font-size: min(4vw,7svh,53px); }
 .chapter h1 span, .chapter h2 span { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
 .chapter strong, .chapter em { display: block; font-weight: inherit; font-style: normal; transform: translateY(calc(var(--shift) * (65% + var(--line) * 16%))); }
 .chapter em { padding-bottom: .14em; }
@@ -177,7 +178,7 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
   .home { --gutter: 5.5vw; }
   .chapter { top: 31%; width: 89%; }
   .chapter h1 { font-size: min(11.25vw,5.9svh); }
-  .chapter h2, .chapter[data-chapter="4"] h2 { font-size: min(8vw,4.7svh); }
+  .chapter h2, .chapter[data-chapter="6"] h2 { font-size: min(8vw,4.7svh); }
   .chapter > div:first-child { font-size: clamp(9px,2.4vw,12px); letter-spacing: .1em; margin-bottom: 1.6svh; }
   .chapter p { margin-top: 1svh; font-size: clamp(14px,1.94svh,19px); line-height: 1.33; max-width: 34em; }
   .actions { margin-top: 1.6svh; }
@@ -185,7 +186,7 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
   .chapter:last-of-type { top: 47%; }
   .chapter:last-of-type h2 { font-size: min(9.5vw,5.5svh); margin: 2svh 0; }
   .chapter:last-of-type .actions { flex-direction: column; align-items: center; margin-top: 2svh; }
-  .controls nav button { width: 6.7vw; max-width: 38px; }
+  .controls nav button { width: 5.2vw; max-width: 38px; }
   .pin span { padding: 4px 6px; font-size: 11px; }
   .pin[data-pin="Bab el-Mandeb"] span { left: 24px; }
   .comparison { font-size: 11px; }
@@ -193,17 +194,17 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
   .indicators svg { width: 60px; }
   .globe > div > div { width: clamp(106px, 29vw, 150px) !important; padding: 8px 10px !important; }
   .controls nav { padding-inline: 7px; background: color-mix(in srgb, var(--ax-carte) 85%, transparent); border-radius: 22px; }
-  .controls nav span:first-child { margin-right: 4px; }
+  .controls nav span:first-child { margin-right: 3px; }
   .controls nav span:last-child { margin-left: 4px; }
 }
 @media (max-height: 695px) and (orientation: portrait) {
   .chapter { top: 33%; }
   .chapter p { font-size: 13px; }
   .chapter h1 { font-size: 5.1svh; }
-  .chapter h2, .chapter[data-chapter="4"] h2 { font-size: min(7.5vw,4.3svh); }
+  .chapter h2, .chapter[data-chapter="6"] h2 { font-size: min(7.5vw,4.3svh); }
   .chapter .actions a { padding-block: 7px; }
   .controls { bottom: calc(74px + env(safe-area-inset-bottom)); }
-  .controls nav button { width: 6vw; }
+  .controls nav button { width: 5vw; }
   .indicators span { font-size: 10px; padding: 5px 8px; }
   .indicators span:nth-child(2) { right: -10%; top: 45%; }
   .indicators span:last-child { bottom: -7%; left: 0; }
@@ -227,7 +228,7 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
   .chapter:last-of-type h2 { margin-block: 4px; font-size: 6svh; }
   .chapter:last-of-type .logo { font-size: 17px; }
   .chapter:last-of-type b { margin-top: 4px; }
-  .chapter h1, .chapter h2, .chapter[data-chapter="4"] h2 { font-size: min(4vw, 6.4svh); }
+  .chapter h1, .chapter h2, .chapter[data-chapter="6"] h2 { font-size: min(4vw, 6.4svh); }
   .chapter p, .chapter:last-of-type b { line-height: 1.18; }
   .controls nav, .controls .down, .rotation button, .controls nav button { height: 34px; }
   .controls .down, .rotation button { width: 34px; }
@@ -253,4 +254,9 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
 @media (max-width: 370px), (max-height: 580px) {
   .shortcuts svg { display: none; }
   .shortcuts { margin-top: 0; }
+}
+
+@media (max-width: 420px) {
+  .controls nav { font-size: 11px; }
+  .controls nav button { width: 5vw; padding-inline: 2px; }
 }

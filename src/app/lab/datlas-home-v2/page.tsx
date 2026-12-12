@@ -6,7 +6,6 @@ import { compteurDemo } from "@/data/concept/conceptDemographie";
 import { pibMonde } from "@/data/concept/conceptEconomie";
 import { classementDe, indicateurParSlug } from "@/data/seo/classements";
 import { drapeau } from "@/lib/drapeau";
-import { Exploration } from "./Exploration";
 import { sections } from "./config";
 import { DatlasScrollDirector } from "./DatlasScrollDirector";
 import styles from "./home.module.css";
@@ -40,8 +39,7 @@ export default function DatlasHomeV2() {
   return (
     <PageAccueil ouvertureTest={cartes =>
       <main className={styles.home}>
-        <DatlasScrollDirector chiffres={chiffres} />
-        <Exploration
+        <DatlasScrollDirector chiffres={chiffres}
           reperes={[
             { ...chiffres[0], href: "/economie" },
             { ...chiffres[1], label: "Population mondiale", href: "/demographie" },
