@@ -893,17 +893,8 @@ function EnDirect({ pib, population }: { pib: Props["pib"]; population: Props["p
       aria-label="Données en temps réel"
     >
       <div className="ax-cles-col">
-        {/* Le fond du direct : une salle de contrôle, sombre dans les deux thèmes, une grille, des orbites qui tournent et une lueur qui change de teinte avec le chiffre. */}
-        <div className="ax-cf" aria-hidden="true">
-          <span className="ax-cf-lueur" />
-          <span className="ax-cf-grille" />
-          <span className="ax-cf-orbites">
-            <i />
-            <i />
-            <i />
-            <b />
-          </span>
-        </div>
+        {/* Le fond du direct : un panneau uni, de la couleur des cartes du site. */}
+        <div className="ax-cf" aria-hidden="true" />
         <div className="ax-cles-g">
           <div className="ax-cles-gauche">
             <p className="ax-etiq">
