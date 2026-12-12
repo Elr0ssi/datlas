@@ -11,7 +11,7 @@ export const sections = [
 ];
 
 export const motion = {
-  scrollScreens: 6, transition: .038, degreesPerSecond: 1.15, parallax: 4, fps: 30,
+  scrollScreens: 4.5, transition: .038, degreesPerSecond: 1.15, parallax: 4, fps: 30,
 };
 
 type Chapter = {
@@ -96,3 +96,9 @@ export function ease(x: number) {
 export function stopAt(index: number) {
   return index === 0 ? 0 : (chapters[index].start + (chapters[index + 1]?.start ?? 1)) / 2;
 }
+
+export const escales = [
+  { id: "chiffres-cles", nom: "Chiffres clés", position: .04 },
+  { id: "articles", nom: "Articles", position: .56 },
+  { id: "top-pays", nom: "Classements", position: .95 },
+];

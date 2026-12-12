@@ -237,3 +237,20 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
   .home *, .home *::before, .home *::after { animation: none !important; transition: none !important; }
   .rotation button { display: none; }
 }
+
+.shortcuts { display: flex; gap: clamp(10px,1.5vw,25px); margin-top: 2.4svh; }
+.shortcuts a {
+  display: inline-flex; gap: .3em; align-items: center; padding: 5px 0;
+  color: var(--violet); font-size: clamp(12px,1.1vw,16px); font-weight: 700;
+  border-bottom: 1px solid var(--ax-doux); white-space: nowrap;
+}
+.shortcuts a:hover { border-color: currentColor; }
+@media (max-width: 920px) and (orientation: portrait) {
+  .chapter:first-of-type { top: 29%; }
+  .shortcuts { margin-top: 1svh; gap: 3vw; }
+  .shortcuts a { font-size: clamp(11px,3.2vw,15px); }
+}
+@media (max-width: 370px), (max-height: 580px) {
+  .shortcuts svg { display: none; }
+  .shortcuts { margin-top: 0; }
+}

@@ -139,11 +139,12 @@ function debatsAccueil(): DebatAccueil[] {
     .map(({ id, question, contexte, ancre, positions, epingle }) => ({ id, question, contexte, ancre, positions: positions.map(({ id, label }) => ({ id, label })), epingle }));
 }
 
-export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: "globe" | "texte"; ouvertureTest?: React.ReactNode }) {
+export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: "globe" | "texte"; ouvertureTest?: (cartes: CarteUne[]) => React.ReactNode }) {
   const { annee, pays } = donneesPays();
   const { liste } = reperes();
   const pib = pibMonde();
   const c = compteurDemo();
+  const une = cartesUne();
   return (
     <>
       {/* Le fond de carte du globe d'ouverture : demandé dès le HTML, il est là quand la scène en a besoin. */}
@@ -151,8 +152,8 @@ export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: 
       <JsonLd data={[schemaFaq(FAQ_ACCUEIL)]} />
       <AnalysesPage
         variante={variante}
-        ouvertureTest={ouvertureTest}
-        une={cartesUne()}
+        ouvertureTest={ouvertureTest?.(une)}
+        une={une}
         debats={debatsAccueil()}
         globes={globesAccueil(pays, annee, pib.total, c.population)}
         reperes={liste}

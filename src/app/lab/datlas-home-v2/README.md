@@ -13,6 +13,7 @@ Choisir **Test** dans la barre des rubriques ou dans le menu du bas sur téléph
 
 ## Réglages du parcours
 
+- `Exploration.tsx` prolonge le globe avec six repères interactifs, trois articles illustrés et trois classements. Les données proviennent de l’accueil et de `classementDe()`. Les raccourcis sont définis dans `escales`. Sur écran bas ou en mouvement réduit, les trois scènes se lisent à la suite.
 - `config.ts` regroupe textes, liens, seuils, cadrages, vitesse, villes et passage maritime. Les coordonnées sont en degrés, longitude puis latitude.
 - `DatlasScrollDirector.tsx` mesure la progression dans la section sticky. Les six boutons permettent de choisir un chapitre au clavier. Le défilement est natif et la préférence de réduction des animations désactive le mouvement continu.
 - `DatlasGlobeScene.ts` et `earth.ts` projettent les repères et les trajectoires. Sans WebGL 2, le canevas 2D dessine une vue du globe par chapitre à partir du même fichier Natural Earth du site.

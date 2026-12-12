@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { MarqueDatlas } from "@/components/concept/pieces";
 import { useTheme } from "@/components/concept/Theme";
 import { webglDisponible } from "@/components/globe/webgl";
-import { chapters, cities, clamp, ease, indicators, links, motion, stopAt, straits, type Point } from "./config";
+import { chapters, cities, escales, clamp, ease, indicators, links, motion, stopAt, straits, type Point } from "./config";
 import { DatlasGlobeScene } from "./DatlasGlobeScene";
 import styles from "./home.module.css";
 
@@ -55,6 +55,9 @@ function Chapter({ index }: { index: number }) {
         ))}
       </Heading>
       <p className="ax-ouv-s">{item.text.replace(" :", "\u00a0:")}</p>
+      {index === 0 && <nav className={styles.shortcuts} aria-label="Accès direct">
+        {escales.map(({ id, nom }) => <a key={id} href={`#${id}`}>{nom}<ArrowDown size={14} /></a>)}
+      </nav>}
       {last && <b>Comprendre vite. Comprendre vraiment. Penser par soi-même.</b>}
       {item.action && (
         <div className={styles.actions}>
