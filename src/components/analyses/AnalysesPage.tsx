@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { webglDisponible } from "@/components/globe/webgl";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
@@ -62,6 +63,8 @@ export interface Props {
   debats: DebatAccueil[];
   /** L'ouverture : le nom et le globe (par défaut), ou la phrase qui s'écrit (essai « accueil B »). */
   variante?: "globe" | "texte";
+  /** Seul le début de l’accueil diffère dans l’onglet Test. */
+  ouvertureTest?: React.ReactNode;
 }
 
 const fmtPib = (v: number) =>
@@ -230,7 +233,7 @@ function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
   }, []);
   const [sombre, setSombre] = useState(true);
   useEffect(() => {
-    const t = window.setTimeout(() => setGlobe(true), 120);
+    const t = window.setTimeout(() => setGlobe(webglDisponible()), 120);
     const lit = () => setSombre(document.documentElement.dataset.concept !== "clair");
     lit();
     const o = new MutationObserver(lit);
@@ -682,10 +685,10 @@ export function AnalysesPage(props: Props) {
 
   return (
     <div className="cg ax" ref={racine}>
-      <EnTete />
+      <EnTete actif={props.ouvertureTest ? "Test" : undefined} />
       <div className="ax-fond" aria-hidden="true" />
 
-      <Ouverture {...props} />
+      {props.ouvertureTest ?? <Ouverture {...props} />}
       <div className="ax-col ax-col-haut">
         <Presentation />
       </div>

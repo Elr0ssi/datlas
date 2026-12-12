@@ -1,47 +1,19 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight, Globe2, Menu, Pause, Play, X } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowDown, ArrowUpRight, Landmark, Pause, Play } from "lucide-react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { MarqueDatlas } from "@/components/concept/pieces";
+import { useTheme } from "@/components/concept/Theme";
+import { webglDisponible } from "@/components/globe/webgl";
 import { chapters, cities, clamp, ease, indicators, links, motion, stopAt, straits, type Point } from "./config";
 import { DatlasGlobeScene } from "./DatlasGlobeScene";
 import styles from "./home.module.css";
 
-function Logo() {
-  return (
-    <a className={styles.logo} href="/" aria-label="Datlas, accueil actuel">
-      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
-        <g transform="rotate(29 18 18)">
-          <circle cx="18" cy="18" r="16" />
-          <ellipse cx="18" cy="18" rx="8" ry="16"/>
-          <path d="M2 18h32M5 9q13 6 26 0M5 27q13-6 26 0M18 2v32"/>
-        </g>
-      </svg>DATLAS
-    </a>
-  );
-}
-
-function Navigation() {
-  const panel = useRef<HTMLDialogElement>(null);
-  const items = [
-    ["Économie", links.economy], ["Conflits", links.conflicts],
-    ["Comparer", links.compare], ["Articles", links.articles],
-  ];
-  return (
-    <header className={styles.header}>
-      <Logo />
-      <nav aria-label="Rubriques">{items.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</nav>
-      <button onClick={() => panel.current?.showModal()} aria-haspopup="dialog">Menu <Menu size={19} /></button>
-      <dialog ref={panel} aria-label="Menu" onClick={e => { if (e.target === panel.current) panel.current?.close(); }}>
-        <nav onClick={() => panel.current?.close()}>
-          <button aria-label="Fermer le menu"><X /></button>
-          {[["Accueil actuel", "/"], ["Test · DATLAS V2", "#debut"], ...items, ["Démographie", "/demographie"],
-            ["Ressources", "/ressources"], ["Forum", "/forum"], ["Mon compte", "/compte"]].map(([name, href]) =>
-            <a key={href} href={href}>{name}<ArrowUpRight size={18}/></a>)}
-        </nav>
-      </dialog>
-    </header>
-  );
-}
+const GlobePoints = dynamic(() => import("@/components/globe/InteractiveGlobeIcons"), { ssr: false });
+type Chiffre = { chiffre: string; label: string; source: string };
+const anchors = [[-39, 38], [55, 24], [-12, -16]];
 
 function Curve() {
   return (
@@ -73,20 +45,21 @@ function Chapter({ index }: { index: number }) {
   const Heading = index ? "h2" : "h1";
   return (
     <article data-chapter={index} className={styles.chapter} inert={index !== 0}>
-      {last ? <Logo /> : <div className={styles.label}>{item.label}</div>}
-      <Heading>
+      {last ? <Link className={styles.logo} href="/"><MarqueDatlas />Datlas</Link> :
+        <div className="ax-etiq">{item.label}</div>}
+      <Heading className="ax-h1">
         {item.title.map((line, i) => (
           <span key={line} style={{ "--line": i } as CSSProperties}>
-            {i === item.title.length - 1 ? <em>{line}</em> : <strong>{line}</strong>}{" "}
+            {i === item.title.length - 1 ? <em className="ax-h1-v">{line}</em> : <strong>{line}</strong>}{" "}
           </span>
         ))}
       </Heading>
-      <p>{item.text.replace(" :", "\u00a0:")}</p>
+      <p className="ax-ouv-s">{item.text.replace(" :", "\u00a0:")}</p>
       {last && <b>Comprendre vite. Comprendre vraiment. Penser par soi-même.</b>}
       {item.action && (
         <div className={styles.actions}>
-          <a href={item.action[1]}>{item.action[0]} <ArrowUpRight aria-label="↗" size={18}/></a>
-          {last && <a href={links.articles}>Découvrir les articles <ArrowUpRight aria-label="↗" size={18}/></a>}
+          <Link prefetch={false} className="ax-bouton ax-bouton-vif" href={item.action[1]}>{item.action[0]} <ArrowUpRight aria-label="↗" size={18}/></Link>
+          {last && <Link prefetch={false} className="ax-bouton" href={links.articles}>Découvrir les articles <ArrowUpRight aria-label="↗" size={18}/></Link>}
         </div>
       )}
       {index === 2 && <span className="sr-only">PIB, dette publique, inflation.</span>}
@@ -105,7 +78,16 @@ function goTo(root: HTMLElement, index: number) {
   });
 }
 
-export function DatlasScrollDirector() {
+export function DatlasScrollDirector({ chiffres }: { chiffres: Chiffre[] }) {
+  const [theme] = useTheme();
+  const sombre = theme === "nuit";
+  const [gpu, setGpu] = useState(false);
+  const vue = useRef({ lat: 0, lon: 0, etiquettes: 1 });
+  const drag = useRef({ x: 0, y: 0, lon: 0, lat: 0 });
+  const markers = useMemo(() => chiffres.map(({ chiffre, label, source }, i) => ({
+    id: label, icon: Landmark, lat: anchors[i][1], lon: anchors[i][0],
+    texte: { chiffre, label, source },
+  })), [chiffres]);
   const root = useRef<HTMLDivElement>(null);
   const [chapter, setChapter] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -119,7 +101,9 @@ export function DatlasScrollDirector() {
     let frame = 0, last = 0, elapsed = 0, dirty = true, visible = true;
     let active = -1, progress = -1;
     const pointer: Point = [0,0], target: Point = [0,0];
-    const scene = DatlasGlobeScene(stage, wake);
+    const available = webglDisponible();
+    setGpu(available);
+    const scene = DatlasGlobeScene(stage, vue.current, available, wake);
     function wake() {
       dirty = true;
       if (!frame && visible) frame = requestAnimationFrame(update);
@@ -158,7 +142,7 @@ export function DatlasScrollDirector() {
           }
         });
       }
-      const moving = scene.animated() && !still && !pause.current;
+      const moving = available && !still && !pause.current;
       if (moving) elapsed += dt / 1000;
       const drift = 26 * Math.sin(elapsed * motion.degreesPerSecond / 26);
       let pan = false;
@@ -169,11 +153,29 @@ export function DatlasScrollDirector() {
           pan = true;
         }
       }
-      scene.draw(progress, index, drift, pointer, still);
-      if (stage.dataset.spin !== String(scene.animated())) stage.dataset.spin = String(scene.animated());
+      const scale = 1 - ease((progress - .05) / .1);
+      const hand = drag.current;
+      scene.draw(progress, index, drift, [pointer[0] + hand.lon * scale, pointer[1] + hand.lat * scale], still);
+      if (stage.dataset.spin !== String(available)) stage.dataset.spin = String(available);
       if (moving && (pan || progress < .155 || progress > .89)) frame = requestAnimationFrame(update);
     }
+    const globe = stage.querySelector<HTMLElement>("[data-globe]")!;
+    const start = (e: PointerEvent) => {
+      if (!available || active !== 0 || reduced.matches) return;
+      globe.setPointerCapture(e.pointerId);
+      drag.current.x = e.clientX;
+      drag.current.y = e.clientY;
+    };
     const move = (e: PointerEvent) => {
+      if (globe.hasPointerCapture(e.pointerId)) {
+        const hand = drag.current;
+        hand.lon = Math.max(-155, Math.min(155, hand.lon - (e.clientX - hand.x) * .35));
+        hand.lat = Math.max(-55, Math.min(55, hand.lat + (e.clientY - hand.y) * .2));
+        hand.x = e.clientX;
+        hand.y = e.clientY;
+        wake();
+        return;
+      }
       if (e.pointerType !== "mouse" || reduced.matches || pause.current) return;
       target[0] = (e.clientX / window.innerWidth - .5) * motion.parallax;
       target[1] = (.5 - e.clientY / window.innerHeight) * motion.parallax;
@@ -188,6 +190,7 @@ export function DatlasScrollDirector() {
     const resize = new ResizeObserver(wake);
     resize.observe(stage);
     window.addEventListener("scroll", wake, { passive: true });
+    globe.addEventListener("pointerdown", start);
     stage.addEventListener("pointermove", move);
     stage.addEventListener("click", wake);
     reduced.addEventListener("change", wake);
@@ -198,20 +201,32 @@ export function DatlasScrollDirector() {
       observer.disconnect();
       resize.disconnect();
       window.removeEventListener("scroll", wake);
+      globe.removeEventListener("pointerdown", start);
       stage.removeEventListener("pointermove", move);
       stage.removeEventListener("click", wake);
       reduced.removeEventListener("change", wake);
     };
-  }, []);
+  }, [theme]);
 
   return (
     <div ref={root} className={styles.track} style={{ "--screens": motion.scrollScreens } as CSSProperties}>
       <div className={styles.stage} data-paused={paused} data-rotating={chapter === 0 || chapter === chapters.length - 1}>
-        <Navigation />
         <div data-field className={styles.field}>
-          <div className={styles.aura} />
-          <canvas aria-hidden />
-          <canvas aria-hidden />
+          <div data-globe className={styles.globe}>
+            {gpu && <GlobePoints
+              vue={vue}
+              markers={markers}
+              accent="#8b5cff"
+              sphereColor={sombre ? "#15102c" : "#f6f3ff"}
+              carte={sombre ? undefined : {
+                fond: "rgba(255,255,255,0.82)", bord: "rgba(91,45,224,0.16)",
+                ombre: "0 12px 28px rgba(60,30,140,0.2)", chiffre: "#17112e", label: "rgba(23,17,46,0.62)",
+              }}
+              atmosphere={false}
+              doux
+            />}
+          </div>
+          <canvas data-overlay aria-hidden />
           {Object.keys(cities).map(city => (
             <button type="button" className={styles.pin} key={city} data-pin={city} aria-label={city} onClick={e => e.currentTarget.focus({ preventScroll: true })} hidden>
               <span>{city}</span>
@@ -222,11 +237,11 @@ export function DatlasScrollDirector() {
           ))}
           <DataOverlay />
         </div>
-        <div className={styles.shade} />
+
         {chapters.map((item, index) => <Chapter index={index} key={item.name} />)}
         <div className={styles.controls}>
-          <button className={styles.down} onClick={() => goTo(root.current!, chapter+1)} aria-label="Défiler pour explorer ↓">
-            <span><ArrowDown size={18}/></span> <b>DÉFILER POUR EXPLORER</b>
+          <button className={`ax-bouton ax-bouton-vif ${styles.down}`} onClick={() => goTo(root.current!, chapter+1)} aria-label="Défiler pour explorer ↓">
+            <b>DÉFILER POUR EXPLORER</b> <ArrowDown size={17}/>
           </button>
           <nav aria-label="Chapitres">
             <span>0{chapter + 1}</span>
@@ -237,7 +252,7 @@ export function DatlasScrollDirector() {
             <span>0{chapters.length}</span>
           </nav>
           <div className={styles.rotation}>
-            <Globe2 size={16}/><span data-coords />
+            <Link href="/" prefetch={false}>Accueil actuel</Link>
             <button aria-label={paused ? "Reprendre la rotation" : "Suspendre la rotation"} onClick={() => {
               pause.current = !pause.current;
               setPaused(pause.current);

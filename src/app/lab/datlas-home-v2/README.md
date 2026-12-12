@@ -1,26 +1,21 @@
-# DATLAS V2 · Essai d’accueil
+# DATLAS · Onglet Test
 
 Sur la branche `feature/datlas-home-immersive`, lancer `npm ci` puis `npm run dev`.
-Ouvrir `/lab/datlas-home-v2` ou choisir **Test ↗** dans le menu Datlas.
-Sur mobile, toucher d’abord la marque Datlas en haut de l’accueil.
-Le lien du menu ouvre un onglet indépendant. La racine `/` conserve son accueil.
+Choisir **Test** dans la barre des rubriques ou dans le menu du bas sur téléphone. Le lien interne Next.js mène à `/lab/datlas-home-v2` dans le même onglet. La racine `/` conserve son accueil.
 
-## Réglages
+## Intégration dans l’accueil
 
-- `config.ts` regroupe les textes, les liens, les seuils, la caméra, la vitesse, les villes et le passage maritime. Les coordonnées sont exprimées en degrés, longitude puis latitude.
-- `page.tsx` sert la page non indexable et les quatre entrées éditoriales. Le lien du commerce mène au classement de la balance commerciale. Le bouton « Explorer DATLAS » ouvre les fiches pays.
-- `DatlasScrollDirector.tsx` mesure la progression dans la section sticky. Les six boutons du bas permettent aussi de choisir un chapitre au clavier. Le scroll de la page reste natif.
-- `DatlasGlobeScene.ts` projette les repères, les courbes et la route de Suez. Sans WebGL 2, le canevas 2D calcule une vue fixe par chapitre. La préférence de réduction des animations désactive le mouvement continu et les interpolations de caméra.
-- `earth.ts` charge Three.js à la demande et applique les textures sur une seule sphère. Les couleurs du globe sont réglées dans le shader. Celles de la page sont dans `home.module.css`.
-- Les deux ajouts hors de la route et de ses ressources concernent le lien dans `src/components/concept/pieces.tsx` et la place du menu dans `src/components/concept/concept.css`.
+- `page.tsx` fournit à `PageAccueil` une ouverture expérimentale avec six chapitres et quatre entrées éditoriales. Le menu, les thèmes, les fonctionnalités, les articles, le carrousel de globes, les classements, le forum et le pied de page sont ceux du site. La variante est exclue de l’indexation.
+- `src/components/analyses/PageAccueil.tsx` et `AnalysesPage.tsx` acceptent l’ouverture facultative. Sans cette propriété, ils affichent l’ouverture habituelle.
+- `src/components/concept/pieces.tsx` et `concept.css` ajoutent l’onglet aux deux menus. Les liens ne préchargent pas le parcours de test.
+- `src/components/globe/InteractiveGlobeIcons.tsx` sert les deux accueils. Le paramètre facultatif `vue` synchronise le globe en points avec le défilement dans Test. Les autres pages conservent leur rotation normale.
+- `src/components/globe/webgl.ts` vérifie la disponibilité de WebGL 2 avant de charger le moteur du globe. Le carrousel garde ses chiffres et ses liens lorsque le navigateur ne prend pas en charge WebGL.
 
-## Ressources locales
+## Réglages du parcours
 
-Le dossier `public/lab/datlas-home-v2` contient les fichiers suivants.
+- `config.ts` regroupe textes, liens, seuils, cadrages, vitesse, villes et passage maritime. Les coordonnées sont en degrés, longitude puis latitude.
+- `DatlasScrollDirector.tsx` mesure la progression dans la section sticky. Les six boutons permettent de choisir un chapitre au clavier. Le défilement est natif et la préférence de réduction des animations désactive le mouvement continu.
+- `DatlasGlobeScene.ts` et `earth.ts` projettent les repères et les trajectoires. Sans WebGL 2, le canevas 2D dessine une vue du globe par chapitre à partir du même fichier Natural Earth du site.
+- `home.module.css` utilise les couleurs définies par les feuilles de style de l’accueil. Les ressources graphiques de la première proposition restent dans le dépôt et ne sont plus chargées.
 
-- `terre.webp` (6 144 × 3 072) et `terre-mobile.webp` (3 072 × 1 536) combinent le relief Datlas de `public/explorer/relief-8k.jpg`, les frontières [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) du dépôt (`public/geo/ne_50m_countries.geojson`) et les [lumières nocturnes Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) de la NASA, carte mondiale monochrome à 3 km. Les couleurs et la luminosité ont été adaptées. Ces lumières ne représentent pas une mesure en direct.
-- `zones.png` reprend les mêmes contours. Le canal rouge repère les pays du chapitre économique et le vert la France et le Brésil pour la comparaison.
-- `stars.svg` est le fond étoilé de la scène.
-- `newsreader-italic.woff` contient le sous-ensemble latin de Newsreader Italic, distribué sous licence SIL Open Font License 1.1 (`OFL.txt`).
-
-Les courbes et les barres sont illustratives. Les liaisons et le tracé maritime schématique ne décrivent aucun trafic observé.
+Les chiffres d’ouverture proviennent de `pibMonde()` et `compteurDemo()`. Les mini-courbes et les barres sont illustratives. Les liaisons et le passage maritime ne représentent aucun trafic observé. Commerce mondial mène au classement de la balance commerciale, et Explorer DATLAS aux fiches pays.

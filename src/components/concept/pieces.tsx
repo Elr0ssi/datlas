@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { aReviser, lireLocal, surChangement } from "@/lib/carnet";
-import { ArrowUpRight, Newspaper, Swords, TrendingUp, Users, Wheat } from "lucide-react";
+import { FlaskConical, Newspaper, Swords, TrendingUp, Users, Wheat } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { LienCompte } from "@/components/compte/LienCompte";
@@ -230,6 +230,7 @@ const NAV: Onglet[] = [
   { label: "Forum", href: "/forum" },
   { label: "Comparer", href: "/comparer" },
   { label: "Articles", href: "/articles" },
+  { label: "Test", href: "/lab/datlas-home-v2" },
 ];
 
 /** Un onglet. Sans adresse, il se montre sans se laisser cliquer. */
@@ -247,6 +248,7 @@ function Lien({ n, actif, rang }: { n: Onglet; actif?: string; rang: number }) {
   return (
     <Link
       href={n.href}
+      prefetch={n.label === "Test" ? false : undefined}
       className={actif === n.label ? "cg-nav-on" : undefined}
       aria-current={actif === n.label ? "page" : undefined}
       style={style}
@@ -407,16 +409,6 @@ export function EnTete({ actif }: { actif?: string }) {
             {NAV.map((n, i) => (
               <Lien key={n.label} n={n} actif={actif} rang={i} />
             ))}
-            <a
-              className="cg-test-v2"
-              href="/lab/datlas-home-v2"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Tester DATLAS V2 ↗"
-              style={{ "--i": NAV.length } as React.CSSProperties}
-            >
-              Test <ArrowUpRight size={14} aria-hidden />
-            </a>
           </nav>
 
           <span className="cg-sep" aria-hidden="true" />
@@ -447,6 +439,7 @@ const BAS = [
   { label: "Conflits", href: "/conflits", Icone: Swords },
   { label: "Ressources", href: "/ressources", Icone: Wheat },
   { label: "Articles", href: "/articles", Icone: Newspaper },
+  { label: "Test", href: "/lab/datlas-home-v2", Icone: FlaskConical },
 ];
 
 function BarreBas({ actif, cache }: { actif?: string; cache: boolean }) {
@@ -456,7 +449,7 @@ function BarreBas({ actif, cache }: { actif?: string; cache: boolean }) {
   return (
     <nav className={`cg-bas${cache ? " cg-bas-cache" : ""}`} aria-label="Rubriques principales">
       {BAS.map(({ label, href, Icone }) => (
-        <Link key={href} href={href} className={estActif(label, href) ? "on" : undefined} aria-current={estActif(label, href) ? "page" : undefined}>
+        <Link key={href} href={href} prefetch={label === "Test" ? false : undefined} className={estActif(label, href) ? "on" : undefined} aria-current={estActif(label, href) ? "page" : undefined}>
           <Icone size={19} strokeWidth={1.9} aria-hidden="true" />
           <span>{label}</span>
         </Link>

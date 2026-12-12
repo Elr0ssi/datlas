@@ -1,82 +1,87 @@
-import * as THREE from "three";
-import type { View } from "./DatlasGlobeScene";
+import type { FeatureCollection, Polygon, MultiPolygon } from "geojson";
+import type { Point } from "./config";
 
-// Projection orthographique partagée avec les repères HTML. Les textures
-// contiennent des couleurs d'affichage, y compris les lumières nocturnes.
-export function createEarth(canvas: HTMLCanvasElement, context: WebGL2RenderingContext, map: HTMLImageElement, mask: HTMLImageElement) {
-  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true });
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 10);
-  camera.position.z = 3;
-  const textures = [map, mask].map(image => {
-    const texture = new THREE.Texture(image);
-    texture.wrapS = THREE.RepeatWrapping;
-    texture.needsUpdate = true;
-    return texture;
-  });
-  const uniforms = {
-    atlas: { value: textures[0] }, zones: { value: textures[1] },
-    highlights: { value: new THREE.Vector2() }, contrast: { value: 0 },
-  };
-  const material = new THREE.ShaderMaterial({
-    uniforms,
-    vertexShader: `
-      varying vec2 coord;
-      varying vec3 direction;
-      void main() {
-        coord = uv;
-        direction = normalMatrix * normal;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
-      }`,
-    fragmentShader: `
-      varying vec2 coord;
-      varying vec3 direction;
-      uniform sampler2D atlas, zones;
-      uniform vec2 highlights;
-      uniform float contrast;
-      void main() {
-        vec3 n = normalize(direction);
-        float edge = 1. - max(0., n.z);
-        float sun = smoothstep(-.76, .9, dot(n, vec3(-.69,.75,.19)));
-        vec3 earth = texture2D(atlas, coord).rgb;
-        float lights = smoothstep(.1,.66,earth.r);
-        vec3 color = earth * mix(.2,1.52,sun);
-        color += lights * vec3(1.,.94,.76) * (.93 - .58*sun);
-        color += dot(texture2D(zones, coord).rg, highlights) * vec3(.12,.44,.29);
-        vec2 degrees = coord * vec2(24.,12.);
-        vec2 grid = abs(fract(degrees + .5)-.5) / max(fwidth(degrees),vec2(.0001));
-        color += vec3(.16,.29,.26) * (1.-smoothstep(.0,.85,min(grid.x,grid.y))) * .36;
-        color *= 1. + contrast * .32;
-        color += vec3(.12,.54,.39) * pow(edge, 2.8) * (sun+.12);
-        color += vec3(.57,1.,.79) * pow(edge, 13.) * (sun+.18);
-        gl_FragColor = vec4(color,1.);
-      }`,
-  });
-  const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 160, 104), material);
-  scene.add(sphere);
+export const rad = Math.PI / 180;
+export type View = { cx: number; cy: number; r: number; lon: number; lat: number };
+
+// Même perspective que la caméra de InteractiveGlobeIcons.
+const ratio = 2.2 / 7.6;
+export const diameter = Math.sqrt(1 - ratio ** 2) * Math.tan(19 * rad) * 2 / ratio;
+export function project([lon, lat]: number[], v: View) {
+  const x = lon * rad - v.lon, y = lat * rad;
+  const z = Math.cos(y) * Math.cos(x);
+  const depth = Math.sin(y) * Math.sin(v.lat) + z * Math.cos(v.lat);
+  const scale = v.r * Math.sqrt(1 - ratio ** 2) / (1 - ratio * depth);
   return {
-    draw(v: View) {
-      if (canvas.width !== Math.round(v.w * v.dpr) || canvas.height !== Math.round(v.h * v.dpr)) {
-        renderer.setSize(Math.round(v.w * v.dpr), Math.round(v.h * v.dpr), false);
+    x: v.cx + scale * Math.cos(y) * Math.sin(x),
+    y: v.cy - scale * (Math.sin(y) * Math.cos(v.lat) - z * Math.sin(v.lat)),
+    visible: depth >= ratio,
+  };
+}
+
+export function geography(geo: FeatureCollection, fallback: boolean) {
+  const countries = geo.features.map(({geometry, properties}) => {
+    const shape = geometry as Polygon | MultiPolygon;
+    const rings = shape.type === "Polygon" ? shape.coordinates : shape.coordinates.flat();
+    return { name: properties?.name as string, rings };
+  });
+
+  // Sans WebGL, on échantillonne le même fond de carte en points.
+  const dots: Point[] = [];
+  if (fallback) {
+    const mask = document.createElement("canvas");
+    mask.width = 1080;
+    mask.height = 540;
+    const context = mask.getContext("2d")!;
+    for (const { rings } of countries) for (const ring of rings) {
+      context.beginPath();
+      for (const [lon,lat] of ring) context.lineTo((lon+180)*3, (90-lat)*3);
+      context.fill();
+    }
+    const data = context.getImageData(0,0,1080,540).data;
+    for (let i=0; i<12500; i++) {
+      const lon = (i * 137.507764) % 360 - 180;
+      const lat = Math.asin(1 - 2*i/12500) / rad;
+      const pixel = Math.floor((90-lat)*3)*1080 + Math.floor((lon+180)*3);
+      if (data[pixel*4+3] > 127) dots.push([lon, lat]);
+    }
+  }
+
+  return (ctx: CanvasRenderingContext2D, view: View, eco: number, compare: number, night: boolean) => {
+    ctx.save();
+    if (fallback) {
+      ctx.fillStyle = night ? "#15102c" : "#f6f3ff";
+      ctx.beginPath();
+      ctx.arc(view.cx, view.cy, view.r, 0, Math.PI*2);
+      ctx.fill();
+      ctx.fillStyle = "#8b5cff";
+      const size = Math.max(1.4, view.r / 70);
+      for (const dot of dots) {
+        const p = project(dot, view);
+        if (p.visible) ctx.fillRect(p.x, p.y, size, size);
       }
-      camera.zoom = v.r;
-      camera.left = -v.w / 2;
-      camera.right = v.w / 2;
-      camera.top = v.h / 2;
-      camera.bottom = -v.h / 2;
-      camera.position.x = (v.w / 2 - v.cx) / v.r;
-      camera.position.y = (v.cy - v.h / 2) / v.r;
-      camera.updateProjectionMatrix();
-      sphere.rotation.set(v.lat, -Math.PI / 2 - v.lon, 0, "XYZ");
-      uniforms.highlights.value.set(v.economy, v.compare);
-      uniforms.contrast.value = v.sea;
-      renderer.render(scene, camera);
-    },
-    dispose() {
-      sphere.geometry.dispose();
-      material.dispose();
-      textures.forEach(texture => texture.dispose());
-      renderer.dispose();
-    },
+    }
+    ctx.strokeStyle = ctx.fillStyle = night ? "#b493ff" : "#643be0";
+    for (const {name, rings} of countries) {
+      const intensity = ["France", "Brazil"].includes(name) ? Math.max(compare,eco) :
+        ["Egypt", "Nigeria", "Germany", "India"].includes(name) ? eco : 0;
+      if (!intensity && !fallback) continue;
+      for (const ring of rings) {
+        let start = true, whole = true;
+        ctx.beginPath();
+        for (const coord of ring) {
+          const p = project(coord, view);
+          if (!p.visible) { start = true; whole = false; continue; }
+          if (start) ctx.moveTo(p.x,p.y);
+          else ctx.lineTo(p.x,p.y);
+          start = false;
+        }
+        ctx.globalAlpha = intensity * .7;
+        if (whole && intensity) ctx.fill();
+        ctx.globalAlpha = Math.max(intensity, fallback ? .28 : 0);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
   };
 }

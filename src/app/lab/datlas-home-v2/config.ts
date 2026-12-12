@@ -29,33 +29,33 @@ export const chapters: Chapter[] = [
     start: 0, name: "Introduction", label: "DATLAS — LE MONDE EN PERSPECTIVE",
     title: ["Le monde est", "complexe.", "Comprenons-le."],
     text: "Économie, géopolitique, conflits, échanges : explorez les données qui façonnent notre monde.",
-    camera: { lon: 9, lat: 29, zoom: 1, x: .742, y: .509 },
+    camera: { lon: 9, lat: 15, zoom: 1, x: .737, y: .509 },
   },
   {
     start: .15, name: "Les connexions", label: "01 / LES CONNEXIONS",
     title: ["Rien ne se passe", "isolément."],
     text: "Une décision politique, une route commerciale, une variation des prix : les événements se répondent, parfois à des milliers de kilomètres.",
-    camera: { lon: -27, lat: 24, zoom: 1.14, x: .733, y: .52 },
+    camera: { lon: -27, lat: 24, zoom: 1.08, x: .733, y: .52 },
   },
   {
     start: .35, name: "Économie", label: "02 / ÉCONOMIE",
     title: ["Derrière les chiffres,", "des réalités."],
     text: "Croissance, dette, inflation, pouvoir d'achat : comparez les pays, explorez les indicateurs et comprenez ce qu'ils mesurent réellement.",
-    camera: { lon: 16, lat: 23, zoom: 1.04, x: .716, y: .52 },
+    camera: { lon: 16, lat: 23, zoom: 1.02, x: .74, y: .52 },
     action: ["Explorer l'économie", links.economy],
   },
   {
     start: .55, name: "Géopolitique", label: "03 / GÉOPOLITIQUE",
     title: ["Chaque événement", "a sa géographie."],
     text: "Territoires, ressources, frontières et routes stratégiques : replacez les tensions internationales dans leur contexte.",
-    camera: { lon: 38, lat: 21, zoom: 1.97, x: .746, y: .5 },
+    camera: { lon: 38, lat: 21, zoom: 1.58, x: .746, y: .5 },
     action: ["Comprendre les conflits", links.conflicts],
   },
   {
     start: .75, name: "Comparer", label: "04 / COMPARER",
     title: ["Changer d'échelle.", "Changer de perspective."],
     text: "Comparer les pays, suivre les évolutions, confronter les indicateurs : les données prennent du sens lorsqu'on les met en perspective.",
-    camera: { lon: -24, lat: 19, zoom: .95, x: .731, y: .51 },
+    camera: { lon: -24, lat: 16, zoom: .95, x: .731, y: .51 },
     action: ["Comparer des pays", links.compare],
   },
   {
@@ -88,7 +88,6 @@ export const passage: Point[] = [
   [38.45, 20.25], [41.5, 15.5], [43.35, 12.6], [45, 12], [51.8, 13], [60, 14], [73, 8],
 ];
 export const indicators = ["PIB", "Dette publique", "Inflation"];
-export const assets = "/lab/datlas-home-v2/";
 export const clamp = (x: number) => Math.min(1, Math.max(0, x));
 export function ease(x: number) {
   const t = clamp(x);
