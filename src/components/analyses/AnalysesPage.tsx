@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
+  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Banknote,
@@ -11,13 +12,15 @@ import {
   Check,
   Globe,
   Landmark,
+  ListOrdered,
   MessageCircle,
   Sparkles,
   Users,
 } from "lucide-react";
 import { EnTete, Pied } from "@/components/concept/pieces";
 import { Phares, type CarteUne } from "./Une";
-import { GlobesDefilants } from "./GlobesDefilants";
+import { GlobesCarrousel } from "./GlobesCarrousel";
+import { ForumAccueil, type DebatAccueil } from "./ForumAccueil";
 import { TexteVivant } from "./TexteVivant";
 import { DonneesCles } from "./DonneesCles";
 import { Pourquoi } from "./Pourquoi";
@@ -55,6 +58,8 @@ export interface Props {
   une: CarteUne[];
   /** Les globes du carrousel défilant. */
   globes: GlobeAccueil[];
+  /** Les débats du forum mis en avant (le sujet épinglé d'abord). */
+  debats: DebatAccueil[];
   /** L'ouverture : le nom et le globe (par défaut), ou la phrase qui s'écrit (essai « accueil B »). */
   variante?: "globe" | "texte";
 }
@@ -309,8 +314,16 @@ function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   1 bis · CE QUE NOUS FAISONS, un tableau de bord de quatre blocs
+   1 bis · NOS FONCTIONNALITÉS, le sommaire de la page : chaque entrée mène à sa section
    ═══════════════════════════════════════════════════════════════════════════ */
+
+const SOMMAIRE = [
+  { href: "#phares", Icone: BookOpen, titre: "Des articles décortiqués", ligne: "Le chiffre d’abord, l’explication ensuite, la source toujours.", action: "Lire les articles" },
+  { href: "#globes", Icone: Globe, titre: "Des globes interactifs", ligne: "Plus de 200 pays à tourner, survoler et comparer.", action: "Voir les globes" },
+  { href: "#direct", Icone: Activity, titre: "Des données en temps réel", ligne: "Richesse produite, habitants, dépenses : des compteurs qui avancent à la seconde.", action: "Voir les compteurs" },
+  { href: "#classements", Icone: ListOrdered, titre: "Des classements", ligne: "Les pays rangés indicateur par indicateur, d’un coup d’œil.", action: "Voir les classements" },
+  { href: "#forum", Icone: MessageCircle, titre: "Un forum pour débattre", ligne: "Un chiffre, plusieurs lectures : prenez position, sources à l’appui.", action: "Ouvrir les débats" },
+] as const;
 
 function Presentation() {
   return (
@@ -319,42 +332,21 @@ function Presentation() {
         <span id="ax-pr-t">Nos fonctionnalités</span>
       </Rev>
       <Rev as="p" className="ax-sous ax-sous-ligne" d={80}>
-        Des chiffres rassemblés, des globes à manipuler, des articles pour comprendre et un forum pour en discuter.
+        Des articles pour comprendre, des globes à manipuler, des chiffres en direct, des classements et un forum pour en discuter.
       </Rev>
-      <div className="ax-dash">
-        <Lift>
-        <Rev as="a" href="#direct" className="ax-bloc ax-bloc-a" d={0}>
-          <span className="ax-bloc-i"><Activity size={18} aria-hidden="true" /></span>
-          <h3>Des données en temps réel</h3>
-          <p>PIB, dépenses, naissances, décès : des compteurs qui avancent à la seconde.</p>
-          <span className="ax-bloc-l">Voir les compteurs <ArrowUpRight size={14} aria-hidden="true" /></span>
-        </Rev>
-        </Lift>
-        <Lift>
-        <Rev as="a" href="#globes" className="ax-bloc ax-bloc-b" d={90}>
-          <span className="ax-bloc-i"><Globe size={18} aria-hidden="true" /></span>
-          <h3>Des globes interactifs</h3>
-          <p>Plus de 200 pays, de 1960 à aujourd’hui, à tourner, comparer, zoomer.</p>
-          <span className="ax-bloc-l">Ouvrir les globes <ArrowUpRight size={14} aria-hidden="true" /></span>
-        </Rev>
-        </Lift>
-        <Lift>
-        <Rev as="a" href="/pays/france/dette-publique" className="ax-bloc ax-bloc-c" d={180}>
-          <span className="ax-bloc-i"><BookOpen size={18} aria-hidden="true" /></span>
-          <h3>Des articles décortiqués</h3>
-          <p>Le montant d’abord, l’explication ensuite, la source toujours.</p>
-          <span className="ax-bloc-l">Lire un dossier <ArrowUpRight size={14} aria-hidden="true" /></span>
-        </Rev>
-        </Lift>
-        <Lift>
-        <Rev as="a" href="/forum" className="ax-bloc ax-bloc-d" d={270}>
-          <span className="ax-bloc-i"><MessageCircle size={18} aria-hidden="true" /></span>
-          <h3>Un forum pour en débattre</h3>
-          <p>Posez vos questions, contestez un chiffre, comparez vos lectures.</p>
-          <span className="ax-bloc-l">Rejoindre le forum <ArrowUpRight size={14} aria-hidden="true" /></span>
-        </Rev>
-        </Lift>
-      </div>
+      <ol className="ax-som">
+        {SOMMAIRE.map(({ href, Icone, titre, ligne, action }, i) => (
+          <li key={href}>
+            <Rev as="a" href={href} className="ax-som-e" d={i * 70}>
+              <span className="ax-som-n">{String(i + 1).padStart(2, "0")}</span>
+              <span className="ax-som-i"><Icone size={18} aria-hidden="true" /></span>
+              <h3>{titre}</h3>
+              <p>{ligne}</p>
+              <span className="ax-som-l">{action} <ArrowDown size={14} aria-hidden="true" /></span>
+            </Rev>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
@@ -700,9 +692,10 @@ export function AnalysesPage(props: Props) {
 
       <div className="ax-col">
         <Phares cartes={props.une} />
-        <GlobesDefilants globes={props.globes} />
-        <Classements donnees={props.donnees} annee={props.annee} />
+        <GlobesCarrousel globes={props.globes} />
         <DonneesCles pib={props.pib} population={props.population} variante="C" />
+        <Classements donnees={props.donnees} annee={props.annee} />
+        <ForumAccueil debats={props.debats} />
         <Pourquoi dette={props.dette} donnees={props.donnees} annee={props.annee} />
         {/* La presse ne s'affiche que lorsqu'au moins un vrai article y est cité. */}
         {PRESSE_MONDE.some((c) => !c.exemple) && <Rev className="ax-presse">

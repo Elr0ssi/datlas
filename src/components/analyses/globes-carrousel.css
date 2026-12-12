@@ -1,0 +1,105 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   NOS GLOBES : le carrousel de grands rectangles (accueil)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.gc2 { --gc2-gouttiere: clamp(20px, 4.4vw, 64px); }
+.gc2-tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.gc2-sur { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--encre-3); }
+.gc2-fl { display: flex; gap: 8px; }
+.gc2-fl button {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--encre) 18%, transparent); background: var(--ax-carte); color: var(--encre); cursor: pointer;
+  transition: background 0.2s, opacity 0.2s, transform 0.2s;
+}
+.gc2-fl button:hover:not(:disabled) { background: var(--encre); color: var(--ax-carte); }
+.gc2-fl button:disabled { opacity: 0.3; cursor: default; }
+
+/* La scène déborde jusqu'aux bords de l'écran : les rectangles voisins dépassent sur les côtés. */
+.gc2-scene { position: relative; margin: clamp(18px, 3vh, 28px) calc(-1 * var(--gc2-gouttiere)) 0; overflow: hidden; }
+.gc2-piste {
+  display: flex; gap: clamp(14px, 1.6vw, 22px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 4px var(--gc2-gouttiere) 8px; scroll-padding-inline: var(--gc2-gouttiere); overscroll-behavior-x: contain;
+}
+.gc2-piste::-webkit-scrollbar { display: none; }
+.gc2-piste[data-glisse] { scroll-snap-type: none; cursor: grabbing; }
+.gc2-piste[data-glisse] a { pointer-events: none; }
+
+/* Le grand rectangle : le globe à gauche, l'explication à droite. */
+.gc2-carte {
+  flex: 0 0 min(1180px, calc(100% - 2 * var(--gc2-gouttiere) - 60px)); scroll-snap-align: center;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(16px, 3vw, 44px);
+  min-height: clamp(460px, 64vh, 600px); padding: clamp(20px, 3vw, 44px);
+  border-radius: 32px; background: var(--ax-carte); border: 1px solid color-mix(in srgb, var(--encre) 10%, transparent);
+  box-shadow: 0 30px 60px -44px rgba(20, 10, 60, 0.45);
+  transition: opacity 0.4s ease, transform 0.4s var(--ax-ease);
+  user-select: none;
+}
+.gc2-carte:not(.gc2-on) { opacity: 0.55; transform: scale(0.97); cursor: pointer; }
+.gc2-economie { --gc2-c: #6d3fe0; }
+.gc2-demographie { --gc2-c: #0f9f6e; }
+.gc2-ressources { --gc2-c: #d27b0c; }
+.gc2-conflits { --gc2-c: #d0284a; }
+
+/* La place du globe : un carré, au centre de sa moitié de rectangle. */
+.gc2-place { width: min(100%, calc(64vh - 40px), 520px); aspect-ratio: 1; justify-self: center; border-radius: 50%; background: color-mix(in srgb, var(--gc2-c) 7%, transparent); }
+
+/* Le vrai globe */
+.gc2-globe { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; will-change: transform, opacity; }
+.gc2-globe > .gc2-gc { pointer-events: auto; }
+.gc2 .gc2-gc.ge-scene { --ge-h: 100%; width: 100%; height: 100%; border: 0 !important; border-radius: 50%; background: none !important; box-shadow: none !important; overflow: visible; }
+.gc2 .gc2-gc.ge-scene::before, .gc2 .gc2-gc.ge-scene::after { display: none !important; }
+.gc2 .gc-zoom { display: none; }
+.gc2 .gc2-gc .xp-globe { clip-path: circle(41.5% at 50% 50%); }
+.gc2 .gc-tip {
+  max-width: 240px; padding: 10px 13px; border-radius: 14px; gap: 3px;
+  background: rgba(14, 12, 28, 0.9); font-size: 12.5px; box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.45);
+  animation: gc2-tip 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.gc2 .gc-tip b { font-size: 14px; }
+.gc2 .gc-tip span { font-size: 12.5px; color: rgba(255, 255, 255, 0.86); }
+@keyframes gc2-tip { from { opacity: 0; scale: 0.82; filter: blur(4px); } }
+
+/* L'explication */
+.gc2-panneau { display: flex; flex-direction: column; gap: 12px; }
+.gc2-num { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--gc2-c); font-variant-numeric: tabular-nums; }
+.gc2-panneau h3 { margin: 0; font-size: clamp(34px, 3.8vw, 56px); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.gc2-chiffre { margin: 2px 0 0; font-size: 15px; color: var(--encre-2); }
+.gc2-chiffre b { display: block; font-size: clamp(30px, 3vw, 42px); font-weight: 800; letter-spacing: -0.04em; color: var(--gc2-c); font-variant-numeric: tabular-nums; }
+.gc2-accroche { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--encre-2); max-width: 44ch; }
+.gc2-echelle { display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--encre-3); }
+.gc2-rampe { display: flex; flex: 1; max-width: 160px; height: 8px; border-radius: 999px; overflow: hidden; }
+.gc2-rampe i { flex: 1; }
+.gc2-aide { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-size: 13px; color: var(--encre-3); }
+.gc2-cta {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 48px; padding: 0 22px; margin-top: 4px;
+  border-radius: 999px; background: var(--gc2-c); color: #fff; font-weight: 750; font-size: 15px; text-decoration: none;
+  transition: transform 0.3s var(--ax-ease);
+}
+.gc2-cta:hover { transform: translateY(-2px); }
+.gc2-source { margin: 0; font-size: 11.5px; color: var(--encre-3); }
+
+.gc2-points { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.gc2-points button {
+  min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--encre) 16%, transparent);
+  background: transparent; color: var(--encre-2); font: inherit; font-size: 13.5px; font-weight: 650; cursor: pointer; transition: background 0.25s, color 0.25s;
+}
+.gc2-points button[aria-selected="true"] { background: var(--encre); color: var(--ax-carte); border-color: var(--encre); }
+
+/* Sur téléphone : le globe en haut du rectangle, l'explication dessous. Le globe ne capte pas le doigt : le rectangle se fait glisser. */
+@media (max-width: 860px) {
+  .gc2-fl { display: none; }
+  .gc2-carte { flex-basis: calc(100% - 2 * var(--gc2-gouttiere) - 20px); grid-template-columns: 1fr; min-height: 0; padding: 18px; border-radius: 26px; }
+  .gc2-place { width: min(100%, 300px); }
+  .gc2-panneau h3 { font-size: 32px; }
+  .gc2-chiffre b { display: inline; font-size: 24px; margin-right: 4px; }
+  .gc2-echelle, .gc2-aide, .gc2-source { display: none; }
+  .gc2-accroche { font-size: 14.5px; }
+}
+@media (pointer: coarse) {
+  .gc2 .gc2-gc canvas { pointer-events: none; }
+  .gc2-aide { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gc2-carte { transition: none; }
+  .gc2 .gc-tip { animation: none; }
+}

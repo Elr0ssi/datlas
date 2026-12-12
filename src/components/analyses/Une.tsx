@@ -1,23 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import "./une.css";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    LES ARTICLES PHARES DE L'ACCUEIL
 
-   Une page de journal : le sujet principal à gauche, avec son grand chiffre,
-   les cinq autres en liste numérotée à droite, séparés par des filets.
-   Pas de dégradé ni de couleur de fond : l'encre du site, une seule couleur
-   d'accent pour les numéros.
-
-   À l'entrée dans l'écran, le filet du haut se trace, le grand chiffre monte
-   jusqu'à sa valeur, les titres se lèvent ligne à ligne et la liste se pose
-   une ligne après l'autre. Chaque chiffre est calculé côté serveur.
+   Des couvertures de magazine : chaque article a sa couleur franche (le bleu
+   et le jaune pour l'Ukraine, le bordeaux pour le vin…), son grand chiffre et
+   un petit graphique tiré de ses vraies données. À l'arrivée, les cartes se
+   lèvent l'une après l'autre et les graphiques se dessinent ; au survol, la
+   carte se soulève et son graphique se rejoue.
+   Tous les chiffres sont calculés côté serveur, à partir des données du site.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-export type Teinte = "violet" | "rose" | "menthe" | "ambre" | "bleu" | "corail";
+export type Teinte = "ukraine" | "vin" | "alliances" | "avenir" | "dette" | "peuple";
+
+export type Visuel =
+  | { type: "anneau"; part: number; legende: string }
+  | { type: "barres"; titre?: string; items: { nom: string; v: number; texte: string }[] }
+  | { type: "bulles"; items: { nom: string; v: number; texte: string }[] }
+  | { type: "avant-apres"; avant: string; apres: string; items: { nom: string; a: number; b: number; texte: string }[] }
+  | { type: "jauge"; v: number; texte: string };
 
 export interface CarteUne {
   href: string;
@@ -27,33 +32,89 @@ export interface CarteUne {
   legende: string;
   accroche?: string;
   teinte: Teinte;
+  visuel?: Visuel;
 }
 
-/** Un nombre qui monte de zéro à sa valeur, en gardant le texte autour (« 26,7 % »). */
-function Monte({ texte, actif }: { texte: string; actif: boolean }) {
-  const m = texte.match(/^([^\d]*)(\d[\d\s  ]*(?:,\d+)?)(.*)$/);
-  const cible = m ? parseFloat(m[2].replace(/[\s  ]/g, "").replace(",", ".")) : NaN;
-  const dec = m && m[2].includes(",") ? m[2].split(",")[1].length : 0;
-  const [v, setV] = useState<number | null>(null);
-  useEffect(() => {
-    if (!actif || !Number.isFinite(cible) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let f = 0;
-    const t0 = performance.now();
-    const pas = (t: number) => {
-      const u = Math.min(1, (t - t0) / 1400);
-      setV(cible * (1 - Math.pow(1 - u, 4)));
-      if (u < 1) f = requestAnimationFrame(pas);
-      else setV(null);
-    };
-    f = requestAnimationFrame(pas);
-    return () => cancelAnimationFrame(f);
-  }, [actif, cible]);
-  if (!m || !Number.isFinite(cible) || v === null) return <>{texte}</>;
+function Anneau({ part, legende }: { part: number; legende: string }) {
+  const r = 44;
+  const c = 2 * Math.PI * r;
+  return (
+    <svg className="ar-anneau" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r={r} className="ar-anneau-fond" />
+      <circle cx="60" cy="60" r={r} className="ar-anneau-part" style={{ "--c": c, "--p": (c * (100 - part)) / 100 } as React.CSSProperties} />
+      <text x="60" y="58" textAnchor="middle" className="ar-anneau-t">
+        {part.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %
+      </text>
+      <text x="60" y="76" textAnchor="middle" className="ar-anneau-l">
+        {legende}
+      </text>
+    </svg>
+  );
+}
+
+function Visuel({ v }: { v: Visuel }) {
+  if (v.type === "anneau") return <Anneau part={v.part} legende={v.legende} />;
+  if (v.type === "jauge")
+    return (
+      <div className="ar-jauge" aria-hidden="true">
+        <div className="ar-jauge-p">
+          <i style={{ "--w": `${Math.min(100, (v.v / 150) * 100)}%` } as React.CSSProperties} />
+          <b style={{ left: `${(100 / 150) * 100}%` }} />
+        </div>
+        <div className="ar-jauge-l">
+          <span>0</span>
+          <span style={{ left: `${(100 / 150) * 100}%` }}>100 % du PIB</span>
+          <span>150</span>
+        </div>
+      </div>
+    );
+  if (v.type === "bulles") {
+    const max = Math.max(...v.items.map((x) => x.v));
+    return (
+      <div className="ar-bulles" aria-hidden="true">
+        {v.items.map((x, i) => (
+          <span key={x.nom} className="ar-bulle" style={{ "--t": `${Math.sqrt(x.v / max) * 100}%`, "--i": i } as React.CSSProperties}>
+            <b>{x.texte}</b>
+            <small>{x.nom}</small>
+          </span>
+        ))}
+      </div>
+    );
+  }
+  if (v.type === "avant-apres") {
+    const max = Math.max(...v.items.map((x) => x.b));
+    return (
+      <div className="ar-aa" aria-hidden="true">
+        {v.items.map((x, i) => (
+          <div key={x.nom} className="ar-aa-l" style={{ "--i": i } as React.CSSProperties}>
+            <span className="ar-aa-n">{x.nom}</span>
+            <span className="ar-aa-b">
+              <i className="ar-aa-avant" style={{ "--w": `${(x.a / max) * 100}%` } as React.CSSProperties} />
+              <i className="ar-aa-apres" style={{ "--w": `${(x.b / max) * 100}%` } as React.CSSProperties} />
+            </span>
+            <span className="ar-aa-t">{x.texte}</span>
+          </div>
+        ))}
+        <div className="ar-aa-leg">
+          <span><i className="ar-aa-avant" /> {v.avant}</span>
+          <span><i className="ar-aa-apres" /> {v.apres}</span>
+        </div>
+      </div>
+    );
+  }
+  const max = Math.max(...v.items.map((x) => x.v));
   return (
     <>
-      {m[1]}
-      {v.toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec })}
-      {m[3]}
+    {v.titre ? <span className="ar-v-t">{v.titre}</span> : null}
+    <ol className="ar-barres" aria-hidden="true">
+      {v.items.map((x, i) => (
+        <li key={x.nom} style={{ "--w": `${(x.v / max) * 100}%`, "--i": i } as React.CSSProperties}>
+          <span>{x.nom}</span>
+          <i />
+          <b>{x.texte}</b>
+        </li>
+      ))}
+    </ol>
     </>
   );
 }
@@ -71,66 +132,44 @@ export function Phares({ cartes }: { cartes: CarteUne[] }) {
           io.disconnect();
         }
       },
-      { threshold: 0.18 },
+      { threshold: 0.12 },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  const [une, ...autres] = cartes;
-  if (!une) return null;
-
   return (
-    <section ref={zone} className="ph" id="phares" aria-labelledby="ph-t" data-vu={vu ? "1" : undefined}>
-      <header className="ph-tete">
-        <p className="ph-sur">En ce moment</p>
-        <h2 id="ph-t" className="ph-h2">
-          <span className="ph-masque">
-            <span>Les articles phares</span>
-          </span>
+    <section ref={zone} className="ax-sec ar" id="phares" aria-labelledby="ar-t" data-vu={vu ? "1" : undefined}>
+      <div className="ar-tete">
+        <p className="ar-sur">En ce moment</p>
+        <h2 id="ar-t" className="ax-h2">
+          Les articles phares
         </h2>
-        <span className="ph-filet" aria-hidden="true" />
-      </header>
-
-      <div className="ph-g">
-        <a className="ph-une" href={une.href}>
-          <span className="ph-une-r">
-            <b>01</b> {une.rubrique}
-          </span>
-          <span className="ph-une-n">
-            <Monte texte={une.chiffre} actif={vu} />
-          </span>
-          <span className="ph-une-l">{une.legende}</span>
-          <span className="ph-une-t">
-            <span className="ph-masque">
-              <span>{une.titre}</span>
-            </span>
-          </span>
-          {une.accroche ? <span className="ph-une-a">{une.accroche}</span> : null}
-          <span className="ph-lire">
-            Lire l&apos;article <ArrowRight size={16} aria-hidden="true" />
-          </span>
+        <a className="ar-tous" href="/articles">
+          Tous les articles <ArrowRight size={15} aria-hidden="true" />
         </a>
-
-        <ol className="ph-liste">
-          {autres.map((c, i) => (
-            <li key={c.href} style={{ "--i": i } as React.CSSProperties}>
-              <a href={c.href}>
-                <span className="ph-i">{String(i + 2).padStart(2, "0")}</span>
-                <span className="ph-c">
-                  <span className="ph-r">{c.rubrique}</span>
-                  <span className="ph-t">{c.titre}</span>
-                </span>
-                <span className="ph-v">
-                  <b>{c.chiffre}</b>
-                  <small>{c.legende}</small>
-                </span>
-                <ArrowUpRight className="ph-f" size={18} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ol>
       </div>
+      <ul className="ar-g">
+        {cartes.map((c, i) => (
+          <li key={c.href} className={`ar-c ar-c${i} ar-${c.teinte}`} style={{ "--i": i } as React.CSSProperties}>
+            <a href={c.href}>
+              <span className="ar-r">{c.rubrique}</span>
+              <span className="ar-n">{c.chiffre}</span>
+              <span className="ar-l">{c.legende}</span>
+              <span className="ar-t">{c.titre}</span>
+              {c.accroche && i === 0 ? <span className="ar-a">{c.accroche}</span> : null}
+              {c.visuel ? (
+                <span className="ar-v">
+                  <Visuel v={c.visuel} />
+                </span>
+              ) : null}
+              <span className="ar-lire">
+                Lire <ArrowRight size={15} aria-hidden="true" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -12,6 +12,8 @@ import { compteurDemo } from "@/data/concept/conceptDemographie";
 import { ficheRessource, ressourceParSlug } from "@/data/seo/ressources";
 import { CATALOGUE_UNE, adresseUne } from "@/articles/une/catalogue";
 import { avenir, blocs, peuples, ukraineRessources } from "@/articles/une/donnees";
+import { DEBATS } from "@/data/community/debates";
+import type { DebatAccueil } from "@/components/analyses/ForumAccueil";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    LA PAGE D'ACCUEIL
@@ -23,6 +25,7 @@ import { avenir, blocs, peuples, ukraineRessources } from "@/articles/une/donnee
 
 
 
+const md = (v: number) => (Math.abs(v) >= 1000 ? `${nf(v / 1000, 1)} T$` : `${nf(v, 0)} Md$`);
 const nf = (v: number, d = 0) => v.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
 const titreUne = (slug: string) => CATALOGUE_UNE.find((e) => e.slug === slug)!.court;
 
@@ -37,7 +40,15 @@ function cartesUne(): CarteUne[] {
       chiffre: `${nf(tournesol.part, 1)} %`,
       legende: `de l'huile de tournesol mondiale vient d'Ukraine (${tournesol.annee})`,
       accroche: CATALOGUE_UNE[0].accroche,
-      teinte: "bleu",
+      teinte: "ukraine",
+      visuel: {
+        type: "barres",
+        titre: "Part de l'Ukraine dans la production mondiale",
+        items: ukraineRessources()
+          .sort((x, y) => y.part - x.part)
+          .slice(0, 5)
+          .map((r) => ({ nom: r.nom, v: r.part, texte: `${nf(r.part, 1)} %` })),
+      },
     });
   const vin = ressourceParSlug("vin");
   const fv = vin ? ficheRessource(vin) : null;
@@ -49,7 +60,12 @@ function cartesUne(): CarteUne[] {
       titre: "Les 15 plus gros producteurs de vin au monde",
       chiffre: `${p1.fr} 1re`,
       legende: `${nf(p1.part ?? 0, 1)} % du vin mondial en ${fv.annee}`,
-      teinte: "rose",
+      teinte: "vin",
+      visuel: {
+        type: "barres",
+        titre: `Part du vin mondial, ${fv.annee}`,
+        items: fv.producteurs.slice(0, 5).map((l) => ({ nom: l.fr, v: l.part ?? 0, texte: `${nf(l.part ?? 0, 1)} %` })),
+      },
     });
   const b = blocs();
   const g7 = b.lignes.find((l) => l.id === "g7")!;
@@ -59,7 +75,14 @@ function cartesUne(): CarteUne[] {
     titre: titreUne("plus-grandes-alliances-economiques-mondiales"),
     chiffre: `${nf(g7.part, 1)} %`,
     legende: `du PIB mondial pour le G7 en ${b.annee}`,
-    teinte: "violet",
+    teinte: "alliances",
+    visuel: {
+      type: "bulles",
+      items: [...b.lignes]
+        .sort((x, y) => y.part - x.part)
+        .slice(0, 5)
+        .map((l) => ({ nom: l.nom, v: l.part, texte: `${nf(l.part, 0)} %` })),
+    },
   });
   const a = avenir();
   const inde = a.lignes.find((l) => l.nom === "India");
@@ -70,7 +93,16 @@ function cartesUne(): CarteUne[] {
       titre: titreUne("quel-pays-dominera-dans-20-ans"),
       chiffre: `Inde ${inde.rangProjete === 1 ? "1re" : `${inde.rangProjete}e`}`,
       legende: `en ${a.cible}, au rythme des dix dernières années`,
-      teinte: "ambre",
+      teinte: "avenir",
+      visuel: {
+        type: "avant-apres",
+        avant: String(a.annee),
+        apres: `${a.cible}, au même rythme`,
+        items: [...a.lignes]
+          .sort((x, y) => y.projete - x.projete)
+          .slice(0, 3)
+          .map((l) => ({ nom: l.fr, a: l.pib, b: l.projete, texte: md(l.projete) })),
+      },
     });
   cartes.push({
     href: "/pays/france/dette-publique",
@@ -78,18 +110,33 @@ function cartesUne(): CarteUne[] {
     titre: "La dette publique de la France, expliquée",
     chiffre: `${nf(detteDerniere.valeur)} Md€`,
     legende: `${nf(ratioDernier.valeur, 1)} % du PIB, ${detteDerniere.periode}`,
-    teinte: "corail",
+    teinte: "dette",
+    visuel: { type: "jauge", v: ratioDernier.valeur, texte: `${nf(ratioDernier.valeur, 1)} %` },
   });
-  const [pp] = peuples(1);
+  const top = peuples(5);
+  const pp = top[0];
   cartes.push({
     href: "/classements/population",
     rubrique: "Classement",
     titre: "Les pays les plus peuplés du monde",
     chiffre: pp.fr,
     legende: `${nf(pp.pop / 1e9, 2)} milliard d'habitants en 2025`,
-    teinte: "menthe",
+    teinte: "peuple",
+    visuel: {
+      type: "barres",
+      titre: "Habitants, 2025",
+      items: top.map((l) => ({ nom: l.fr, v: l.pop, texte: `${nf(l.pop / 1e9, 2)} Md` })),
+    },
   });
   return cartes;
+}
+
+/** Trois débats ouverts : l'épinglé, puis les suivants dans l'ordre du forum. */
+function debatsAccueil(): DebatAccueil[] {
+  return [...DEBATS]
+    .sort((x, y) => Number(!!y.epingle) - Number(!!x.epingle))
+    .slice(0, 3)
+    .map(({ id, question, contexte, ancre, positions, epingle }) => ({ id, question, contexte, ancre, positions: positions.map(({ id, label }) => ({ id, label })), epingle }));
 }
 
 export function PageAccueil({ variante = "globe" }: { variante?: "globe" | "texte" }) {
@@ -105,6 +152,7 @@ export function PageAccueil({ variante = "globe" }: { variante?: "globe" | "text
       <AnalysesPage
         variante={variante}
         une={cartesUne()}
+        debats={debatsAccueil()}
         globes={globesAccueil(pays, annee, pib.total, c.population)}
         reperes={liste}
         donnees={pays}
