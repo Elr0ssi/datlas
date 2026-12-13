@@ -54,7 +54,7 @@ function Classement({ palmares }: { palmares: Palmares[] }) {
   const actuel = palmares[indice];
   return <div className={s.ranking}>
     <div>
-      <div className="ax-etiq">07 / Classements · Top 5</div>
+      <div className="ax-etiq">Top 5</div>
       <h2>Qui arrive <em>en tête ?</em></h2>
       <div className={s.options}>
         {palmares.map(({titre}, i) =>
@@ -102,7 +102,7 @@ export function Exploration({ reperes, articles, palmares, step, index, actif, c
         <div className={s.systeme}>
           <div className={s.piste} aria-hidden="true"><i/><i/><i/></div>
           <div className={s.centre}>
-            <h2 className="ax-etiq">03 / Chiffres clés</h2>
+            <h2 className="ax-etiq">Chiffres clés</h2>
             <div key={actif} aria-live="polite">
               <strong>{focus.chiffre}</strong>
               <p>{focus.label}</p>
@@ -118,7 +118,7 @@ export function Exploration({ reperes, articles, palmares, step, index, actif, c
         </div>
       </section>}
       {step === "articles" && <section className={s.magazine} aria-label="Articles à la une">
-        <h2>Derrière les chiffres, <em>les histoires.</em></h2>
+        <h2>À la <em>une.</em></h2>
         <div className={s.jeu}>
           {articles.map((a,i) =>
             <Link key={a.href} href={a.href} prefetch={false} data-theme={a.teinte}

@@ -1,5 +1,6 @@
 import type { VuePilotee } from "@/components/globe/InteractiveGlobeIcons";
-import { arrivee, chapters, cities, connections, ease, passage, presence, straits, type Point } from "./config";
+import { arrivee, chapters, cities, connections, ease, passage, presence, straits, type Relief, type Point } from "./config";
+import { carteRelief } from "./relief";
 import { diameter, geography, project, rad, type View } from "./earth";
 
 const etape = (step: typeof chapters[number]["step"]) => chapters.findIndex(c => c.step === step);
@@ -7,17 +8,19 @@ const flowIndex = etape("flow"), seaIndex = etape("sea"), economyIndex = etape("
 const compareIndex = etape("compare"), figuresIndex = etape("figures"), articlesIndex = etape("articles");
 const rankingIndex = etape("ranking");
 
-export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boolean, wake: () => void) {
+export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boolean, wake: () => void, relief: Relief[]) {
   const overlay = stage.querySelector<HTMLCanvasElement>("[data-overlay]")!;
   const ctx = overlay.getContext("2d")!;
   const pins = Array.from(stage.querySelectorAll<HTMLElement>("[data-pin]"));
   const field = stage.querySelector<HTMLElement>("[data-field]")!;
   const request = new AbortController();
+  let relief3D: ReturnType<typeof carteRelief> | undefined;
   let paint: ReturnType<typeof geography> | undefined;
   fetch("/geo/ne_110m_admin_0_countries.geojson", { signal: request.signal })
     .then(res => res.json())
     .then(geo => {
       if (request.signal.aborted) return;
+      relief3D = carteRelief(geo, relief);
       paint = geography(geo, !gpu);
       wake();
     })
@@ -50,7 +53,7 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
     const v: View = {
       r,
       cx: w / 2 + (mobile ? 0 : layout * (camera.x - .5)),
-      cy: h * (mobile ? .665 - centre * .20 : landscape ? .43 : camera.y),
+      cy: h * (mobile ? .665 - centre * .20 - intro * (compact ? .085 : .052) : landscape ? .43 + economy * .103 : camera.y),
       lon: (camera.lon + (still ? 0 : (drift * intro + drift * exit * .4 + pointer[0]))) * rad,
       lat: (camera.lat + (still ? 0 : pointer[1])) * rad,
     };
@@ -63,14 +66,17 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
       const destination = mobile ? .465 : landscape ? .43 : chapters[figures ? figuresIndex : articlesIndex].camera.y;
       stage.style.setProperty("--dy", (v.cy - h * destination) + "px");
     }
+    field.style.setProperty("--intro", String(intro));
     field.style.setProperty("--size", (diameter * base) + "px");
     field.style.setProperty("--scale", String(r/base));
     field.style.setProperty("--x", v.cx + "px");
     field.style.setProperty("--y", v.cy + "px");
     field.style.setProperty("--radius", r + "px");
-    field.style.opacity = String(1 - .85 * exit - .82 * figures - .89 * articles - .90 * ranking);
-    field.style.setProperty("--eco", String(economy ** 3));
-    field.style.setProperty("--compare", String(compare ** 3));
+    field.style.opacity = String(1 - .12 * exit - .82 * figures - .89 * articles - .90 * ranking);
+    stage.style.setProperty("--hot", String(economy));
+    stage.style.setProperty("--halo-x", v.cx + "px");
+    stage.style.setProperty("--halo-y", v.cy + "px");
+    stage.style.setProperty("--halo-r", v.r + "px");
     if (!field.dataset.ready) field.dataset.ready = "true";
     const night = !document.documentElement.dataset.concept;
     const flow = layer(flowIndex);
@@ -82,7 +88,8 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    paint?.(ctx, v, economy, compare, night);
+    paint?.(ctx, v, economy * .22, compare * .22, night);
+    relief3D?.(ctx, v, economy, compare, night);
     if (!flow && !sea && !economy && !compare && gpu) overlay.hidden = true;
     ctx.strokeStyle = night ? "#decfff" : "#5725d7";
     ctx.lineWidth = 1.7;

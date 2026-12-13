@@ -1,4 +1,5 @@
 import "server-only";
+import { EnTete } from "@/components/concept/pieces";
 import { AnalysesPage } from "@/components/analyses/AnalysesPage";
 import type { CarteUne } from "@/components/analyses/Une";
 import { detteDerniere, ratioDernier } from "@/articles/dette/france/donnees/detteFrancaise";
@@ -140,6 +141,14 @@ function debatsAccueil(): DebatAccueil[] {
 }
 
 export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: "globe" | "texte"; ouvertureTest?: (cartes: CarteUne[]) => React.ReactNode }) {
+  if (ouvertureTest) return (
+    <div className="cg ax">
+      <link rel="preload" href="/geo/ne_110m_admin_0_countries.geojson" as="fetch" crossOrigin="anonymous" />
+      <EnTete actif="Test" />
+      <div className="ax-fond" aria-hidden="true" />
+      {ouvertureTest(cartesUne())}
+    </div>
+  );
   const { annee, pays } = donneesPays();
   const { liste } = reperes();
   const pib = pibMonde();
@@ -152,7 +161,6 @@ export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: 
       <JsonLd data={[schemaFaq(FAQ_ACCUEIL)]} />
       <AnalysesPage
         variante={variante}
-        ouvertureTest={ouvertureTest?.(une)}
         une={une}
         debats={debatsAccueil()}
         globes={globesAccueil(pays, annee, pib.total, c.population)}

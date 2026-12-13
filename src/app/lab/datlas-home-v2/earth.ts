@@ -7,15 +7,15 @@ export type View = { cx: number; cy: number; r: number; lon: number; lat: number
 // Même perspective que la caméra de InteractiveGlobeIcons.
 const ratio = 2.2 / 7.6;
 export const diameter = Math.sqrt(1 - ratio ** 2) * Math.tan(19 * rad) * 2 / ratio;
-export function project([lon, lat]: number[], v: View) {
+export function project([lon, lat]: number[], v: View, altitude = 1) {
   const x = lon * rad - v.lon, y = lat * rad;
   const z = Math.cos(y) * Math.cos(x);
   const depth = Math.sin(y) * Math.sin(v.lat) + z * Math.cos(v.lat);
-  const scale = v.r * Math.sqrt(1 - ratio ** 2) / (1 - ratio * depth);
+  const scale = v.r * altitude * Math.sqrt(1 - ratio ** 2) / (1 - ratio * depth * altitude);
   return {
     x: v.cx + scale * Math.cos(y) * Math.sin(x),
     y: v.cy - scale * (Math.sin(y) * Math.cos(v.lat) - z * Math.sin(v.lat)),
-    visible: depth >= ratio,
+    depth, visible: depth >= ratio,
   };
 }
 
@@ -63,8 +63,8 @@ export function geography(geo: FeatureCollection, fallback: boolean) {
     }
     ctx.strokeStyle = ctx.fillStyle = night ? "#b493ff" : "#643be0";
     for (const {name, rings} of countries) {
-      const intensity = ["France", "Brazil"].includes(name) ? Math.max(compare,eco) :
-        ["Egypt", "Nigeria", "Germany", "India"].includes(name) ? eco : 0;
+      const intensity = ["France", "Brazil"].includes(name) ? compare :
+        ["China", "Japan", "India"].includes(name) ? eco : 0;
       if (!intensity && !fallback) continue;
       for (const ring of rings) {
         let start = true, whole = true;

@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { PageAccueil } from "@/components/analyses/PageAccueil";
 import { compteurDemo } from "@/data/concept/conceptDemographie";
 import { pibMonde } from "@/data/concept/conceptEconomie";
 import { classementDe, indicateurParSlug } from "@/data/seo/classements";
 import { drapeau } from "@/lib/drapeau";
-import { sections } from "./config";
+import { paysParNom } from "@/data/seo/pays";
 import { DatlasScrollDirector } from "./DatlasScrollDirector";
 import styles from "./home.module.css";
 
@@ -24,6 +22,13 @@ export default function DatlasHomeV2() {
     { chiffre: String(pib.n), label: "Pays avec PIB publié", source: "Banque mondiale · " + pib.annee },
   ];
 
+  const indicateur = indicateurParSlug("pib")!;
+  const relief = ["China", "India", "Japan", "France", "Brazil"].flatMap((nom,index) => {
+    const pays = paysParNom(nom);
+    if (!pays?.pib) return [];
+    return [{ asie: index < 3, nom, fr: pays.fr, valeur: pays.pib.v, texte: indicateur.fmt(pays.pib.v),
+      annee: pays.pib.annee, href: "/pays/" + pays.slug }];
+  });
   const palmares = ["pib", "population", "pib-par-habitant"].map(slug => {
     const ind = indicateurParSlug(slug)!;
     const top = classementDe(ind).lignes.slice(0, 5);
@@ -39,7 +44,7 @@ export default function DatlasHomeV2() {
   return (
     <PageAccueil ouvertureTest={cartes =>
       <main className={styles.home}>
-        <DatlasScrollDirector chiffres={chiffres}
+        <DatlasScrollDirector chiffres={chiffres} relief={relief}
           reperes={[
             { ...chiffres[0], href: "/economie" },
             { ...chiffres[1], label: "Population mondiale", href: "/demographie" },
@@ -49,19 +54,6 @@ export default function DatlasHomeV2() {
           articles={cartes.filter(c => ["ukraine", "alliances", "dette"].includes(c.teinte))}
           palmares={palmares}
         />
-        <section id="explorer" className={`ax-col ${styles.explore}`} aria-labelledby="titre-exploration">
-          <h2 className="ax-h2" id="titre-exploration">À vous d'explorer.</h2>
-          <p className="ax-sous">Choisissez un sujet. Découvrez les mécanismes. Approfondissez votre compréhension.</p>
-          <nav aria-label="Explorer les rubriques">
-            {sections.map(([title, text, href], i) => (
-              <Link key={href} href={href} prefetch={false}>
-                <small>0{i + 1}</small><strong>{title}</strong>
-                <span>{text}{i === 2 && <small>Balance commerciale par pays</small>}</span>
-                <ArrowUpRight aria-hidden />
-              </Link>
-            ))}
-          </nav>
-        </section>
       </main>
     } />
   );

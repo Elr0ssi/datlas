@@ -234,3 +234,11 @@
 @media (max-width: 760px) {
   .jeu > a:is(:hover,:focus-visible) { translate: none; }
 }
+.jeu { perspective: 1250px; }
+.jeu > a {
+  translate: 0 0 calc((var(--amount) - 1) * (480px + var(--i) * 185px));
+  rotate: x calc(40deg * var(--shift));
+}
+
+.ranking ol { perspective: 850px; }
+.ranking li { transform: translateZ(calc((var(--amount) - 1)*(160px + 145px*var(--i)))) rotateX(calc(var(--shift)*40deg)); }
