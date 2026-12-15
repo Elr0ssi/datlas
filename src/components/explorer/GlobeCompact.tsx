@@ -44,6 +44,8 @@ interface Props {
   infoBulle?: (nom: string) => InfoBulle | null;
   reperes?: Repere[];
   arcsLL?: [number, number, number, number][];
+  arcsStatiques?: boolean;
+  sobre?: boolean;
   survol?: string | null;
   choisi?: string | null;
   cartes?: string[];
@@ -70,6 +72,7 @@ export const GlobeCompact = forwardRef<GlobeExplorerHandle, Props>(function Glob
         <GlobeExplorer
           ref={ref}
           compact
+          sobre={p.sobre}
           rotation={false}
           geo={p.geo}
           nuit={p.nuit}
@@ -83,6 +86,7 @@ export const GlobeCompact = forwardRef<GlobeExplorerHandle, Props>(function Glob
           monde={false}
           arcs={AUCUN_ARC}
           arcsLL={p.arcsLL}
+          arcsStatiques={p.arcsStatiques}
           relief3D={false}
           colorations={p.colorations}
           contours={p.contours}

@@ -269,6 +269,8 @@ interface Props {
   rotation?: boolean;
   /** Mode compact (la page Conflits) : définition d'image plafonnée, sphère un peu moins détaillée. */
   compact?: boolean;
+  /** Version pédagogique : une seule définition pour ménager le chargement mobile. */
+  sobre?: boolean;
   /** Des pays peints d'une couleur, sous le contour du pays choisi. */
   colorations?: Coloration[];
   /** Des pays dont on trace le contour, en plus du pays choisi. */
@@ -279,6 +281,8 @@ interface Props {
   arcs: [string, string][];
   /** Des liens entre deux coordonnées [lat, lon, lat, lon], sans repère à chaque bout. */
   arcsLL?: [number, number, number, number][];
+  /** Relations non directionnelles et déplacements schématiques : aucun point lumineux animé. */
+  arcsStatiques?: boolean;
   onSurvol: (id: string | null) => void;
   onChoix: (id: string) => void;
   onPays: (nom: string | null) => void;
@@ -296,7 +300,7 @@ const egalColorations = (a?: Coloration[], b?: Coloration[]) => (a ?? []) === (b
 const egalTexte = (a?: string[], b?: string[]) => egalListe(a ?? [], b ?? [], (x, y) => x === y);
 
 export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function GlobeExplorer(props, ref) {
-  const { geo, nuit, reperes, rivieres, rivieresVives, pays, survol, choisi, cartes, monde, arcs, arcsLL, compact, colorations, contours, vue } = props;
+  const { geo, nuit, reperes, rivieres, rivieresVives, pays, survol, choisi, cartes, monde, arcs, arcsLL, compact, sobre, colorations, contours, vue } = props;
   const hote = useRef<HTMLDivElement>(null);
   const cartesEls = useRef<Map<string, HTMLDivElement>>(new Map());
   /* Tout ce que la boucle de dessin lit, sans qu'un changement de props la relance. */
@@ -326,7 +330,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     geoPays.current = lirePays(geo);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.setPixelRatio(Math.min(sobre ? 1.25 : 2, window.devicePixelRatio || 1));
     renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab";
     el.prepend(renderer.domElement);
     const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
@@ -336,7 +340,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
        Trois définitions se succèdent sans qu'on le voie : le globe est net dès qu'elle arrivent, et ne recharge plus rien ensuite. */
     const maxTex = renderer.capabilities.maxTextureSize;
     const gros = !compact && maxTex >= 16384 && !window.matchMedia("(pointer: coarse)").matches && ((navigator as unknown as { deviceMemory?: number }).deviceMemory ?? 8) >= 8;
-    const definitions = ["/explorer/relief-4k.jpg", ...(maxTex >= 8192 ? ["/explorer/relief-8k.jpg"] : []), ...(gros ? ["/explorer/relief-16k.jpg"] : [])];
+    const definitions = ["/explorer/relief-4k.jpg", ...(!sobre && maxTex >= 8192 ? ["/explorer/relief-8k.jpg"] : []), ...(!sobre && gros ? ["/explorer/relief-16k.jpg"] : [])];
     const attente = document.createElement("canvas");
     attente.width = 256;
     attente.height = 128;
@@ -353,7 +357,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     const matiere = new THREE.MeshStandardMaterial({ map: texture, displacementMap: relief, displacementScale: ELEV, roughness: 0.95, metalness: 0 });
     matiere.color.set(nuit ? "#7a83b4" : "#ffffff");
     const globe = new THREE.Group();
-    const geoBoule = new THREE.SphereGeometry(1, compact ? 384 : 512, compact ? 192 : 256);
+    const geoBoule = new THREE.SphereGeometry(1, sobre ? 192 : compact ? 384 : 512, sobre ? 96 : compact ? 192 : 256);
     const boule = new THREE.Mesh(geoBoule, matiere);
     globe.add(boule);
     sc.add(globe);
@@ -383,8 +387,8 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     /* Le voile du pays choisi, posé sur le globe (même relief que lui, juste au-dessus). */
     const voileToile = document.createElement("canvas");
     /* Le voile des pays colorés : en 4096 × 2048 dans la version compacte, pour que les bords restent nets quand on zoome. */
-    voileToile.width = compact ? 4096 : 2048;
-    voileToile.height = compact ? 2048 : 1024;
+    voileToile.width = compact && !sobre ? 4096 : 2048;
+    voileToile.height = compact && !sobre ? 2048 : 1024;
     peindreSelection(geo, nuit, pays, voileToile, 1, colorations);
     const voileTex = new THREE.CanvasTexture(voileToile);
     voileTex.colorSpace = THREE.SRGBColorSpace;
@@ -923,7 +927,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
         }
       }
       /* Les points de lumière parcourent les liens. */
-      if (arcsPts.length) {
+      if (arcsPts.length && !e.props.arcsStatiques) {
         const arr = new Float32Array(arcsPts.length * 3);
         const tt = performance.now() * 0.00035;
         arcsPts.forEach((pts, i) => {
@@ -1020,7 +1024,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     };
     // La scène se monte une fois ; tout le reste passe par les effets ci-dessous.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [geo]);
+  }, [geo, sobre]);
 
   const colorationsS = useStable(colorations, egalColorations);
   const contoursS = useStable(contours, egalTexte);

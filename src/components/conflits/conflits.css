@@ -384,3 +384,46 @@ h4.cf-fd-titre { font-size: 19px; }
 .cg-conflits .cf-lies button em { font-style: normal; font-size: 10.5px; color: var(--encre-3); }
 .cg-conflits .cf-srcs li > .cf-etat { align-self: flex-start; margin: 3px 0 0; }
 .cg-conflits .cf-acteurs .cf-etat { margin-left: 8px; }
+
+/* ── Conflits 2 : même carte que Conflits, avec un récit à la demande ───────── */
+.cf-version-deux .cf-intro-deux { max-width: 590px; margin: 14px auto 0; text-align: center; color: var(--encre-2); }
+.cf-version-deux .cf-intro-deux p { margin: 0 0 13px; font-size: clamp(14px, 1.5vw, 18px); line-height: 1.45; }
+.cf-version-deux .cf-intro-deux a { margin-inline: 3px; min-height: 44px; text-decoration: none; }
+.cf-version-deux .cf-guides { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--v2-ligne, var(--bord-fin)); border-radius: 17px; background: color-mix(in srgb, var(--v2-vif, #7c4dff) 6%, var(--v2-carte, var(--surface))); }
+.cf-version-deux .cf-guides strong, .cf-version-deux .cf-guide-lieux { display: flex; gap: 6px; align-items: center; }
+.cf-version-deux .cf-guides strong { font-size: 13px; color: var(--encre); }
+.cf-version-deux .cf-guide-choix, .cf-version-deux .cf-guide-nav { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.cf-version-deux .cf-guide-choix button, .cf-version-deux .cf-guide-frise button, .cf-version-deux .cf-guide-nav button, .cf-version-deux .cf-region-select select { min-height: 44px; border: 1px solid var(--v2-ligne, var(--bord-fin)); border-radius: 11px; background: var(--v2-carte, var(--surface)); color: var(--encre); padding: 7px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.cf-version-deux .cf-guide-choix button[aria-pressed=true], .cf-version-deux .cf-guide-frise button[aria-pressed=true] { border-color: var(--v2-vif, #7c4dff); background: color-mix(in srgb, var(--v2-vif, #7c4dff) 14%, var(--v2-carte, var(--surface))); font-weight: 750; }
+.cf-version-deux .cf-guide-choix button:hover, .cf-version-deux .cf-guide-frise button:hover, .cf-version-deux .cf-guide-nav button:hover:not(:disabled) { border-color: var(--v2-vif, #7c4dff); }
+.cf-version-deux .cf-guide-choix .cf-guide-mobile { display: none; }
+.cf-version-deux .cf-region-select { display: flex; align-items: center; gap: 6px; color: var(--encre-2); font-size: 12px; max-width: 100%; }
+.cf-version-deux .cf-region-select select { max-width: calc(100vw - 120px); }
+.cf-version-deux .cf-guide { display: grid; gap: 9px; }
+.cf-version-deux .cf-guide .cf-retour { justify-self: start; margin-bottom: 2px; min-height: 44px; }
+.cf-version-deux .cf-guide-label { font-size: 10.5px; letter-spacing: .12em; font-weight: 750; text-transform: uppercase; color: var(--encre-2); margin: 0; }
+.cf-version-deux .cf-guide-frise { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.cf-version-deux .cf-guide-frise button { text-align: left; min-width: 0; }
+.cf-version-deux .cf-guide-frise small { display: block; opacity: .73; }
+.cf-version-deux .cf-guide-jalon { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--v2-ligne, var(--bord-fin)); border-radius: 13px; background: color-mix(in srgb, var(--v2-vif, #7c4dff) 5%, var(--v2-carte, var(--surface))); }
+.cf-version-deux .cf-guide-jalon h4 { margin: 0; font-size: 17px; line-height: 1.25; color: var(--encre); }
+.cf-version-deux .cf-guide-lieux, .cf-version-deux .cf-guide-lien, .cf-version-deux .cf-guide-note { margin: 0; font-size: 12px; line-height: 1.45; color: var(--encre-2); }
+.cf-version-deux .cf-guide-note { margin: 7px 5px 0; }
+.cf-version-deux .cf-guide-lieux svg { flex: 0 0 auto; }
+.cf-version-deux .cf-guide-lien { border-left: 2px solid var(--v2-vif, #7c4dff); padding-left: 8px; }
+.cf-version-deux .cf-guide-nav { justify-content: space-between; font-size: 12px; color: var(--encre-2); }
+.cf-version-deux .cf-guide-nav button { display: flex; align-items: center; gap: 4px; }
+.cf-version-deux .cf-guide-nav button:disabled { opacity: .45; cursor: default; }
+.cf-version-deux .cf-guide-resultats { display: grid; gap: 4px; margin-bottom: 14px; }
+.cf-version-deux .cf-panneau { scroll-margin-block-start: 78px; }
+.cf-version-deux .cf-guide-choix button:focus-visible, .cf-version-deux .cf-guide button:focus-visible, .cf-version-deux .cf-panneau:focus-visible { outline: 2px solid var(--v2-vif, #7c4dff); outline-offset: 3px; }
+@media (max-width: 1080px) {
+  .cf-version-deux .cf-guide-choix .cf-guide-mobile { display: inline-flex; align-items: center; gap: 4px; }
+}
+@media (max-width: 600px) {
+  .cf-version-deux .cf-guides { gap: 8px; }
+  .cf-version-deux .cf-barre { gap: 8px; }
+  .cf-version-deux .cf-recherche input { font-size: 16px; }
+  .cf-version-deux .ge-corps.cf-corps { --ge-h: clamp(290px, 48vh, 385px); }
+}
+.cf-version-deux .cg-eco-titre { font-size: clamp(36px, 7.6vw, 110px); }
