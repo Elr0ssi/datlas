@@ -358,7 +358,7 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
 
   return (
     <div className={`cg cg-eco cg-v2 cg-conflits${versionDeux ? " cf-version-deux" : ""}`}>
-      <EnTete actif="Conflits" />
+      <EnTete actif={versionDeux ? "Conflits 2" : "Conflits"} />
       <Loupe />
 
       {/* ── L'ouverture : celle de l'Économie ─────────────────────────────── */}
