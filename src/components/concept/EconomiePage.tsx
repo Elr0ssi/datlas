@@ -127,7 +127,7 @@ const COLONNES: { id: Col; label: string; unite: Unite; famille: string }[] = [
   { id: "pibHab", label: "PIB / hab.", unite: "eur", famille: "pib" },
   { id: "balance", label: "Balance", unite: "md", famille: "pib" },
   { id: "dette", label: "Dette / PIB", unite: "pct", famille: "dette" },
-  { id: "detteMontant", label: "Montant dette", unite: "md", famille: "dette" },
+  { id: "detteMontant", label: "Dette estimée", unite: "md", famille: "dette" },
   { id: "inflation", label: "Inflation", unite: "pct", famille: "dette" },
   { id: "chomage", label: "Chômage", unite: "pct", famille: "chomage" },
   { id: "actifs", label: "Population active", unite: "hab", famille: "chomage" },
@@ -929,7 +929,7 @@ export function EconomiePage({ socle: socleLeger, socleUrl, pibMonde, sources, a
       {
         question: "Tous les chiffres sont-ils mesurés ?",
         answer:
-          "Non, et ceux qui ne le sont pas le disent. Le montant de la dette affiché ici est déduit du PIB et du ratio de dette, faute d'une série annuelle mesurée. La couverture de chaque indicateur est donnée telle qu'elle est dans la question suivante : sept dates ne s'y présentent pas comme soixante-six.",
+          "Non, et ceux qui ne le sont pas le disent. Le montant de la dette est un calcul Datlas (PIB nominal en dollars courants × ratio de dette), affiché dans la devise sélectionnée. Ce n’est pas un encours officiel. La couverture de chaque indicateur est donnée telle qu'elle est dans la question suivante : sept dates ne s'y présentent pas comme soixante-six.",
       },
     ],
     [faq],

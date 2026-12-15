@@ -1,5 +1,6 @@
 import { avec, cap, deNom, fmtHab, fmtHabCourt, fmtMd, fmtMdCourt, nf, rangTexte } from "./francais";
 import type { FichePays, Mesure } from "./pays";
+import { statutDemographie } from "@/data/demographie/meta";
 
 /* Tous les textes sont tirés de la fiche : chaque phrase cite sa source et son année,
    et une grandeur absente ne produit aucune phrase. */
@@ -13,6 +14,8 @@ const SRC_ECO = "Banque mondiale (WDI), FMI";
 const SRC_DEMO = "Nations Unies (World Population Prospects 2024)";
 
 const an = (m: Mesure) => m.annee;
+const libelleDemo = (m: Mesure) => `${m.annee}, ${statutDemographie("population", m.annee)} ONU`;
+const resumePopulation = (m: Mesure) => `${fmtHab(m.v)} en ${m.annee} (${statutDemographie("population", m.annee)} ONU)`;
 
 /** Une ligne par indicateur comparable : le libellé, la valeur lisible et la valeur brute. */
 export interface Ligne {
@@ -53,17 +56,17 @@ export function titrePays(f: FichePays): string {
 
 export function descriptionPays(f: FichePays): string {
   const b: string[] = [];
-  if (f.population) b.push(`${fmtHab(f.population.v)} (${an(f.population)})`);
+  if (f.population) b.push(resumePopulation(f.population));
   if (f.pib) b.push(`PIB de ${fmtMdCourt(f.pib.v)}`);
   if (f.pibHab) b.push(`${nf(f.pibHab.v)} $ par habitant`);
-  if (f.dette) b.push(`dette de ${nf(f.dette.v, 1)} % du PIB`);
+  if (f.detteNationale) b.push(`dette de Maastricht de ${nf(f.detteNationale.v, 1)} % du PIB à fin ${f.detteNationale.annee}`);
+  else if (f.dette) b.push(`dette de ${nf(f.dette.v, 1)} % du PIB`);
   return `${f.fr} en chiffres : ${b.join(", ")}. Évolution depuis 1960 et rangs mondiaux.`;
 }
 
 export function introPays(f: FichePays): string {
-  const l = cap(avec(f.fr));
   const p: string[] = [];
-  if (f.population) p.push(`${l} compte environ ${fmtHab(f.population.v)} (${an(f.population)}).${f.rangs.population ? ` Rang mondial : ${rangTexte(f.rangs.population.r)} sur ${f.rangs.population.n}.` : ""}`);
+  if (f.population) p.push(`Population ${deNom(f.fr)} : environ ${resumePopulation(f.population)}.`);
   if (f.pib) p.push(`Son produit intérieur brut atteint ${fmtMd(f.pib.v)} en ${an(f.pib)}${f.rangs.pib ? ` (${rangTexte(f.rangs.pib.r)} rang mondial)` : ""}${f.pibHab ? `, et ${nf(f.pibHab.v)} dollars par habitant` : ""}.`);
   if (f.pib && f.pib1960 && f.pib1960.annee < an(f.pib)) {
     const x = f.pib.v / f.pib1960.v;
@@ -73,13 +76,12 @@ export function introPays(f: FichePays): string {
 }
 
 export function faqPays(f: FichePays): QR[] {
-  const l = cap(avec(f.fr));
   const de = deNom(f.fr);
   const q: QR[] = [];
   if (f.population)
     q.push({
       q: `Quelle est la population ${de} ?`,
-      r: `${l} compte environ ${fmtHab(f.population.v)} en ${an(f.population)} (${SRC_DEMO}).${f.rangs.population ? ` Rang mondial : ${rangTexte(f.rangs.population.r)} sur ${f.rangs.population.n}.` : ""}`,
+      r: `Population ${de} : environ ${resumePopulation(f.population)}. Source : ${SRC_DEMO}.`,
     });
   if (f.pib)
     q.push({
@@ -91,7 +93,10 @@ export function faqPays(f: FichePays): QR[] {
       q: `Quel est le PIB par habitant ${de} ?`,
       r: `Le PIB par habitant ${de} est d'environ ${nf(f.pibHab.v)} dollars en ${an(f.pibHab)}${f.rangs.pibHab ? ` (${rangTexte(f.rangs.pibHab.r)} rang mondial)` : ""} (${SRC_ECO}).`,
     });
-  if (f.dette)
+  if (f.detteNationale) {
+    const m = f.detteNationale;
+    q.push({ q: `Quelle est la dette publique ${de} ?`, r: `À fin ${m.annee}, la dette publique ${de} au sens de Maastricht représente ${nf(m.v, 1)} % du PIB. Périmètre : dette brute consolidée des administrations publiques. Source : ${m.source}.` });
+  } else if (f.dette)
     q.push({ q: `Quelle est la dette publique ${de} ?`, r: `La dette publique ${de} représente environ ${nf(f.dette.v, 1)} % de son PIB en ${an(f.dette)} (${SRC_ECO}).` });
   if (f.inflation)
     q.push({ q: `Quelle est l'inflation ${de} ?`, r: `L'inflation ${de} est de ${nf(f.inflation.v, 1)} % en ${an(f.inflation)} (${SRC_ECO}).` });
@@ -105,7 +110,7 @@ export function faqPays(f: FichePays): QR[] {
   if (f.natalite && f.mortalite)
     q.push({
       q: `Quel est le taux de natalité et de mortalité ${de} ?`,
-      r: `En ${an(f.natalite)}, la natalité ${de} est de ${nf(f.natalite.v, 1)} naissances pour 1 000 habitants et la mortalité de ${nf(f.mortalite.v, 1)} décès pour 1 000 (${SRC_DEMO}).`,
+      r: `Natalité ${de} : ${nf(f.natalite.v, 1)} naissances pour 1 000 habitants (${libelleDemo(f.natalite)}). Mortalité : ${nf(f.mortalite.v, 1)} décès pour 1 000 habitants (${libelleDemo(f.mortalite)}). Source : ${SRC_DEMO}.`,
     });
   q.push({
     q: `Comment comparer ${avec(f.fr)} avec un autre pays ?`,

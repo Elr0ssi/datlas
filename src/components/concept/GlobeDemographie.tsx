@@ -10,7 +10,7 @@ import { LibelleTronque } from "./LibelleTronque";
 import { usePretGlobe } from "./ouverture";
 import { useEtroit } from "@/lib/useEtroit";
 import type { CountryDemographyData, DemographyMetricId, DemographyYear } from "@/data/demographie/meta";
-import { SOURCES_SOCLE_DEMO } from "@/data/demographie/meta";
+import { SOURCES_SOCLE_DEMO, statutDemographie } from "@/data/demographie/meta";
 import { GlobeCompact, type InfoBulle } from "@/components/explorer/GlobeCompact";
 import type { Coloration, GlobeExplorerHandle } from "@/components/explorer/GlobeExplorer";
 import { vueDePays } from "@/components/explorer/vues";
@@ -458,7 +458,7 @@ export function GlobeDemographie({
 
                 <p className="ge-source">
                   {SOURCES_SOCLE_DEMO[metrique.id]?.source ?? "Nations Unies, World Population Prospects 2024"} ·{" "}
-                  {annee.year}
+                  {annee.year} · {statutDemographie(metrique.id, annee.year)}
                 </p>
               </>
             ) : (

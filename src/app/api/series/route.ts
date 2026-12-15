@@ -31,7 +31,7 @@ export function GET(req: Request) {
   }
 
   return NextResponse.json(
-    { annees: ANNEES, series },
+    { annees: ANNEES, series, champs: CHAMPS },
     { headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400" } }
   );
 }

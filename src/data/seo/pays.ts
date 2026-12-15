@@ -5,6 +5,7 @@ import { socleEco, type SocleEco } from "@/data/concept/conceptEconomie";
 import { socleDemo, type SocleDemo } from "@/data/concept/conceptDemographie";
 import SOCLE_JSON from "@/data/economy/genere/socle-economie.json";
 import { slugDe } from "./francais";
+import { DETTE_MAASTRICHT_FRANCE } from "./detteNationale";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    LA BASE DES PAGES PAR PAYS
@@ -32,11 +33,12 @@ export interface FichePays {
   inflation?: Mesure;
   chomage?: Mesure;
   dette?: Mesure;
+  detteNationale?: typeof DETTE_MAASTRICHT_FRANCE;
   balance?: Mesure;
   natalite?: Mesure;
   mortalite?: Mesure;
   /** Rang mondial à l'année de référence : 1 = la valeur la plus élevée. */
-  rangs: Partial<Record<"pib" | "pibHab" | "population" | "superficie" | "densite" | "dette" | "inflation" | "chomage" | "natalite" | "mortalite" | "balance", { r: number; n: number }>>;
+  rangs: Partial<Record<"pib" | "pibHab" | "population" | "superficie" | "densite" | "dette" | "inflation" | "chomage" | "natalite" | "mortalite" | "balance", { r: number; n: number; annee?: number }>>;
   /** Kilomètres carrés, d'après le fond de carte du site : une valeur approchée. */
   superficie?: number;
   densite?: number;
@@ -127,6 +129,7 @@ function construit() {
       inflation: derniere(eco, idx, "inflation"),
       chomage: derniere(eco, idx, "unemployment"),
       dette: derniere(eco, idx, "debt_ratio"),
+      detteNationale: p.nom === "France" ? DETTE_MAASTRICHT_FRANCE : undefined,
       balance: derniere(eco, idx, "trade_balance"),
       natalite: d === undefined ? undefined : derniere(demo, d, "birth_rate"),
       mortalite: d === undefined ? undefined : derniere(demo, d, "death_rate"),
@@ -156,7 +159,7 @@ function construit() {
     vals.sort((a, b) => b.v - a.v);
     vals.forEach((x, k) => {
       const f = liste.find((y) => y.nom === x.nom);
-      if (f) f.rangs[cle] = { r: k + 1, n: vals.length };
+      if (f) f.rangs[cle] = { r: k + 1, n: vals.length, annee: an };
     });
   };
   const idxEco = new Map(eco.pays.map((p, i) => [p.nom, i]));

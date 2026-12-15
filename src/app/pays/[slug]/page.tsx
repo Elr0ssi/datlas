@@ -10,6 +10,7 @@ import { articlesDuPays } from "@/data/articles-catalogue";
 import { drapeau } from "@/lib/drapeau";
 import { paysParSlug, paysVedettes, serieDe, slugPaire, tousLesPays, voisinsEco, paysParNom } from "@/data/seo/pays";
 import { descriptionPays, faqPays, introPays, LIGNES, titrePays } from "@/data/seo/textes";
+import { statutDemographie } from "@/data/demographie/meta";
 import { avec, cap, deNom, fmtHabCourt, fmtMdCourt, rangTexte } from "@/data/seo/francais";
 import { SITE_URL, urlAbs } from "@/lib/site";
 import "@/components/concept/concept.css";
@@ -50,12 +51,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const articles = articlesDuPays(f.slug);
 
   const cartes = LIGNES.flatMap((l, i) => {
-    const m = l.get(f);
+    const detteNationale = l.id === "dette" ? f.detteNationale : undefined;
+    const m = detteNationale ?? l.get(f);
     if (!m) return [];
-    const rang = f.rangs[l.id as keyof typeof f.rangs];
-    return [{ l, m, rang, vif: i === 0 }];
+    const populationOuTaux = ["population", "natalite", "mortalite"].includes(l.id);
+    // Le rang de la série internationale ne s’applique pas au point national Eurostat.
+    const rang = detteNationale ? undefined : f.rangs[l.id as keyof typeof f.rangs];
+    const statut = populationOuTaux ? statutDemographie(l.id, m.annee) : undefined;
+    return [{ l, m, rang, statut, detteNationale, vif: i === 0 }];
   });
 
+  const anneesMesure = [...pib, ...pop, ...cartes.map(({ m }) => m)].map((m) => m.annee).filter((annee) => annee > 0);
   const graphe = [
     schemaFil([{ label: "Accueil", url: SITE_URL }, { label: "Pays", url: urlAbs("/pays") }, { label: f.fr, url }]),
     schemaFaq(faq),
@@ -76,10 +82,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       url,
       creator: { "@type": "Organization", name: "Datlas" },
       license: "https://creativecommons.org/licenses/by/4.0/",
-      isBasedOn: ["Banque mondiale, World Development Indicators", "Nations Unies, World Population Prospects 2024"],
-      variableMeasured: cartes.map((c) => c.l.label),
+      isBasedOn: ["Banque mondiale, World Development Indicators", "Nations Unies, World Population Prospects 2024", ...(f.detteNationale ? [f.detteNationale.url] : [])],
+      variableMeasured: cartes.map((c) => c.detteNationale ? c.detteNationale.definition : c.l.label),
       spatialCoverage: f.fr,
-      temporalCoverage: "1960/2025",
+      ...(anneesMesure.length > 0 ? { temporalCoverage: `${Math.min(...anneesMesure)}/${Math.max(...anneesMesure)}` } : {}),
     },
   ];
 
@@ -102,13 +108,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <section className="sg-sec" aria-labelledby="sg-cles">
           <h2 id="sg-cles" className="sg-h2">{cap(f.fr)} en chiffres</h2>
           <div className="sg-grille">
-            {cartes.map(({ l, m, rang, vif }) => (
+            {cartes.map(({ l, m, rang, statut, detteNationale, vif }) => (
               <article key={l.id} className={`sg-carte${vif ? " sg-carte-vif" : ""}`}>
-                <h3>{l.label}</h3>
+                <h3>{detteNationale ? "Dette publique (Maastricht) / PIB" : l.label}</h3>
                 <strong>{l.fmt(m.v)}</strong>
                 <p>
-                  {m.annee ? `En ${m.annee}` : "Valeur approchée"}
-                  {rang ? ` · ${rangTexte(rang.r)} sur ${rang.n}` : ""}
+                  {m.annee ? (detteNationale ? `Fin ${m.annee}` : `En ${m.annee}`) : "Valeur approchée"}
+                  {statut ? ` · ${statut} ONU` : null}
+                  {detteNationale && <> · <a href={detteNationale.url}>{detteNationale.source}</a></>}
+                  {rang ? ` · ${rangTexte(rang.r)} sur ${rang.n}${rang.annee && rang.annee !== m.annee ? ` (rang ${rang.annee})` : ""}` : ""}
                 </p>
               </article>
             ))}
@@ -129,8 +137,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               {pop.length > 1 && (
                 <div className="sg-courbe">
                   <h3>Population {deNom(f.fr)}</h3>
-                  <CourbeSurvol format="hab" points={pop} couleur="#ff6fa5" label={`Évolution de la population ${deNom(f.fr)} depuis ${pop[0].annee}`} />
-                  <p>{pop[0].annee} : {fmtHabCourt(pop[0].v)} → {pop[pop.length - 1].annee} : {fmtHabCourt(pop[pop.length - 1].v)}</p>
+                  <CourbeSurvol format="hab" points={pop} couleur="#ff6fa5" label={`Évolution de la population ${deNom(f.fr)} depuis ${pop[0].annee}`} statutPoint="wpp2024" />
+                  <p>{pop[0].annee} : {fmtHabCourt(pop[0].v)} → {pop[pop.length - 1].annee} : {fmtHabCourt(pop[pop.length - 1].v)} ({statutDemographie("population", pop[pop.length - 1].annee)} des Nations Unies)</p>
                 </div>
               )}
             </div>
@@ -185,7 +193,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <Faq titre={`Questions sur ${avec(f.fr)}`} questions={faq} />
 
         <p className="sg-note">
-          Sources : Banque mondiale (World Development Indicators), FMI, Nations Unies (World Population Prospects 2024). Chaque valeur porte l’année de sa dernière publication ; une grandeur absente des sources n’est pas affichée.
+          Sources : Banque mondiale (World Development Indicators), FMI, Nations Unies (World Population Prospects 2024). Chaque valeur porte son année de référence ; une grandeur absente des sources n’est pas affichée.
           Rangs : 1 = valeur la plus élevée. La superficie est approchée à partir du fond de carte du site. <Link href="/methodologie-donnees">Notre méthode</Link> · <Link href="/pays">Tous les pays</Link>
         </p>
       </main>

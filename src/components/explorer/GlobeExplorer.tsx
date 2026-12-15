@@ -279,6 +279,8 @@ interface Props {
   arcs: [string, string][];
   /** Des liens entre deux coordonnées [lat, lon, lat, lon], sans repère à chaque bout. */
   arcsLL?: [number, number, number, number][];
+  /** Relations non directionnelles et déplacements schématiques : aucun point lumineux animé. */
+  arcsStatiques?: boolean;
   onSurvol: (id: string | null) => void;
   onChoix: (id: string) => void;
   onPays: (nom: string | null) => void;
@@ -923,7 +925,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
         }
       }
       /* Les points de lumière parcourent les liens. */
-      if (arcsPts.length) {
+      if (arcsPts.length && !e.props.arcsStatiques) {
         const arr = new Float32Array(arcsPts.length * 3);
         const tt = performance.now() * 0.00035;
         arcsPts.forEach((pts, i) => {

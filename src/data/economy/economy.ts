@@ -52,10 +52,10 @@ export const ECONOMY_METRICS: EconomyMetric[] = [
   },
   {
     id: "debt_amount",
-    label: "Montant de la dette",
+    label: "Montant estimé de la dette",
     shortLabel: "Dette (Mds)",
     unit: "Mds $",
-    description: "Dette publique brute en valeur absolue, en milliards d'euros (équivalent USD courants, PIB × ratio de dette).",
+    description: "Montant dérivé en milliards de dollars américains courants : PIB nominal en dollars × ratio de dette / PIB. Ce calcul ne constitue pas un encours officiel dans la devise d’origine.",
   },
   {
     id: "inflation",

@@ -12,9 +12,9 @@ import type { CountryEconomyData } from "@/types";
  */
 
 export const CHAMPS = {
-  gdp: { label: "PIB", unite: "Md€", entier: true },
-  gdp_per_capita: { label: "PIB par habitant", unite: "€", entier: true },
-  trade_balance: { label: "Balance commerciale", unite: "Md€", entier: true },
+  gdp: { label: "PIB", unite: "Md USD courants", entier: true },
+  gdp_per_capita: { label: "PIB par habitant", unite: "USD courants par habitant", entier: true },
+  trade_balance: { label: "Balance commerciale", unite: "Md USD courants", entier: true },
   inflation: { label: "Inflation", unite: "%", entier: false },
 } as const;
 

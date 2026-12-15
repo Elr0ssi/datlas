@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { fmtHabCourt, fmtMdCourt } from "@/data/seo/francais";
+import { statutDemographie } from "@/data/demographie/meta";
 
 /** Une courbe qu'on lit au survol (ou au doigt) : l'année et la valeur sous le curseur.
  *  Dessinée dès le rendu serveur : sans JavaScript, c'est la même courbe, sans la lecture.
@@ -14,11 +15,13 @@ export function CourbeSurvol({
   couleur = "#8b5cff",
   label,
   format,
+  statutPoint,
 }: {
   points: { annee: number; v: number }[];
   couleur?: string;
   label: string;
   format: "md" | "hab";
+  statutPoint?: "wpp2024";
 }) {
   const [i, setI] = useState<number | null>(null);
   const zone = useRef<HTMLDivElement>(null);
@@ -57,7 +60,7 @@ export function CourbeSurvol({
       <p className="sg-survol-l" aria-live="polite">
         {p ? (
           <>
-            <b>{p.annee}</b> · {fmt(p.v)}
+            <b>{p.annee}</b> · {fmt(p.v)}{statutPoint === "wpp2024" && ` · ${statutDemographie("population", p.annee)} ONU`}
           </>
         ) : (
           <span>Survolez la courbe pour lire une année.</span>

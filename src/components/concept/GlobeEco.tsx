@@ -64,7 +64,7 @@ export const FAMILLES: FamilleEco[] = [
     label: "Dette",
     membres: [
       { id: "debt_ratio", label: "Dette / PIB", unite: "pct" },
-      { id: "debt_amount", label: "Montant de la dette", unite: "md" },
+      { id: "debt_amount", label: "Montant estimé de la dette", unite: "md" },
       { id: "inflation", label: "Inflation", unite: "pct" },
     ],
   },
@@ -431,7 +431,7 @@ export function GlobeEco({
                   vide="Moins de deux dates publiées pour ce pays sur cet indicateur."
                 />
 
-                <p className="ge-source">Banque mondiale (WDI) · FMI · {annee.year}</p>
+                <p className="ge-source">{metrique.id === "debt_amount" ? "Calcul Datlas : PIB WDI × ratio de dette" : "Banque mondiale (WDI) · FMI"} · {annee.year}</p>
               </>
             ) : (
               <p className="ge-vide">Cliquez un pays sur le globe pour ouvrir sa fiche.</p>

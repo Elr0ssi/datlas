@@ -9,6 +9,16 @@ export const CAUSES_MORTALITE = [
 ] as const;
 export type CauseMortalite = (typeof CAUSES_MORTALITE)[number];
 
+export const DEBUT_PROJECTIONS_WPP_2024 = 2024;
+
+/** Ces millésimes se rapportent aux sources du socle actuel, pas à l'année courante. */
+export function statutDemographie(champ: string, annee: number): "projection" | "estimation" | "extrapolation Datlas" {
+  if (CAUSES_MORTALITE.some((cause) => champ === `${cause}_annual`)) {
+    return annee >= 2020 ? "extrapolation Datlas" : "estimation";
+  }
+  return annee >= DEBUT_PROJECTIONS_WPP_2024 ? "projection" : "estimation";
+}
+
 export interface CountryDemographyData {
   /** Population au milieu de l'année. */
   population?: number;
@@ -25,7 +35,7 @@ export interface CountryDemographyData {
   /** Naissances et décès de l'année, en effectif, pas un taux. */
   births_annual?: number;
   deaths_annual?: number;
-  /** Décès annuels par cause : 1990-2019 mesurés (IHME GBD 2019), 2020-2026
+  /** Décès annuels par cause : 1990-2019 estimés (IHME GBD 2019), 2020-2026
       modélisés à parts de causes constantes (moyenne 2017-2019) appliquées
       aux décès totaux publiés par l'ONU pour l'année. */
   suicide_annual?: number;
