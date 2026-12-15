@@ -1,15 +1,15 @@
-.page{--papier:#f6f3eb;--surface-atlas:#fffdf6;--ink:#172e29;--muted:#4b625b;--green:#23564a;--hair:#d1d8cc;--red:#a73d2b;background:var(--papier);color:var(--ink);min-height:100vh}
+.page{--papier:#f6f3eb;--surface-atlas:#fffdf6;--atlas-ink:#172e29;--muted:#4b625b;--green:#23564a;--hair:#d1d8cc;--red:#a73d2b;background:var(--papier);color:var(--atlas-ink);min-height:100vh}
 .wrap{max-width:1370px;margin:auto;padding:108px clamp(17px,5vw,70px) 48px}
 .hero{display:grid;grid-template-columns: minmax(0,1.9fr) minmax(235px,.65fr);align-items:end;gap:32px;padding:24px 0 33px;border-bottom:1px solid var(--hair)}
 .kicker{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:850;letter-spacing:.145em;line-height:1.45;color:var(--green);margin:0 0 8px}
-.hero h1,.sectionHead h2,.jalon h3,.carteDossier h3,.sources h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.052em;color:var(--ink);margin:0}
+.hero h1,.sectionHead h2,.jalon h3,.carteDossier h3,.sources h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.052em;color:var(--atlas-ink);margin:0}
 .hero h1{font-size:clamp(54px,8.5vw,132px);line-height:.91}
 .hero h1 span{color:var(--red)}
 .saut{display:none}
 .intro{font-size:clamp(16px,2.1vw,25px);line-height:1.45;color:var(--muted);margin:18px 0 14px}
 .heroActions{display:flex;gap:8px 18px;flex-wrap:wrap}
-.heroActions a,.softButton,.carteDossier button,.liste a,.liste button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:44px;font:inherit;font-weight:730;font-size:13px;border:1px solid var(--hair);border-radius:8px;padding:7px 12px;color:var(--ink);background:var(--surface-atlas);cursor:pointer}
-.heroActions a:first-child{background:var(--ink);color:var(--surface-atlas);border-color:var(--ink)}
+.heroActions a,.softButton,.carteDossier button,.liste a,.liste button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:44px;font:inherit;font-weight:730;font-size:13px;border:1px solid var(--hair);border-radius:8px;padding:7px 12px;color:var(--atlas-ink);background:var(--surface-atlas);cursor:pointer}
+.heroActions a:first-child{background:var(--atlas-ink);color:var(--surface-atlas);border-color:var(--atlas-ink)}
 .heroActions a:hover,.softButton:hover,.carteDossier button:hover,.liste a:hover,.liste button:hover{border-color:var(--green)}
 .heroNote{border-left:1px solid var(--hair);padding:4px 0 4px 25px;color:var(--muted)}
 .label{font-size:10px;font-weight:850;letter-spacing:.15em;color:var(--green);margin:0}
@@ -45,10 +45,10 @@
 .jalon .kicker,.jalon .label{font-size:10px;margin-top:0}
 .jalon .note{border-left:2px solid #448b80;padding-left:9px}
 .jalon a,.sources a{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-weight:750;font-size:13px}
-.jalon h4{margin:9px 0 1px;color:var(--ink)}
+.jalon h4{margin:9px 0 1px;color:var(--atlas-ink)}
 .jalon aside h4+p{margin:2px 0 8px}
 .cartes,.liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.carteDossier{border:1px solid var(--hair);border-radius:13px;padding:17px 16px;background:#fff9ed;display:flex;flex-direction:column;align-items:flex-start;color:var(--ink)}
+.carteDossier{border:1px solid var(--hair);border-radius:13px;padding:17px 16px;background:#fff9ed;display:flex;flex-direction:column;align-items:flex-start;color:var(--atlas-ink)}
 .carteDossier[data-accent="1"]{background:#f7ecd9}
 .carteDossier[data-accent="2"]{background:#e8efe7}
 .carteMeta{display:flex;justify-content:space-between;width:100%;align-items:center;border-bottom:1px solid #bfbfb0;padding-bottom:9px;margin-bottom:12px;color:var(--muted);font-weight:800;font-size:11px;letter-spacing:.1em}
@@ -58,11 +58,11 @@
 .carteDossier button{margin-top:auto;text-align:left}
 .filtres{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--green)}
 .filtres label{display:flex;align-items:center;gap:8px;flex:1 1 270px;background:var(--surface-atlas);padding:8px 12px;border:1px solid var(--hair);border-radius:8px;min-height:45px}
-.filtres input{background:transparent;font:inherit;font-size:16px;color:var(--ink);width:100%;min-width:0}
-.filtres select{background:var(--surface-atlas);color:var(--ink);border:1px solid var(--hair);border-radius:8px;font:inherit;font-size:13px;min-height:45px;padding:5px 9px;max-width:100%}
+.filtres input{background:transparent;font:inherit;font-size:16px;color:var(--atlas-ink);width:100%;min-width:0}
+.filtres select{background:var(--surface-atlas);color:var(--atlas-ink);border:1px solid var(--hair);border-radius:8px;font:inherit;font-size:13px;min-height:45px;padding:5px 9px;max-width:100%}
 .compte{color:var(--muted);font-size:12px;margin:9px 0}
 .liste{margin-bottom:13px}
-.liste article{background:var(--surface-atlas);border:1px solid var(--hair);border-radius:9px;padding:11px;display:grid;align-content:start;gap:5px;color:var(--ink)}
+.liste article{background:var(--surface-atlas);border:1px solid var(--hair);border-radius:9px;padding:11px;display:grid;align-content:start;gap:5px;color:var(--atlas-ink)}
 .liste p{margin:0;font-size:11px;color:var(--muted)}
 .liste h3{font-size:16px;line-height:1.28;margin:0}
 .liste small{font-size:12px;color:var(--muted)}
@@ -72,3 +72,8 @@
 .page :focus-visible{outline:2px solid #a73d2b;outline-offset:3px}
 @media(max-width:850px){.hero,.jalon{grid-template-columns:minmax(0,1fr);gap:12px}.heroNote{padding-left:12px}.cartes,.liste{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.wrap{padding-top:77px}.hero{padding-top:17px;padding-bottom:18px}.hero h1{font-size:clamp(48px,12vw,70px)}.saut{display:block}.intro{margin:10px 0}.heroNote{display:none}.sectionHead{align-items:flex-start;flex-direction:column;gap:7px}.sectionHead h2{letter-spacing:-.05em}.mapSection,.dossiers,.index,.sources{margin-top:23px}.mapTop{padding:5px 6px}.pastilles{gap:1px}.pastilles button{padding-inline:6px;min-height:42px;font-size:12px}.cartes,.liste{grid-template-columns:minmax(0,1fr);gap:7px}.carteDossier{padding:11px}.mapTag{font-size:7.5px}}
+
+/* Le fond fixe des rubriques historiques ne doit pas recouvrir l’atlas. */
+.page:global(.cg){background:var(--papier);color:var(--atlas-ink)}
+.page:global(.cg)::before{display:none}
+.wrap{position:relative;z-index:1}
