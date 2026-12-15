@@ -4720,16 +4720,3 @@ body:has(.cg) { background: #05080c; }
   .cg-bas:has(a[href="/lab/datlas-home-v2"]) { left: 5px; right: 5px; gap: 0; }
   .cg-bas:has(a[href="/lab/datlas-home-v2"]) a { padding-inline: 0; font-size: clamp(9px, 2.77vw, 10.5px); }
 }
-
-/* Le deuxième onglet Conflits doit rester lisible dans les deux menus. */
-@media (min-width: 901px) and (max-width: 1190px) {
-  .cg-nav:has(a[href="/conflits-2"]) a { padding-inline: clamp(4px, 2.4vw - 17px, 12px); }
-}
-@media (max-width: 900px) {
-  .cg-bas:has(a[href="/conflits-2"]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr) minmax(0, .94fr) minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, .84fr) minmax(0, .65fr); gap: 1px; }
-  .cg-bas:has(a[href="/conflits-2"]) a { min-width: 0; padding-inline: 1px; }
-}
-@media (max-width: 460px) {
-  .cg-bas:has(a[href="/conflits-2"]) { left: 5px; right: 5px; }
-  .cg-bas:has(a[href="/conflits-2"]) a { font-size: clamp(9px, 2.45vw, 11px); }
-}
