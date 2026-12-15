@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { aReviser, lireLocal, surChangement } from "@/lib/carnet";
-import { FlaskConical, Globe2, Newspaper, Swords, TrendingUp, Users, Wheat } from "lucide-react";
+import { FlaskConical, Newspaper, Swords, TrendingUp, Users, Wheat } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { LienCompte } from "@/components/compte/LienCompte";
@@ -226,7 +226,6 @@ const NAV: Onglet[] = [
   { label: "Économie", href: "/economie" },
   { label: "Démographie", href: "/demographie" },
   { label: "Conflits", href: "/conflits" },
-  { label: "Conflits 2", href: "/conflits-2" },
   { label: "Ressources", href: "/ressources" },
   { label: "Forum", href: "/forum" },
   { label: "Comparer", href: "/comparer" },
@@ -438,7 +437,6 @@ const BAS = [
   { label: "Économie", href: "/economie", Icone: TrendingUp },
   { label: "Démographie", href: "/demographie", Icone: Users },
   { label: "Conflits", href: "/conflits", Icone: Swords },
-  { label: "Conflits 2", href: "/conflits-2", Icone: Globe2 },
   { label: "Ressources", href: "/ressources", Icone: Wheat },
   { label: "Articles", href: "/articles", Icone: Newspaper },
   { label: "Test", href: "/lab/datlas-home-v2", Icone: FlaskConical },

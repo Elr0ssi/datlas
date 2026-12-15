@@ -2,7 +2,7 @@
 import type * as GeoJSON from "geojson";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Crosshair, ExternalLink, MapPin, Search, Shield, Ship, Swords, X, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Crosshair, ExternalLink, MapPin, Search, Shield, Ship, Swords, X, type LucideIcon } from "lucide-react";
 import { EnTete, ImagePlaceholder, Pied, TitreSection } from "@/components/concept/pieces";
 import { TempsReelBloc } from "@/components/concept/TempsReelBloc";
 import type { FicheArticle } from "@/data/concept/conceptGeo";
@@ -17,12 +17,10 @@ import { countryFr } from "@/data/countryNamesFr";
 import { slugDe } from "@/data/seo/francais";
 import {
   CATEGORIES, COULEUR, REGIONS, categorieDominante, compter, conflitsDuFichier, filtrer, indexerParPays,
-  type Categorie, type Conflit, type Region,
+  type Categorie, type Conflit,
 } from "@/data/conflits";
 import { ORIGINES, TYPES, evenementsDuFichier, evenementsDuPays, type Evenement, type TypeEvenement } from "@/data/conflits/evenements";
 import { FicheDetail } from "./FicheDetail";
-import { COULEUR_ASSOCIE, COULEUR_JALON, RaccourcisRecits, RecitGuide } from "./RecitGuide";
-import { PAR_ZONE, RECITS } from "@/data/conflits/recits";
 import { periodeTexte, titreCourt, type DossierConflit } from "@/data/conflits/chiffres";
 import { dossierFusionne } from "@/data/conflits/fusion";
 import type { Repere } from "@/data/explorer/couches";
@@ -59,23 +57,14 @@ function vueDePoints(pts: { lat: number; lon: number }[]): VueGlobe | null {
   return { lon: (a + c) / 2, lat: (b + d) / 2, largeur: Math.max(9, (c - a) * 1.5), hauteur: Math.max(7, (d - b) * 1.7) };
 }
 
-export function ConflitsPage({ articles, debats, avantPied, versionDeux = false }: { articles: FicheArticle[]; debats: FicheDebat[]; avantPied?: React.ReactNode; versionDeux?: boolean }) {
+export function ConflitsPage({ articles, debats, avantPied }: { articles: FicheArticle[]; debats: FicheDebat[]; avantPied?: React.ReactNode }) {
   const [theme] = useTheme();
   const { inventaire, conflits } = useMemo(() => conflitsDuFichier(), []);
   const parId = useMemo(() => new Map(conflits.map((c) => [c.id, c])), [conflits]);
-  const ensemble = useMemo(() => {
-    const source = evenementsDuFichier();
-    return versionDeux ? { ...source, evenements: [], avertissements: [] } : source;
-  }, [versionDeux]);
+  const ensemble = useMemo(() => evenementsDuFichier(), []);
   const dossiers = useMemo(() => ({ get: (id: string) => dossierFusionne(id) }) as unknown as Map<string, DossierConflit>, []);
 
   const [categorie, setCategorie] = useState<Cat>("Tous");
-  const [region, setRegion] = useState<Region | "Monde">("Monde");
-  const [idRecit, setIdRecit] = useState<string | null>(null);
-  const [indexEtape, setIndexEtape] = useState(0);
-  const recit = versionDeux ? RECITS.find(r => r.id === idRecit) : undefined;
-  const etape = recit?.etapes[indexEtape];
-  const panneau = useRef<HTMLElement>(null);
   const [recherche, setRecherche] = useState("");
   const [pays, setPays] = useState<string | null>(null);
   const [id, setId] = useState<string | null>(null);
@@ -105,7 +94,7 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
   }, []);
 
   /* Ce que les filtres laissent voir : le globe, les listes et le panneau lisent tous la même liste. */
-  const visibles = useMemo(() => filtrer(conflits, { region, categorie, recherche }, countryFr), [conflits, region, categorie, recherche]);
+  const visibles = useMemo(() => filtrer(conflits, { region: "Monde", categorie, recherche }, countryFr), [conflits, categorie, recherche]);
   const idsVisibles = useMemo(() => new Set(visibles.map((c) => c.id)), [visibles]);
   const parPays = useMemo(() => indexerParPays(visibles), [visibles]);
   const stats = useMemo(() => compter(visibles), [visibles]);
@@ -134,14 +123,13 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
 
   /* Les points affichés sur le globe : ceux de la fiche choisie, sinon ceux du pays choisi. Rien sur la vue du monde. */
   const points = useMemo<Evenement[]>(() => {
-    if (etape) return [];
     if (choisi) return evtsVisibles.filter((e) => e.conflit === choisi.id);
     if (pays) {
       const g = evenementsDuPays(evtsVisibles, pays, new Set((parPays.get(pays) ?? []).map((c) => c.id)));
       return [...g.sur, ...g.menes, ...g.autres];
     }
     return [];
-  }, [etape, choisi, pays, evtsVisibles, parPays]);
+  }, [choisi, pays, evtsVisibles, parPays]);
 
   const reperes = useMemo<Repere[]>(
     () =>
@@ -172,11 +160,6 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
   const cartes = useMemo(() => [evt ?? survolEvt].filter((x): x is string => !!x && points.some((e) => e.id === x)), [evt, survolEvt, points]);
 
   const colorations = useMemo<Coloration[]>(() => {
-    if (etape) return (geo?.features ?? []).map(f => {
-      const nom = f.properties?.name as string;
-      const couleur = etape.pays.includes(nom) ? COULEUR_JALON : etape.accueil?.includes(nom) ? COULEUR_ASSOCIE : "#8b8fa3";
-      return { nom, couleur, opacite: couleur === "#8b8fa3" ? 0.19 : 0.8 };
-    });
     const direct = new Map<string, Conflit[]>();
     for (const c of visibles) for (const p of c.pays) direct.set(p, [...(direct.get(p) ?? []), c]);
     const cibles = choisi ? new Set(choisi.pays) : pays ? new Set([pays]) : null;
@@ -188,12 +171,11 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
       opacite: cibles ? (cibles.has(nom) ? 0.92 : 0.5) : 0.82,
     }));
     return [...base, ...colorees];
-  }, [visibles, choisi, pays, geo, etape]);
+  }, [visibles, choisi, pays, geo]);
 
-  const contours = useMemo(() => (etape ? [...etape.pays, ...(etape.accueil ?? [])] : choisi ? choisi.pays : pays ? [pays] : []), [choisi, pays, etape]);
+  const contours = useMemo(() => (choisi ? choisi.pays : pays ? [pays] : []), [choisi, pays]);
 
   const vue = useMemo<VueGlobe | null>(() => {
-    if (recit) return recit.vue;
     if (!geo) return null;
     if (evtChoisi) return { lat: evtChoisi.lat, lon: evtChoisi.lon, largeur: evtChoisi.precision === "site" ? 6 : 12, hauteur: evtChoisi.precision === "site" ? 5 : 9 };
     if ((choisi || pays) && points.length) return vueDePoints(points);
@@ -202,8 +184,8 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
       return p.length ? vueDePays(geo, p) : null;
     }
     if (pays) return vueDePays(geo, [pays]);
-    return REGIONS.find(r => r.id === region)?.vue ?? null;
-  }, [geo, evtChoisi, choisi, pays, points, recit, region]);
+    return null;
+  }, [geo, evtChoisi, choisi, pays, points]);
 
   const revenir = useCallback(() => {
     if (evt) setEvt(null);
@@ -216,7 +198,6 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
   }, [evt, id, pays]);
 
   const choisirFiche = useCallback((c: Conflit) => {
-    setIdRecit(null);
     setEvt(null);
     setId(c.id);
     const p = c.pays.length ? c.pays : c.paysRattaches;
@@ -234,24 +215,9 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
   );
 
   const surPays = useCallback((nom: string | null) => {
-    setIdRecit(null);
     setEvt(null);
     setId(null);
     setPays(nom);
-  }, []);
-
-  const ouvrirRecit = useCallback((r: string, index = 0) => {
-    setIdRecit(r); setIndexEtape(index); setId(null); setEvt(null); setPays(null); setSurvolEvt(null);
-  }, []);
-
-  const fermerRecit = useCallback(() => {
-    setIdRecit(null);
-    if (region === "Monde") globe.current?.recentrer();
-  }, [region]);
-
-  const voirRecit = useCallback(() => {
-    panneau.current?.focus({ preventScroll: true });
-    panneau.current?.scrollIntoView({ block: "start" });
   }, []);
 
   const surRepere = useCallback(
@@ -270,10 +236,7 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
     const p = q.get("pays");
     const e = q.get("point");
     const fiche = c ? parId.get(c) : null;
-    const guide = versionDeux ? RECITS.find(r => r.id === q.get("recit")) : undefined;
-    if (guide) {
-      ouvrirRecit(guide.id, Math.max(0, guide.etapes.findIndex(j => j.id === q.get("etape"))));
-    } else if (fiche) {
+    if (fiche) {
       choisirFiche(fiche);
       const pt = e ? ensemble.evenements.find((x) => x.id === e && x.conflit === fiche.id) : null;
       if (pt) choisirEvt(pt);
@@ -285,33 +248,23 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
   useEffect(() => {
     if (!urlPrete) return;
     const q = new URLSearchParams();
-    if (recit && etape) {
-      q.set("recit", recit.id);
-      q.set("etape", etape.id);
-    } else {
-      if (id) q.set("conflit", id);
-      else if (pays) q.set("pays", pays);
-      if (id && evt) q.set("point", evt);
-    }
+    if (id) q.set("conflit", id);
+    else if (pays) q.set("pays", pays);
+    if (id && evt) q.set("point", evt);
     const s = q.toString();
     window.history.replaceState(null, "", s ? `?${s}` : window.location.pathname);
-  }, [urlPrete, id, pays, evt, recit, etape]);
+  }, [urlPrete, id, pays, evt]);
 
   const versGlobe = useCallback(() => rectangle.current?.scrollIntoView({ behavior: "smooth", block: "center" }), []);
 
   /* L'infobulle d'un pays : son nom, et sa fiche (ou le nombre de fiches). Calculée dans le globe, pas dans la page. */
   const infoBulle = useCallback(
     (nom: string): InfoBulle | null => {
-      if (etape) {
-        if (etape.pays.includes(nom)) return { titre: nomPays(nom), ligne: "Pays concerné par ce jalon" };
-        if (etape.accueil?.includes(nom)) return { titre: nomPays(nom), ligne: "Pays associé à ce jalon" };
-        return null;
-      }
       const l = parPays.get(nom);
       if (!l || !l.length) return null;
       return { titre: nomPays(nom), ligne: `${l.length === 1 ? l[0].nom : `${l.length} fiches`} · ${l.length === 1 ? l[0].categorie : categorieDominante(l)}` };
     },
-    [parPays, nomPays, etape],
+    [parPays, nomPays],
   );
 
   /* Le classement et les chiffres clés lisent tout l'inventaire, pas les filtres du globe : un rang ne change pas parce qu'on regarde une catégorie. */
@@ -333,11 +286,9 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
       { id: "fiches", label: "Fiches suivies", valeur: conflits.length, note: "Conflits armés, violences armées et tensions géopolitiques.", icone: Swords },
       { id: "armes", label: "Conflits armés", valeur: st.parCategorie["Conflit armé"], note: "Les fiches de la catégorie la plus grave de l’inventaire.", icone: Shield },
       { id: "pays", label: "Pays nommés", valeur: lignesPays.length, note: "Pays cités par au moins une fiche.", icone: MapPin },
-      ...(versionDeux
-        ? [{ id: "recits", label: "Récits guidés", valeur: RECITS.length, note: "Des jalons historiques, diplomatiques et humanitaires, vérifiables à leur source.", icone: BookOpen }]
-        : [{ id: "points", label: "Points précis", valeur: ensemble.evenements.length, note: `Répartis sur ${new Set(ensemble.evenements.map((e) => e.conflit)).size} fiches, chacun avec sa source.`, icone: Crosshair }]),
+      { id: "points", label: "Points précis", valeur: ensemble.evenements.length, note: `Répartis sur ${new Set(ensemble.evenements.map((e) => e.conflit)).size} fiches, chacun avec sa source.`, icone: Crosshair },
     ];
-  }, [conflits, lignesPays, ensemble, versionDeux]);
+  }, [conflits, lignesPays, ensemble]);
   const compteursTR = useMemo(
     () => [{
       id: "militaires", label: "Dépenses militaires mondiales", base: 0, parSeconde: 55_160, depuisMs: Date.UTC(2026, 0, 1), dec: 0, unite: " $", mot: "dollars", icone: Shield,
@@ -347,18 +298,9 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
   );
   const typesPresents = useMemo(() => [...new Set(points.map((e) => e.type))], [points]);
 
-  const tempsReel = (
-    <TempsReelBloc
-        id="temps-reel-conflits"
-        sous={<>Depuis le 1<sup>er</sup> janvier 2026</>}
-        compteurs={compteursTR}
-        sources={<>Les dépenses militaires sont un débit constant, pas une mesure à la seconde. Pour les conflits eux-mêmes, aucune source ne publie de compteur en direct : les fiches ci-dessous sont un inventaire daté, à recouper avec <a href="https://ucdp.uu.se/downloads/" target="_blank" rel="noopener noreferrer">UCDP</a> et <a href="https://acleddata.com/" target="_blank" rel="noopener noreferrer">ACLED</a>.</>}
-      />
-  );
-
   return (
-    <div className={`cg cg-eco cg-v2 cg-conflits${versionDeux ? " cf-version-deux" : ""}`}>
-      <EnTete actif={versionDeux ? "Conflits 2" : "Conflits"} />
+    <div className="cg cg-eco cg-v2 cg-conflits">
+      <EnTete actif="Conflits" />
       <Loupe />
 
       {/* ── L'ouverture : celle de l'Économie ─────────────────────────────── */}
@@ -373,13 +315,8 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
               </span>
             </span>
             <h1 className="cg-eco-titre">
-              <Titre texte={versionDeux ? "Conflits & géopolitique" : "Conflits"} />
+              <Titre texte="Conflits" />
             </h1>
-            {versionDeux && <div className="cf-intro-deux">
-              <p>Comprendre où se jouent les conflits, comment ils évoluent et ce qu’ils changent pour les pays et les populations.</p>
-              <a className="cf-retour" href="#globe">Explorer le globe <ArrowUpRight size={15} aria-hidden="true" /></a>
-              <a className="cf-retour" href="/conflits">Voir la version originale</a>
-            </div>}
           </div>
         </div>
         <div className="cg-arc" aria-hidden="true">
@@ -390,18 +327,22 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
         </div>
       </section>
 
-      {!versionDeux && tempsReel}
+      <TempsReelBloc
+        id="temps-reel-conflits"
+        sous={<>Depuis le 1<sup>er</sup> janvier 2026</>}
+        compteurs={compteursTR}
+        sources={<>Les dépenses militaires sont un débit constant, pas une mesure à la seconde. Pour les conflits eux-mêmes, aucune source ne publie de compteur en direct : les fiches ci-dessous sont un inventaire daté, à recouper avec <a href="https://ucdp.uu.se/downloads/" target="_blank" rel="noopener noreferrer">UCDP</a> et <a href="https://acleddata.com/" target="_blank" rel="noopener noreferrer">ACLED</a>.</>}
+      />
 
       {/* ── Le rectangle ──────────────────────────────────────────────────── */}
       <section id="globe" className="cg-section cg-eco-globe">
         <div className="cg-wrap">
           <header className="v2-tete">
-            <h2 className="v2-h2">{versionDeux ? "Explorer les conflits et leur histoire" : "Où sont les foyers de tension"}</h2>
+            <h2 className="v2-h2">Où sont les foyers de tension</h2>
             <p className="v2-sous">{`Inventaire éditorial du ${DATE(inventaire.date_inventaire)} · ${inventaire.nombre_entrees} fiches · pas un flux en temps réel`}</p>
           </header>
 
           <div className="ge">
-            {versionDeux && <RaccourcisRecits actif={idRecit ?? undefined} ouvrir={ouvrirRecit} voir={voirRecit} />}
             <div className="cf-barre">
               <div className="ge-metriques cf-cats" role="tablist" aria-label="Catégorie">
                 {([{ id: "Tous", court: "Tous", couleur: "" }, ...CATEGORIES.map((c) => ({ id: c.id, court: c.pluriel, couleur: c.couleur }))] as { id: Cat; court: string; couleur: string }[]).map((c) => (
@@ -411,27 +352,19 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
                     role="tab"
                     aria-selected={categorie === c.id}
                     className={`ge-metrique${categorie === c.id ? " ge-metrique-on" : ""}`}
-                    onClick={() => { setIdRecit(null); setCategorie(c.id); }}
+                    onClick={() => setCategorie(c.id)}
                   >
                     {c.couleur && <i className="cf-pt" style={{ background: c.couleur }} aria-hidden="true" />}
                     {c.court}
                   </button>
                 ))}
               </div>
-              {versionDeux && <label className="cf-region-select">
-                <span>Région</span>
-                <select aria-label="Région" value={region} onChange={(e) => {
-                  setRegion(e.target.value as Region | "Monde"); setIdRecit(null); setPays(null); setId(null); setEvt(null);
-                }}>
-                  {REGIONS.map(r => <option key={r.id} value={r.id}>{r.court}</option>)}
-                </select>
-              </label>}
               <label className="cf-recherche">
                 <Search size={14} aria-hidden="true" />
                 <input
                   type="search"
                   value={recherche}
-                  onChange={(e) => { setIdRecit(null); setRecherche(e.target.value); }}
+                  onChange={(e) => setRecherche(e.target.value)}
                   placeholder="Pays ou conflit"
                   aria-label="Rechercher un pays ou un conflit"
                 />
@@ -452,9 +385,7 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
                   survol={survolEvt}
                   choisi={evt}
                   cartes={cartes}
-                  arcsLL={etape ? etape.arcs : arcsLL}
-                  arcsStatiques={!!etape}
-                  sobre={versionDeux}
+                  arcsLL={arcsLL}
                   colorations={colorations}
                   contours={contours}
                   vue={vue}
@@ -464,14 +395,7 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
                   onChoix={surRepere}
                   onPays={surPays}
                 >
-                  {etape ? <div className="gc-leg cf-guide-leg">
-                    <b>{etape.date} · {etape.type}</b>
-                    <div className="gc-leg-l">
-                      <span><i style={{ background: COULEUR_JALON }} /> Pays mis en évidence</span>
-                      {!!etape.accueil?.length && <span><i style={{ background: COULEUR_ASSOCIE }} /> Pays associés</span>}
-                      {!!etape.arcs?.length && <span>Arcs schématiques</span>}
-                    </div>
-                  </div> : <div className="gc-leg" aria-hidden="true">
+                  <div className="gc-leg" aria-hidden="true">
                     <b>Catégories</b>
                     <div className="gc-leg-l">
                       {CATEGORIES.map((c) => (
@@ -486,14 +410,13 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
                       </div>
                     )}
                     <em>{typesPresents.length > 0 && arcsLL.length > 0 ? "Un trait relie la capitale de l’acteur au point, sans être une trajectoire." : "Des catégories, pas un score de gravité."}</em>
-                  </div>}
+                  </div>
                 </GlobeCompact>
-                {etape && <p className="cf-guide-note">Les couleurs situent les pays concernés. Elles ne délimitent pas les combats ni le contrôle d’un territoire.</p>}
               </div>
 
-              <aside ref={panneau} tabIndex={versionDeux ? -1 : undefined} className="ge-panneau cf-panneau" aria-live="polite">
-                <div className="ge-fiche cf-vue" key={`${pays ?? "-"}|${id ?? "-"}|${evt ?? "-"}|${idRecit ?? "-"}`}>
-                  {recit && etape ? <RecitGuide recit={recit} index={indexEtape} choisir={setIndexEtape} quitter={fermerRecit} /> : evtChoisi ? (
+              <aside className="ge-panneau cf-panneau" aria-live="polite">
+                <div className="ge-fiche cf-vue" key={`${pays ?? "-"}|${id ?? "-"}|${evt ?? "-"}`}>
+                  {evtChoisi ? (
                     <FichePoint
                       e={evtChoisi}
                       fiche={parId.get(evtChoisi.conflit) ?? null}
@@ -519,12 +442,6 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
                       onOuvrir={setRubrique}
                     />
                   ) : pays ? (
-                    <>
-                    {versionDeux && (PAR_ZONE[pays] ?? []).length > 0 && <div className="cf-guide-pays">
-                      {(PAR_ZONE[pays] ?? []).map(r => <button key={r} className="cf-retour" type="button" onClick={() => ouvrirRecit(r)}>
-                        Récit : {RECITS.find(x => x.id === r)?.nom} <ArrowRight size={14} aria-hidden="true" />
-                      </button>)}
-                    </div>}
                     <PanneauPays
                       pays={pays}
                       fiches={parPays.get(pays) ?? []}
@@ -535,15 +452,7 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
                       onEvt={choisirEvt}
                       dossiers={dossiers}
                     />
-                    </>
                   ) : (
-                    <>
-                    {versionDeux && (recherche.trim() || region !== "Monde") && <section className="cf-guide-resultats" aria-label="Résultats de l’exploration">
-                      <h3 className="ge-nom">{visibles.length ? `${visibles.length} fiche${visibles.length === 1 ? "" : "s"} à explorer` : "Aucune fiche correspondante"}</h3>
-                      {visibles.length ? <ul className="cf-fiches">{visibles.map(c => <li key={c.id}>
-                        <button type="button" onClick={() => choisirFiche(c)}><i className="cf-pt" style={{ background: COULEUR[c.categorie] }} aria-hidden="true" /><span><b>{c.nom}</b><small>{c.region}</small></span><ArrowRight size={14} aria-hidden="true" /></button>
-                      </li>)}</ul> : <p className="cf-desc">Essaie une autre recherche ou une autre région. Cet inventaire n’est pas exhaustif.</p>}
-                    </section>}
                     <Synthese
                       total={stats.total}
                       parCategorie={stats.parCategorie}
@@ -553,7 +462,6 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
                       nbPoints={evtsVisibles.length}
                       nbFichesPoints={new Set(evtsVisibles.map((e) => e.conflit)).size}
                     />
-                    </>
                   )}
                 </div>
               </aside>
@@ -561,8 +469,6 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
           </div>
         </div>
       </section>
-
-      {versionDeux && tempsReel}
 
       {/* ── Les chiffres clés ───────────────────────────────────────────────── */}
       <section className="cg-section cg-tr cg-cles" id="chiffres-cles">
@@ -584,7 +490,7 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
       </section>
 
       {/* ── Le classement ────────────────────────────────────────────────────── */}
-      <ClassementConflits masquerPoints={versionDeux} lignes={lignesPays} choisi={pays} onChoisi={(n) => { surPays(n); versGlobe(); }} nombreFiches={conflits.length} />
+      <ClassementConflits lignes={lignesPays} choisi={pays} onChoisi={(n) => { surPays(n); versGlobe(); }} nombreFiches={conflits.length} />
 
       {/* ── Les articles et les débats ──────────────────────────────────────── */}
       {articles.length > 0 && (
@@ -658,7 +564,6 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
           <TitreSection titre="Méthodologie et sources" sous="Lire ces données" />
           <div className="cf-notes">
             <ul>
-              {versionDeux && <li>Les récits sont une sélection de jalons sourcés. Les arcs relient des pays à titre schématique ; le fond cartographique n’implique aucune prise de position sur les frontières.</li>}
               {inventaire.avertissements.map((a) => (
                 <li key={a}>{a}</li>
               ))}
@@ -675,9 +580,9 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
               {ensemble.avertissements.map((a) => (
                 <li key={a}>{a}</li>
               ))}
-              {!versionDeux && <li>
+              <li>
                 {nf(ensemble.evenements.length)} points précis sur {nf(parConflit.size)} fiches, compilés le {DATE(ensemble.date_compilation)} à partir de sources de presse et de référence ; chaque point renvoie à la sienne.
-              </li>}
+              </li>
               <li>{inventaire.origine} · inventaire du {DATE(inventaire.date_inventaire)}.</li>
             </ul>
           </div>

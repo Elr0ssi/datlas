@@ -26,13 +26,12 @@ type Col = "total" | "points" | Categorie;
 const nomFr = (r: LignePays) => r.fr;
 
 export const ClassementConflits = memo(function ClassementConflits({
-  lignes, choisi, onChoisi, nombreFiches, masquerPoints = false,
+  lignes, choisi, onChoisi, nombreFiches,
 }: {
   lignes: LignePays[];
   choisi: string | null;
   onChoisi: (nom: string) => void;
   nombreFiches: number;
-  masquerPoints?: boolean;
 }) {
   const bande = useVu();
   const [col, setCol] = useState<Col>("total");
@@ -68,7 +67,7 @@ export const ClassementConflits = memo(function ClassementConflits({
   const colonnes: { id: Col; label: string }[] = [
     { id: "total", label: "Fiches" },
     ...CATEGORIES.map((c) => ({ id: c.id as Col, label: c.pluriel })),
-    ...(masquerPoints ? [] : [({ id: "points", label: "Points précis" } as const)]),
+    { id: "points", label: "Points précis" },
   ];
 
   return (
