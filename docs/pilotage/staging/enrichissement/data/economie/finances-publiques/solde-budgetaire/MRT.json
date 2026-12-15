@@ -1,0 +1,51 @@
+{
+  "country": "MRT",
+  "indicator": "FISCAL_BALANCE",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXCNL_NGDP)",
+  "name": "Mauritanie",
+  "iso2": "MR",
+  "data": {
+    "2004": -3.1,
+    "2005": -3.2,
+    "2006": 2,
+    "2007": -1.4,
+    "2008": -3.3,
+    "2009": -3.6,
+    "2010": -0.5,
+    "2011": 0.1,
+    "2012": 1.7,
+    "2013": -0.7,
+    "2014": -2.6,
+    "2015": -2.4,
+    "2016": 0.1,
+    "2017": 0.5,
+    "2018": 3.2,
+    "2019": 2.6,
+    "2020": 2.8,
+    "2021": 2.6,
+    "2022": -3.1,
+    "2023": -2.4,
+    "2024": -1.4,
+    "2025": -0.3,
+    "2026": 0,
+    "2027": 0.6,
+    "2028": 0.7,
+    "2029": 0.8,
+    "2030": 0.7,
+    "2031": 0.6
+  },
+  "notes": [
+    "Solde = recettes moins dépenses des administrations publiques (toutes administrations), en % du PIB. Négatif = déficit.",
+    "Définitions nationales harmonisées par le FMI (SFP 2014) ; certains pays ne couvrent que l'administration centrale (voir les notes pays de la base WEO).",
+    "Les années 2026 et suivantes sont des PROJECTIONS du FMI (édition World Economic Outlook (October 2026)), listées dans « annees_projection ». Les dernières années antérieures peuvent être des estimations des services du FMI : la limite pays par pays (« Estimates start after ») figure dans la base WEO complète (data.imf.org), pas dans l'API DataMapper."
+  ],
+  "annees_projection": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+  ]
+}

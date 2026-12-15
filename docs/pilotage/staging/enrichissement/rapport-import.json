@@ -1,0 +1,72 @@
+{
+  "genereLe": "2026-12-15T11:05:33.617Z",
+  "simulation": false,
+  "indicateurs": [
+    {
+      "id": "solde-budgetaire",
+      "chemin": "economie/finances-publiques/solde-budgetaire",
+      "serie": "GGXCNL_NGDP",
+      "pays": 197,
+      "valeurs": 7704,
+      "annees": [
+        1980,
+        2031
+      ],
+      "anneesProjection": [
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+      ]
+    },
+    {
+      "id": "indice-fecondite",
+      "chemin": "demographie/natalite/indice-fecondite",
+      "serie": "SP.DYN.TFRT.IN",
+      "pays": 217,
+      "valeurs": 14073,
+      "annees": [
+        1960,
+        2024
+      ],
+      "anneesProjection": []
+    },
+    {
+      "id": "esperance-vie",
+      "chemin": "demographie/mortalite/esperance-vie",
+      "serie": "SP.DYN.LE00.IN",
+      "pays": 217,
+      "valeurs": 14071,
+      "annees": [
+        1960,
+        2024
+      ],
+      "anneesProjection": []
+    },
+    {
+      "id": "co2-par-habitant",
+      "chemin": "environnement/emissions/co2-par-habitant",
+      "serie": "EN.GHG.CO2.PC.CE.AR5",
+      "pays": 195,
+      "valeurs": 10725,
+      "annees": [
+        1970,
+        2024
+      ],
+      "anneesProjection": [],
+      "ecartes": [
+        "ASM",
+        "GUM",
+        "MHL",
+        "FSM",
+        "NRU",
+        "MNP",
+        "TUV",
+        "VIR"
+      ],
+      "motifEcart": "série entièrement inférieure à 0.01 T_CO2_HAB : absence codée par la source, non écrite"
+    }
+  ]
+}

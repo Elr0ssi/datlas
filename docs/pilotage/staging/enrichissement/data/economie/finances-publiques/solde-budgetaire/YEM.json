@@ -1,0 +1,37 @@
+{
+  "country": "YEM",
+  "indicator": "FISCAL_BALANCE",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXCNL_NGDP)",
+  "name": "Yémen",
+  "iso2": "YE",
+  "data": {
+    "2018": -13.6,
+    "2019": -9.1,
+    "2020": -8.4,
+    "2021": -1.7,
+    "2022": -5.8,
+    "2023": -11.6,
+    "2024": -4.3,
+    "2025": -3.9,
+    "2026": -0.4,
+    "2027": 0,
+    "2028": 0.3,
+    "2029": 0.6,
+    "2030": 0.8,
+    "2031": 1
+  },
+  "notes": [
+    "Solde = recettes moins dépenses des administrations publiques (toutes administrations), en % du PIB. Négatif = déficit.",
+    "Définitions nationales harmonisées par le FMI (SFP 2014) ; certains pays ne couvrent que l'administration centrale (voir les notes pays de la base WEO).",
+    "Les années 2026 et suivantes sont des PROJECTIONS du FMI (édition World Economic Outlook (October 2026)), listées dans « annees_projection ». Les dernières années antérieures peuvent être des estimations des services du FMI : la limite pays par pays (« Estimates start after ») figure dans la base WEO complète (data.imf.org), pas dans l'API DataMapper."
+  ],
+  "annees_projection": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "country": "SYR",
+  "indicator": "FISCAL_BALANCE",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXCNL_NGDP)",
+  "name": "Syrie",
+  "iso2": "SY",
+  "data": {
+    "1990": -3.9,
+    "1991": -6.6,
+    "1992": -7.3,
+    "1993": -5,
+    "1994": -6,
+    "1995": -3.8,
+    "1996": -2.8,
+    "1997": -1.8,
+    "1998": -2.8,
+    "1999": -1.5,
+    "2000": -1.4,
+    "2001": 2.3,
+    "2002": -2,
+    "2003": -2.7,
+    "2004": -4.2,
+    "2005": -4.4,
+    "2006": -1.1,
+    "2007": -3,
+    "2008": -2.9,
+    "2009": -2.9,
+    "2010": -7.8
+  },
+  "notes": [
+    "Solde = recettes moins dépenses des administrations publiques (toutes administrations), en % du PIB. Négatif = déficit.",
+    "Définitions nationales harmonisées par le FMI (SFP 2014) ; certains pays ne couvrent que l'administration centrale (voir les notes pays de la base WEO)."
+  ]
+}

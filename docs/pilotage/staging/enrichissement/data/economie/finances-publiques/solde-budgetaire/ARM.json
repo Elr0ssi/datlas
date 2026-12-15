@@ -1,0 +1,50 @@
+{
+  "country": "ARM",
+  "indicator": "FISCAL_BALANCE",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXCNL_NGDP)",
+  "name": "Arménie",
+  "iso2": "AM",
+  "data": {
+    "2005": -2,
+    "2006": -2,
+    "2007": -5.7,
+    "2008": -1.8,
+    "2009": -7.7,
+    "2010": -5,
+    "2011": -2.9,
+    "2012": -1.4,
+    "2013": -1.6,
+    "2014": -1.9,
+    "2015": -4.8,
+    "2016": -5.6,
+    "2017": -4.7,
+    "2018": -1.8,
+    "2019": -1,
+    "2020": -5.4,
+    "2021": -4.6,
+    "2022": -2.1,
+    "2023": -2,
+    "2024": -3.7,
+    "2025": -3.7,
+    "2026": -4,
+    "2027": -3.3,
+    "2028": -2.8,
+    "2029": -1.8,
+    "2030": -1.8,
+    "2031": -1.8
+  },
+  "notes": [
+    "Solde = recettes moins dépenses des administrations publiques (toutes administrations), en % du PIB. Négatif = déficit.",
+    "Définitions nationales harmonisées par le FMI (SFP 2014) ; certains pays ne couvrent que l'administration centrale (voir les notes pays de la base WEO).",
+    "Les années 2026 et suivantes sont des PROJECTIONS du FMI (édition World Economic Outlook (October 2026)), listées dans « annees_projection ». Les dernières années antérieures peuvent être des estimations des services du FMI : la limite pays par pays (« Estimates start after ») figure dans la base WEO complète (data.imf.org), pas dans l'API DataMapper."
+  ],
+  "annees_projection": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+  ]
+}

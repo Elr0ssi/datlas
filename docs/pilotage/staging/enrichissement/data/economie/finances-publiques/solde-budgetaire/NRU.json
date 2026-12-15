@@ -1,0 +1,46 @@
+{
+  "country": "NRU",
+  "indicator": "FISCAL_BALANCE",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXCNL_NGDP)",
+  "name": "Nauru",
+  "iso2": "NR",
+  "data": {
+    "2009": 0.4,
+    "2010": 0.1,
+    "2011": 2.7,
+    "2012": 8.1,
+    "2013": 1.7,
+    "2014": 29.6,
+    "2015": 10.7,
+    "2016": 18.9,
+    "2017": 16.2,
+    "2018": 29.6,
+    "2019": 31,
+    "2020": 42.8,
+    "2021": 52.4,
+    "2022": 20.1,
+    "2023": 18.2,
+    "2024": 28.9,
+    "2025": 3.5,
+    "2026": 14.5,
+    "2027": 10.2,
+    "2028": 13.3,
+    "2029": 13.9,
+    "2030": 15,
+    "2031": 15.6
+  },
+  "notes": [
+    "Solde = recettes moins dépenses des administrations publiques (toutes administrations), en % du PIB. Négatif = déficit.",
+    "Définitions nationales harmonisées par le FMI (SFP 2014) ; certains pays ne couvrent que l'administration centrale (voir les notes pays de la base WEO).",
+    "Les années 2026 et suivantes sont des PROJECTIONS du FMI (édition World Economic Outlook (October 2026)), listées dans « annees_projection ». Les dernières années antérieures peuvent être des estimations des services du FMI : la limite pays par pays (« Estimates start after ») figure dans la base WEO complète (data.imf.org), pas dans l'API DataMapper."
+  ],
+  "annees_projection": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+  ]
+}
