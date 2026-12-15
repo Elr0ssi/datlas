@@ -2,7 +2,7 @@
 import type * as GeoJSON from "geojson";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowUpRight, BookOpen, Crosshair, ExternalLink, MapPin, Search, Shield, Ship, Swords, X, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Crosshair, ExternalLink, MapPin, Search, Shield, Ship, Swords, X, type LucideIcon } from "lucide-react";
 import { EnTete, ImagePlaceholder, Pied, TitreSection } from "@/components/concept/pieces";
 import { TempsReelBloc } from "@/components/concept/TempsReelBloc";
 import type { FicheArticle } from "@/data/concept/conceptGeo";
@@ -454,6 +454,7 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
                   cartes={cartes}
                   arcsLL={etape ? etape.arcs : arcsLL}
                   arcsStatiques={!!etape}
+                  sobre={versionDeux}
                   colorations={colorations}
                   contours={contours}
                   vue={vue}
@@ -583,7 +584,7 @@ export function ConflitsPage({ articles, debats, avantPied, versionDeux = false 
       </section>
 
       {/* ── Le classement ────────────────────────────────────────────────────── */}
-      <ClassementConflits lignes={lignesPays} choisi={pays} onChoisi={(n) => { surPays(n); versGlobe(); }} nombreFiches={conflits.length} />
+      <ClassementConflits masquerPoints={versionDeux} lignes={lignesPays} choisi={pays} onChoisi={(n) => { surPays(n); versGlobe(); }} nombreFiches={conflits.length} />
 
       {/* ── Les articles et les débats ──────────────────────────────────────── */}
       {articles.length > 0 && (

@@ -427,3 +427,4 @@ h4.cf-fd-titre { font-size: 19px; }
   .cf-version-deux .cf-recherche input { font-size: 16px; }
   .cf-version-deux .ge-corps.cf-corps { --ge-h: clamp(290px, 48vh, 385px); }
 }
+.cf-version-deux .cg-eco-titre { font-size: clamp(36px, 7.6vw, 110px); }
