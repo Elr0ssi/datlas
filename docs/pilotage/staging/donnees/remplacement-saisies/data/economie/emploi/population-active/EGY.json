@@ -1,0 +1,60 @@
+{
+  "country": "EGY",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Égypte",
+  "iso2": "EG",
+  "data": {
+    "1990": 16.098397,
+    "1991": 16.639933,
+    "1992": 17.287797,
+    "1993": 18.050843,
+    "1994": 18.936961,
+    "1995": 19.086778,
+    "1996": 19.36106,
+    "1997": 19.639085,
+    "1998": 19.954542,
+    "1999": 21.254606,
+    "2000": 21.30202,
+    "2001": 21.324246,
+    "2002": 21.097168,
+    "2003": 22.178983,
+    "2004": 23.289758,
+    "2005": 24.412249,
+    "2006": 25.528081,
+    "2007": 26.632069,
+    "2008": 26.970086,
+    "2009": 27.71144,
+    "2010": 29.112224,
+    "2011": 29.3819,
+    "2012": 29.870854,
+    "2013": 30.519334,
+    "2014": 30.992087,
+    "2015": 30.851683,
+    "2016": 31.224055,
+    "2017": 30.714881,
+    "2018": 30.208878,
+    "2019": 30.072045,
+    "2020": 30.264331,
+    "2021": 31.865548,
+    "2022": 32.394044,
+    "2023": 34.567534,
+    "2024": 35.343331,
+    "2025": 36.106369
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 32
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

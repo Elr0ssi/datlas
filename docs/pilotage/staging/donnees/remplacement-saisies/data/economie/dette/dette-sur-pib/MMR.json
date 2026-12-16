@@ -1,0 +1,56 @@
+{
+  "country": "MMR",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Birmanie",
+  "iso2": "MM",
+  "data": {
+    "1998": 208.6,
+    "1999": 150.7,
+    "2000": 164.5,
+    "2001": 262,
+    "2002": 190.6,
+    "2003": 146,
+    "2004": 126.6,
+    "2005": 119,
+    "2006": 103.1,
+    "2007": 77.4,
+    "2008": 59.8,
+    "2009": 56.4,
+    "2010": 54.4,
+    "2011": 49.9,
+    "2012": 48,
+    "2013": 44.8,
+    "2014": 34.5,
+    "2015": 36.6,
+    "2016": 35.7,
+    "2017": 41.9,
+    "2018": 39.9,
+    "2019": 37.6,
+    "2020": 49.1,
+    "2021": 63.4,
+    "2022": 56,
+    "2023": 53.2,
+    "2024": 50.7,
+    "2025": 51.9
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 97,
+        "2005": 76,
+        "2010": 67,
+        "2015": 37,
+        "2020": 39,
+        "2023": 62
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "country": "CHL",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Chili",
+  "iso2": "CL",
+  "data": {
+    "1991": 37.1,
+    "1992": 30.5,
+    "1993": 28.1,
+    "1994": 22.6,
+    "1995": 17.3,
+    "1996": 14.6,
+    "1997": 12.8,
+    "1998": 12.1,
+    "1999": 13.3,
+    "2000": 13.1,
+    "2001": 14.3,
+    "2002": 15,
+    "2003": 12.6,
+    "2004": 10.3,
+    "2005": 7,
+    "2006": 5,
+    "2007": 3.9,
+    "2008": 4.9,
+    "2009": 5.8,
+    "2010": 8.6,
+    "2011": 11.1,
+    "2012": 11.9,
+    "2013": 12.8,
+    "2014": 15,
+    "2015": 17.4,
+    "2016": 21.1,
+    "2017": 23.7,
+    "2018": 25.8,
+    "2019": 28.3,
+    "2020": 32.4,
+    "2021": 36.4,
+    "2022": 37.9,
+    "2023": 39.4,
+    "2024": 41.8,
+    "2025": 41.5
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 13,
+        "2005": 7,
+        "2010": 9,
+        "2015": 17,
+        "2020": 33,
+        "2023": 38,
+        "2025": 38
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 20.5,
+        "2014": 15.6,
+        "2024": 37.4
+      }
+    }
+  ]
+}

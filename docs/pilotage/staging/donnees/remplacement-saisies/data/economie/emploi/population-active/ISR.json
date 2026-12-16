@@ -1,0 +1,60 @@
+{
+  "country": "ISR",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Israël",
+  "iso2": "IL",
+  "data": {
+    "1990": 1.884128,
+    "1991": 2.023552,
+    "1992": 2.123687,
+    "1993": 2.240717,
+    "1994": 2.338311,
+    "1995": 2.426622,
+    "1996": 2.473555,
+    "1997": 2.528233,
+    "1998": 2.57058,
+    "1999": 2.660046,
+    "2000": 2.766361,
+    "2001": 2.83892,
+    "2002": 2.86537,
+    "2003": 2.935135,
+    "2004": 3.01276,
+    "2005": 3.089642,
+    "2006": 3.167871,
+    "2007": 3.253643,
+    "2008": 3.313588,
+    "2009": 3.394757,
+    "2010": 3.473539,
+    "2011": 3.521435,
+    "2012": 3.709778,
+    "2013": 3.7683,
+    "2014": 3.869705,
+    "2015": 3.941723,
+    "2016": 4.024474,
+    "2017": 4.094423,
+    "2018": 4.172972,
+    "2019": 4.229687,
+    "2020": 4.204894,
+    "2021": 4.275735,
+    "2022": 4.467037,
+    "2023": 4.637924,
+    "2024": 4.755304,
+    "2025": 4.828536
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

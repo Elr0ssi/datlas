@@ -1,0 +1,64 @@
+{
+  "country": "ZWE",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Zimbabwe",
+  "iso2": "ZW",
+  "data": {
+    "1991": 4.793,
+    "1992": 4.933,
+    "1993": 4.993,
+    "1994": 4.96,
+    "1995": 5.566,
+    "1996": 6.151,
+    "1997": 6.93,
+    "1998": 6.381,
+    "1999": 6,
+    "2000": 5.685,
+    "2001": 5.313,
+    "2002": 5.005,
+    "2003": 4.738,
+    "2004": 4.39,
+    "2005": 4.632,
+    "2006": 4.767,
+    "2007": 5.008,
+    "2008": 5.401,
+    "2009": 5.476,
+    "2010": 5.469,
+    "2011": 5.368,
+    "2012": 5.057,
+    "2013": 4.948,
+    "2014": 4.774,
+    "2015": 5.399,
+    "2016": 5.896,
+    "2017": 6.35,
+    "2018": 6.788,
+    "2019": 7.373,
+    "2020": 8.617,
+    "2021": 9.54,
+    "2022": 10.087,
+    "2023": 9.348,
+    "2024": 9.435,
+    "2025": 9.293
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 7,
+        "2005": 80,
+        "2010": 5,
+        "2015": 5.1,
+        "2020": 5.2,
+        "2023": 5.4,
+        "2025": 5.4
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

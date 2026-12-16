@@ -1,0 +1,57 @@
+{
+  "country": "SDN",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Soudan",
+  "iso2": "SD",
+  "data": {
+    "1990": 5.939068,
+    "1991": 6.076864,
+    "1992": 6.219895,
+    "1993": 6.387063,
+    "1994": 6.589705,
+    "1995": 6.812527,
+    "1996": 7.024779,
+    "1997": 7.167065,
+    "1998": 7.3315,
+    "1999": 7.494398,
+    "2000": 7.658513,
+    "2001": 7.82441,
+    "2002": 7.989799,
+    "2003": 8.136941,
+    "2004": 8.278923,
+    "2005": 8.433244,
+    "2006": 8.597845,
+    "2007": 8.777369,
+    "2008": 8.97591,
+    "2009": 9.307983,
+    "2010": 9.560739,
+    "2011": 9.764043,
+    "2012": 9.794697,
+    "2013": 9.839163,
+    "2014": 9.93542,
+    "2015": 10.077759,
+    "2016": 10.21222,
+    "2017": 10.406873,
+    "2018": 10.606791,
+    "2019": 10.724574,
+    "2020": 10.720171,
+    "2021": 10.843717,
+    "2022": 10.949089
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 20
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

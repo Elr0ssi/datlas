@@ -1,0 +1,60 @@
+{
+  "country": "TZA",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Tanzanie",
+  "iso2": "TZ",
+  "data": {
+    "1990": 12.145602,
+    "1991": 12.495234,
+    "1992": 12.850664,
+    "1993": 13.358345,
+    "1994": 14.039173,
+    "1995": 14.574206,
+    "1996": 14.800775,
+    "1997": 15.071449,
+    "1998": 15.494414,
+    "1999": 15.933453,
+    "2000": 16.421275,
+    "2001": 16.876892,
+    "2002": 17.384896,
+    "2003": 17.913256,
+    "2004": 18.459197,
+    "2005": 19.021824,
+    "2006": 19.602335,
+    "2007": 20.013223,
+    "2008": 20.409553,
+    "2009": 20.740296,
+    "2010": 21.118881,
+    "2011": 21.614611,
+    "2012": 22.152965,
+    "2013": 22.738784,
+    "2014": 23.349936,
+    "2015": 24.221886,
+    "2016": 25.187717,
+    "2017": 26.154191,
+    "2018": 27.078758,
+    "2019": 27.975993,
+    "2020": 28.601375,
+    "2021": 29.917681,
+    "2022": 30.944597,
+    "2023": 31.96173,
+    "2024": 32.994873,
+    "2025": 34.052654
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 28
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

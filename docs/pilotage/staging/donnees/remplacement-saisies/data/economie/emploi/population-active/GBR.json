@@ -1,0 +1,60 @@
+{
+  "country": "GBR",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Royaume-Uni",
+  "iso2": "GB",
+  "data": {
+    "1990": 28.871734,
+    "1991": 28.727933,
+    "1992": 28.550612,
+    "1993": 28.345122,
+    "1994": 28.315845,
+    "1995": 28.319114,
+    "1996": 28.452872,
+    "1997": 28.627262,
+    "1998": 28.692713,
+    "1999": 28.984316,
+    "2000": 29.283662,
+    "2001": 29.309697,
+    "2002": 29.641396,
+    "2003": 29.861693,
+    "2004": 30.084688,
+    "2005": 30.476257,
+    "2006": 30.976247,
+    "2007": 31.187174,
+    "2008": 31.584306,
+    "2009": 31.740291,
+    "2010": 31.901655,
+    "2011": 32.145413,
+    "2012": 32.478183,
+    "2013": 32.691144,
+    "2014": 32.988066,
+    "2015": 33.272035,
+    "2016": 33.593959,
+    "2017": 33.750454,
+    "2018": 34.015275,
+    "2019": 34.205897,
+    "2020": 34.258263,
+    "2021": 34.105361,
+    "2022": 34.488684,
+    "2023": 34.982684,
+    "2024": 35.317772,
+    "2025": 35.409108
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 34
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

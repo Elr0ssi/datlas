@@ -1,0 +1,60 @@
+{
+  "country": "MEX",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Mexique",
+  "iso2": "MX",
+  "data": {
+    "1990": 29.345631,
+    "1991": 30.270005,
+    "1992": 31.407743,
+    "1993": 32.566874,
+    "1994": 33.420497,
+    "1995": 34.294154,
+    "1996": 35.163744,
+    "1997": 36.800377,
+    "1998": 37.46429,
+    "1999": 37.82698,
+    "2000": 38.588417,
+    "2001": 39.00736,
+    "2002": 39.513494,
+    "2003": 40.580596,
+    "2004": 41.810127,
+    "2005": 43.213356,
+    "2006": 44.671073,
+    "2007": 45.655255,
+    "2008": 46.418411,
+    "2009": 47.339853,
+    "2010": 48.189452,
+    "2011": 49.26243,
+    "2012": 50.764169,
+    "2013": 51.511392,
+    "2014": 51.907743,
+    "2015": 52.800736,
+    "2016": 53.498509,
+    "2017": 54.114274,
+    "2018": 55.14283,
+    "2019": 56.614536,
+    "2020": 52.956486,
+    "2021": 56.864048,
+    "2022": 58.544385,
+    "2023": 60.144623,
+    "2024": 60.887761,
+    "2025": 61.707262
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 58
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

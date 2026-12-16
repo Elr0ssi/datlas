@@ -1,0 +1,39 @@
+{
+  "country": "LBR",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Liberia",
+  "iso2": "LR",
+  "data": {
+    "2000": 468.1,
+    "2001": 465.2,
+    "2002": 463.6,
+    "2003": 600.1,
+    "2004": 543.4,
+    "2005": 488.5,
+    "2006": 450.9,
+    "2007": 366.8,
+    "2008": 235.3,
+    "2009": 132.2,
+    "2010": 25.4,
+    "2011": 22.5,
+    "2012": 20.5,
+    "2013": 20.6,
+    "2014": 24.3,
+    "2015": 24.4,
+    "2016": 28,
+    "2017": 31.8,
+    "2018": 36.2,
+    "2019": 48.1,
+    "2020": 58.5,
+    "2021": 53.5,
+    "2022": 54.4,
+    "2023": 57.2,
+    "2024": 56.4,
+    "2025": 55.1
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

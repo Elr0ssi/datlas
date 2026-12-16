@@ -1,0 +1,73 @@
+{
+  "country": "IND",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Inde",
+  "iso2": "IN",
+  "data": {
+    "1991": 76.7,
+    "1992": 78.8,
+    "1993": 78.3,
+    "1994": 74.8,
+    "1995": 70.9,
+    "1996": 67.1,
+    "1997": 69,
+    "1998": 69.3,
+    "1999": 71.3,
+    "2000": 74.9,
+    "2001": 80.1,
+    "2002": 84.3,
+    "2003": 85.9,
+    "2004": 84.9,
+    "2005": 82.4,
+    "2006": 77.9,
+    "2007": 75.4,
+    "2008": 74.3,
+    "2009": 72.7,
+    "2010": 67.7,
+    "2011": 68.7,
+    "2012": 68.1,
+    "2013": 68,
+    "2014": 67.6,
+    "2015": 69.7,
+    "2016": 69.7,
+    "2017": 70.7,
+    "2018": 71.6,
+    "2019": 76.5,
+    "2020": 90.4,
+    "2021": 85.5,
+    "2022": 84.4,
+    "2023": 84.7,
+    "2024": 84.8,
+    "2025": 84.3
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 73,
+        "2005": 81,
+        "2010": 67,
+        "2015": 70,
+        "2020": 90,
+        "2023": 83,
+        "2025": 84
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 47.2,
+        "2014": 67.1,
+        "2024": 82
+      }
+    }
+  ]
+}

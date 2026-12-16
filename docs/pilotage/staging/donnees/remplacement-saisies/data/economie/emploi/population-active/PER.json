@@ -1,0 +1,60 @@
+{
+  "country": "PER",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Pérou",
+  "iso2": "PE",
+  "data": {
+    "1990": 7.882065,
+    "1991": 8.099101,
+    "1992": 8.284575,
+    "1993": 8.643934,
+    "1994": 9.018294,
+    "1995": 9.592942,
+    "1996": 10.071526,
+    "1997": 10.563686,
+    "1998": 11.039085,
+    "1999": 11.549983,
+    "2000": 11.421931,
+    "2001": 12.219945,
+    "2002": 12.684823,
+    "2003": 13.141432,
+    "2004": 13.589275,
+    "2005": 14.025537,
+    "2006": 14.840428,
+    "2007": 15.47588,
+    "2008": 15.688718,
+    "2009": 15.961805,
+    "2010": 16.300474,
+    "2011": 16.389689,
+    "2012": 16.569598,
+    "2013": 16.673246,
+    "2014": 16.746275,
+    "2015": 16.759049,
+    "2016": 16.939632,
+    "2017": 17.644346,
+    "2018": 18.124121,
+    "2019": 18.599717,
+    "2020": 16.861243,
+    "2021": 17.853296,
+    "2022": 18.756175,
+    "2023": 18.608668,
+    "2024": 18.941504,
+    "2025": 19.242514
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 17
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

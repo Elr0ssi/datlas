@@ -1,0 +1,60 @@
+{
+  "country": "PRT",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Portugal",
+  "iso2": "PT",
+  "data": {
+    "1990": 4.740079,
+    "1991": 4.87555,
+    "1992": 4.74827,
+    "1993": 4.749612,
+    "1994": 4.783077,
+    "1995": 4.803848,
+    "1996": 4.863514,
+    "1997": 4.958056,
+    "1998": 5.119669,
+    "1999": 5.168078,
+    "2000": 5.230882,
+    "2001": 5.335182,
+    "2002": 5.4186,
+    "2003": 5.439706,
+    "2004": 5.415609,
+    "2005": 5.461291,
+    "2006": 5.497103,
+    "2007": 5.529578,
+    "2008": 5.531613,
+    "2009": 5.483627,
+    "2010": 5.488106,
+    "2011": 5.423705,
+    "2012": 5.377544,
+    "2013": 5.281205,
+    "2014": 5.223582,
+    "2015": 5.197927,
+    "2016": 5.182106,
+    "2017": 5.221693,
+    "2018": 5.230976,
+    "2019": 5.245523,
+    "2020": 5.138884,
+    "2021": 5.11463,
+    "2022": 5.245513,
+    "2023": 5.395411,
+    "2024": 5.450166,
+    "2025": 5.485246
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

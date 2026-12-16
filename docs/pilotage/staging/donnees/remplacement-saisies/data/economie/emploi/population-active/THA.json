@@ -1,0 +1,60 @@
+{
+  "country": "THA",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Thaïlande",
+  "iso2": "TH",
+  "data": {
+    "1990": 28.835252,
+    "1991": 29.588647,
+    "1992": 30.31902,
+    "1993": 31.018796,
+    "1994": 31.687801,
+    "1995": 32.495666,
+    "1996": 33.280368,
+    "1997": 33.9257,
+    "1998": 34.179395,
+    "1999": 34.287322,
+    "2000": 35.011504,
+    "2001": 35.644475,
+    "2002": 36.07292,
+    "2003": 36.488833,
+    "2004": 37.013784,
+    "2005": 37.537474,
+    "2006": 37.757576,
+    "2007": 38.46379,
+    "2008": 38.958286,
+    "2009": 39.417409,
+    "2010": 39.244294,
+    "2011": 40.584009,
+    "2012": 40.844641,
+    "2013": 39.678084,
+    "2014": 39.964948,
+    "2015": 40.014953,
+    "2016": 39.822992,
+    "2017": 39.72034,
+    "2018": 40.193292,
+    "2019": 39.952678,
+    "2020": 40.252215,
+    "2021": 40.439671,
+    "2022": 40.754371,
+    "2023": 41.28704,
+    "2024": 41.01404,
+    "2025": 40.871242
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 38
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

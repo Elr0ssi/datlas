@@ -1,0 +1,64 @@
+{
+  "country": "TUR",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Turquie",
+  "iso2": "TR",
+  "data": {
+    "2000": 51.2,
+    "2001": 75.6,
+    "2002": 71.2,
+    "2003": 63.6,
+    "2004": 57,
+    "2005": 50.2,
+    "2006": 44.2,
+    "2007": 37.1,
+    "2008": 37,
+    "2009": 42.4,
+    "2010": 38.6,
+    "2011": 34.8,
+    "2012": 30.8,
+    "2013": 29.5,
+    "2014": 27.4,
+    "2015": 26.5,
+    "2016": 27,
+    "2017": 26.9,
+    "2018": 28.8,
+    "2019": 31.2,
+    "2020": 38.3,
+    "2021": 38.9,
+    "2022": 29.4,
+    "2023": 28.3,
+    "2024": 23.6,
+    "2025": 23.7
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 55,
+        "2005": 52,
+        "2010": 40,
+        "2015": 28,
+        "2020": 40,
+        "2023": 31,
+        "2025": 37
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 56.1,
+        "2014": 40.5,
+        "2024": 36
+      }
+    }
+  ]
+}

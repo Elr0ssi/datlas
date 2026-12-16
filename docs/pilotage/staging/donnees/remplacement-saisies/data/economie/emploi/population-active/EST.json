@@ -1,0 +1,60 @@
+{
+  "country": "EST",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Estonie",
+  "iso2": "EE",
+  "data": {
+    "1990": 0.829262,
+    "1991": 0.812068,
+    "1992": 0.775271,
+    "1993": 0.741475,
+    "1994": 0.727988,
+    "1995": 0.704562,
+    "1996": 0.690966,
+    "1997": 0.69053,
+    "1998": 0.674511,
+    "1999": 0.669211,
+    "2000": 0.677821,
+    "2001": 0.666902,
+    "2002": 0.654871,
+    "2003": 0.675532,
+    "2004": 0.677586,
+    "2005": 0.673275,
+    "2006": 0.692908,
+    "2007": 0.690796,
+    "2008": 0.69599,
+    "2009": 0.688923,
+    "2010": 0.6829,
+    "2011": 0.687635,
+    "2012": 0.683905,
+    "2013": 0.680463,
+    "2014": 0.675361,
+    "2015": 0.682925,
+    "2016": 0.691079,
+    "2017": 0.697564,
+    "2018": 0.702066,
+    "2019": 0.700344,
+    "2020": 0.700345,
+    "2021": 0.7032,
+    "2022": 0.735699,
+    "2023": 0.755414,
+    "2024": 0.757729,
+    "2025": 0.754206
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 0.7
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

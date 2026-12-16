@@ -1,0 +1,67 @@
+{
+  "country": "CIV",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Côte d'Ivoire",
+  "iso2": "CI",
+  "data": {
+    "1997": 84.2,
+    "1998": 75.2,
+    "1999": 78,
+    "2000": 74,
+    "2001": 71.2,
+    "2002": 63,
+    "2003": 56.4,
+    "2004": 56.7,
+    "2005": 58.2,
+    "2006": 57.5,
+    "2007": 53.5,
+    "2008": 51.2,
+    "2009": 46.5,
+    "2010": 45.6,
+    "2011": 50,
+    "2012": 24.7,
+    "2013": 24.6,
+    "2014": 26.7,
+    "2015": 29.2,
+    "2016": 31.1,
+    "2017": 32.6,
+    "2018": 35.3,
+    "2019": 37.2,
+    "2020": 46.3,
+    "2021": 50.2,
+    "2022": 56,
+    "2023": 56.7,
+    "2024": 59.5,
+    "2025": 57.1
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 116,
+        "2005": 81,
+        "2010": 68,
+        "2015": 47,
+        "2020": 48,
+        "2023": 52,
+        "2025": 52
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 88.9,
+        "2014": 36.8,
+        "2024": 51.5
+      }
+    }
+  ]
+}

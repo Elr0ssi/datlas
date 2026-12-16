@@ -1,0 +1,63 @@
+{
+  "country": "IRL",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Irlande",
+  "iso2": "IE",
+  "data": {
+    "1991": 15.771,
+    "1992": 15.021,
+    "1993": 15.571,
+    "1994": 14.544,
+    "1995": 11.97,
+    "1996": 11.692,
+    "1997": 10.191,
+    "1998": 7.699,
+    "1999": 5.804,
+    "2000": 4.318,
+    "2001": 3.684,
+    "2002": 4.216,
+    "2003": 4.478,
+    "2004": 4.491,
+    "2005": 4.237,
+    "2006": 4.355,
+    "2007": 4.98,
+    "2008": 6.774,
+    "2009": 12.609,
+    "2010": 14.534,
+    "2011": 15.354,
+    "2012": 15.451,
+    "2013": 13.735,
+    "2014": 11.858,
+    "2015": 9.908,
+    "2016": 8.374,
+    "2017": 6.713,
+    "2018": 5.741,
+    "2019": 4.95,
+    "2020": 5.623,
+    "2021": 6.357,
+    "2022": 4.465,
+    "2023": 4.243,
+    "2024": 4.3,
+    "2025": 4.632
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 4.3,
+        "2005": 4.4,
+        "2010": 13.9,
+        "2015": 9.4,
+        "2020": 5.9,
+        "2023": 4.4
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

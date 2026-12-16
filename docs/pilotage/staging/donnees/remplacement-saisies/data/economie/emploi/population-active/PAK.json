@@ -1,0 +1,60 @@
+{
+  "country": "PAK",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Pakistan",
+  "iso2": "PK",
+  "data": {
+    "1990": 32.066327,
+    "1991": 33.326736,
+    "1992": 34.1794,
+    "1993": 34.702649,
+    "1994": 35.657736,
+    "1995": 36.136782,
+    "1996": 37.97802,
+    "1997": 39.914024,
+    "1998": 41.078081,
+    "1999": 42.608353,
+    "2000": 44.283074,
+    "2001": 45.850789,
+    "2002": 47.266464,
+    "2003": 48.816449,
+    "2004": 50.561804,
+    "2005": 51.855384,
+    "2006": 53.143744,
+    "2007": 55.026645,
+    "2008": 56.978123,
+    "2009": 59.305908,
+    "2010": 61.633684,
+    "2011": 62.965404,
+    "2012": 64.736311,
+    "2013": 66.307781,
+    "2014": 66.802824,
+    "2015": 69.229075,
+    "2016": 69.799389,
+    "2017": 70.494278,
+    "2018": 71.401725,
+    "2019": 73.727954,
+    "2020": 75.332749,
+    "2021": 78.814704,
+    "2022": 80.064041,
+    "2023": 81.613188,
+    "2024": 83.21745,
+    "2025": 85.158214
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 73
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

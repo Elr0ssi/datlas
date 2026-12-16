@@ -1,0 +1,56 @@
+{
+  "country": "PRT",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Portugal",
+  "iso2": "PT",
+  "data": {
+    "1995": 56.5099,
+    "1996": 61.1121,
+    "1997": 59.5922,
+    "1998": 61.93,
+    "1999": 66.26689999999999,
+    "2000": 69.5918,
+    "2001": 77.908,
+    "2002": 85.5266,
+    "2003": 93.3209,
+    "2004": 102.1546,
+    "2005": 114.5427,
+    "2006": 122.4674,
+    "2007": 127.5708,
+    "2008": 135.2091,
+    "2009": 153.62439999999998,
+    "2010": 179.6529,
+    "2011": 201.0444,
+    "2012": 216.7467,
+    "2013": 223.3133,
+    "2014": 229.3913,
+    "2015": 235.0461,
+    "2016": 244.49470000000002,
+    "2017": 246.39860000000002,
+    "2018": 248.27720000000002,
+    "2019": 249.0436,
+    "2020": 269.5777,
+    "2021": 268.1885,
+    "2022": 271.3576,
+    "2023": 261.8891,
+    "2024": 270.85909999999996,
+    "2025": 275.07509999999996
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 60,
+        "2014": 250,
+        "2024": 290
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

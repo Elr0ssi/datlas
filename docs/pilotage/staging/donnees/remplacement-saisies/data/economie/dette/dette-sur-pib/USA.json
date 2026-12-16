@@ -1,0 +1,63 @@
+{
+  "country": "USA",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "États-Unis",
+  "iso2": "US",
+  "data": {
+    "2001": 53.5,
+    "2002": 55.9,
+    "2003": 59,
+    "2004": 66.4,
+    "2005": 65.8,
+    "2006": 64.5,
+    "2007": 65,
+    "2008": 73.9,
+    "2009": 87.1,
+    "2010": 95.7,
+    "2011": 100,
+    "2012": 103.7,
+    "2013": 105,
+    "2014": 105,
+    "2015": 105.5,
+    "2016": 107.5,
+    "2017": 106.5,
+    "2018": 107.7,
+    "2019": 108.8,
+    "2020": 132.6,
+    "2021": 125,
+    "2022": 119.2,
+    "2023": 120,
+    "2024": 122.3,
+    "2025": 124.4
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 54,
+        "2005": 62,
+        "2010": 95,
+        "2015": 105,
+        "2020": 133,
+        "2023": 123,
+        "2025": 124
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 58,
+        "2014": 100.5,
+        "2024": 120
+      }
+    }
+  ]
+}

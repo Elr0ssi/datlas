@@ -1,0 +1,62 @@
+{
+  "country": "KAZ",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Kazakhstan",
+  "iso2": "KZ",
+  "data": {
+    "2002": 17.6,
+    "2003": 15,
+    "2004": 11.4,
+    "2005": 8.1,
+    "2006": 6.7,
+    "2007": 4.1,
+    "2008": 6.8,
+    "2009": 10.2,
+    "2010": 10.7,
+    "2011": 10.2,
+    "2012": 12.1,
+    "2013": 12.6,
+    "2014": 14.5,
+    "2015": 21.9,
+    "2016": 19.7,
+    "2017": 19.9,
+    "2018": 20.3,
+    "2019": 19.9,
+    "2020": 26.4,
+    "2021": 25.1,
+    "2022": 23.5,
+    "2023": 23,
+    "2024": 24.4,
+    "2025": 24.3
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 62,
+        "2005": 10,
+        "2010": 14,
+        "2015": 23,
+        "2020": 27,
+        "2023": 23,
+        "2025": 23
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 62,
+        "2014": 16.4,
+        "2024": 23
+      }
+    }
+  ]
+}

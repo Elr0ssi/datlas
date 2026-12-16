@@ -1,0 +1,38 @@
+{
+  "country": "STP",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Sao Tomé-et-Principe",
+  "iso2": "ST",
+  "data": {
+    "2001": 418.4,
+    "2002": 366.5,
+    "2003": 329.4,
+    "2004": 354.5,
+    "2005": 334.2,
+    "2006": 283.2,
+    "2007": 110.1,
+    "2008": 60.7,
+    "2009": 70.3,
+    "2010": 83,
+    "2011": 86,
+    "2012": 59.6,
+    "2013": 76.8,
+    "2014": 92.5,
+    "2015": 101.1,
+    "2016": 104.6,
+    "2017": 92.3,
+    "2018": 95.9,
+    "2019": 98.6,
+    "2020": 91,
+    "2021": 85.1,
+    "2022": 86.8,
+    "2023": 73.2,
+    "2024": 69,
+    "2025": 59.1
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

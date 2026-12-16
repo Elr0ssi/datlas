@@ -1,0 +1,60 @@
+{
+  "country": "LUX",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Luxembourg",
+  "iso2": "LU",
+  "data": {
+    "1990": 0.160164,
+    "1991": 0.165801,
+    "1992": 0.170723,
+    "1993": 0.170387,
+    "1994": 0.171916,
+    "1995": 0.167787,
+    "1996": 0.171927,
+    "1997": 0.174803,
+    "1998": 0.177338,
+    "1999": 0.182418,
+    "2000": 0.188913,
+    "2001": 0.190351,
+    "2002": 0.19634,
+    "2003": 0.196484,
+    "2004": 0.202765,
+    "2005": 0.208956,
+    "2006": 0.212749,
+    "2007": 0.216607,
+    "2008": 0.221164,
+    "2009": 0.234992,
+    "2010": 0.238167,
+    "2011": 0.243685,
+    "2012": 0.256283,
+    "2013": 0.264233,
+    "2014": 0.273158,
+    "2015": 0.284538,
+    "2016": 0.287759,
+    "2017": 0.293587,
+    "2018": 0.302446,
+    "2019": 0.312622,
+    "2020": 0.318373,
+    "2021": 0.330815,
+    "2022": 0.334814,
+    "2023": 0.345229,
+    "2024": 0.352177,
+    "2025": 0.355974
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 0.4
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "country": "QAT",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Qatar",
+  "iso2": "QA",
+  "data": {
+    "1991": 0.87,
+    "1992": 0.87,
+    "1993": 0.87,
+    "1994": 0.87,
+    "1995": 0.87,
+    "1996": 0.87,
+    "1997": 0.87,
+    "1998": 0.87,
+    "1999": 0.87,
+    "2000": 0.87,
+    "2001": 0.87,
+    "2002": 0.87,
+    "2003": 0.87,
+    "2004": 0.87,
+    "2005": 0.87,
+    "2006": 0.87,
+    "2007": 0.52,
+    "2008": 0.31,
+    "2009": 0.31,
+    "2010": 0.45,
+    "2011": 0.56,
+    "2012": 0.48,
+    "2013": 0.28,
+    "2014": 0.2,
+    "2015": 0.17,
+    "2016": 0.15,
+    "2017": 0.14,
+    "2018": 0.11,
+    "2019": 0.1,
+    "2020": 0.14,
+    "2021": 0.14,
+    "2022": 0.13,
+    "2023": 0.13,
+    "2024": 0.13,
+    "2025": 0.13
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 1.5,
+        "2005": 1.2,
+        "2010": 0.6,
+        "2015": 0.4,
+        "2020": 0.3,
+        "2023": 0.5,
+        "2025": 0.1
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

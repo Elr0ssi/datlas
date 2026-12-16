@@ -1,0 +1,64 @@
+{
+  "country": "ZAF",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Afrique du Sud",
+  "iso2": "ZA",
+  "data": {
+    "1991": 23.137,
+    "1992": 23.463,
+    "1993": 23.361,
+    "1994": 23.067,
+    "1995": 22.705,
+    "1996": 22.5,
+    "1997": 22.549,
+    "1998": 22.739,
+    "1999": 22.884,
+    "2000": 22.788,
+    "2001": 22.652,
+    "2002": 22.579,
+    "2003": 22.679,
+    "2004": 22.567,
+    "2005": 22.472,
+    "2006": 22.304,
+    "2007": 22.26,
+    "2008": 22.407,
+    "2009": 23.523,
+    "2010": 24.683,
+    "2011": 24.639,
+    "2012": 24.727,
+    "2013": 24.561,
+    "2014": 24.89,
+    "2015": 25.149,
+    "2016": 26.536,
+    "2017": 27.035,
+    "2018": 26.906,
+    "2019": 28.468,
+    "2020": 29.217,
+    "2021": 34.007,
+    "2022": 33.268,
+    "2023": 32.098,
+    "2024": 32.279,
+    "2025": 32.391
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 26.7,
+        "2005": 26.7,
+        "2010": 24.9,
+        "2015": 25.3,
+        "2020": 28.7,
+        "2023": 32.1,
+        "2025": 32.1
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "country": "POL",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Pologne",
+  "iso2": "PL",
+  "data": {
+    "1995": 50.5537,
+    "1996": 50.752199999999995,
+    "1997": 56.8777,
+    "1998": 56.959,
+    "1999": 63.1055,
+    "2000": 70.7354,
+    "2001": 83.3064,
+    "2002": 84.2241,
+    "2003": 83.894,
+    "2004": 103.0591,
+    "2005": 119.592,
+    "2006": 131.9588,
+    "2007": 147.05270000000002,
+    "2008": 144.6517,
+    "2009": 166.57379999999998,
+    "2010": 194.93179999999998,
+    "2011": 192.1774,
+    "2012": 216.905,
+    "2013": 224.15779999999998,
+    "2014": 204.62810000000002,
+    "2015": 216.6782,
+    "2016": 229.0144,
+    "2017": 241.1515,
+    "2018": 240.819,
+    "2019": 245.7604,
+    "2020": 293.2307,
+    "2021": 306.93859999999995,
+    "2022": 323.1952,
+    "2023": 389.7364,
+    "2024": 470.7883,
+    "2025": 553.2189000000001
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 50,
+        "2014": 200,
+        "2024": 300
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

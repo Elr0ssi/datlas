@@ -1,0 +1,64 @@
+{
+  "country": "KAZ",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Kazakhstan",
+  "iso2": "KZ",
+  "data": {
+    "1991": 0.9,
+    "1992": 1,
+    "1993": 1.11,
+    "1994": 7.54,
+    "1995": 10.98,
+    "1996": 12.96,
+    "1997": 13.01,
+    "1998": 13.13,
+    "1999": 13.46,
+    "2000": 12.75,
+    "2001": 10.43,
+    "2002": 9.33,
+    "2003": 8.78,
+    "2004": 8.4,
+    "2005": 8.13,
+    "2006": 7.79,
+    "2007": 7.26,
+    "2008": 6.63,
+    "2009": 6.55,
+    "2010": 5.77,
+    "2011": 5.39,
+    "2012": 5.29,
+    "2013": 5.2,
+    "2014": 5.06,
+    "2015": 4.93,
+    "2016": 4.96,
+    "2017": 4.9,
+    "2018": 4.85,
+    "2019": 4.8,
+    "2020": 4.89,
+    "2021": 5.568,
+    "2022": 4.86,
+    "2023": 4.835,
+    "2024": 4.833,
+    "2025": 4.771
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 12.8,
+        "2005": 8.1,
+        "2010": 5.8,
+        "2015": 5.1,
+        "2020": 4.9,
+        "2023": 4.9,
+        "2025": 4.8
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

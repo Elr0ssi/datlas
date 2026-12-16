@@ -1,0 +1,39 @@
+{
+  "country": "PSE",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Palestine",
+  "iso2": "PS",
+  "data": {
+    "2000": 20,
+    "2001": 22.2,
+    "2002": 20.9,
+    "2003": 20.7,
+    "2004": 21.1,
+    "2005": 24,
+    "2006": 19.3,
+    "2007": 23.7,
+    "2008": 23,
+    "2009": 24,
+    "2010": 22.7,
+    "2011": 26.3,
+    "2012": 29.8,
+    "2013": 30.2,
+    "2014": 34,
+    "2015": 37.1,
+    "2016": 31,
+    "2017": 31.8,
+    "2018": 33.1,
+    "2019": 34.5,
+    "2020": 47.1,
+    "2021": 50.2,
+    "2022": 47.1,
+    "2023": 46.5,
+    "2024": 56.1,
+    "2025": 55.9
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

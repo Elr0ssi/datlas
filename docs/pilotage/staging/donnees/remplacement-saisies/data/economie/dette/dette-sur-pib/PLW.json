@@ -1,0 +1,39 @@
+{
+  "country": "PLW",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Palaos",
+  "iso2": "PW",
+  "data": {
+    "2000": 36.9,
+    "2001": 34.6,
+    "2002": 33.5,
+    "2003": 34.4,
+    "2004": 30.8,
+    "2005": 31.6,
+    "2006": 29.8,
+    "2007": 31.2,
+    "2008": 30.9,
+    "2009": 31.3,
+    "2010": 29.5,
+    "2011": 26.5,
+    "2012": 15.6,
+    "2013": 25.8,
+    "2014": 35.9,
+    "2015": 28.9,
+    "2016": 35.1,
+    "2017": 35.3,
+    "2018": 33.5,
+    "2019": 33.7,
+    "2020": 55.5,
+    "2021": 73.5,
+    "2022": 70.1,
+    "2023": 71.2,
+    "2024": 60.1,
+    "2025": 52.8
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

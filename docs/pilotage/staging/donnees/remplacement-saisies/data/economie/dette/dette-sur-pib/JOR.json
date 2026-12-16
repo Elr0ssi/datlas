@@ -1,0 +1,75 @@
+{
+  "country": "JOR",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Jordanie",
+  "iso2": "JO",
+  "data": {
+    "1988": 159.7,
+    "1989": 190.3,
+    "1990": 197.7,
+    "1991": 180.5,
+    "1992": 134.7,
+    "1993": 122.1,
+    "1994": 112.1,
+    "1995": 102.4,
+    "1996": 101.2,
+    "1997": 94.7,
+    "1998": 96.3,
+    "1999": 98.7,
+    "2000": 89.9,
+    "2001": 85.5,
+    "2002": 85.9,
+    "2003": 80.4,
+    "2004": 73.8,
+    "2005": 66.1,
+    "2006": 60,
+    "2007": 58.2,
+    "2008": 47.9,
+    "2009": 51.8,
+    "2010": 53.4,
+    "2011": 56.1,
+    "2012": 64,
+    "2013": 68.8,
+    "2014": 68.2,
+    "2015": 71.4,
+    "2016": 70.7,
+    "2017": 69.1,
+    "2018": 67.9,
+    "2019": 69.4,
+    "2020": 77.9,
+    "2021": 79.9,
+    "2022": 80.7,
+    "2023": 81,
+    "2024": 82.1,
+    "2025": 83.6
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 93,
+        "2005": 86,
+        "2010": 68,
+        "2015": 90,
+        "2020": 89,
+        "2023": 90
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 76,
+        "2014": 89,
+        "2024": 96
+      }
+    }
+  ]
+}

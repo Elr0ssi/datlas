@@ -1,0 +1,25 @@
+{
+  "country": "SWZ",
+  "indicator": "IMPORTS",
+  "unit": "MD_USD",
+  "source": "Banque mondiale · WDI (NE.IMP.GNFS.CD)",
+  "name": "Eswatini",
+  "iso2": "SZ",
+  "data": {
+    "2013": 1.93695229732484,
+    "2014": 1.9839575215504899,
+    "2015": 1.69629626636749,
+    "2016": 1.64047825601914,
+    "2017": 1.95123799270785,
+    "2018": 2.07207224265678,
+    "2019": 1.93357569779077,
+    "2020": 1.67085742322402,
+    "2021": 2.1785069437515703,
+    "2022": 2.28201357353372,
+    "2023": 2.36714000721377,
+    "2024": 2.61042325922481
+  },
+  "notes": [
+    "Banque mondiale WDI NE.IMP.GNFS.CD (USD courants), converti en milliards (÷ 1e9, sans arrondi). Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ]
+}

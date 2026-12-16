@@ -1,0 +1,60 @@
+{
+  "country": "BFA",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Burkina Faso",
+  "iso2": "BF",
+  "data": {
+    "1990": 4.077503,
+    "1991": 4.170246,
+    "1992": 4.252688,
+    "1993": 4.344231,
+    "1994": 4.444988,
+    "1995": 4.553094,
+    "1996": 4.663584,
+    "1997": 4.779014,
+    "1998": 4.913899,
+    "1999": 5.068035,
+    "2000": 5.231474,
+    "2001": 5.404652,
+    "2002": 5.585808,
+    "2003": 5.771423,
+    "2004": 5.960801,
+    "2005": 6.152177,
+    "2006": 6.339851,
+    "2007": 6.517021,
+    "2008": 6.684501,
+    "2009": 6.852468,
+    "2010": 7.026133,
+    "2011": 7.209651,
+    "2012": 7.407953,
+    "2013": 7.61229,
+    "2014": 7.823803,
+    "2015": 8.04798,
+    "2016": 8.284194,
+    "2017": 8.529005,
+    "2018": 8.776683,
+    "2019": 9.02942,
+    "2020": 9.036235,
+    "2021": 9.191515,
+    "2022": 9.286105,
+    "2023": 9.44228,
+    "2024": 9.601936,
+    "2025": 9.914873
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 8.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "country": "CMR",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Cameroun",
+  "iso2": "CM",
+  "data": {
+    "1998": 67.8,
+    "1999": 68.4,
+    "2000": 75.9,
+    "2001": 62.2,
+    "2002": 56.6,
+    "2003": 51.5,
+    "2004": 51.7,
+    "2005": 43.8,
+    "2006": 18.4,
+    "2007": 13.8,
+    "2008": 11.2,
+    "2009": 11.3,
+    "2010": 14,
+    "2011": 15.9,
+    "2012": 14.9,
+    "2013": 17.5,
+    "2014": 20.7,
+    "2015": 31.6,
+    "2016": 32.1,
+    "2017": 36.5,
+    "2018": 38.3,
+    "2019": 41.6,
+    "2020": 44.9,
+    "2021": 47.2,
+    "2022": 45.6,
+    "2023": 43.6,
+    "2024": 43.4,
+    "2025": 40.5
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 61,
+        "2005": 23,
+        "2010": 14,
+        "2015": 24,
+        "2020": 43,
+        "2023": 42,
+        "2025": 44
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 56.2,
+        "2014": 20.7,
+        "2024": 42.3
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "country": "BOL",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Bolivie",
+  "iso2": "BO",
+  "data": {
+    "2000": 66.5,
+    "2001": 74.4,
+    "2002": 77.2,
+    "2003": 85.5,
+    "2004": 80.6,
+    "2005": 73.2,
+    "2006": 48.6,
+    "2007": 35.5,
+    "2008": 32.4,
+    "2009": 34.1,
+    "2010": 32.8,
+    "2011": 30.5,
+    "2012": 30.7,
+    "2013": 31,
+    "2014": 31.8,
+    "2015": 34,
+    "2016": 38.2,
+    "2017": 41.9,
+    "2018": 44.2,
+    "2019": 48.9,
+    "2020": 67.5,
+    "2021": 68.7,
+    "2022": 69.2,
+    "2023": 78.3,
+    "2024": 83.2,
+    "2025": 83.3
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 65,
+        "2005": 64,
+        "2010": 39,
+        "2015": 34,
+        "2020": 77,
+        "2023": 82
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 76,
+        "2014": 37,
+        "2024": 67
+      }
+    }
+  ]
+}

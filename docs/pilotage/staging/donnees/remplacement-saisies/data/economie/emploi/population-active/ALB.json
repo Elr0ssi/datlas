@@ -1,0 +1,60 @@
+{
+  "country": "ALB",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Albanie",
+  "iso2": "AL",
+  "data": {
+    "1990": 1.408834,
+    "1991": 1.508188,
+    "1992": 1.527908,
+    "1993": 1.491699,
+    "1994": 1.460475,
+    "1995": 1.416048,
+    "1996": 1.384852,
+    "1997": 1.414713,
+    "1998": 1.386216,
+    "1999": 1.349592,
+    "2000": 1.329781,
+    "2001": 1.305821,
+    "2002": 1.304298,
+    "2003": 1.290479,
+    "2004": 1.275726,
+    "2005": 1.2597,
+    "2006": 1.241897,
+    "2007": 1.222005,
+    "2008": 1.201455,
+    "2009": 1.247208,
+    "2010": 1.259163,
+    "2011": 1.376922,
+    "2012": 1.299606,
+    "2013": 1.18429,
+    "2014": 1.194487,
+    "2015": 1.227883,
+    "2016": 1.254637,
+    "2017": 1.256406,
+    "2018": 1.267869,
+    "2019": 1.273761,
+    "2020": 1.238064,
+    "2021": 1.227911,
+    "2022": 1.261497,
+    "2023": 1.278064,
+    "2024": 1.265271,
+    "2025": 1.259172
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 1.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

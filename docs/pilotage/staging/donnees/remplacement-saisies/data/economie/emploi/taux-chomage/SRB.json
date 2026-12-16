@@ -1,0 +1,63 @@
+{
+  "country": "SRB",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Serbie",
+  "iso2": "RS",
+  "data": {
+    "1991": 13.371,
+    "1992": 13.397,
+    "1993": 13.416,
+    "1994": 13.405,
+    "1995": 13.4,
+    "1996": 13.2,
+    "1997": 13.8,
+    "1998": 13.7,
+    "1999": 13.7,
+    "2000": 12.6,
+    "2001": 12.8,
+    "2002": 13.8,
+    "2003": 15.2,
+    "2004": 18.5,
+    "2005": 20.85,
+    "2006": 20.85,
+    "2007": 18.06,
+    "2008": 13.67,
+    "2009": 16.116,
+    "2010": 19.204,
+    "2011": 22.959,
+    "2012": 24,
+    "2013": 22.154,
+    "2014": 19.223,
+    "2015": 17.66,
+    "2016": 15.257,
+    "2017": 13.477,
+    "2018": 12.733,
+    "2019": 10.395,
+    "2020": 9.011,
+    "2021": 9.843,
+    "2022": 8.439,
+    "2023": 8.268,
+    "2024": 7.24,
+    "2025": 7.123
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 15,
+        "2005": 21.8,
+        "2010": 19.2,
+        "2015": 17.5,
+        "2020": 9.1,
+        "2023": 9.6
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

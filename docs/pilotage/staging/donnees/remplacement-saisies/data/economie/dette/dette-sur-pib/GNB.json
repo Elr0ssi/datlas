@@ -1,0 +1,42 @@
+{
+  "country": "GNB",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Guinée-Bissau",
+  "iso2": "GW",
+  "data": {
+    "1997": 94.3,
+    "1998": 109.1,
+    "1999": 109.9,
+    "2000": 217.1,
+    "2001": 204.4,
+    "2002": 197.5,
+    "2003": 183.4,
+    "2004": 202,
+    "2005": 203.7,
+    "2006": 190.4,
+    "2007": 164,
+    "2008": 148.8,
+    "2009": 148.3,
+    "2010": 61.7,
+    "2011": 45.6,
+    "2012": 47.4,
+    "2013": 49.6,
+    "2014": 60.1,
+    "2015": 56.3,
+    "2016": 59.1,
+    "2017": 51.8,
+    "2018": 59.1,
+    "2019": 65.1,
+    "2020": 77.6,
+    "2021": 78.8,
+    "2022": 80.7,
+    "2023": 79.4,
+    "2024": 82.4,
+    "2025": 75.1
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

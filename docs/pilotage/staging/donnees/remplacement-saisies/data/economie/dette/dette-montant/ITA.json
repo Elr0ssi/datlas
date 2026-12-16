@@ -1,0 +1,56 @@
+{
+  "country": "ITA",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Italie",
+  "iso2": "IT",
+  "data": {
+    "1995": 1096.6491,
+    "1996": 1260.4103,
+    "1997": 1271.8938,
+    "1998": 1299.7413000000001,
+    "1999": 1331.3206,
+    "2000": 1353.5693,
+    "2001": 1420.0266000000001,
+    "2002": 1436.1418,
+    "2003": 1470.9508999999998,
+    "2004": 1526.4721000000002,
+    "2005": 1591.6742,
+    "2006": 1657.4786000000001,
+    "2007": 1677.8966,
+    "2008": 1739.1086,
+    "2009": 1839.8055,
+    "2010": 1921.4435,
+    "2011": 1974.4075,
+    "2012": 2055.8398,
+    "2013": 2137.7048999999997,
+    "2014": 2205.1141000000002,
+    "2015": 2242.0202999999997,
+    "2016": 2288.7164,
+    "2017": 2333.2216000000003,
+    "2018": 2385.7696,
+    "2019": 2415.5459,
+    "2020": 2578.0647999999997,
+    "2021": 2686.753,
+    "2022": 2764.6382000000003,
+    "2023": 2870.2725,
+    "2024": 2967.8329,
+    "2025": 3097.0933
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 1230,
+        "2014": 2600,
+        "2024": 3200
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "country": "SSD",
+  "indicator": "IMPORTS",
+  "unit": "MD_USD",
+  "source": "Banque mondiale · WDI (NE.IMP.GNFS.CD)",
+  "name": "Soudan du Sud",
+  "iso2": "SS",
+  "data": {
+    "2008": 4.556634294457989,
+    "2009": 4.22240986232574,
+    "2010": 4.308920517159099,
+    "2011": 4.04744459685514,
+    "2012": 3.43480345762712,
+    "2013": 7.56784088135593,
+    "2014": 3.66408962711864,
+    "2015": 3.46736440819044
+  },
+  "notes": [
+    "Banque mondiale WDI NE.IMP.GNFS.CD (USD courants), converti en milliards (÷ 1e9, sans arrondi). Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ]
+}

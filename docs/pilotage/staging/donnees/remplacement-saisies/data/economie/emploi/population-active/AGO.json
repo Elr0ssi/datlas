@@ -1,0 +1,60 @@
+{
+  "country": "AGO",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Angola",
+  "iso2": "AO",
+  "data": {
+    "1990": 4.924638,
+    "1991": 5.078829,
+    "1992": 5.234382,
+    "1993": 5.391763,
+    "1994": 5.558037,
+    "1995": 5.741253,
+    "1996": 5.938382,
+    "1997": 6.14701,
+    "1998": 6.362468,
+    "1999": 6.582797,
+    "2000": 6.813281,
+    "2001": 7.055911,
+    "2002": 7.311174,
+    "2003": 7.58216,
+    "2004": 7.870095,
+    "2005": 8.170696,
+    "2006": 8.483347,
+    "2007": 8.810729,
+    "2008": 9.150465,
+    "2009": 9.502781,
+    "2010": 9.873442,
+    "2011": 10.270426,
+    "2012": 10.636117,
+    "2013": 11.009075,
+    "2014": 11.376942,
+    "2015": 11.740075,
+    "2016": 12.119717,
+    "2017": 12.515803,
+    "2018": 12.917977,
+    "2019": 13.331298,
+    "2020": 13.484525,
+    "2021": 14.529142,
+    "2022": 14.812783,
+    "2023": 15.255232,
+    "2024": 15.787244,
+    "2025": 16.321277
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 16
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

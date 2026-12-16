@@ -1,0 +1,47 @@
+{
+  "country": "ARE",
+  "indicator": "IMPORTS",
+  "unit": "MD_USD",
+  "source": "Banque mondiale · WDI (NE.IMP.GNFS.CD)",
+  "name": "Émirats arabes unis",
+  "iso2": "AE",
+  "data": {
+    "2001": 42.0533696392104,
+    "2002": 47.845064669843396,
+    "2003": 57.668073519401,
+    "2004": 78.42804628999319,
+    "2005": 93.8624914908101,
+    "2006": 112.930428863172,
+    "2007": 166.134240980259,
+    "2008": 219.714363512594,
+    "2009": 187.13982300885002,
+    "2010": 178.610755616065,
+    "2011": 215.973042886317,
+    "2012": 239.74867256637202,
+    "2013": 252.509462219197,
+    "2014": 275.11095983662403,
+    "2015": 268.999319264806,
+    "2016": 270.71477195371,
+    "2017": 285.33696392103496,
+    "2018": 281.535738597685,
+    "2019": 306.004084411164,
+    "2020": 297.22804628999296,
+    "2021": 347.528931245745,
+    "2022": 427.991831177672,
+    "2023": 481.851599727706
+  },
+  "notes": [
+    "La source date ces valeurs « 2024/2025 » sans trancher. Elles sont rangées sous 2024, date la plus récente que la source nomme explicitement.",
+    "Banque mondiale WDI NE.IMP.GNFS.CD (USD courants), converti en milliards (÷ 1e9, sans arrondi). Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OMC · FMI (WEO) · Banque mondiale (BOP)",
+      "unit": "MD_USD",
+      "data": {
+        "2024": 260
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

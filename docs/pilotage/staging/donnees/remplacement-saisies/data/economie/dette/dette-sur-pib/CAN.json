@@ -1,0 +1,84 @@
+{
+  "country": "CAN",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Canada",
+  "iso2": "CA",
+  "data": {
+    "1980": 44.6,
+    "1981": 46.1,
+    "1982": 51.7,
+    "1983": 57.2,
+    "1984": 60.2,
+    "1985": 65.2,
+    "1986": 69.3,
+    "1987": 69.8,
+    "1988": 69.7,
+    "1989": 71,
+    "1990": 73.7,
+    "1991": 81.7,
+    "1992": 88.2,
+    "1993": 94.7,
+    "1994": 97.5,
+    "1995": 100.1,
+    "1996": 100.2,
+    "1997": 95.3,
+    "1998": 93.3,
+    "1999": 89,
+    "2000": 80.4,
+    "2001": 81.5,
+    "2002": 79.6,
+    "2003": 75.9,
+    "2004": 71.9,
+    "2005": 70.6,
+    "2006": 69.9,
+    "2007": 67.2,
+    "2008": 70.4,
+    "2009": 81.8,
+    "2010": 84,
+    "2011": 84.3,
+    "2012": 87,
+    "2013": 87.7,
+    "2014": 85.8,
+    "2015": 92.3,
+    "2016": 92.5,
+    "2017": 91,
+    "2018": 90.8,
+    "2019": 90.1,
+    "2020": 118.1,
+    "2021": 112.6,
+    "2022": 103.5,
+    "2023": 105.1,
+    "2024": 110,
+    "2025": 113.6
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 82,
+        "2005": 71,
+        "2010": 81,
+        "2015": 91,
+        "2020": 118,
+        "2023": 107,
+        "2025": 97
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 65.8,
+        "2014": 85,
+        "2024": 94.2
+      }
+    }
+  ]
+}

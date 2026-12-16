@@ -1,0 +1,60 @@
+{
+  "country": "RWA",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Rwanda",
+  "iso2": "RW",
+  "data": {
+    "1990": 2.364214,
+    "1991": 2.414151,
+    "1992": 2.472843,
+    "1993": 2.579827,
+    "1994": 2.139935,
+    "1995": 1.722936,
+    "1996": 2.069207,
+    "1997": 2.428351,
+    "1998": 2.580156,
+    "1999": 2.658479,
+    "2000": 2.733475,
+    "2001": 2.804806,
+    "2002": 2.87853,
+    "2003": 2.965592,
+    "2004": 3.060533,
+    "2005": 3.153448,
+    "2006": 3.24474,
+    "2007": 3.33578,
+    "2008": 3.428312,
+    "2009": 3.524232,
+    "2010": 3.624033,
+    "2011": 3.725842,
+    "2012": 3.828558,
+    "2013": 3.934027,
+    "2014": 4.042608,
+    "2015": 4.154021,
+    "2016": 4.269266,
+    "2017": 4.388612,
+    "2018": 4.514731,
+    "2019": 4.505832,
+    "2020": 4.981285,
+    "2021": 4.769099,
+    "2022": 5.079189,
+    "2023": 5.53193,
+    "2024": 5.672552,
+    "2025": 5.843274
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 6
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

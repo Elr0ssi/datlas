@@ -1,0 +1,72 @@
+{
+  "country": "SDN",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Soudan",
+  "iso2": "SD",
+  "data": {
+    "1992": 495.2,
+    "1993": 285.9,
+    "1994": 386.5,
+    "1995": 239,
+    "1996": 220.9,
+    "1997": 167.7,
+    "1998": 179.7,
+    "1999": 160.5,
+    "2000": 143.2,
+    "2001": 125.6,
+    "2002": 121.7,
+    "2003": 117.4,
+    "2004": 97.8,
+    "2005": 75.5,
+    "2006": 63.7,
+    "2007": 53.7,
+    "2008": 55.8,
+    "2009": 71,
+    "2010": 74.6,
+    "2011": 78.1,
+    "2012": 117.7,
+    "2013": 105.8,
+    "2014": 84.4,
+    "2015": 93.2,
+    "2016": 109.9,
+    "2017": 149.5,
+    "2018": 209.8,
+    "2019": 216.5,
+    "2020": 278.8,
+    "2021": 191.3,
+    "2022": 189,
+    "2023": 286.9,
+    "2024": 282.3,
+    "2025": 204.4
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 208,
+        "2005": 101,
+        "2010": 75,
+        "2015": 73,
+        "2020": 202,
+        "2023": 266,
+        "2025": 278
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 120,
+        "2014": 68.5,
+        "2024": 265
+      }
+    }
+  ]
+}

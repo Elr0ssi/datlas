@@ -1,0 +1,60 @@
+{
+  "country": "ESP",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Espagne",
+  "iso2": "ES",
+  "data": {
+    "1990": 15.543853,
+    "1991": 15.68305,
+    "1992": 15.906261,
+    "1993": 16.134954,
+    "1994": 16.472363,
+    "1995": 16.598448,
+    "1996": 16.869991,
+    "1997": 17.19477,
+    "1998": 17.4515,
+    "1999": 17.764327,
+    "2000": 18.277062,
+    "2001": 18.160478,
+    "2002": 18.992358,
+    "2003": 19.763085,
+    "2004": 20.447306,
+    "2005": 21.228524,
+    "2006": 21.94292,
+    "2007": 22.532489,
+    "2008": 23.164314,
+    "2009": 23.401615,
+    "2010": 23.521339,
+    "2011": 23.587175,
+    "2012": 23.600235,
+    "2013": 23.404018,
+    "2014": 23.180626,
+    "2015": 23.132898,
+    "2016": 23.054343,
+    "2017": 23.026725,
+    "2018": 23.008131,
+    "2019": 23.229297,
+    "2020": 22.918332,
+    "2021": 23.392854,
+    "2022": 23.770575,
+    "2023": 24.153349,
+    "2024": 24.604513,
+    "2025": 24.759183
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 23
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

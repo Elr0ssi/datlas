@@ -1,0 +1,75 @@
+{
+  "country": "AUS",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Australie",
+  "iso2": "AU",
+  "data": {
+    "1989": 17,
+    "1990": 16.4,
+    "1991": 21.6,
+    "1992": 27.6,
+    "1993": 30.6,
+    "1994": 31.7,
+    "1995": 31.1,
+    "1996": 29.3,
+    "1997": 25.9,
+    "1998": 23.7,
+    "1999": 22.5,
+    "2000": 19.5,
+    "2001": 17.1,
+    "2002": 15,
+    "2003": 13.2,
+    "2004": 11.9,
+    "2005": 10.8,
+    "2006": 9.9,
+    "2007": 9.6,
+    "2008": 11.7,
+    "2009": 16.6,
+    "2010": 20.3,
+    "2011": 24,
+    "2012": 27.4,
+    "2013": 30.3,
+    "2014": 33.9,
+    "2015": 37.6,
+    "2016": 40.5,
+    "2017": 41,
+    "2018": 41.6,
+    "2019": 46.5,
+    "2020": 56.9,
+    "2021": 55.4,
+    "2022": 50,
+    "2023": 49.4,
+    "2024": 50.9,
+    "2025": 51.9
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 19,
+        "2005": 12,
+        "2010": 20,
+        "2015": 44,
+        "2020": 57,
+        "2023": 53,
+        "2025": 48
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 25.4,
+        "2014": 34.4,
+        "2024": 46.2
+      }
+    }
+  ]
+}

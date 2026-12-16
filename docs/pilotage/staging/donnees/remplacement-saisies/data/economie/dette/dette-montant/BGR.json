@@ -1,0 +1,55 @@
+{
+  "country": "BGR",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Bulgarie",
+  "iso2": "BG",
+  "data": {
+    "1996": 8.7697,
+    "1997": 9.309899999999999,
+    "1998": 9.0213,
+    "1999": 9.7087,
+    "2000": 10.177100000000001,
+    "2001": 10.2698,
+    "2002": 8.8903,
+    "2003": 8.1265,
+    "2004": 7.5262,
+    "2005": 6.3886,
+    "2006": 5.720899999999999,
+    "2007": 5.2968,
+    "2008": 4.8485,
+    "2009": 5.1124,
+    "2010": 5.8568999999999996,
+    "2011": 6.2848999999999995,
+    "2012": 7.0056,
+    "2013": 7.1475,
+    "2014": 11.6191,
+    "2015": 11.8714,
+    "2016": 14.187899999999999,
+    "2017": 13.1824,
+    "2018": 12.427,
+    "2019": 12.3109,
+    "2020": 15.1315,
+    "2021": 17.0153,
+    "2022": 19.3549,
+    "2023": 21.675,
+    "2024": 24.9769,
+    "2025": 34.797
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 10,
+        "2014": 21,
+        "2024": 35
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

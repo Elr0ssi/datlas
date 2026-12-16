@@ -1,0 +1,64 @@
+{
+  "country": "GRC",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Grèce",
+  "iso2": "GR",
+  "data": {
+    "1991": 7.572,
+    "1992": 8.927,
+    "1993": 10.177,
+    "1994": 9.808,
+    "1995": 10.116,
+    "1996": 10.402,
+    "1997": 10.472,
+    "1998": 12.227,
+    "1999": 12.138,
+    "2000": 11.345,
+    "2001": 10.764,
+    "2002": 10.346,
+    "2003": 9.839,
+    "2004": 10.628,
+    "2005": 10.074,
+    "2006": 8.906,
+    "2007": 8.351,
+    "2008": 7.664,
+    "2009": 9.546,
+    "2010": 12.719,
+    "2011": 17.973,
+    "2012": 24.731,
+    "2013": 27.686,
+    "2014": 26.708,
+    "2015": 24.981,
+    "2016": 23.514,
+    "2017": 21.413,
+    "2018": 19.179,
+    "2019": 17.045,
+    "2020": 15.899,
+    "2021": 14.656,
+    "2022": 12.426,
+    "2023": 11.023,
+    "2024": 10.02,
+    "2025": 8.54
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 11.2,
+        "2005": 9.9,
+        "2010": 12.7,
+        "2015": 24.9,
+        "2020": 16.3,
+        "2023": 11.2,
+        "2025": 10.2
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

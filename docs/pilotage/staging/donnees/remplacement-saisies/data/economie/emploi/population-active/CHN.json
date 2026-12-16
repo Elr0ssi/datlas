@@ -1,0 +1,60 @@
+{
+  "country": "CHN",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Chine",
+  "iso2": "CN",
+  "data": {
+    "1990": 639.912098,
+    "1991": 646.245556,
+    "1992": 652.547071,
+    "1993": 658.329022,
+    "1994": 664.565882,
+    "1995": 671.238114,
+    "1996": 678.359927,
+    "1997": 686.473251,
+    "1998": 694.011207,
+    "1999": 700.43131,
+    "2000": 706.83795,
+    "2001": 715.928584,
+    "2002": 725.93876,
+    "2003": 735.682023,
+    "2004": 744.93689,
+    "2005": 754.465388,
+    "2006": 761.959276,
+    "2007": 766.48694,
+    "2008": 769.779554,
+    "2009": 772.141043,
+    "2010": 773.873234,
+    "2011": 778.275581,
+    "2012": 779.022561,
+    "2013": 779.251311,
+    "2014": 780.370287,
+    "2015": 781.077009,
+    "2016": 780.93288,
+    "2017": 779.166682,
+    "2018": 776.868988,
+    "2019": 775.928449,
+    "2020": 760.877838,
+    "2021": 781.187865,
+    "2022": 770.113477,
+    "2023": 774.60759,
+    "2024": 768.163717,
+    "2025": 768.071923
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 780
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

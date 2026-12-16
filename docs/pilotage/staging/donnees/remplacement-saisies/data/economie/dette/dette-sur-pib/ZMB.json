@@ -1,0 +1,64 @@
+{
+  "country": "ZMB",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Zambie",
+  "iso2": "ZM",
+  "data": {
+    "2000": 261,
+    "2001": 210.2,
+    "2002": 180.2,
+    "2003": 159.5,
+    "2004": 129.9,
+    "2005": 75.7,
+    "2006": 25,
+    "2007": 21.9,
+    "2008": 19.2,
+    "2009": 20.5,
+    "2010": 18.9,
+    "2011": 20.8,
+    "2012": 24.9,
+    "2013": 25.9,
+    "2014": 33.9,
+    "2015": 61.9,
+    "2016": 61.2,
+    "2017": 66.6,
+    "2018": 81.2,
+    "2019": 103.3,
+    "2020": 140,
+    "2021": 111,
+    "2022": 99.5,
+    "2023": 136.8,
+    "2024": 125.5,
+    "2025": 100.6
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 195,
+        "2005": 107,
+        "2010": 25,
+        "2015": 62,
+        "2020": 131,
+        "2023": 130,
+        "2025": 99
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 98.4,
+        "2014": 38.6,
+        "2024": 98.2
+      }
+    }
+  ]
+}

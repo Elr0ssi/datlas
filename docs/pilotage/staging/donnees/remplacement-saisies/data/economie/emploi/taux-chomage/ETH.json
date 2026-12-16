@@ -1,0 +1,64 @@
+{
+  "country": "ETH",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Éthiopie",
+  "iso2": "ET",
+  "data": {
+    "1991": 3.284,
+    "1992": 3.416,
+    "1993": 3.252,
+    "1994": 3.1,
+    "1995": 3.005,
+    "1996": 3.121,
+    "1997": 3.227,
+    "1998": 3.481,
+    "1999": 3.714,
+    "2000": 3.499,
+    "2001": 3.16,
+    "2002": 3.054,
+    "2003": 3.008,
+    "2004": 2.776,
+    "2005": 2.497,
+    "2006": 2.337,
+    "2007": 2.337,
+    "2008": 2.326,
+    "2009": 2.326,
+    "2010": 2.295,
+    "2011": 2.27,
+    "2012": 2.252,
+    "2013": 2.251,
+    "2014": 2.361,
+    "2015": 2.442,
+    "2016": 2.556,
+    "2017": 2.665,
+    "2018": 2.811,
+    "2019": 2.928,
+    "2020": 3.998,
+    "2021": 3.935,
+    "2022": 3.386,
+    "2023": 3.375,
+    "2024": 3.357,
+    "2025": 3.323
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 3.5,
+        "2005": 3.5,
+        "2010": 3.4,
+        "2015": 3.3,
+        "2020": 3,
+        "2023": 3.4,
+        "2025": 3.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

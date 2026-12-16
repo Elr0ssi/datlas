@@ -1,0 +1,33 @@
+{
+  "country": "PRI",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Porto Rico",
+  "iso2": "PR",
+  "data": {
+    "2006": 33.4,
+    "2007": 36.9,
+    "2008": 40.8,
+    "2009": 46.5,
+    "2010": 48.3,
+    "2011": 50,
+    "2012": 53.7,
+    "2013": 52.3,
+    "2014": 54.5,
+    "2015": 52.7,
+    "2016": 49.9,
+    "2017": 51.2,
+    "2018": 52.4,
+    "2019": 48.8,
+    "2020": 50.2,
+    "2021": 48.9,
+    "2022": 16.7,
+    "2023": 16.6,
+    "2024": 16.8,
+    "2025": 17.6
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "BOL",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Bolivie",
+  "iso2": "BO",
+  "data": {
+    "1990": 2.93702,
+    "1991": 3.01879,
+    "1992": 3.086352,
+    "1993": 3.169634,
+    "1994": 3.258009,
+    "1995": 3.347466,
+    "1996": 3.43651,
+    "1997": 3.529691,
+    "1998": 3.599373,
+    "1999": 3.66987,
+    "2000": 3.741182,
+    "2001": 3.814211,
+    "2002": 3.888572,
+    "2003": 3.965089,
+    "2004": 4.04547,
+    "2005": 4.128982,
+    "2006": 4.215393,
+    "2007": 4.303228,
+    "2008": 4.391217,
+    "2009": 4.479358,
+    "2010": 4.567789,
+    "2011": 4.656895,
+    "2012": 4.745827,
+    "2013": 4.834468,
+    "2014": 4.923587,
+    "2015": 5.012447,
+    "2016": 5.100033,
+    "2017": 5.298716,
+    "2018": 5.64991,
+    "2019": 5.946418,
+    "2020": 5.890135,
+    "2021": 6.426918,
+    "2022": 6.569575,
+    "2023": 6.704214,
+    "2024": 6.827098,
+    "2025": 6.980187
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 5.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "country": "RWA",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Rwanda",
+  "iso2": "RW",
+  "data": {
+    "1995": 100.8,
+    "1996": 83.4,
+    "1997": 72.2,
+    "1998": 70.1,
+    "1999": 78.4,
+    "2000": 86,
+    "2001": 84,
+    "2002": 92,
+    "2003": 79.5,
+    "2004": 80.9,
+    "2005": 58.9,
+    "2006": 22.8,
+    "2007": 22.4,
+    "2008": 18.5,
+    "2009": 18.7,
+    "2010": 19,
+    "2011": 18.9,
+    "2012": 19.3,
+    "2013": 27,
+    "2014": 29.5,
+    "2015": 33.5,
+    "2016": 41.5,
+    "2017": 46.1,
+    "2018": 49.2,
+    "2019": 52.8,
+    "2020": 66.7,
+    "2021": 66.2,
+    "2022": 59,
+    "2023": 61.6,
+    "2024": 63.4,
+    "2025": 64.7
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 56.5,
+        "2014": 28,
+        "2024": 65
+      }
+    }
+  ]
+}

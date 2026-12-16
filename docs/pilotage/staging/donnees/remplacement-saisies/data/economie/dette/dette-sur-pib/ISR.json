@@ -1,0 +1,64 @@
+{
+  "country": "ISR",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Israël",
+  "iso2": "IL",
+  "data": {
+    "2000": 77.5,
+    "2001": 81.4,
+    "2002": 87.6,
+    "2003": 90,
+    "2004": 88.7,
+    "2005": 85.7,
+    "2006": 78,
+    "2007": 71.2,
+    "2008": 70.6,
+    "2009": 73,
+    "2010": 69.4,
+    "2011": 67.5,
+    "2012": 67.2,
+    "2013": 66.4,
+    "2014": 66.1,
+    "2015": 63.2,
+    "2016": 62,
+    "2017": 60.1,
+    "2018": 60.3,
+    "2019": 59.5,
+    "2020": 71.4,
+    "2021": 68.2,
+    "2022": 60.9,
+    "2023": 61.9,
+    "2024": 67.7,
+    "2025": 67.9
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 79,
+        "2005": 96,
+        "2010": 71,
+        "2015": 64,
+        "2020": 72,
+        "2023": 62,
+        "2025": 62
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 73,
+        "2014": 66,
+        "2024": 62
+      }
+    }
+  ]
+}

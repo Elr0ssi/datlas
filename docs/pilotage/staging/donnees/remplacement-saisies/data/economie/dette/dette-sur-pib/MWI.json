@@ -1,0 +1,37 @@
+{
+  "country": "MWI",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Malawi",
+  "iso2": "MW",
+  "data": {
+    "2002": 101.5,
+    "2003": 84.7,
+    "2004": 74.7,
+    "2005": 70.9,
+    "2006": 17.9,
+    "2007": 18.9,
+    "2008": 23.5,
+    "2009": 23.5,
+    "2010": 19.3,
+    "2011": 20,
+    "2012": 28.6,
+    "2013": 35.3,
+    "2014": 33.5,
+    "2015": 35.5,
+    "2016": 37.1,
+    "2017": 40,
+    "2018": 40.8,
+    "2019": 41.2,
+    "2020": 53.9,
+    "2021": 66.5,
+    "2022": 75.7,
+    "2023": 84.5,
+    "2024": 86.5,
+    "2025": 96.6
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

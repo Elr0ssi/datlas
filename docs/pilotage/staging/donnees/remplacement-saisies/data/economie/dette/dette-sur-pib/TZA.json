@@ -1,0 +1,63 @@
+{
+  "country": "TZA",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Tanzanie",
+  "iso2": "TZ",
+  "data": {
+    "2001": 50.8,
+    "2002": 47.4,
+    "2003": 44.4,
+    "2004": 44.5,
+    "2005": 46.1,
+    "2006": 34.5,
+    "2007": 23.8,
+    "2008": 21.6,
+    "2009": 23.9,
+    "2010": 27.6,
+    "2011": 28.4,
+    "2012": 30,
+    "2013": 32.7,
+    "2014": 36.4,
+    "2015": 39.5,
+    "2016": 39.8,
+    "2017": 40.1,
+    "2018": 42,
+    "2019": 40.4,
+    "2020": 41.3,
+    "2021": 43.4,
+    "2022": 44.9,
+    "2023": 47.8,
+    "2024": 50,
+    "2025": 49.8
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 74,
+        "2005": 55,
+        "2010": 37,
+        "2015": 38,
+        "2020": 40,
+        "2023": 43,
+        "2025": 55
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 58.4,
+        "2014": 38.7,
+        "2024": 56
+      }
+    }
+  ]
+}

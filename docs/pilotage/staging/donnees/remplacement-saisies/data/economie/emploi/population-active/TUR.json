@@ -1,0 +1,60 @@
+{
+  "country": "TUR",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Turquie",
+  "iso2": "TR",
+  "data": {
+    "1990": 20.354848,
+    "1991": 21.015986,
+    "1992": 21.160763,
+    "1993": 20.211005,
+    "1994": 21.720314,
+    "1995": 22.054066,
+    "1996": 22.434274,
+    "1997": 22.467652,
+    "1998": 23.094059,
+    "1999": 23.563397,
+    "2000": 22.80491,
+    "2001": 23.207086,
+    "2002": 23.537756,
+    "2003": 23.365651,
+    "2004": 22.775376,
+    "2005": 23.212611,
+    "2006": 23.497202,
+    "2007": 23.635212,
+    "2008": 24.405474,
+    "2009": 25.413653,
+    "2010": 26.45269,
+    "2011": 27.575358,
+    "2012": 28.126488,
+    "2013": 29.149709,
+    "2014": 29.52192,
+    "2015": 30.550902,
+    "2016": 31.514194,
+    "2017": 32.535361,
+    "2018": 33.30254,
+    "2019": 33.686201,
+    "2020": 31.770146,
+    "2021": 33.490693,
+    "2022": 35.081594,
+    "2023": 35.554975,
+    "2024": 36.409307,
+    "2025": 36.882225
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 33
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

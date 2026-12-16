@@ -1,0 +1,60 @@
+{
+  "country": "KOR",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Corée du Sud",
+  "iso2": "KR",
+  "data": {
+    "1990": 18.881099,
+    "1991": 19.463523,
+    "1992": 19.90146,
+    "1993": 20.23641,
+    "1994": 20.818283,
+    "1995": 21.30216,
+    "1996": 21.746859,
+    "1997": 22.230614,
+    "1998": 21.862558,
+    "1999": 22.101554,
+    "2000": 22.567537,
+    "2001": 22.938753,
+    "2002": 23.34764,
+    "2003": 23.376928,
+    "2004": 23.859038,
+    "2005": 23.953153,
+    "2006": 24.205394,
+    "2007": 24.44466,
+    "2008": 24.606329,
+    "2009": 24.664533,
+    "2010": 24.998081,
+    "2011": 25.497708,
+    "2012": 25.940388,
+    "2013": 26.423747,
+    "2014": 27.115956,
+    "2015": 27.531028,
+    "2016": 27.791833,
+    "2017": 28.106147,
+    "2018": 28.257879,
+    "2019": 28.561856,
+    "2020": 28.369827,
+    "2021": 28.560792,
+    "2022": 29.201402,
+    "2023": 29.587631,
+    "2024": 29.835657,
+    "2025": 29.865575
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 28
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

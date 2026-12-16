@@ -1,0 +1,64 @@
+{
+  "country": "VNM",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Viêt Nam",
+  "iso2": "VN",
+  "data": {
+    "2000": 24.8,
+    "2001": 25.4,
+    "2002": 27.7,
+    "2003": 29.8,
+    "2004": 29.4,
+    "2005": 28.7,
+    "2006": 30.2,
+    "2007": 32.2,
+    "2008": 31,
+    "2009": 36.2,
+    "2010": 37.3,
+    "2011": 36.2,
+    "2012": 38.3,
+    "2013": 41.4,
+    "2014": 43.4,
+    "2015": 46.1,
+    "2016": 47.9,
+    "2017": 46.6,
+    "2018": 43.8,
+    "2019": 41,
+    "2020": 41.3,
+    "2021": 39.2,
+    "2022": 34.9,
+    "2023": 34.3,
+    "2024": 31.2,
+    "2025": 30.5
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 36,
+        "2005": 42,
+        "2010": 56,
+        "2015": 62,
+        "2020": 56,
+        "2023": 34,
+        "2025": 34
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 38.4,
+        "2014": 53.4,
+        "2024": 59.2
+      }
+    }
+  ]
+}

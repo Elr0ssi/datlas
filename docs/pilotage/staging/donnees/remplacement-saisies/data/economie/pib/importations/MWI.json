@@ -1,0 +1,22 @@
+{
+  "country": "MWI",
+  "indicator": "IMPORTS",
+  "unit": "MD_USD",
+  "source": "Banque mondiale · WDI (NE.IMP.GNFS.CD)",
+  "name": "Malawi",
+  "iso2": "MW",
+  "data": {
+    "2017": 2.91784778969494,
+    "2018": 3.1520632695275697,
+    "2019": 3.4488407009341002,
+    "2020": 3.53404114085774,
+    "2021": 3.94661543779055,
+    "2022": 4.01138512938504,
+    "2023": 4.1684803040647305,
+    "2024": 3.4635287051539603,
+    "2025": 4.28909553790267
+  },
+  "notes": [
+    "Banque mondiale WDI NE.IMP.GNFS.CD (USD courants), converti en milliards (÷ 1e9, sans arrondi). Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ]
+}

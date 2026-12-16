@@ -1,0 +1,60 @@
+{
+  "country": "JOR",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Jordanie",
+  "iso2": "JO",
+  "data": {
+    "1990": 0.784076,
+    "1991": 0.880594,
+    "1992": 0.939578,
+    "1993": 1.00386,
+    "1994": 1.064262,
+    "1995": 1.114806,
+    "1996": 1.15594,
+    "1997": 1.187549,
+    "1998": 1.215637,
+    "1999": 1.243653,
+    "2000": 1.272412,
+    "2001": 1.284269,
+    "2002": 1.304262,
+    "2003": 1.305437,
+    "2004": 1.361612,
+    "2005": 1.421908,
+    "2006": 1.503278,
+    "2007": 1.699178,
+    "2008": 1.740167,
+    "2009": 1.81888,
+    "2010": 1.844829,
+    "2011": 1.88126,
+    "2012": 1.872113,
+    "2013": 1.931174,
+    "2014": 2.081895,
+    "2015": 2.343249,
+    "2016": 2.553453,
+    "2017": 2.712693,
+    "2018": 2.717015,
+    "2019": 2.794037,
+    "2020": 2.914902,
+    "2021": 2.89322,
+    "2022": 2.957476,
+    "2023": 3.156548,
+    "2024": 3.204396,
+    "2025": 3.220931
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

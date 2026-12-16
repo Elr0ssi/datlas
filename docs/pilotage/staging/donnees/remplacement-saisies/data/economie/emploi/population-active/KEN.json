@@ -1,0 +1,60 @@
+{
+  "country": "KEN",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Kenya",
+  "iso2": "KE",
+  "data": {
+    "1990": 8.489362,
+    "1991": 8.806975,
+    "1992": 9.121525,
+    "1993": 9.442529,
+    "1994": 9.772392,
+    "1995": 10.10633,
+    "1996": 10.439302,
+    "1997": 10.781441,
+    "1998": 11.136592,
+    "1999": 11.524249,
+    "2000": 11.981408,
+    "2001": 12.4757,
+    "2002": 12.98582,
+    "2003": 13.497803,
+    "2004": 14.027425,
+    "2005": 14.559284,
+    "2006": 15.091974,
+    "2007": 15.623317,
+    "2008": 16.164677,
+    "2009": 16.722668,
+    "2010": 17.284448,
+    "2011": 17.856484,
+    "2012": 18.441629,
+    "2013": 19.043674,
+    "2014": 19.660028,
+    "2015": 20.289697,
+    "2016": 20.945264,
+    "2017": 20.983194,
+    "2018": 20.958591,
+    "2019": 20.87575,
+    "2020": 21.267487,
+    "2021": 22.012863,
+    "2022": 22.679572,
+    "2023": 23.353083,
+    "2024": 24.031329,
+    "2025": 24.711751
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 26
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

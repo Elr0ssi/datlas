@@ -1,0 +1,72 @@
+{
+  "country": "ARG",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Argentine",
+  "iso2": "AR",
+  "data": {
+    "1992": 25,
+    "1993": 26.9,
+    "1994": 28.4,
+    "1995": 30.7,
+    "1996": 32.6,
+    "1997": 31.7,
+    "1998": 34.1,
+    "1999": 38.9,
+    "2000": 40.8,
+    "2001": 48,
+    "2002": 147.2,
+    "2003": 125.2,
+    "2004": 117.9,
+    "2005": 80.3,
+    "2006": 70.8,
+    "2007": 62.1,
+    "2008": 53.8,
+    "2009": 55.4,
+    "2010": 43.5,
+    "2011": 38.9,
+    "2012": 40.4,
+    "2013": 43.5,
+    "2014": 44.7,
+    "2015": 52.6,
+    "2016": 53.1,
+    "2017": 57,
+    "2018": 85.2,
+    "2019": 89.8,
+    "2020": 103.8,
+    "2021": 81,
+    "2022": 84.3,
+    "2023": 153.4,
+    "2024": 84.6,
+    "2025": 80.1
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 51,
+        "2005": 72,
+        "2010": 44,
+        "2015": 53,
+        "2020": 102,
+        "2023": 90,
+        "2025": 96
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 50.1,
+        "2014": 60,
+        "2024": 96
+      }
+    }
+  ]
+}

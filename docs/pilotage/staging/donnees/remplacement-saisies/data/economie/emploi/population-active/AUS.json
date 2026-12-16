@@ -1,0 +1,60 @@
+{
+  "country": "AUS",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Australie",
+  "iso2": "AU",
+  "data": {
+    "1990": 8.500719,
+    "1991": 8.539975,
+    "1992": 8.607321,
+    "1993": 8.638153,
+    "1994": 8.799524,
+    "1995": 8.996098,
+    "1996": 9.118415,
+    "1997": 9.179631,
+    "1998": 9.271447,
+    "1999": 9.358682,
+    "2000": 9.542614,
+    "2001": 9.713101,
+    "2002": 9.859433,
+    "2003": 10.03215,
+    "2004": 10.143548,
+    "2005": 10.443456,
+    "2006": 10.664324,
+    "2007": 10.951719,
+    "2008": 11.241263,
+    "2009": 11.482552,
+    "2010": 11.675443,
+    "2011": 11.85759,
+    "2012": 12.022336,
+    "2013": 12.191663,
+    "2014": 12.332149,
+    "2015": 12.568796,
+    "2016": 12.744765,
+    "2017": 13.022869,
+    "2018": 13.34485,
+    "2019": 13.618789,
+    "2020": 13.583584,
+    "2021": 13.859964,
+    "2022": 14.230223,
+    "2023": 14.646578,
+    "2024": 14.906574,
+    "2025": 15.125385
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 14
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

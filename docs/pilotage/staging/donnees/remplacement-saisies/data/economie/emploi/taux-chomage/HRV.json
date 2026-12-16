@@ -1,0 +1,63 @@
+{
+  "country": "HRV",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Croatie",
+  "iso2": "HR",
+  "data": {
+    "1991": 11.14,
+    "1992": 10.974,
+    "1993": 10.779,
+    "1994": 10.364,
+    "1995": 10.007,
+    "1996": 9.68,
+    "1997": 9.71,
+    "1998": 11.392,
+    "1999": 13.559,
+    "2000": 16.064,
+    "2001": 15.822,
+    "2002": 15.053,
+    "2003": 13.924,
+    "2004": 13.664,
+    "2005": 12.598,
+    "2006": 11.13,
+    "2007": 9.909,
+    "2008": 8.53,
+    "2009": 9.202,
+    "2010": 11.62,
+    "2011": 13.678,
+    "2012": 16.046,
+    "2013": 17.231,
+    "2014": 17.209,
+    "2015": 16.15,
+    "2016": 13.015,
+    "2017": 11.078,
+    "2018": 8.322,
+    "2019": 6.551,
+    "2020": 7.389,
+    "2021": 7.483,
+    "2022": 6.811,
+    "2023": 6.121,
+    "2024": 5,
+    "2025": 5.002
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 16.1,
+        "2005": 12.7,
+        "2010": 11.8,
+        "2015": 16.2,
+        "2020": 7.5,
+        "2023": 6.3
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

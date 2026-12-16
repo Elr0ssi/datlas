@@ -1,0 +1,65 @@
+{
+  "country": "MOZ",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Mozambique",
+  "iso2": "MZ",
+  "data": {
+    "1999": 94.7,
+    "2000": 95.8,
+    "2001": 99.8,
+    "2002": 63.4,
+    "2003": 63.2,
+    "2004": 50.8,
+    "2005": 60.1,
+    "2006": 40,
+    "2007": 31.2,
+    "2008": 32.8,
+    "2009": 39.3,
+    "2010": 38.6,
+    "2011": 34.2,
+    "2012": 36.7,
+    "2013": 49.5,
+    "2014": 63.4,
+    "2015": 86,
+    "2016": 124.8,
+    "2017": 103.8,
+    "2018": 105.5,
+    "2019": 98.3,
+    "2020": 120,
+    "2021": 101.4,
+    "2022": 97.3,
+    "2023": 90.8,
+    "2024": 91.2,
+    "2025": 90.3
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 105,
+        "2005": 76,
+        "2010": 46,
+        "2015": 87,
+        "2020": 130,
+        "2023": 106,
+        "2025": 106
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 96.8,
+        "2014": 54.2,
+        "2024": 105.8
+      }
+    }
+  ]
+}

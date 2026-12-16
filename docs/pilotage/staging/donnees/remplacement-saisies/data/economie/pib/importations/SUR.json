@@ -1,0 +1,18 @@
+{
+  "country": "SUR",
+  "indicator": "IMPORTS",
+  "unit": "MD_USD",
+  "source": "Banque mondiale · WDI (NE.IMP.GNFS.CD)",
+  "name": "Suriname",
+  "iso2": "SR",
+  "data": {
+    "2006": 1.1929146772606298,
+    "2007": 1.3876138433515501,
+    "2008": 1.8462659380692201,
+    "2009": 1.69726775956284,
+    "2010": 1.6780693060471301
+  },
+  "notes": [
+    "Banque mondiale WDI NE.IMP.GNFS.CD (USD courants), converti en milliards (÷ 1e9, sans arrondi). Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ]
+}

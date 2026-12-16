@@ -1,0 +1,60 @@
+{
+  "country": "TCD",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Tchad",
+  "iso2": "TD",
+  "data": {
+    "1990": 2.284096,
+    "1991": 2.370516,
+    "1992": 2.479498,
+    "1993": 2.51453,
+    "1994": 2.527214,
+    "1995": 2.636467,
+    "1996": 2.743008,
+    "1997": 2.800176,
+    "1998": 2.864476,
+    "1999": 2.940091,
+    "2000": 3.012805,
+    "2001": 3.080169,
+    "2002": 3.158872,
+    "2003": 3.273492,
+    "2004": 3.419145,
+    "2005": 3.54196,
+    "2006": 3.639849,
+    "2007": 3.732926,
+    "2008": 3.836518,
+    "2009": 3.946011,
+    "2010": 4.047417,
+    "2011": 4.16041,
+    "2012": 4.278285,
+    "2013": 4.404538,
+    "2014": 4.535967,
+    "2015": 4.641464,
+    "2016": 4.749824,
+    "2017": 4.877629,
+    "2018": 5.01461,
+    "2019": 5.188719,
+    "2020": 5.321517,
+    "2021": 5.534858,
+    "2022": 5.803315,
+    "2023": 6.143264,
+    "2024": 6.524704,
+    "2025": 6.746477
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 7
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

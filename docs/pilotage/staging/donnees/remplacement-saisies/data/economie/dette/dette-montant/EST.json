@@ -1,0 +1,56 @@
+{
+  "country": "EST",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Estonie",
+  "iso2": "EE",
+  "data": {
+    "1995": 0.2362,
+    "1996": 0.2767,
+    "1997": 0.3112,
+    "1998": 0.3023,
+    "1999": 0.348,
+    "2000": 0.31560000000000005,
+    "2001": 0.3444,
+    "2002": 0.44289999999999996,
+    "2003": 0.48969999999999997,
+    "2004": 0.5045,
+    "2005": 0.537,
+    "2006": 0.6401,
+    "2007": 0.641,
+    "2008": 0.7766000000000001,
+    "2009": 1.1272,
+    "2010": 1.1779000000000002,
+    "2011": 1.2718,
+    "2012": 2.0161,
+    "2013": 2.1913,
+    "2014": 2.3549,
+    "2015": 2.267,
+    "2016": 2.272,
+    "2017": 2.2941,
+    "2018": 2.2491,
+    "2019": 2.5758,
+    "2020": 5.320600000000001,
+    "2021": 5.7953,
+    "2022": 6.9651000000000005,
+    "2023": 7.7363,
+    "2024": 9.358799999999999,
+    "2025": 10.0465
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 0.4,
+        "2014": 3,
+        "2024": 6
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

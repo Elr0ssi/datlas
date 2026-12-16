@@ -1,0 +1,60 @@
+{
+  "country": "HRV",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Croatie",
+  "iso2": "HR",
+  "data": {
+    "1990": 2.212069,
+    "1991": 2.164697,
+    "1992": 2.100893,
+    "1993": 2.100259,
+    "1994": 2.111599,
+    "1995": 2.08405,
+    "1996": 2.0424,
+    "1997": 2.018865,
+    "1998": 2.004029,
+    "1999": 1.983687,
+    "2000": 1.953924,
+    "2001": 1.869944,
+    "2002": 1.859183,
+    "2003": 1.865695,
+    "2004": 1.912837,
+    "2005": 1.910033,
+    "2006": 1.894312,
+    "2007": 1.924883,
+    "2008": 1.934423,
+    "2009": 1.932994,
+    "2010": 1.911488,
+    "2011": 1.880089,
+    "2012": 1.859596,
+    "2013": 1.830788,
+    "2014": 1.870242,
+    "2015": 1.864017,
+    "2016": 1.794702,
+    "2017": 1.774192,
+    "2018": 1.735734,
+    "2019": 1.716971,
+    "2020": 1.706748,
+    "2021": 1.72831,
+    "2022": 1.734995,
+    "2023": 1.731788,
+    "2024": 1.742356,
+    "2025": 1.744218
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 1.9
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "TJK",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Tadjikistan",
+  "iso2": "TJ",
+  "data": {
+    "1990": 1.671723,
+    "1991": 1.707728,
+    "1992": 1.731864,
+    "1993": 1.743638,
+    "1994": 1.76727,
+    "1995": 1.802856,
+    "1996": 1.843805,
+    "1997": 1.880368,
+    "1998": 1.911239,
+    "1999": 1.945266,
+    "2000": 1.995679,
+    "2001": 2.062032,
+    "2002": 2.130435,
+    "2003": 2.199613,
+    "2004": 2.183109,
+    "2005": 2.160857,
+    "2006": 2.131688,
+    "2007": 2.095011,
+    "2008": 2.051949,
+    "2009": 2.005435,
+    "2010": 2.035779,
+    "2011": 2.064762,
+    "2012": 2.096722,
+    "2013": 2.133789,
+    "2014": 2.171321,
+    "2015": 2.207719,
+    "2016": 2.243295,
+    "2017": 2.252648,
+    "2018": 2.2537,
+    "2019": 2.253843,
+    "2020": 2.279405,
+    "2021": 2.344147,
+    "2022": 2.442377,
+    "2023": 2.513014,
+    "2024": 2.588617,
+    "2025": 2.647875
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 4.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

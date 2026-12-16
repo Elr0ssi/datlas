@@ -1,0 +1,56 @@
+{
+  "country": "IRL",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Irlande",
+  "iso2": "IE",
+  "data": {
+    "1995": 41.3333,
+    "1996": 44.4467,
+    "1997": 43.5991,
+    "1998": 41.3527,
+    "1999": 43.212900000000005,
+    "2000": 39.505900000000004,
+    "2001": 40.9949,
+    "2002": 42.0092,
+    "2003": 43.428599999999996,
+    "2004": 43.759699999999995,
+    "2005": 44.3812,
+    "2006": 43.7386,
+    "2007": 47.1951,
+    "2008": 79.621,
+    "2009": 104.70339999999999,
+    "2010": 144.22660000000002,
+    "2011": 189.7237,
+    "2012": 210.023,
+    "2013": 215.2385,
+    "2014": 203.37820000000002,
+    "2015": 201.57479999999998,
+    "2016": 200.55689999999998,
+    "2017": 201.12210000000002,
+    "2018": 205.56560000000002,
+    "2019": 202.93570000000003,
+    "2020": 217.20589999999999,
+    "2021": 235.1815,
+    "2022": 223.6961,
+    "2023": 219.2611,
+    "2024": 215.57070000000002,
+    "2025": 209.92260000000002
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 50,
+        "2014": 220,
+        "2024": 290
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

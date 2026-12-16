@@ -1,0 +1,60 @@
+{
+  "country": "MDG",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Madagascar",
+  "iso2": "MG",
+  "data": {
+    "1990": 5.624871,
+    "1991": 5.809228,
+    "1992": 5.998067,
+    "1993": 6.194386,
+    "1994": 6.399587,
+    "1995": 6.611853,
+    "1996": 6.831288,
+    "1997": 7.057745,
+    "1998": 7.291469,
+    "1999": 7.531761,
+    "2000": 7.777716,
+    "2001": 8.025096,
+    "2002": 8.279889,
+    "2003": 8.534374,
+    "2004": 8.801974,
+    "2005": 9.085463,
+    "2006": 9.391231,
+    "2007": 9.709215,
+    "2008": 10.039628,
+    "2009": 10.383736,
+    "2010": 10.741659,
+    "2011": 11.11329,
+    "2012": 11.497411,
+    "2013": 11.892464,
+    "2014": 12.293186,
+    "2015": 12.695269,
+    "2016": 13.085244,
+    "2017": 13.481355,
+    "2018": 13.885082,
+    "2019": 14.29711,
+    "2020": 14.599606,
+    "2021": 15.114095,
+    "2022": 15.639635,
+    "2023": 16.111038,
+    "2024": 16.59627,
+    "2025": 17.092352
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 12
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

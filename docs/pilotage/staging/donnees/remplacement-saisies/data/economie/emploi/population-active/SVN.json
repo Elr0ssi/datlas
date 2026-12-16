@@ -1,0 +1,60 @@
+{
+  "country": "SVN",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Slovénie",
+  "iso2": "SI",
+  "data": {
+    "1990": 0.926757,
+    "1991": 0.929821,
+    "1992": 0.931987,
+    "1993": 0.932795,
+    "1994": 0.935246,
+    "1995": 0.93832,
+    "1996": 0.941323,
+    "1997": 0.961054,
+    "1998": 0.979781,
+    "1999": 0.965745,
+    "2000": 0.962184,
+    "2001": 0.971801,
+    "2002": 0.987254,
+    "2003": 0.964072,
+    "2004": 1.008932,
+    "2005": 1.017728,
+    "2006": 1.02531,
+    "2007": 1.041672,
+    "2008": 1.039794,
+    "2009": 1.045805,
+    "2010": 1.044156,
+    "2011": 1.02343,
+    "2012": 1.018089,
+    "2013": 1.014176,
+    "2014": 1.0175,
+    "2015": 1.012244,
+    "2016": 0.998728,
+    "2017": 1.02826,
+    "2018": 1.03804,
+    "2019": 1.035062,
+    "2020": 1.031435,
+    "2021": 1.044095,
+    "2022": 1.058958,
+    "2023": 1.047279,
+    "2024": 1.051473,
+    "2025": 1.049047
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 1.1
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

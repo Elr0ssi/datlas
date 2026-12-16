@@ -1,0 +1,56 @@
+{
+  "country": "CZE",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Tchéquie",
+  "iso2": "CZ",
+  "data": {
+    "1995": 6.1998,
+    "1996": 6.1838,
+    "1997": 6.3203000000000005,
+    "1998": 8.5519,
+    "1999": 9.475200000000001,
+    "2000": 11.5678,
+    "2001": 18.322200000000002,
+    "2002": 22.013900000000003,
+    "2003": 24.5307,
+    "2004": 28.673,
+    "2005": 31.3856,
+    "2006": 35.405,
+    "2007": 39.606199999999994,
+    "2008": 42.2986,
+    "2009": 49.824400000000004,
+    "2010": 59.0598,
+    "2011": 62.5761,
+    "2012": 71.7787,
+    "2013": 67.0962,
+    "2014": 65.581,
+    "2015": 67.9439,
+    "2016": 64.9398,
+    "2017": 68.52069999999999,
+    "2018": 67.43130000000001,
+    "2019": 68.4927,
+    "2020": 81.9166,
+    "2021": 103.2566,
+    "2022": 124.3006,
+    "2023": 130.8082,
+    "2024": 138.515,
+    "2025": 156.25920000000002
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 30,
+        "2014": 110,
+        "2024": 150
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "PRY",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Paraguay",
+  "iso2": "PY",
+  "data": {
+    "1990": 1.631459,
+    "1991": 1.676933,
+    "1992": 1.719417,
+    "1993": 1.771701,
+    "1994": 1.82743,
+    "1995": 1.890063,
+    "1996": 1.942146,
+    "1997": 2.004371,
+    "1998": 2.056957,
+    "1999": 2.10631,
+    "2000": 2.15233,
+    "2001": 2.20008,
+    "2002": 2.246134,
+    "2003": 2.258622,
+    "2004": 2.439951,
+    "2005": 2.456323,
+    "2006": 2.393784,
+    "2007": 2.507778,
+    "2008": 2.576022,
+    "2009": 2.639352,
+    "2010": 2.62174,
+    "2011": 2.686754,
+    "2012": 2.882296,
+    "2013": 2.886676,
+    "2014": 2.866433,
+    "2015": 2.922145,
+    "2016": 3.066119,
+    "2017": 3.167703,
+    "2018": 3.257956,
+    "2019": 3.334564,
+    "2020": 3.281326,
+    "2021": 3.412056,
+    "2022": 3.391301,
+    "2023": 3.448638,
+    "2024": 3.477137,
+    "2025": 3.528777
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 3.6
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

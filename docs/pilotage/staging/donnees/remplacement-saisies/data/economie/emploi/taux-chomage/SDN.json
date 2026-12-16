@@ -1,0 +1,61 @@
+{
+  "country": "SDN",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Soudan",
+  "iso2": "SD",
+  "data": {
+    "1991": 15.619,
+    "1992": 15.668,
+    "1993": 15.51,
+    "1994": 15.617,
+    "1995": 15.627,
+    "1996": 15.605,
+    "1997": 15.324,
+    "1998": 15.352,
+    "1999": 15.399,
+    "2000": 15.595,
+    "2001": 15.56,
+    "2002": 15.514,
+    "2003": 15.515,
+    "2004": 15.538,
+    "2005": 15.545,
+    "2006": 15.542,
+    "2007": 15.534,
+    "2008": 15.566,
+    "2009": 13,
+    "2010": 15.168,
+    "2011": 17.44,
+    "2012": 16.973,
+    "2013": 16.273,
+    "2014": 15.41,
+    "2015": 14.39,
+    "2016": 13.656,
+    "2017": 13,
+    "2018": 12.347,
+    "2019": 11.697,
+    "2020": 11.995,
+    "2021": 11.087,
+    "2022": 7.53
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 18,
+        "2005": 16.3,
+        "2010": 19.7,
+        "2015": 19.8,
+        "2020": 19.7,
+        "2023": 19.8,
+        "2025": 20
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

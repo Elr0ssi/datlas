@@ -1,0 +1,60 @@
+{
+  "country": "CAN",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Canada",
+  "iso2": "CA",
+  "data": {
+    "1990": 14.657129,
+    "1991": 14.723928,
+    "1992": 14.690496,
+    "1993": 14.77636,
+    "1994": 14.916387,
+    "1995": 15.01971,
+    "1996": 15.170582,
+    "1997": 15.409638,
+    "1998": 15.645133,
+    "1999": 15.924535,
+    "2000": 16.186923,
+    "2001": 16.4549,
+    "2002": 16.941931,
+    "2003": 17.341662,
+    "2004": 17.554856,
+    "2005": 17.706025,
+    "2006": 17.980234,
+    "2007": 18.289463,
+    "2008": 18.579576,
+    "2009": 18.747581,
+    "2010": 18.934218,
+    "2011": 19.112505,
+    "2012": 19.332146,
+    "2013": 19.544962,
+    "2014": 19.594831,
+    "2015": 19.705946,
+    "2016": 19.857477,
+    "2017": 20.155417,
+    "2018": 20.39134,
+    "2019": 20.799435,
+    "2020": 20.505333,
+    "2021": 21.005652,
+    "2022": 21.462479,
+    "2023": 22.170293,
+    "2024": 22.676159,
+    "2025": 22.846475
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 20
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

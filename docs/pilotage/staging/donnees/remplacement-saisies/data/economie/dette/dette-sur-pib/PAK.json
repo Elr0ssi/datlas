@@ -1,0 +1,70 @@
+{
+  "country": "PAK",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Pakistan",
+  "iso2": "PK",
+  "data": {
+    "1994": 58.5,
+    "1995": 52.3,
+    "1996": 52.5,
+    "1997": 52.8,
+    "1998": 53.8,
+    "1999": 60.7,
+    "2000": 61.7,
+    "2001": 65.1,
+    "2002": 60.5,
+    "2003": 56.3,
+    "2004": 50.6,
+    "2005": 47.9,
+    "2006": 46.2,
+    "2007": 44.2,
+    "2008": 49.5,
+    "2009": 54.6,
+    "2010": 56.7,
+    "2011": 56.2,
+    "2012": 58.4,
+    "2013": 59.2,
+    "2014": 58.8,
+    "2015": 59.1,
+    "2016": 62.1,
+    "2017": 62.1,
+    "2018": 66.3,
+    "2019": 78.7,
+    "2020": 80.8,
+    "2021": 74.7,
+    "2022": 77.3,
+    "2023": 78.5,
+    "2024": 70.3,
+    "2025": 72.8
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 93,
+        "2005": 63,
+        "2010": 63,
+        "2015": 63,
+        "2020": 76,
+        "2023": 77,
+        "2025": 73
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 54.2,
+        "2014": 64.7,
+        "2024": 95.2
+      }
+    }
+  ]
+}

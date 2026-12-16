@@ -1,0 +1,60 @@
+{
+  "country": "SGP",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Singapour",
+  "iso2": "SG",
+  "data": {
+    "1990": 1.461706,
+    "1991": 1.52254,
+    "1992": 1.58373,
+    "1993": 1.63574,
+    "1994": 1.705718,
+    "1995": 1.786392,
+    "1996": 1.886519,
+    "1997": 1.977115,
+    "1998": 2.067428,
+    "1999": 2.092081,
+    "2000": 2.1381,
+    "2001": 2.205923,
+    "2002": 2.200772,
+    "2003": 2.176377,
+    "2004": 2.21122,
+    "2005": 2.301785,
+    "2006": 2.426201,
+    "2007": 2.530038,
+    "2008": 2.737323,
+    "2009": 2.837096,
+    "2010": 2.936802,
+    "2011": 3.012462,
+    "2012": 3.125729,
+    "2013": 3.179345,
+    "2014": 3.266959,
+    "2015": 3.3604,
+    "2016": 3.396546,
+    "2017": 3.388507,
+    "2018": 3.390276,
+    "2019": 3.454121,
+    "2020": 3.431193,
+    "2021": 3.38581,
+    "2022": 3.459003,
+    "2023": 3.622441,
+    "2024": 3.689424,
+    "2025": 3.760133
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 3.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "country": "DJI",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Djibouti",
+  "iso2": "DJ",
+  "data": {
+    "2009": 29.5,
+    "2010": 27.9,
+    "2011": 25.7,
+    "2012": 25,
+    "2013": 24.6,
+    "2014": 26.9,
+    "2015": 40.3,
+    "2016": 45.9,
+    "2017": 48,
+    "2018": 47.5,
+    "2019": 41.1,
+    "2020": 42.1,
+    "2021": 40.3,
+    "2022": 38.3,
+    "2023": 35.6,
+    "2024": 34,
+    "2025": 31.3
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

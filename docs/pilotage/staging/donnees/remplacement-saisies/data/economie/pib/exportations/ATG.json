@@ -1,0 +1,22 @@
+{
+  "country": "ATG",
+  "indicator": "EXPORTS",
+  "unit": "MD_USD",
+  "source": "Banque mondiale · WDI (NE.EXP.GNFS.CD)",
+  "name": "Antigua-et-Barbuda",
+  "iso2": "AG",
+  "data": {
+    "2014": 1.0272851851851899,
+    "2015": 1.01636666666667,
+    "2016": 1.04308148148148,
+    "2017": 0.988692592592592,
+    "2018": 1.03796666666667,
+    "2019": 1.19409259259259,
+    "2020": 0.591277777777778,
+    "2021": 0.752377777777778,
+    "2022": 1.02145555555556
+  },
+  "notes": [
+    "Banque mondiale WDI NE.EXP.GNFS.CD (USD courants), converti en milliards (÷ 1e9, sans arrondi). Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "country": "AUT",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Autriche",
+  "iso2": "AT",
+  "data": {
+    "1995": 125.2455,
+    "1996": 125.177,
+    "1997": 118.7748,
+    "1998": 125.6502,
+    "1999": 136.2161,
+    "2000": 141.5432,
+    "2001": 147.5025,
+    "2002": 151.8,
+    "2003": 153.1069,
+    "2004": 158.5457,
+    "2005": 175.2039,
+    "2006": 181.3044,
+    "2007": 185.73,
+    "2008": 202.9147,
+    "2009": 231.17270000000002,
+    "2010": 245.9854,
+    "2011": 256.8759,
+    "2012": 262.5654,
+    "2013": 264.761,
+    "2014": 281.2892,
+    "2015": 292.8737,
+    "2016": 296.69309999999996,
+    "2017": 290.3728,
+    "2018": 285.84020000000004,
+    "2019": 280.9753,
+    "2020": 316.3598,
+    "2021": 334.7306,
+    "2022": 351.144,
+    "2023": 371.61809999999997,
+    "2024": 395.0465,
+    "2025": 418.3735
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 180,
+        "2014": 350,
+        "2024": 460
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

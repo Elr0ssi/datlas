@@ -1,0 +1,60 @@
+{
+  "country": "PHL",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Philippines",
+  "iso2": "PH",
+  "data": {
+    "1990": 22.43751,
+    "1991": 23.033945,
+    "1992": 23.650303,
+    "1993": 24.316012,
+    "1994": 24.909091,
+    "1995": 25.519644,
+    "1996": 26.190802,
+    "1997": 26.927107,
+    "1998": 27.834611,
+    "1999": 28.772445,
+    "2000": 29.66177,
+    "2001": 30.515119,
+    "2002": 31.307312,
+    "2003": 32.101597,
+    "2004": 33.146452,
+    "2005": 34.017208,
+    "2006": 34.684599,
+    "2007": 35.381465,
+    "2008": 36.070857,
+    "2009": 37.120751,
+    "2010": 38.1105,
+    "2011": 39.596984,
+    "2012": 40.289936,
+    "2013": 41.114722,
+    "2014": 42.543143,
+    "2015": 42.976583,
+    "2016": 44.089437,
+    "2017": 43.266495,
+    "2018": 44.041398,
+    "2019": 45.267971,
+    "2020": 42.533348,
+    "2021": 44.699749,
+    "2022": 49.481401,
+    "2023": 50.378922,
+    "2024": 51.307682,
+    "2025": 52.204133
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 56
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "country": "MEX",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Mexique",
+  "iso2": "MX",
+  "data": {
+    "1996": 42.5,
+    "1997": 39.1,
+    "1998": 39.7,
+    "1999": 41.7,
+    "2000": 38.5,
+    "2001": 37.3,
+    "2002": 39.9,
+    "2003": 42.1,
+    "2004": 38.9,
+    "2005": 36.8,
+    "2006": 35.8,
+    "2007": 35.5,
+    "2008": 40.6,
+    "2009": 41.7,
+    "2010": 40.2,
+    "2011": 41.2,
+    "2012": 40.8,
+    "2013": 44.1,
+    "2014": 47.1,
+    "2015": 51,
+    "2016": 55,
+    "2017": 52.5,
+    "2018": 52.2,
+    "2019": 51.9,
+    "2020": 58.5,
+    "2021": 56.7,
+    "2022": 53.8,
+    "2023": 52.7,
+    "2024": 59,
+    "2025": 61.7
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 44,
+        "2005": 40,
+        "2010": 43,
+        "2015": 53,
+        "2020": 60,
+        "2023": 54,
+        "2025": 59
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 23.2,
+        "2014": 45.1,
+        "2024": 57
+      }
+    }
+  ]
+}

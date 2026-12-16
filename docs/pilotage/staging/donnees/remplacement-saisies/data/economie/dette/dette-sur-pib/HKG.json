@@ -1,0 +1,35 @@
+{
+  "country": "HKG",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Hong Kong",
+  "iso2": "HK",
+  "data": {
+    "2004": 1.9,
+    "2005": 1.7,
+    "2006": 1.4,
+    "2007": 1.2,
+    "2008": 1,
+    "2009": 0.7,
+    "2010": 0.6,
+    "2011": 0.6,
+    "2012": 0.5,
+    "2013": 0.5,
+    "2014": 0.1,
+    "2015": 0.1,
+    "2016": 0.1,
+    "2017": 0.1,
+    "2018": 0.1,
+    "2019": 0.3,
+    "2020": 1,
+    "2021": 1.9,
+    "2022": 4.3,
+    "2023": 6.3,
+    "2024": 9.2,
+    "2025": 12.1
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

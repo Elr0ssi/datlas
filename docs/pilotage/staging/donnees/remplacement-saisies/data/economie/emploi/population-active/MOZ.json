@@ -1,0 +1,60 @@
+{
+  "country": "MOZ",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Mozambique",
+  "iso2": "MZ",
+  "data": {
+    "1990": 5.98174,
+    "1991": 6.105373,
+    "1992": 6.231258,
+    "1993": 6.444044,
+    "1994": 6.915461,
+    "1995": 7.366643,
+    "1996": 7.634613,
+    "1997": 7.851935,
+    "1998": 8.059784,
+    "1999": 8.265462,
+    "2000": 8.468296,
+    "2001": 8.679877,
+    "2002": 8.900839,
+    "2003": 9.131272,
+    "2004": 9.280551,
+    "2005": 9.434822,
+    "2006": 9.594635,
+    "2007": 9.755517,
+    "2008": 9.917392,
+    "2009": 10.08417,
+    "2010": 10.258571,
+    "2011": 10.455626,
+    "2012": 10.674835,
+    "2013": 10.904768,
+    "2014": 11.146461,
+    "2015": 11.397352,
+    "2016": 11.753394,
+    "2017": 12.13002,
+    "2018": 12.515124,
+    "2019": 12.90356,
+    "2020": 13.187062,
+    "2021": 13.595901,
+    "2022": 14.168284,
+    "2023": 14.644495,
+    "2024": 15.148294,
+    "2025": 15.658114
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 13
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "KAZ",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Kazakhstan",
+  "iso2": "KZ",
+  "data": {
+    "1990": 8.193062,
+    "1991": 8.320059,
+    "1992": 8.397605,
+    "1993": 8.449122,
+    "1994": 8.447253,
+    "1995": 8.380824,
+    "1996": 8.255317,
+    "1997": 8.097848,
+    "1998": 7.958862,
+    "1999": 7.910449,
+    "2000": 7.959482,
+    "2001": 8.016351,
+    "2002": 8.100716,
+    "2003": 8.20613,
+    "2004": 8.291458,
+    "2005": 8.337504,
+    "2006": 8.453665,
+    "2007": 8.619958,
+    "2008": 8.777583,
+    "2009": 8.839321,
+    "2010": 8.911594,
+    "2011": 8.977212,
+    "2012": 9.036145,
+    "2013": 9.093794,
+    "2014": 9.151563,
+    "2015": 9.211841,
+    "2016": 9.280982,
+    "2017": 9.361725,
+    "2018": 9.452255,
+    "2019": 9.556218,
+    "2020": 9.543571,
+    "2021": 9.65683,
+    "2022": 9.896969,
+    "2023": 10.084786,
+    "2024": 10.266072,
+    "2025": 10.009918
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 10
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

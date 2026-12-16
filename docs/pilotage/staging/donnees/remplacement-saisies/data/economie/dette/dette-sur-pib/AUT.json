@@ -1,0 +1,76 @@
+{
+  "country": "AUT",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Autriche",
+  "iso2": "AT",
+  "data": {
+    "1988": 57.7,
+    "1989": 56.6,
+    "1990": 56.2,
+    "1991": 56.4,
+    "1992": 56.3,
+    "1993": 61,
+    "1994": 64.1,
+    "1995": 68.2,
+    "1996": 68.2,
+    "1997": 63.4,
+    "1998": 69.2,
+    "1999": 61.3,
+    "2000": 66.1,
+    "2001": 67.2,
+    "2002": 67.4,
+    "2003": 66.4,
+    "2004": 65.9,
+    "2005": 69.4,
+    "2006": 68.2,
+    "2007": 65.8,
+    "2008": 69.5,
+    "2009": 80.8,
+    "2010": 83.7,
+    "2011": 83.4,
+    "2012": 82.9,
+    "2013": 82.4,
+    "2014": 85.2,
+    "2015": 85.6,
+    "2016": 83.4,
+    "2017": 79.1,
+    "2018": 74.6,
+    "2019": 71,
+    "2020": 83.2,
+    "2021": 82.4,
+    "2022": 78.1,
+    "2023": 77.8,
+    "2024": 80,
+    "2025": 81.4
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 66,
+        "2005": 64,
+        "2010": 82,
+        "2015": 84,
+        "2020": 84,
+        "2023": 75,
+        "2025": 80
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 67.1,
+        "2014": 84.7,
+        "2024": 80.5
+      }
+    }
+  ]
+}

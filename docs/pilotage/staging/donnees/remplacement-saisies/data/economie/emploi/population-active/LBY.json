@@ -1,0 +1,60 @@
+{
+  "country": "LBY",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Libye",
+  "iso2": "LY",
+  "data": {
+    "1990": 1.180652,
+    "1991": 1.227313,
+    "1992": 1.275838,
+    "1993": 1.326316,
+    "1994": 1.37836,
+    "1995": 1.431226,
+    "1996": 1.48408,
+    "1997": 1.536239,
+    "1998": 1.587244,
+    "1999": 1.638683,
+    "2000": 1.681222,
+    "2001": 1.715126,
+    "2002": 1.75229,
+    "2003": 1.792899,
+    "2004": 1.83643,
+    "2005": 1.881926,
+    "2006": 1.939964,
+    "2007": 2.010583,
+    "2008": 2.082345,
+    "2009": 2.153413,
+    "2010": 2.222546,
+    "2011": 2.155869,
+    "2012": 2.080669,
+    "2013": 2.135716,
+    "2014": 2.186048,
+    "2015": 2.225653,
+    "2016": 2.263831,
+    "2017": 2.306606,
+    "2018": 2.353307,
+    "2019": 2.397985,
+    "2020": 2.237376,
+    "2021": 2.302838,
+    "2022": 2.516297,
+    "2023": 2.55288,
+    "2024": 2.58595,
+    "2025": 2.616929
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 4
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

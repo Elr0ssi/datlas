@@ -1,0 +1,60 @@
+{
+  "country": "DZA",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Algérie",
+  "iso2": "DZ",
+  "data": {
+    "1990": 6.716777,
+    "1991": 6.977299,
+    "1992": 7.198682,
+    "1993": 7.429564,
+    "1994": 7.673802,
+    "1995": 7.908611,
+    "1996": 8.15585,
+    "1997": 8.36997,
+    "1998": 8.590732,
+    "1999": 8.830321,
+    "2000": 9.070882,
+    "2001": 9.308223,
+    "2002": 9.534659,
+    "2003": 9.754476,
+    "2004": 9.976118,
+    "2005": 10.191263,
+    "2006": 10.408612,
+    "2007": 10.631111,
+    "2008": 10.864872,
+    "2009": 11.105183,
+    "2010": 11.421278,
+    "2011": 11.586989,
+    "2012": 11.731223,
+    "2013": 11.845414,
+    "2014": 11.933136,
+    "2015": 12.057287,
+    "2016": 12.191778,
+    "2017": 12.361094,
+    "2018": 12.518797,
+    "2019": 12.673323,
+    "2020": 11.586994,
+    "2021": 11.881915,
+    "2022": 13.145205,
+    "2023": 13.29046,
+    "2024": 13.425069,
+    "2025": 13.556625
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 22
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

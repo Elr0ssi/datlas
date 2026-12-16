@@ -1,0 +1,34 @@
+{
+  "country": "GUM",
+  "indicator": "IMPORTS",
+  "unit": "MD_USD",
+  "source": "Banque mondiale · WDI (NE.IMP.GNFS.CD)",
+  "name": "Guam",
+  "iso2": "GU",
+  "data": {
+    "2002": 1.616,
+    "2003": 1.654,
+    "2004": 1.785,
+    "2005": 1.843,
+    "2006": 2.079,
+    "2007": 2.489,
+    "2008": 2.673,
+    "2009": 2.639,
+    "2010": 2.719,
+    "2011": 2.949,
+    "2012": 3.037,
+    "2013": 3.241,
+    "2014": 3.339,
+    "2015": 3.089,
+    "2016": 3.036,
+    "2017": 3.024,
+    "2018": 3.25,
+    "2019": 3.547,
+    "2020": 3.388,
+    "2021": 3.662,
+    "2022": 4.421
+  },
+  "notes": [
+    "Banque mondiale WDI NE.IMP.GNFS.CD (USD courants), converti en milliards (÷ 1e9, sans arrondi). Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ]
+}

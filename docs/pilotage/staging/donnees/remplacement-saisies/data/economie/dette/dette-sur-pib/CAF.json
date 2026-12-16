@@ -1,0 +1,42 @@
+{
+  "country": "CAF",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "République centrafricaine",
+  "iso2": "CF",
+  "data": {
+    "1997": 45.9,
+    "1998": 41.7,
+    "1999": 40.2,
+    "2000": 58.6,
+    "2001": 62.2,
+    "2002": 61.2,
+    "2003": 63.1,
+    "2004": 64.3,
+    "2005": 67.6,
+    "2006": 30.6,
+    "2007": 31.1,
+    "2008": 24.4,
+    "2009": 14.3,
+    "2010": 13.6,
+    "2011": 12.7,
+    "2012": 23.2,
+    "2013": 36.2,
+    "2014": 39.9,
+    "2015": 38.5,
+    "2016": 35.5,
+    "2017": 34.6,
+    "2018": 35.3,
+    "2019": 32.9,
+    "2020": 29.6,
+    "2021": 32.3,
+    "2022": 34.2,
+    "2023": 39,
+    "2024": 41.6,
+    "2025": 42.6
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

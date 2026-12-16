@@ -1,0 +1,60 @@
+{
+  "country": "BWA",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Botswana",
+  "iso2": "BW",
+  "data": {
+    "1990": 0.448456,
+    "1991": 0.462465,
+    "1992": 0.478227,
+    "1993": 0.495609,
+    "1994": 0.513293,
+    "1995": 0.53069,
+    "1996": 0.547728,
+    "1997": 0.564216,
+    "1998": 0.581158,
+    "1999": 0.593811,
+    "2000": 0.605662,
+    "2001": 0.627315,
+    "2002": 0.647894,
+    "2003": 0.667858,
+    "2004": 0.688033,
+    "2005": 0.708319,
+    "2006": 0.728696,
+    "2007": 0.758634,
+    "2008": 0.789289,
+    "2009": 0.82051,
+    "2010": 0.802345,
+    "2011": 0.828613,
+    "2012": 0.849151,
+    "2013": 0.865462,
+    "2014": 0.88207,
+    "2015": 0.899557,
+    "2016": 0.918682,
+    "2017": 0.939892,
+    "2018": 0.962977,
+    "2019": 0.987878,
+    "2020": 0.973488,
+    "2021": 1.036012,
+    "2022": 1.065472,
+    "2023": 1.146757,
+    "2024": 1.173288,
+    "2025": 1.199393
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 1.3
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "country": "BMU",
+  "indicator": "EXPORTS",
+  "unit": "MD_USD",
+  "source": "Banque mondiale · WDI (NE.EXP.GNFS.CD)",
+  "name": "Bermudes",
+  "iso2": "BM",
+  "data": {
+    "2010": 3.370007,
+    "2011": 3.31664,
+    "2012": 3.221785,
+    "2013": 3.337183,
+    "2014": 3.281476,
+    "2015": 3.32533,
+    "2016": 3.40373,
+    "2017": 3.466748,
+    "2018": 3.719872,
+    "2019": 3.841155,
+    "2020": 3.246335,
+    "2021": 3.491937,
+    "2022": 3.960723,
+    "2023": 4.538654,
+    "2024": 5.07045
+  },
+  "notes": [
+    "Banque mondiale WDI NE.EXP.GNFS.CD (USD courants), converti en milliards (÷ 1e9, sans arrondi). Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ]
+}

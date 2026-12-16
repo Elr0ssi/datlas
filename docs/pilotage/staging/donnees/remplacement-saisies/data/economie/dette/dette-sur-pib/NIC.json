@@ -1,0 +1,42 @@
+{
+  "country": "NIC",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Nicaragua",
+  "iso2": "NI",
+  "data": {
+    "1997": 86.4,
+    "1998": 86.5,
+    "1999": 99.8,
+    "2000": 95.2,
+    "2001": 87.5,
+    "2002": 110.4,
+    "2003": 109.5,
+    "2004": 84,
+    "2005": 66.6,
+    "2006": 51.2,
+    "2007": 30.9,
+    "2008": 26,
+    "2009": 29.3,
+    "2010": 30.3,
+    "2011": 28.8,
+    "2012": 27.9,
+    "2013": 28.8,
+    "2014": 28.7,
+    "2015": 28.9,
+    "2016": 30.9,
+    "2017": 34.7,
+    "2018": 39.1,
+    "2019": 44.2,
+    "2020": 49.2,
+    "2021": 48.4,
+    "2022": 45.9,
+    "2023": 42.4,
+    "2024": 37.9,
+    "2025": 34.6
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

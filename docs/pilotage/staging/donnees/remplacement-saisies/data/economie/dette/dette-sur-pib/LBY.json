@@ -1,0 +1,74 @@
+{
+  "country": "LBY",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Libye",
+  "iso2": "LY",
+  "data": {
+    "1990": 71.2,
+    "1991": 64.9,
+    "1992": 62.8,
+    "1993": 64.3,
+    "1994": 61.4,
+    "1995": 59.7,
+    "1996": 67.2,
+    "1997": 63.6,
+    "1998": 67.7,
+    "1999": 55.3,
+    "2000": 42.4,
+    "2001": 41.8,
+    "2002": 34,
+    "2003": 26.3,
+    "2004": 4,
+    "2005": 3.2,
+    "2006": 2.7,
+    "2007": 3.4,
+    "2008": 2.5,
+    "2009": 1.4,
+    "2010": 12,
+    "2011": 4.2,
+    "2012": 2.7,
+    "2013": 25.9,
+    "2014": 60.2,
+    "2015": 69.4,
+    "2016": 89.5,
+    "2017": 91.8,
+    "2018": 95.9,
+    "2019": 110.3,
+    "2020": 238,
+    "2021": 98.4,
+    "2022": 77.6,
+    "2023": 91.6,
+    "2024": 115.3,
+    "2025": 153.8
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 63,
+        "2005": 16,
+        "2010": 4,
+        "2015": 37,
+        "2020": 190,
+        "2023": 158,
+        "2025": 155
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 63.4,
+        "2014": 6.1,
+        "2024": 158
+      }
+    }
+  ]
+}

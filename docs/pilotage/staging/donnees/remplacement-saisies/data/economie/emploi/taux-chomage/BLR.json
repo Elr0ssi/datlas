@@ -1,0 +1,63 @@
+{
+  "country": "BLR",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Biélorussie",
+  "iso2": "BY",
+  "data": {
+    "1991": 0.6,
+    "1992": 3.1,
+    "1993": 8.5,
+    "1994": 12.8,
+    "1995": 17.7,
+    "1996": 24.4,
+    "1997": 17.1,
+    "1998": 14,
+    "1999": 12.8,
+    "2000": 12.193,
+    "2001": 11.561,
+    "2002": 10.874,
+    "2003": 10.191,
+    "2004": 9.463,
+    "2005": 8.759,
+    "2006": 8.066,
+    "2007": 7.41,
+    "2008": 6.728,
+    "2009": 6.1,
+    "2010": 6.052,
+    "2011": 6.024,
+    "2012": 5.962,
+    "2013": 5.942,
+    "2014": 5.908,
+    "2015": 5.881,
+    "2016": 5.844,
+    "2017": 5.648,
+    "2018": 4.763,
+    "2019": 4.165,
+    "2020": 4.049,
+    "2021": 3.9,
+    "2022": 3.574,
+    "2023": 3.461,
+    "2024": 3.458,
+    "2025": 3.38
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 2.1,
+        "2005": 1.5,
+        "2010": 0.8,
+        "2015": 1,
+        "2020": 4,
+        "2023": 3.8
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

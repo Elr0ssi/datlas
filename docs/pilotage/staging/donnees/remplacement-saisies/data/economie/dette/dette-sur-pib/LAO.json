@@ -1,0 +1,38 @@
+{
+  "country": "LAO",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Laos",
+  "iso2": "LA",
+  "data": {
+    "2001": 94.7,
+    "2002": 95.3,
+    "2003": 90.1,
+    "2004": 80.7,
+    "2005": 73.2,
+    "2006": 60,
+    "2007": 55.9,
+    "2008": 51.7,
+    "2009": 51.8,
+    "2010": 49.3,
+    "2011": 43,
+    "2012": 46.1,
+    "2013": 49.5,
+    "2014": 53.5,
+    "2015": 53.1,
+    "2016": 54.5,
+    "2017": 57.2,
+    "2018": 60.6,
+    "2019": 69.1,
+    "2020": 75.4,
+    "2021": 92.2,
+    "2022": 115.7,
+    "2023": 108.8,
+    "2024": 99.2,
+    "2025": 88.8
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

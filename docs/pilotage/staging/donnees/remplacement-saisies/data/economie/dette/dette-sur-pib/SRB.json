@@ -1,0 +1,63 @@
+{
+  "country": "SRB",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Serbie",
+  "iso2": "RS",
+  "data": {
+    "2000": 200.6,
+    "2001": 95.9,
+    "2002": 68.4,
+    "2003": 64.4,
+    "2004": 57.6,
+    "2005": 50.1,
+    "2006": 37,
+    "2007": 30,
+    "2008": 29.4,
+    "2009": 35.3,
+    "2010": 42.4,
+    "2011": 46,
+    "2012": 58,
+    "2013": 61.2,
+    "2014": 63.5,
+    "2015": 67.1,
+    "2016": 65,
+    "2017": 55.3,
+    "2018": 51.1,
+    "2019": 49.5,
+    "2020": 54.3,
+    "2021": 53.6,
+    "2022": 50.9,
+    "2023": 45.7,
+    "2024": 44.1,
+    "2025": 42.2
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 180,
+        "2005": 52,
+        "2010": 43,
+        "2015": 74,
+        "2020": 58,
+        "2023": 52
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 190,
+        "2014": 71,
+        "2024": 52
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "MLI",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Mali",
+  "iso2": "ML",
+  "data": {
+    "1990": 3.433041,
+    "1991": 3.494815,
+    "1992": 3.560164,
+    "1993": 3.631923,
+    "1994": 3.710477,
+    "1995": 3.794041,
+    "1996": 3.880424,
+    "1997": 3.974393,
+    "1998": 4.083448,
+    "1999": 4.20674,
+    "2000": 4.338346,
+    "2001": 4.478019,
+    "2002": 4.625342,
+    "2003": 4.777817,
+    "2004": 4.934643,
+    "2005": 5.093634,
+    "2006": 5.255465,
+    "2007": 5.421948,
+    "2008": 5.591651,
+    "2009": 5.762799,
+    "2010": 5.935803,
+    "2011": 6.111413,
+    "2012": 6.263559,
+    "2013": 6.424884,
+    "2014": 6.622929,
+    "2015": 6.823303,
+    "2016": 6.976542,
+    "2017": 7.140459,
+    "2018": 7.290683,
+    "2019": 7.442902,
+    "2020": 7.540126,
+    "2021": 7.917555,
+    "2022": 8.260725,
+    "2023": 8.552851,
+    "2024": 8.855828,
+    "2025": 9.156646
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 8
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

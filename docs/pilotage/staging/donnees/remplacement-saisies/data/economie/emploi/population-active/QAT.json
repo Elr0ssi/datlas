@@ -1,0 +1,60 @@
+{
+  "country": "QAT",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Qatar",
+  "iso2": "QA",
+  "data": {
+    "1990": 0.26922,
+    "1991": 0.279305,
+    "1992": 0.288057,
+    "1993": 0.298483,
+    "1994": 0.308625,
+    "1995": 0.318677,
+    "1996": 0.328491,
+    "1997": 0.339921,
+    "1998": 0.36046,
+    "1999": 0.38422,
+    "2000": 0.407864,
+    "2001": 0.432708,
+    "2002": 0.456991,
+    "2003": 0.482286,
+    "2004": 0.495587,
+    "2005": 0.527969,
+    "2006": 0.650369,
+    "2007": 0.862514,
+    "2008": 1.049476,
+    "2009": 1.19625,
+    "2010": 1.205149,
+    "2011": 1.205722,
+    "2012": 1.270559,
+    "2013": 1.411555,
+    "2014": 1.59775,
+    "2015": 1.760771,
+    "2016": 1.869946,
+    "2017": 1.921542,
+    "2018": 1.943088,
+    "2019": 1.97125,
+    "2020": 2.0591,
+    "2021": 1.827072,
+    "2022": 1.972313,
+    "2023": 1.97284,
+    "2024": 2.11694,
+    "2025": 2.198274
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 2
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "country": "DOM",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "République dominicaine",
+  "iso2": "DO",
+  "data": {
+    "1997": 13.8,
+    "1998": 13.2,
+    "1999": 16,
+    "2000": 16.7,
+    "2001": 20.4,
+    "2002": 21.5,
+    "2003": 48.2,
+    "2004": 34.3,
+    "2005": 38.3,
+    "2006": 36,
+    "2007": 32.9,
+    "2008": 33.6,
+    "2009": 36.8,
+    "2010": 37.4,
+    "2011": 39.1,
+    "2012": 42.4,
+    "2013": 46.8,
+    "2014": 45,
+    "2015": 44.8,
+    "2016": 46.7,
+    "2017": 49.5,
+    "2018": 50.8,
+    "2019": 53.5,
+    "2020": 71.8,
+    "2021": 62.8,
+    "2022": 59.6,
+    "2023": 60.5,
+    "2024": 58.8,
+    "2025": 59
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 25,
+        "2005": 38,
+        "2010": 31,
+        "2015": 36,
+        "2020": 62,
+        "2023": 58
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 25,
+        "2014": 41,
+        "2024": 56
+      }
+    }
+  ]
+}

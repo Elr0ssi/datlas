@@ -1,0 +1,52 @@
+{
+  "country": "LVA",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Lettonie",
+  "iso2": "LV",
+  "data": {
+    "1998": 9.8,
+    "1999": 14.8,
+    "2000": 15.1,
+    "2001": 17.8,
+    "2002": 15.4,
+    "2003": 15.4,
+    "2004": 15.3,
+    "2005": 12.5,
+    "2006": 10.7,
+    "2007": 9,
+    "2008": 19.3,
+    "2009": 37.6,
+    "2010": 48.2,
+    "2011": 46.8,
+    "2012": 44.4,
+    "2013": 41.8,
+    "2014": 43.1,
+    "2015": 38.3,
+    "2016": 41.7,
+    "2017": 40.3,
+    "2018": 38.3,
+    "2019": 37.9,
+    "2020": 44,
+    "2021": 45.9,
+    "2022": 44.4,
+    "2023": 44.4,
+    "2024": 46.2,
+    "2025": 46.9
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 12.7,
+        "2014": 41.1,
+        "2024": 42
+      }
+    }
+  ]
+}

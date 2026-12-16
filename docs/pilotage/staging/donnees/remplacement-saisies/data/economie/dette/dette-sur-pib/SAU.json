@@ -1,0 +1,73 @@
+{
+  "country": "SAU",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Arabie saoudite",
+  "iso2": "SA",
+  "data": {
+    "1991": 39.4,
+    "1992": 47.8,
+    "1993": 58.6,
+    "1994": 67.9,
+    "1995": 74.2,
+    "1996": 75.2,
+    "1997": 76.7,
+    "1998": 101.5,
+    "1999": 103,
+    "2000": 86.7,
+    "2001": 93.1,
+    "2002": 96.4,
+    "2003": 81.6,
+    "2004": 62.9,
+    "2005": 37.3,
+    "2006": 25.8,
+    "2007": 17.1,
+    "2008": 12.1,
+    "2009": 14,
+    "2010": 8.4,
+    "2011": 5.3,
+    "2012": 3,
+    "2013": 2.1,
+    "2014": 1.5,
+    "2015": 5.5,
+    "2016": 12.2,
+    "2017": 15.9,
+    "2018": 16.8,
+    "2019": 20.3,
+    "2020": 29.7,
+    "2021": 25.5,
+    "2022": 21.3,
+    "2023": 23,
+    "2024": 25.9,
+    "2025": 31.8
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 97,
+        "2005": 32,
+        "2010": 8,
+        "2015": 2,
+        "2020": 33,
+        "2023": 24,
+        "2025": 30
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 67,
+        "2014": 6,
+        "2024": 30
+      }
+    }
+  ]
+}

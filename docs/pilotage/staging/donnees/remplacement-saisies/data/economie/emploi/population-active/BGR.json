@@ -1,0 +1,60 @@
+{
+  "country": "BGR",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Bulgarie",
+  "iso2": "BG",
+  "data": {
+    "1990": 3.491632,
+    "1991": 3.470217,
+    "1992": 3.450609,
+    "1993": 3.433418,
+    "1994": 3.43278,
+    "1995": 3.427355,
+    "1996": 3.413411,
+    "1997": 3.450756,
+    "1998": 3.432014,
+    "1999": 3.45807,
+    "2000": 3.441466,
+    "2001": 3.494894,
+    "2002": 3.404016,
+    "2003": 3.340007,
+    "2004": 3.379275,
+    "2005": 3.314525,
+    "2006": 3.421452,
+    "2007": 3.500732,
+    "2008": 3.562863,
+    "2009": 3.489069,
+    "2010": 3.424396,
+    "2011": 3.339707,
+    "2012": 3.358087,
+    "2013": 3.333973,
+    "2014": 3.290417,
+    "2015": 3.259536,
+    "2016": 3.159813,
+    "2017": 3.235284,
+    "2018": 3.181267,
+    "2019": 3.209606,
+    "2020": 3.132138,
+    "2021": 3.082471,
+    "2022": 3.134677,
+    "2023": 3.134615,
+    "2024": 3.100224,
+    "2025": 3.09021
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 3
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "PNG",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Papouasie-Nouvelle-Guinée",
+  "iso2": "PG",
+  "data": {
+    "1990": 1.095939,
+    "1991": 1.131883,
+    "1992": 1.172546,
+    "1993": 1.21378,
+    "1994": 1.262329,
+    "1995": 1.317891,
+    "1996": 1.368621,
+    "1997": 1.428038,
+    "1998": 1.489097,
+    "1999": 1.548084,
+    "2000": 1.611797,
+    "2001": 1.675955,
+    "2002": 1.742551,
+    "2003": 1.809703,
+    "2004": 1.878745,
+    "2005": 1.946354,
+    "2006": 2.015655,
+    "2007": 2.084385,
+    "2008": 2.162147,
+    "2009": 2.235349,
+    "2010": 2.306745,
+    "2011": 2.404038,
+    "2012": 2.498151,
+    "2013": 2.594645,
+    "2014": 2.68211,
+    "2015": 2.778064,
+    "2016": 2.876659,
+    "2017": 2.979396,
+    "2018": 3.089167,
+    "2019": 3.193903,
+    "2020": 3.269241,
+    "2021": 3.393679,
+    "2022": 3.49488,
+    "2023": 3.573686,
+    "2024": 3.655667,
+    "2025": 3.746653
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

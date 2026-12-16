@@ -1,0 +1,60 @@
+{
+  "country": "TKM",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Turkménistan",
+  "iso2": "TM",
+  "data": {
+    "1990": 1.05361,
+    "1991": 1.099215,
+    "1992": 1.17874,
+    "1993": 1.209783,
+    "1994": 1.313281,
+    "1995": 1.379173,
+    "1996": 1.392743,
+    "1997": 1.488524,
+    "1998": 1.507805,
+    "1999": 1.496201,
+    "2000": 1.532537,
+    "2001": 1.57483,
+    "2002": 1.6357,
+    "2003": 1.682934,
+    "2004": 1.72175,
+    "2005": 1.7253,
+    "2006": 1.737301,
+    "2007": 1.74955,
+    "2008": 1.749892,
+    "2009": 1.78281,
+    "2010": 1.805247,
+    "2011": 1.811049,
+    "2012": 1.829449,
+    "2013": 1.850783,
+    "2014": 1.871909,
+    "2015": 1.901921,
+    "2016": 1.931509,
+    "2017": 1.959102,
+    "2018": 1.985757,
+    "2019": 2.011076,
+    "2020": 1.985797,
+    "2021": 2.025036,
+    "2022": 2.08434,
+    "2023": 2.113074,
+    "2024": 2.164626,
+    "2025": 2.202574
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 3.2
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

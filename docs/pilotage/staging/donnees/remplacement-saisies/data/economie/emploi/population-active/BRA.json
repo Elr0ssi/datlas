@@ -1,0 +1,60 @@
+{
+  "country": "BRA",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Brésil",
+  "iso2": "BR",
+  "data": {
+    "1990": 62.225754,
+    "1991": 63.803243,
+    "1992": 65.654226,
+    "1993": 67.538482,
+    "1994": 69.427335,
+    "1995": 71.3467,
+    "1996": 71.163065,
+    "1997": 73.815138,
+    "1998": 75.725311,
+    "1999": 78.290799,
+    "2000": 80.295093,
+    "2001": 82.302317,
+    "2002": 85.201661,
+    "2003": 86.792831,
+    "2004": 89.058034,
+    "2005": 91.599988,
+    "2006": 92.726865,
+    "2007": 93.712199,
+    "2008": 95.054971,
+    "2009": 96.857149,
+    "2010": 96.467543,
+    "2011": 95.987652,
+    "2012": 96.69022,
+    "2013": 97.94582,
+    "2014": 98.900006,
+    "2015": 100.587656,
+    "2016": 101.885554,
+    "2017": 103.476109,
+    "2018": 104.554923,
+    "2019": 106.262669,
+    "2020": 100.001874,
+    "2021": 104.08543,
+    "2022": 106.610573,
+    "2023": 106.356432,
+    "2024": 107.871864,
+    "2025": 108.318282
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 108
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

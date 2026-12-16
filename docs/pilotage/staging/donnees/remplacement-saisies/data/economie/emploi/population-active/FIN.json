@@ -1,0 +1,60 @@
+{
+  "country": "FIN",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Finlande",
+  "iso2": "FI",
+  "data": {
+    "1990": 2.604785,
+    "1991": 2.5675,
+    "1992": 2.529602,
+    "1993": 2.510536,
+    "1994": 2.491238,
+    "1995": 2.469694,
+    "1996": 2.46083,
+    "1997": 2.509396,
+    "1998": 2.525317,
+    "1999": 2.57605,
+    "2000": 2.601528,
+    "2001": 2.634098,
+    "2002": 2.654217,
+    "2003": 2.665244,
+    "2004": 2.665989,
+    "2005": 2.697022,
+    "2006": 2.716612,
+    "2007": 2.683761,
+    "2008": 2.715342,
+    "2009": 2.686552,
+    "2010": 2.672403,
+    "2011": 2.691855,
+    "2012": 2.695628,
+    "2013": 2.687096,
+    "2014": 2.681812,
+    "2015": 2.693252,
+    "2016": 2.693204,
+    "2017": 2.708034,
+    "2018": 2.745547,
+    "2019": 2.749091,
+    "2020": 2.744434,
+    "2021": 2.799945,
+    "2022": 2.846126,
+    "2023": 2.863035,
+    "2024": 2.871471,
+    "2025": 2.886946
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 2.8
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

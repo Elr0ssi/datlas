@@ -1,0 +1,39 @@
+{
+  "country": "BDI",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Burundi",
+  "iso2": "BI",
+  "data": {
+    "2000": 120,
+    "2001": 113.6,
+    "2002": 144.8,
+    "2003": 159.9,
+    "2004": 166.1,
+    "2005": 137,
+    "2006": 130.3,
+    "2007": 129.6,
+    "2008": 102.5,
+    "2009": 25.7,
+    "2010": 46.9,
+    "2011": 42.7,
+    "2012": 41.4,
+    "2013": 37.9,
+    "2014": 37.9,
+    "2015": 39.9,
+    "2016": 46.1,
+    "2017": 46.9,
+    "2018": 53,
+    "2019": 60.1,
+    "2020": 65.9,
+    "2021": 66.4,
+    "2022": 68.5,
+    "2023": 60.4,
+    "2024": 53.8,
+    "2025": 42
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

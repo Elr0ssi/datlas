@@ -1,0 +1,56 @@
+{
+  "country": "GRC",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Grèce",
+  "iso2": "GR",
+  "data": {
+    "1995": 100.75280000000001,
+    "1996": 114.9548,
+    "1997": 124.5799,
+    "1998": 126.1313,
+    "1999": 136.5125,
+    "2000": 148.217,
+    "2001": 162.971,
+    "2002": 171.41,
+    "2003": 181.51,
+    "2004": 199.282,
+    "2005": 213.976,
+    "2006": 225.73,
+    "2007": 239.915,
+    "2008": 264.775,
+    "2009": 301.062,
+    "2010": 330.57,
+    "2011": 356.235,
+    "2012": 305.085,
+    "2013": 321.257,
+    "2014": 321.631,
+    "2015": 314.987,
+    "2016": 319.425,
+    "2017": 323.004,
+    "2018": 341.416,
+    "2019": 339.201,
+    "2020": 350.798,
+    "2021": 364.141,
+    "2022": 368.005,
+    "2023": 369.11,
+    "2024": 364.96,
+    "2025": 362.995
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 120,
+        "2014": 380,
+        "2024": 450
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

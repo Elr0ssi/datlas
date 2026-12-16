@@ -1,0 +1,68 @@
+{
+  "country": "IRL",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Irlande",
+  "iso2": "IE",
+  "data": {
+    "1995": 78.5,
+    "1996": 69.8,
+    "1997": 61.6,
+    "1998": 51.4,
+    "1999": 46.6,
+    "2000": 36.4,
+    "2001": 33.6,
+    "2002": 30.9,
+    "2003": 29.8,
+    "2004": 28,
+    "2005": 26.1,
+    "2006": 23.7,
+    "2007": 24,
+    "2008": 42.5,
+    "2009": 61.8,
+    "2010": 86.3,
+    "2011": 109.7,
+    "2012": 119,
+    "2013": 117.8,
+    "2014": 101.5,
+    "2015": 74.1,
+    "2016": 72.7,
+    "2017": 65.3,
+    "2018": 61.4,
+    "2019": 55.8,
+    "2020": 57.1,
+    "2021": 52.4,
+    "2022": 42.8,
+    "2023": 42.1,
+    "2024": 38.4,
+    "2025": 34.8
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 38,
+        "2005": 27,
+        "2010": 87,
+        "2015": 77,
+        "2020": 58,
+        "2023": 44
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 37.8,
+        "2014": 104.1,
+        "2024": 68.3
+      }
+    }
+  ]
+}

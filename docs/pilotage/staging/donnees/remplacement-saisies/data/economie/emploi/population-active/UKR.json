@@ -1,0 +1,56 @@
+{
+  "country": "UKR",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Ukraine",
+  "iso2": "UA",
+  "data": {
+    "1990": 24.278759,
+    "1991": 24.271733,
+    "1992": 24.286634,
+    "1993": 24.255649,
+    "1994": 24.115146,
+    "1995": 23.935494,
+    "1996": 23.759088,
+    "1997": 23.60104,
+    "1998": 23.487149,
+    "1999": 23.392137,
+    "2000": 23.286247,
+    "2001": 23.187781,
+    "2002": 23.106162,
+    "2003": 23.020786,
+    "2004": 22.913408,
+    "2005": 22.748573,
+    "2006": 22.601904,
+    "2007": 22.737531,
+    "2008": 22.645052,
+    "2009": 22.544725,
+    "2010": 22.447916,
+    "2011": 22.352316,
+    "2012": 22.263021,
+    "2013": 22.165599,
+    "2014": 22.030438,
+    "2015": 21.887026,
+    "2016": 21.7628,
+    "2017": 21.646057,
+    "2018": 21.532531,
+    "2019": 21.427188,
+    "2020": 20.851194,
+    "2021": 20.538715
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 21
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

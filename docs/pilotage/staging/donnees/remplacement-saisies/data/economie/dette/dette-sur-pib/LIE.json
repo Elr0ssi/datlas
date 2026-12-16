@@ -1,0 +1,28 @@
+{
+  "country": "LIE",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Liechtenstein",
+  "iso2": "LI",
+  "data": {
+    "2011": 0.4,
+    "2012": 0.5,
+    "2013": 0.4,
+    "2014": 0.5,
+    "2015": 0.5,
+    "2016": 0.4,
+    "2017": 0.6,
+    "2018": 0.5,
+    "2019": 0.6,
+    "2020": 0.5,
+    "2021": 0.5,
+    "2022": 0.5,
+    "2023": 0.5,
+    "2024": 0.5,
+    "2025": 0.5
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

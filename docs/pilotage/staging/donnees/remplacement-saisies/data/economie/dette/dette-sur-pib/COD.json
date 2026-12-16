@@ -1,0 +1,55 @@
+{
+  "country": "COD",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "République démocratique du Congo",
+  "iso2": "CD",
+  "data": {
+    "2000": 135,
+    "2001": 185.4,
+    "2002": 136,
+    "2003": 114.5,
+    "2004": 164.1,
+    "2005": 112,
+    "2006": 107.5,
+    "2007": 85.1,
+    "2008": 80.3,
+    "2009": 91.6,
+    "2010": 31.8,
+    "2011": 7.8,
+    "2012": 7.6,
+    "2013": 8.3,
+    "2014": 8.7,
+    "2015": 10.2,
+    "2016": 10.6,
+    "2017": 8.4,
+    "2018": 9.2,
+    "2019": 9.7,
+    "2020": 12.8,
+    "2021": 15.6,
+    "2022": 16.6,
+    "2023": 17.2,
+    "2024": 17.3,
+    "2025": 20.4
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 272,
+        "2005": 200,
+        "2010": 38,
+        "2015": 19,
+        "2020": 14,
+        "2023": 12,
+        "2025": 13
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

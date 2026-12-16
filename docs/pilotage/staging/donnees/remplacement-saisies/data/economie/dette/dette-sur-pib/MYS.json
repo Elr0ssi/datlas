@@ -1,0 +1,74 @@
+{
+  "country": "MYS",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Malaisie",
+  "iso2": "MY",
+  "data": {
+    "1990": 74.1,
+    "1991": 67.3,
+    "1992": 59.1,
+    "1993": 51.1,
+    "1994": 43.7,
+    "1995": 38.2,
+    "1996": 32.8,
+    "1997": 29.6,
+    "1998": 33.6,
+    "1999": 34.4,
+    "2000": 32.5,
+    "2001": 38.1,
+    "2002": 39.5,
+    "2003": 41.4,
+    "2004": 42,
+    "2005": 40.8,
+    "2006": 39.7,
+    "2007": 39.3,
+    "2008": 39.4,
+    "2009": 50.4,
+    "2010": 51.2,
+    "2011": 51.9,
+    "2012": 53.8,
+    "2013": 55.7,
+    "2014": 55.4,
+    "2015": 57,
+    "2016": 55.8,
+    "2017": 54.4,
+    "2018": 55.6,
+    "2019": 57.1,
+    "2020": 67.7,
+    "2021": 69.2,
+    "2022": 65.5,
+    "2023": 69.7,
+    "2024": 69.8,
+    "2025": 70.5
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 37,
+        "2005": 42,
+        "2010": 52,
+        "2015": 56,
+        "2020": 67,
+        "2023": 65,
+        "2025": 67
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 38.1,
+        "2014": 53.7,
+        "2024": 67.8
+      }
+    }
+  ]
+}

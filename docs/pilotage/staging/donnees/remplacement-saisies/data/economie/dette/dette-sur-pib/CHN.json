@@ -1,0 +1,69 @@
+{
+  "country": "CHN",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Chine",
+  "iso2": "CN",
+  "data": {
+    "1995": 21.4,
+    "1996": 21.2,
+    "1997": 20.4,
+    "1998": 20.4,
+    "1999": 21.6,
+    "2000": 22.6,
+    "2001": 24.2,
+    "2002": 25.5,
+    "2003": 26.4,
+    "2004": 25.9,
+    "2005": 26,
+    "2006": 25.2,
+    "2007": 28.8,
+    "2008": 26.6,
+    "2009": 33.9,
+    "2010": 33.1,
+    "2011": 33,
+    "2012": 33.9,
+    "2013": 36.6,
+    "2014": 39.4,
+    "2015": 40.9,
+    "2016": 50,
+    "2017": 53.7,
+    "2018": 55.7,
+    "2019": 59.9,
+    "2020": 70.6,
+    "2021": 72.1,
+    "2022": 77.3,
+    "2023": 84.1,
+    "2024": 90.5,
+    "2025": 98.6
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 23,
+        "2005": 26,
+        "2010": 34,
+        "2015": 41,
+        "2020": 51,
+        "2023": 83,
+        "2025": 88
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 16.4,
+        "2014": 41,
+        "2024": 77
+      }
+    }
+  ]
+}

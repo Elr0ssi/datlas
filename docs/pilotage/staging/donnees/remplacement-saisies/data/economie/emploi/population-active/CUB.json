@@ -1,0 +1,60 @@
+{
+  "country": "CUB",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Cuba",
+  "iso2": "CU",
+  "data": {
+    "1990": 4.287333,
+    "1991": 4.337357,
+    "1992": 4.37616,
+    "1993": 4.401596,
+    "1994": 4.440041,
+    "1995": 4.475989,
+    "1996": 4.51884,
+    "1997": 4.559835,
+    "1998": 4.60143,
+    "1999": 4.651037,
+    "2000": 4.697933,
+    "2001": 4.738313,
+    "2002": 4.773419,
+    "2003": 4.810512,
+    "2004": 4.850406,
+    "2005": 4.898212,
+    "2006": 4.944666,
+    "2007": 4.981194,
+    "2008": 5.010521,
+    "2009": 5.142082,
+    "2010": 5.096065,
+    "2011": 5.121797,
+    "2012": 5.148474,
+    "2013": 5.174923,
+    "2014": 5.195184,
+    "2015": 5.217686,
+    "2016": 5.229123,
+    "2017": 5.231805,
+    "2018": 5.224481,
+    "2019": 5.204593,
+    "2020": 4.943318,
+    "2021": 4.94543,
+    "2022": 5.005156,
+    "2023": 4.949822,
+    "2024": 4.89534,
+    "2025": 4.855941
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 5.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

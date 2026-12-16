@@ -1,0 +1,65 @@
+{
+  "country": "HRV",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Croatie",
+  "iso2": "HR",
+  "data": {
+    "1998": 23.3,
+    "1999": 30,
+    "2000": 35.4,
+    "2001": 36.6,
+    "2002": 36.5,
+    "2003": 37.8,
+    "2004": 40,
+    "2005": 40.9,
+    "2006": 38.4,
+    "2007": 37.1,
+    "2008": 38.9,
+    "2009": 47.9,
+    "2010": 56.8,
+    "2011": 63.1,
+    "2012": 68.9,
+    "2013": 79.5,
+    "2014": 83.2,
+    "2015": 82.8,
+    "2016": 79.3,
+    "2017": 76.2,
+    "2018": 72.8,
+    "2019": 70.9,
+    "2020": 86.5,
+    "2021": 78.2,
+    "2022": 68.5,
+    "2023": 60.9,
+    "2024": 57.4,
+    "2025": 56.3
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 38,
+        "2005": 39,
+        "2010": 58,
+        "2015": 84,
+        "2020": 88,
+        "2023": 63
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 34.1,
+        "2014": 85.8,
+        "2024": 63
+      }
+    }
+  ]
+}

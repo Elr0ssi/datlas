@@ -1,0 +1,40 @@
+{
+  "country": "MKD",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Macédoine du Nord",
+  "iso2": "MK",
+  "data": {
+    "1999": 29.8,
+    "2000": 45.6,
+    "2001": 45.2,
+    "2002": 40.5,
+    "2003": 36.5,
+    "2004": 34.6,
+    "2005": 36.7,
+    "2006": 30.6,
+    "2007": 23.5,
+    "2008": 20.4,
+    "2009": 23.8,
+    "2010": 24.3,
+    "2011": 27.7,
+    "2012": 33.7,
+    "2013": 34.1,
+    "2014": 38.1,
+    "2015": 38,
+    "2016": 39.8,
+    "2017": 39.4,
+    "2018": 40.4,
+    "2019": 40.5,
+    "2020": 50.8,
+    "2021": 52.8,
+    "2022": 50.9,
+    "2023": 50.6,
+    "2024": 54,
+    "2025": 52.6
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

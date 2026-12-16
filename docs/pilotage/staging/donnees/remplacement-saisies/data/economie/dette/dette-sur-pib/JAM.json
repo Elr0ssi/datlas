@@ -1,0 +1,40 @@
+{
+  "country": "JAM",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Jamaïque",
+  "iso2": "JM",
+  "data": {
+    "1999": 80.7,
+    "2000": 89.5,
+    "2001": 105.3,
+    "2002": 115.4,
+    "2003": 120.1,
+    "2004": 116.9,
+    "2005": 121.5,
+    "2006": 114.2,
+    "2007": 111.6,
+    "2008": 123.8,
+    "2009": 138.3,
+    "2010": 137.8,
+    "2011": 135.9,
+    "2012": 140.3,
+    "2013": 135.2,
+    "2014": 134.4,
+    "2015": 115.9,
+    "2016": 106.9,
+    "2017": 95.1,
+    "2018": 88.3,
+    "2019": 87.7,
+    "2020": 101.3,
+    "2021": 86.3,
+    "2022": 70.2,
+    "2023": 66.5,
+    "2024": 62.5,
+    "2025": 66
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

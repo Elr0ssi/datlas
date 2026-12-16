@@ -1,0 +1,60 @@
+{
+  "country": "AZE",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Azerbaïdjan",
+  "iso2": "AZ",
+  "data": {
+    "1990": 3.301133,
+    "1991": 3.345875,
+    "1992": 3.518607,
+    "1993": 3.732857,
+    "1994": 3.946235,
+    "1995": 4.107634,
+    "1996": 4.172243,
+    "1997": 4.211106,
+    "1998": 4.232868,
+    "1999": 4.281195,
+    "2000": 4.306234,
+    "2001": 4.28303,
+    "2002": 4.260614,
+    "2003": 4.242455,
+    "2004": 4.179032,
+    "2005": 4.180297,
+    "2006": 4.157327,
+    "2007": 4.042762,
+    "2008": 4.094522,
+    "2009": 4.219228,
+    "2010": 4.281288,
+    "2011": 4.368984,
+    "2012": 4.449918,
+    "2013": 4.508074,
+    "2014": 4.602987,
+    "2015": 4.693026,
+    "2016": 4.809412,
+    "2017": 4.876185,
+    "2018": 4.955866,
+    "2019": 4.998924,
+    "2020": 5.197914,
+    "2021": 4.963081,
+    "2022": 5.071753,
+    "2023": 5.073676,
+    "2024": 5.097655,
+    "2025": 5.110243
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

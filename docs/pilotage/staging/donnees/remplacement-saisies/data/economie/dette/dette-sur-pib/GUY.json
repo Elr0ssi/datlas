@@ -1,0 +1,42 @@
+{
+  "country": "GUY",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Guyana",
+  "iso2": "GY",
+  "data": {
+    "1997": 101.3,
+    "1998": 108,
+    "1999": 97.1,
+    "2000": 97.2,
+    "2001": 104.6,
+    "2002": 105.1,
+    "2003": 95.6,
+    "2004": 91.8,
+    "2005": 90.7,
+    "2006": 74.5,
+    "2007": 47.7,
+    "2008": 48.2,
+    "2009": 52.3,
+    "2010": 53.1,
+    "2011": 51.7,
+    "2012": 44.7,
+    "2013": 41.4,
+    "2014": 38.7,
+    "2015": 42.2,
+    "2016": 35.7,
+    "2017": 35.2,
+    "2018": 37.4,
+    "2019": 34.2,
+    "2020": 47.4,
+    "2021": 38.9,
+    "2022": 24.8,
+    "2023": 26.7,
+    "2024": 24.3,
+    "2025": 28.9
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

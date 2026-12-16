@@ -1,0 +1,64 @@
+{
+  "country": "MYS",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Malaisie",
+  "iso2": "MY",
+  "data": {
+    "1991": 3.7,
+    "1992": 3.71,
+    "1993": 4.11,
+    "1994": 3.64,
+    "1995": 3.15,
+    "1996": 2.52,
+    "1997": 2.45,
+    "1998": 3.2,
+    "1999": 3.43,
+    "2000": 3,
+    "2001": 3.53,
+    "2002": 3.48,
+    "2003": 3.61,
+    "2004": 3.54,
+    "2005": 3.53,
+    "2006": 3.32,
+    "2007": 3.31,
+    "2008": 3.34,
+    "2009": 3.62,
+    "2010": 3.32,
+    "2011": 3.05,
+    "2012": 3.04,
+    "2013": 3.14,
+    "2014": 2.88,
+    "2015": 3.1,
+    "2016": 3.44,
+    "2017": 3.41,
+    "2018": 3.3,
+    "2019": 3.33,
+    "2020": 4.54,
+    "2021": 4.64,
+    "2022": 3.93,
+    "2023": 3.858,
+    "2024": 3.846,
+    "2025": 3.764
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 3,
+        "2005": 3.6,
+        "2010": 3.3,
+        "2015": 3.1,
+        "2020": 4.5,
+        "2023": 3.3,
+        "2025": 3.3
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "country": "NRU",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Nauru",
+  "iso2": "NR",
+  "data": {
+    "2009": 295.6,
+    "2010": 298.9,
+    "2011": 236.8,
+    "2012": 157.3,
+    "2013": 166.9,
+    "2014": 147.7,
+    "2015": 113,
+    "2016": 86.3,
+    "2017": 78,
+    "2018": 71.1,
+    "2019": 59.6,
+    "2020": 56.3,
+    "2021": 24.2,
+    "2022": 18.9,
+    "2023": 19.2,
+    "2024": 16.5,
+    "2025": 12.2
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

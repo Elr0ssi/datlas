@@ -1,0 +1,63 @@
+{
+  "country": "PRY",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Paraguay",
+  "iso2": "PY",
+  "data": {
+    "1991": 5.1,
+    "1992": 4.98,
+    "1993": 5.06,
+    "1994": 4.41,
+    "1995": 3.4,
+    "1996": 8.15,
+    "1997": 5.36,
+    "1998": 4.417,
+    "1999": 5.343,
+    "2000": 7.61,
+    "2001": 6.206,
+    "2002": 9.393,
+    "2003": 6.814,
+    "2004": 6.513,
+    "2005": 4.825,
+    "2006": 5.277,
+    "2007": 4.713,
+    "2008": 4.415,
+    "2009": 5.46,
+    "2010": 4.569,
+    "2011": 4.67,
+    "2012": 4.085,
+    "2013": 4.385,
+    "2014": 5.034,
+    "2015": 4.556,
+    "2016": 5.255,
+    "2017": 6.138,
+    "2018": 6.217,
+    "2019": 6.595,
+    "2020": 7.548,
+    "2021": 7.311,
+    "2022": 6.755,
+    "2023": 5.794,
+    "2024": 5.686,
+    "2025": 4.803
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 10.7,
+        "2005": 7.6,
+        "2010": 6.1,
+        "2015": 5.4,
+        "2020": 8.5,
+        "2023": 6.1
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "ARE",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Émirats arabes unis",
+  "iso2": "AE",
+  "data": {
+    "1990": 0.9939,
+    "1991": 1.065917,
+    "1992": 1.139611,
+    "1993": 1.217956,
+    "1994": 1.29418,
+    "1995": 1.373245,
+    "1996": 1.477735,
+    "1997": 1.607913,
+    "1998": 1.749621,
+    "1999": 1.901019,
+    "2000": 2.060609,
+    "2001": 2.229575,
+    "2002": 2.406156,
+    "2003": 2.586345,
+    "2004": 2.768037,
+    "2005": 2.952666,
+    "2006": 3.202706,
+    "2007": 3.609902,
+    "2008": 4.037891,
+    "2009": 4.270876,
+    "2010": 4.376792,
+    "2011": 4.542648,
+    "2012": 4.738061,
+    "2013": 4.948156,
+    "2014": 5.20561,
+    "2015": 5.517279,
+    "2016": 5.830903,
+    "2017": 6.04638,
+    "2018": 6.158515,
+    "2019": 6.256531,
+    "2020": 6.178311,
+    "2021": 6.160044,
+    "2022": 6.499963,
+    "2023": 6.873426,
+    "2024": 7.233386,
+    "2025": 7.602907
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 6
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "country": "HUN",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Hongrie",
+  "iso2": "HU",
+  "data": {
+    "1995": 26.792099999999998,
+    "1996": 24.589599999999997,
+    "1997": 24.505,
+    "1998": 25.039900000000003,
+    "1999": 27.599,
+    "2000": 28.0084,
+    "2001": 32.8181,
+    "2002": 41.007400000000004,
+    "2003": 42.3483,
+    "2004": 50.5051,
+    "2005": 54.0756,
+    "2006": 62.2988,
+    "2007": 66.5033,
+    "2008": 73.3173,
+    "2009": 76.52810000000001,
+    "2010": 79.1145,
+    "2011": 72.8816,
+    "2012": 77.5307,
+    "2013": 78.8823,
+    "2014": 79.5758,
+    "2015": 83.84039999999999,
+    "2016": 87.4845,
+    "2017": 91.2658,
+    "2018": 93.37710000000001,
+    "2019": 94.26010000000001,
+    "2020": 105.54060000000001,
+    "2021": 114.6987,
+    "2022": 121.872,
+    "2023": 144.025,
+    "2024": 145.5369,
+    "2025": 168.56570000000002
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 30,
+        "2014": 80,
+        "2024": 100
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

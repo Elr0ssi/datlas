@@ -1,0 +1,64 @@
+{
+  "country": "CMR",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Cameroun",
+  "iso2": "CM",
+  "data": {
+    "1991": 8.986,
+    "1992": 9.055,
+    "1993": 9.154,
+    "1994": 8.878,
+    "1995": 8.598,
+    "1996": 8.06,
+    "1997": 7.859,
+    "1998": 7.695,
+    "1999": 7.595,
+    "2000": 7.533,
+    "2001": 7.46,
+    "2002": 6.711,
+    "2003": 5.908,
+    "2004": 5.087,
+    "2005": 4.4,
+    "2006": 3.729,
+    "2007": 3.063,
+    "2008": 3.386,
+    "2009": 3.743,
+    "2010": 4.11,
+    "2011": 3.988,
+    "2012": 3.836,
+    "2013": 3.686,
+    "2014": 3.534,
+    "2015": 3.518,
+    "2016": 3.529,
+    "2017": 3.573,
+    "2018": 3.608,
+    "2019": 3.632,
+    "2020": 3.881,
+    "2021": 3.976,
+    "2022": 3.646,
+    "2023": 3.607,
+    "2024": 3.603,
+    "2025": 3.602
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 4,
+        "2005": 4.2,
+        "2010": 3.8,
+        "2015": 3.7,
+        "2020": 3.5,
+        "2023": 3.6,
+        "2025": 3.6
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

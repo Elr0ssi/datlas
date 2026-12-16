@@ -1,0 +1,60 @@
+{
+  "country": "BGD",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Bangladesh",
+  "iso2": "BD",
+  "data": {
+    "1990": 36.309221,
+    "1991": 37.39321,
+    "1992": 38.518429,
+    "1993": 39.68134,
+    "1994": 40.903868,
+    "1995": 42.190668,
+    "1996": 43.526326,
+    "1997": 44.90098,
+    "1998": 46.289164,
+    "1999": 47.683629,
+    "2000": 49.048139,
+    "2001": 50.2305,
+    "2002": 51.244757,
+    "2003": 52.208969,
+    "2004": 53.140734,
+    "2005": 54.049068,
+    "2006": 54.908227,
+    "2007": 55.892527,
+    "2008": 56.84681,
+    "2009": 57.807404,
+    "2010": 58.796583,
+    "2011": 59.281113,
+    "2012": 59.869794,
+    "2013": 60.484221,
+    "2014": 61.204476,
+    "2015": 61.920877,
+    "2016": 62.629015,
+    "2017": 66.147765,
+    "2018": 67.683856,
+    "2019": 69.165404,
+    "2020": 70.3145,
+    "2021": 72.637932,
+    "2022": 74.651451,
+    "2023": 74.789575,
+    "2024": 73.619393,
+    "2025": 74.739682
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 80
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

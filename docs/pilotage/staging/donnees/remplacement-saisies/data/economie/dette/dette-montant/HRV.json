@@ -1,0 +1,56 @@
+{
+  "country": "HRV",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Croatie",
+  "iso2": "HR",
+  "data": {
+    "1995": 4.0699000000000005,
+    "1996": 4.756600000000001,
+    "1997": 5.2746,
+    "1998": 5.0488,
+    "1999": 6.2943999999999996,
+    "2000": 8.441,
+    "2001": 9.661299999999999,
+    "2002": 10.3975,
+    "2003": 11.6223,
+    "2004": 13.210700000000001,
+    "2005": 15.1247,
+    "2006": 15.5358,
+    "2007": 16.4892,
+    "2008": 18.5595,
+    "2009": 22.0993,
+    "2010": 25.7922,
+    "2011": 28.5203,
+    "2012": 30.747,
+    "2013": 35.386300000000006,
+    "2014": 36.741699999999994,
+    "2015": 37.5345,
+    "2016": 37.5758,
+    "2017": 38.3659,
+    "2018": 38.6646,
+    "2019": 39.415699999999994,
+    "2020": 43.780800000000006,
+    "2021": 45.7436,
+    "2022": 46.335,
+    "2023": 48.2639,
+    "2024": 49.2849,
+    "2025": 52.371300000000005
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 10,
+        "2014": 40,
+        "2024": 60
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "CRI",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Costa Rica",
+  "iso2": "CR",
+  "data": {
+    "1990": 1.146377,
+    "1991": 1.162715,
+    "1992": 1.1805,
+    "1993": 1.236713,
+    "1994": 1.286844,
+    "1995": 1.351531,
+    "1996": 1.34522,
+    "1997": 1.441542,
+    "1998": 1.526529,
+    "1999": 1.573058,
+    "2000": 1.596716,
+    "2001": 1.67906,
+    "2002": 1.710423,
+    "2003": 1.762605,
+    "2004": 1.771024,
+    "2005": 1.888687,
+    "2006": 1.91139,
+    "2007": 1.978866,
+    "2008": 2.003972,
+    "2009": 2.030924,
+    "2010": 2.027352,
+    "2011": 2.114264,
+    "2012": 2.283817,
+    "2013": 2.299128,
+    "2014": 2.357268,
+    "2015": 2.344336,
+    "2016": 2.262369,
+    "2017": 2.300637,
+    "2018": 2.422784,
+    "2019": 2.534006,
+    "2020": 2.419333,
+    "2021": 2.491035,
+    "2022": 2.504874,
+    "2023": 2.340628,
+    "2024": 2.402966,
+    "2025": 2.427166
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 2.8
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

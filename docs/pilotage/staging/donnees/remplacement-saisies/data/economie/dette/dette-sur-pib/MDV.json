@@ -1,0 +1,42 @@
+{
+  "country": "MDV",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Maldives",
+  "iso2": "MV",
+  "data": {
+    "1997": 38.1,
+    "1998": 39.3,
+    "1999": 38.9,
+    "2000": 39,
+    "2001": 41.8,
+    "2002": 44.3,
+    "2003": 37.6,
+    "2004": 34.7,
+    "2005": 43.2,
+    "2006": 36.8,
+    "2007": 35.8,
+    "2008": 39,
+    "2009": 48.4,
+    "2010": 52.7,
+    "2011": 51.9,
+    "2012": 57.1,
+    "2013": 55.9,
+    "2014": 55.1,
+    "2015": 55,
+    "2016": 62,
+    "2017": 63.8,
+    "2018": 70.7,
+    "2019": 77.2,
+    "2020": 150.3,
+    "2021": 123.4,
+    "2022": 111.6,
+    "2023": 122.4,
+    "2024": 133.4,
+    "2025": 129.4
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

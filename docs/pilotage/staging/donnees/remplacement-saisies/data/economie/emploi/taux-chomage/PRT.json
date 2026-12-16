@@ -1,0 +1,64 @@
+{
+  "country": "PRT",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Portugal",
+  "iso2": "PT",
+  "data": {
+    "1991": 3.919,
+    "1992": 3.985,
+    "1993": 5.301,
+    "1994": 6.709,
+    "1995": 7.064,
+    "1996": 7.298,
+    "1997": 6.571,
+    "1998": 4.64,
+    "1999": 4.579,
+    "2000": 3.806,
+    "2001": 3.829,
+    "2002": 4.497,
+    "2003": 6.132,
+    "2004": 6.319,
+    "2005": 7.582,
+    "2006": 7.649,
+    "2007": 7.965,
+    "2008": 7.553,
+    "2009": 9.432,
+    "2010": 10.771,
+    "2011": 12.715,
+    "2012": 15.509,
+    "2013": 16.237,
+    "2014": 13.88,
+    "2015": 12.405,
+    "2016": 11.058,
+    "2017": 8.878,
+    "2018": 6.966,
+    "2019": 6.422,
+    "2020": 6.85,
+    "2021": 6.712,
+    "2022": 6.138,
+    "2023": 6.498,
+    "2024": 6.5,
+    "2025": 6.164
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 3.9,
+        "2005": 7.6,
+        "2010": 10.8,
+        "2015": 12.4,
+        "2020": 6.8,
+        "2023": 6.5,
+        "2025": 6.4
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

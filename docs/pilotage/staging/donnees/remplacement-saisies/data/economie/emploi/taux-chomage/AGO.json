@@ -1,0 +1,64 @@
+{
+  "country": "AGO",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Angola",
+  "iso2": "AO",
+  "data": {
+    "1991": 16.816,
+    "1992": 16.959,
+    "1993": 17.44,
+    "1994": 17.444,
+    "1995": 16.978,
+    "1996": 16.177,
+    "1997": 16.064,
+    "1998": 16.29,
+    "1999": 16.543,
+    "2000": 16.646,
+    "2001": 16.668,
+    "2002": 16.432,
+    "2003": 16.445,
+    "2004": 16.313,
+    "2005": 16.295,
+    "2006": 16.123,
+    "2007": 16.066,
+    "2008": 16.152,
+    "2009": 16.383,
+    "2010": 16.595,
+    "2011": 16.77,
+    "2012": 16.539,
+    "2013": 16.464,
+    "2014": 16.372,
+    "2015": 16.472,
+    "2016": 16.572,
+    "2017": 16.617,
+    "2018": 16.602,
+    "2019": 16.497,
+    "2020": 16.696,
+    "2021": 15.799,
+    "2022": 14.124,
+    "2023": 14.051,
+    "2024": 14.02,
+    "2025": 14.108
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 6.5,
+        "2005": 6.2,
+        "2010": 6.9,
+        "2015": 7.2,
+        "2020": 8.5,
+        "2023": 7,
+        "2025": 7.3
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

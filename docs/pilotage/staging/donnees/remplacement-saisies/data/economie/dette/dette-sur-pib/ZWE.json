@@ -1,0 +1,59 @@
+{
+  "country": "ZWE",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Zimbabwe",
+  "iso2": "ZW",
+  "data": {
+    "2005": 22.4,
+    "2006": 26.7,
+    "2007": 30.2,
+    "2008": 41.3,
+    "2009": 39.7,
+    "2010": 33.2,
+    "2011": 30,
+    "2012": 27.2,
+    "2013": 26.4,
+    "2014": 29.2,
+    "2015": 34.1,
+    "2016": 35.1,
+    "2017": 49,
+    "2018": 33,
+    "2019": 53.9,
+    "2020": 56.8,
+    "2021": 39.9,
+    "2022": 66.8,
+    "2023": 76.1,
+    "2024": 70.4,
+    "2025": 38
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 103,
+        "2005": 230,
+        "2010": 83,
+        "2015": 68,
+        "2020": 87,
+        "2023": 200,
+        "2025": 200
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 96,
+        "2014": 78.5,
+        "2024": 200.4
+      }
+    }
+  ]
+}

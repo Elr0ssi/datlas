@@ -1,0 +1,60 @@
+{
+  "country": "UZB",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Ouzbékistan",
+  "iso2": "UZ",
+  "data": {
+    "1990": 6.909043,
+    "1991": 7.173725,
+    "1992": 7.402057,
+    "1993": 7.622263,
+    "1994": 7.838223,
+    "1995": 8.021568,
+    "1996": 8.170238,
+    "1997": 8.353091,
+    "1998": 8.545155,
+    "1999": 8.759872,
+    "2000": 8.934705,
+    "2001": 9.139223,
+    "2002": 9.338915,
+    "2003": 9.530656,
+    "2004": 9.733524,
+    "2005": 9.926694,
+    "2006": 10.115555,
+    "2007": 10.335312,
+    "2008": 10.579619,
+    "2009": 10.930045,
+    "2010": 11.169651,
+    "2011": 11.443387,
+    "2012": 11.719212,
+    "2013": 11.943472,
+    "2014": 12.175844,
+    "2015": 12.40813,
+    "2016": 12.62115,
+    "2017": 12.801349,
+    "2018": 12.995383,
+    "2019": 13.189076,
+    "2020": 13.101591,
+    "2021": 13.396633,
+    "2022": 13.993646,
+    "2023": 14.231376,
+    "2024": 14.455298,
+    "2025": 14.638807
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 19
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

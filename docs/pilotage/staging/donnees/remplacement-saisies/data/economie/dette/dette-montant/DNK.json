@@ -1,0 +1,51 @@
+{
+  "country": "DNK",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Danemark",
+  "iso2": "DK",
+  "data": {
+    "2000": 95.14789999999999,
+    "2001": 92.4443,
+    "2002": 95.60810000000001,
+    "2003": 93.0831,
+    "2004": 93.79169999999999,
+    "2005": 83.889,
+    "2006": 75.01989999999999,
+    "2007": 68.9065,
+    "2008": 86.3232,
+    "2009": 100.04860000000001,
+    "2010": 112.1845,
+    "2011": 124.292,
+    "2012": 123.5857,
+    "2013": 123.95439999999999,
+    "2014": 129.5628,
+    "2015": 121.1996,
+    "2016": 117.8528,
+    "2017": 118.091,
+    "2018": 115.7893,
+    "2019": 118.19460000000001,
+    "2020": 141.3197,
+    "2021": 136.06,
+    "2022": 127.04180000000001,
+    "2023": 123.0875,
+    "2024": 119.70989999999999,
+    "2025": 113.4911
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 80,
+        "2014": 100,
+        "2024": 140
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "CHL",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Chili",
+  "iso2": "CL",
+  "data": {
+    "1990": 4.956423,
+    "1991": 5.120213,
+    "1992": 5.322228,
+    "1993": 5.480115,
+    "1994": 5.623118,
+    "1995": 5.812124,
+    "1996": 5.980808,
+    "1997": 6.086471,
+    "1998": 6.21112,
+    "1999": 6.313009,
+    "2000": 6.343733,
+    "2001": 6.355065,
+    "2002": 6.411103,
+    "2003": 6.58905,
+    "2004": 6.752634,
+    "2005": 6.916575,
+    "2006": 7.184183,
+    "2007": 7.369317,
+    "2008": 7.64825,
+    "2009": 7.744258,
+    "2010": 8.137781,
+    "2011": 8.444195,
+    "2012": 8.56,
+    "2013": 8.693613,
+    "2014": 8.85537,
+    "2015": 8.996276,
+    "2016": 9.146668,
+    "2017": 9.423968,
+    "2018": 9.671888,
+    "2019": 9.843775,
+    "2020": 8.906788,
+    "2021": 9.171143,
+    "2022": 9.670728,
+    "2023": 9.991796,
+    "2024": 10.223511,
+    "2025": 10.326077
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 10
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

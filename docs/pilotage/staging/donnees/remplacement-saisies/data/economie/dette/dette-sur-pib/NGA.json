@@ -1,0 +1,74 @@
+{
+  "country": "NGA",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Nigeria",
+  "iso2": "NG",
+  "data": {
+    "1990": 50.9,
+    "1991": 53.2,
+    "1992": 49.8,
+    "1993": 50.4,
+    "1994": 39.7,
+    "1995": 24.2,
+    "1996": 17.9,
+    "1997": 17.1,
+    "1998": 15.8,
+    "1999": 46.1,
+    "2000": 40.9,
+    "2001": 37.7,
+    "2002": 30.7,
+    "2003": 29.9,
+    "2004": 25.2,
+    "2005": 13.4,
+    "2006": 6.7,
+    "2007": 5.8,
+    "2008": 5.2,
+    "2009": 6.1,
+    "2010": 6.7,
+    "2011": 12.4,
+    "2012": 12.5,
+    "2013": 13,
+    "2014": 15.8,
+    "2015": 14.9,
+    "2016": 17.4,
+    "2017": 18,
+    "2018": 20.4,
+    "2019": 21.4,
+    "2020": 25.7,
+    "2021": 26.6,
+    "2022": 29.8,
+    "2023": 36.3,
+    "2024": 39.3,
+    "2025": 36.1
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 62,
+        "2005": 18,
+        "2010": 13,
+        "2015": 12,
+        "2020": 23,
+        "2023": 38,
+        "2025": 37
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 67.9,
+        "2014": 11.5,
+        "2024": 34.8
+      }
+    }
+  ]
+}

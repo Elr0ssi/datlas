@@ -1,0 +1,63 @@
+{
+  "country": "GTM",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Guatemala",
+  "iso2": "GT",
+  "data": {
+    "1991": 2.197,
+    "1992": 2.163,
+    "1993": 2.133,
+    "1994": 2.12,
+    "1995": 2.117,
+    "1996": 2.156,
+    "1997": 2.145,
+    "1998": 2.145,
+    "1999": 2.113,
+    "2000": 2.143,
+    "2001": 2.251,
+    "2002": 2.254,
+    "2003": 2.807,
+    "2004": 2.971,
+    "2005": 3.059,
+    "2006": 2.96,
+    "2007": 2.847,
+    "2008": 2.898,
+    "2009": 3.22,
+    "2010": 3.497,
+    "2011": 3.169,
+    "2012": 2.765,
+    "2013": 3.017,
+    "2014": 2.717,
+    "2015": 2.506,
+    "2016": 2.583,
+    "2017": 2.462,
+    "2018": 2.283,
+    "2019": 2.193,
+    "2020": 2.965,
+    "2021": 2.174,
+    "2022": 3.051,
+    "2023": 2.344,
+    "2024": 2.613,
+    "2025": 2.604
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 3,
+        "2005": 3,
+        "2010": 4,
+        "2015": 2.9,
+        "2020": 3.3,
+        "2023": 2.8
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

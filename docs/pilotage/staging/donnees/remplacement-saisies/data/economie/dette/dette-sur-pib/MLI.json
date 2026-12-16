@@ -1,0 +1,39 @@
+{
+  "country": "MLI",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Mali",
+  "iso2": "ML",
+  "data": {
+    "2000": 77,
+    "2001": 66.3,
+    "2002": 36,
+    "2003": 37.7,
+    "2004": 36.1,
+    "2005": 39.5,
+    "2006": 15.4,
+    "2007": 15.6,
+    "2008": 17.3,
+    "2009": 18.8,
+    "2010": 21.8,
+    "2011": 20.1,
+    "2012": 21.3,
+    "2013": 22.2,
+    "2014": 22.6,
+    "2015": 25.8,
+    "2016": 30.1,
+    "2017": 30.1,
+    "2018": 31.4,
+    "2019": 34.3,
+    "2020": 39.8,
+    "2021": 43.2,
+    "2022": 42.9,
+    "2023": 44.2,
+    "2024": 44,
+    "2025": 40.3
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "country": "SVK",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Slovaquie",
+  "iso2": "SK",
+  "data": {
+    "1995": 3.309,
+    "1996": 5.0898,
+    "1997": 6.3238,
+    "1998": 6.3245,
+    "1999": 9.5806,
+    "2000": 10.975299999999999,
+    "2001": 12.4061,
+    "2002": 12.350200000000001,
+    "2003": 13.159799999999999,
+    "2004": 15.02,
+    "2005": 13.9884,
+    "2006": 15.5444,
+    "2007": 17.2144,
+    "2008": 19.6298,
+    "2009": 23.320700000000002,
+    "2010": 27.9399,
+    "2011": 30.9942,
+    "2012": 38.108,
+    "2013": 40.7629,
+    "2014": 40.8782,
+    "2015": 41.4736,
+    "2016": 42.5539,
+    "2017": 43.6539,
+    "2018": 44.4792,
+    "2019": 45.3919,
+    "2020": 55.090900000000005,
+    "2021": 61.3559,
+    "2022": 63.5084,
+    "2023": 68.88189999999999,
+    "2024": 77.7282,
+    "2025": 83.957
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 15,
+        "2014": 30,
+        "2024": 40
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

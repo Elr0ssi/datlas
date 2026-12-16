@@ -1,0 +1,64 @@
+{
+  "country": "NZL",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Nouvelle-Zélande",
+  "iso2": "NZ",
+  "data": {
+    "1991": 10.614,
+    "1992": 10.667,
+    "1993": 9.804,
+    "1994": 8.354,
+    "1995": 6.461,
+    "1996": 6.29,
+    "1997": 6.857,
+    "1998": 7.718,
+    "1999": 7.023,
+    "2000": 6.13,
+    "2001": 5.433,
+    "2002": 5.282,
+    "2003": 4.745,
+    "2004": 4.005,
+    "2005": 3.807,
+    "2006": 3.857,
+    "2007": 3.661,
+    "2008": 4.167,
+    "2009": 6.121,
+    "2010": 6.557,
+    "2011": 6.491,
+    "2012": 6.931,
+    "2013": 5.839,
+    "2014": 5.428,
+    "2015": 5.415,
+    "2016": 5.147,
+    "2017": 4.736,
+    "2018": 4.335,
+    "2019": 4.109,
+    "2020": 4.595,
+    "2021": 3.776,
+    "2022": 3.299,
+    "2023": 3.734,
+    "2024": 4.724,
+    "2025": 5.076
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 6,
+        "2005": 3.8,
+        "2010": 6.5,
+        "2015": 5.4,
+        "2020": 4.9,
+        "2023": 3.7,
+        "2025": 4.9
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

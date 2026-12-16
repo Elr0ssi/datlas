@@ -1,0 +1,60 @@
+{
+  "country": "TUN",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Tunisie",
+  "iso2": "TN",
+  "data": {
+    "1990": 2.547966,
+    "1991": 2.629038,
+    "1992": 2.709741,
+    "1993": 2.794283,
+    "1994": 2.87685,
+    "1995": 2.955693,
+    "1996": 3.034707,
+    "1997": 3.114488,
+    "1998": 3.166879,
+    "1999": 3.218934,
+    "2000": 3.270136,
+    "2001": 3.319983,
+    "2002": 3.367629,
+    "2003": 3.41286,
+    "2004": 3.455889,
+    "2005": 3.49596,
+    "2006": 3.585831,
+    "2007": 3.653322,
+    "2008": 3.722463,
+    "2009": 3.800334,
+    "2010": 3.870527,
+    "2011": 3.932836,
+    "2012": 4.026524,
+    "2013": 4.026064,
+    "2014": 4.050207,
+    "2015": 4.077612,
+    "2016": 4.133705,
+    "2017": 4.14964,
+    "2018": 4.28473,
+    "2019": 4.418079,
+    "2020": 4.082144,
+    "2021": 4.089131,
+    "2022": 4.232595,
+    "2023": 4.220581,
+    "2024": 4.241942,
+    "2025": 4.268286
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 6
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

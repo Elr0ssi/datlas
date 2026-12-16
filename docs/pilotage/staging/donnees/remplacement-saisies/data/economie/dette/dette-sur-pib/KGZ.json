@@ -1,0 +1,39 @@
+{
+  "country": "KGZ",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Kirghizistan",
+  "iso2": "KG",
+  "data": {
+    "2000": 123.3,
+    "2001": 108.2,
+    "2002": 107.9,
+    "2003": 108.2,
+    "2004": 92.7,
+    "2005": 85.7,
+    "2006": 73.4,
+    "2007": 57.7,
+    "2008": 49,
+    "2009": 58.5,
+    "2010": 59.7,
+    "2011": 50.1,
+    "2012": 50.5,
+    "2013": 47.1,
+    "2014": 53.6,
+    "2015": 67.1,
+    "2016": 59.1,
+    "2017": 58.8,
+    "2018": 54.8,
+    "2019": 48.8,
+    "2020": 63.6,
+    "2021": 56.2,
+    "2022": 46.8,
+    "2023": 42,
+    "2024": 36.2,
+    "2025": 39.4
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

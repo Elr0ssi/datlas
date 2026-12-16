@@ -1,0 +1,60 @@
+{
+  "country": "NLD",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Pays-Bas",
+  "iso2": "NL",
+  "data": {
+    "1990": 8.097914,
+    "1991": 8.183997,
+    "1992": 8.263557,
+    "1993": 8.323965,
+    "1994": 8.371005,
+    "1995": 8.409429,
+    "1996": 8.465472,
+    "1997": 8.528344,
+    "1998": 8.598979,
+    "1999": 8.680658,
+    "2000": 8.771496,
+    "2001": 8.85479,
+    "2002": 8.904143,
+    "2003": 8.924311,
+    "2004": 8.93135,
+    "2005": 8.939597,
+    "2006": 8.970173,
+    "2007": 9.012338,
+    "2008": 9.066482,
+    "2009": 9.087024,
+    "2010": 9.106986,
+    "2011": 9.14914,
+    "2012": 9.255457,
+    "2013": 9.298757,
+    "2014": 9.27588,
+    "2015": 9.3858,
+    "2016": 9.434786,
+    "2017": 9.491538,
+    "2018": 9.608481,
+    "2019": 9.742856,
+    "2020": 9.793423,
+    "2021": 9.858813,
+    "2022": 10.073395,
+    "2023": 10.269843,
+    "2024": 10.314837,
+    "2025": 10.347056
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 10
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

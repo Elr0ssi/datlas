@@ -1,0 +1,42 @@
+{
+  "country": "ALB",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Albanie",
+  "iso2": "AL",
+  "data": {
+    "1997": 72.2,
+    "1998": 71.2,
+    "1999": 68.2,
+    "2000": 63.8,
+    "2001": 60.6,
+    "2002": 64.1,
+    "2003": 60.2,
+    "2004": 57.5,
+    "2005": 58.2,
+    "2006": 56.7,
+    "2007": 53.6,
+    "2008": 55.1,
+    "2009": 59.7,
+    "2010": 57.7,
+    "2011": 59.4,
+    "2012": 62.1,
+    "2013": 70.4,
+    "2014": 72,
+    "2015": 73,
+    "2016": 72,
+    "2017": 70.7,
+    "2018": 68.5,
+    "2019": 66.8,
+    "2020": 75.1,
+    "2021": 74.7,
+    "2022": 64.7,
+    "2023": 58,
+    "2024": 54.5,
+    "2025": 53.8
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

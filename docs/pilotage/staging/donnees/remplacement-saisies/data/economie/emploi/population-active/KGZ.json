@@ -1,0 +1,60 @@
+{
+  "country": "KGZ",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Kirghizistan",
+  "iso2": "KG",
+  "data": {
+    "1990": 1.624426,
+    "1991": 1.687111,
+    "1992": 1.771219,
+    "1993": 1.837363,
+    "1994": 1.934567,
+    "1995": 1.992341,
+    "1996": 2.007967,
+    "1997": 2.014043,
+    "1998": 2.063167,
+    "1999": 2.104042,
+    "2000": 2.126902,
+    "2001": 2.145499,
+    "2002": 2.192597,
+    "2003": 2.20506,
+    "2004": 2.220055,
+    "2005": 2.269857,
+    "2006": 2.299928,
+    "2007": 2.297469,
+    "2008": 2.296073,
+    "2009": 2.330184,
+    "2010": 2.377173,
+    "2011": 2.443159,
+    "2012": 2.407004,
+    "2013": 2.327447,
+    "2014": 2.395065,
+    "2015": 2.451353,
+    "2016": 2.484649,
+    "2017": 2.432348,
+    "2018": 2.549272,
+    "2019": 2.614491,
+    "2020": 2.587678,
+    "2021": 2.709138,
+    "2022": 2.769026,
+    "2023": 2.720905,
+    "2024": 2.808345,
+    "2025": 2.868314
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 3.4
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

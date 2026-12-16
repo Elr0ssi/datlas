@@ -1,0 +1,33 @@
+{
+  "country": "ERI",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Érythrée",
+  "iso2": "ER",
+  "data": {
+    "2000": 219.1,
+    "2001": 238.6,
+    "2002": 243.4,
+    "2003": 264,
+    "2004": 193.5,
+    "2005": 205.4,
+    "2006": 199,
+    "2007": 201.3,
+    "2008": 259.7,
+    "2009": 207.1,
+    "2010": 201.8,
+    "2011": 171.6,
+    "2012": 171.6,
+    "2013": 232.4,
+    "2014": 204.5,
+    "2015": 271.4,
+    "2016": 251.2,
+    "2017": 290.4,
+    "2018": 267.1,
+    "2019": 260.4
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

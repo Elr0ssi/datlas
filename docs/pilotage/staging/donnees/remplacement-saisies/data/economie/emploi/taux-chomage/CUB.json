@@ -1,0 +1,63 @@
+{
+  "country": "CUB",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Cuba",
+  "iso2": "CU",
+  "data": {
+    "1991": 8.306,
+    "1992": 8.779,
+    "1993": 9.27,
+    "1994": 8.806,
+    "1995": 8.27,
+    "1996": 7.61,
+    "1997": 7.1,
+    "1998": 6.23,
+    "1999": 6.26,
+    "2000": 5.45,
+    "2001": 4.08,
+    "2002": 3.31,
+    "2003": 2.33,
+    "2004": 1.854,
+    "2005": 1.95,
+    "2006": 1.913,
+    "2007": 1.788,
+    "2008": 1.583,
+    "2009": 1.67,
+    "2010": 2.5,
+    "2011": 3.18,
+    "2012": 3.46,
+    "2013": 3.29,
+    "2014": 2.7,
+    "2015": 2.4,
+    "2016": 2,
+    "2017": 1.7,
+    "2018": 1.7,
+    "2019": 1.705,
+    "2020": 2.233,
+    "2021": 2.11,
+    "2022": 1.829,
+    "2023": 1.73,
+    "2024": 1.755,
+    "2025": 1.746
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 5.5,
+        "2005": 2,
+        "2010": 2.5,
+        "2015": 3,
+        "2020": 3.3,
+        "2023": 1.4
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

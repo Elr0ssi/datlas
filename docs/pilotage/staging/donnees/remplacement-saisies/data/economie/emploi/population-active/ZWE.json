@@ -1,0 +1,60 @@
+{
+  "country": "ZWE",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Zimbabwe",
+  "iso2": "ZW",
+  "data": {
+    "1990": 3.590008,
+    "1991": 3.714749,
+    "1992": 3.810735,
+    "1993": 3.850702,
+    "1994": 3.880873,
+    "1995": 3.95729,
+    "1996": 4.078583,
+    "1997": 4.21371,
+    "1998": 4.350611,
+    "1999": 4.465846,
+    "2000": 4.53712,
+    "2001": 4.58796,
+    "2002": 4.639582,
+    "2003": 4.688939,
+    "2004": 4.728584,
+    "2005": 4.76016,
+    "2006": 4.810305,
+    "2007": 4.867035,
+    "2008": 4.911151,
+    "2009": 4.959627,
+    "2010": 5.015581,
+    "2011": 5.081883,
+    "2012": 5.143461,
+    "2013": 5.200964,
+    "2014": 5.270044,
+    "2015": 5.34925,
+    "2016": 5.441038,
+    "2017": 5.543892,
+    "2018": 5.654759,
+    "2019": 5.773237,
+    "2020": 5.805013,
+    "2021": 6.005153,
+    "2022": 6.118687,
+    "2023": 6.499497,
+    "2024": 6.660943,
+    "2025": 6.854692
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 7
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

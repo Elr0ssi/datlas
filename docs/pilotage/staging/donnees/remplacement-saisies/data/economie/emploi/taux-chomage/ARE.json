@@ -1,0 +1,64 @@
+{
+  "country": "ARE",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Émirats arabes unis",
+  "iso2": "AE",
+  "data": {
+    "1991": 1.629,
+    "1992": 1.715,
+    "1993": 1.901,
+    "1994": 1.834,
+    "1995": 1.8,
+    "1996": 1.836,
+    "1997": 1.906,
+    "1998": 2.068,
+    "1999": 2.195,
+    "2000": 2.25,
+    "2001": 2.443,
+    "2002": 2.659,
+    "2003": 2.903,
+    "2004": 2.965,
+    "2005": 3.12,
+    "2006": 2.964,
+    "2007": 2.934,
+    "2008": 2.818,
+    "2009": 2.932,
+    "2010": 2.798,
+    "2011": 2.587,
+    "2012": 2.323,
+    "2013": 2.125,
+    "2014": 1.999,
+    "2015": 1.793,
+    "2016": 1.64,
+    "2017": 2.462,
+    "2018": 2.236,
+    "2019": 2.331,
+    "2020": 4.294,
+    "2021": 3.105,
+    "2022": 2.872,
+    "2023": 2.151,
+    "2024": 2.16,
+    "2025": 2.174
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 2.3,
+        "2005": 4.1,
+        "2010": 4.3,
+        "2015": 4.4,
+        "2020": 3.4,
+        "2023": 3.1,
+        "2025": 2.7
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

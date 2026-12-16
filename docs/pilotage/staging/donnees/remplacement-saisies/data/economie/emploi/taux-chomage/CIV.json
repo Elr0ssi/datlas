@@ -1,0 +1,64 @@
+{
+  "country": "CIV",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Côte d'Ivoire",
+  "iso2": "CI",
+  "data": {
+    "1991": 6.595,
+    "1992": 6.7,
+    "1993": 5.869,
+    "1994": 5.046,
+    "1995": 4.1,
+    "1996": 4.039,
+    "1997": 3.964,
+    "1998": 4.1,
+    "1999": 4.421,
+    "2000": 4.835,
+    "2001": 5.195,
+    "2002": 5.508,
+    "2003": 5.847,
+    "2004": 5.915,
+    "2005": 6.023,
+    "2006": 6.017,
+    "2007": 6.284,
+    "2008": 6.382,
+    "2009": 6.573,
+    "2010": 6.607,
+    "2011": 7.144,
+    "2012": 7.223,
+    "2013": 4.255,
+    "2014": 3.274,
+    "2015": 2.573,
+    "2016": 1.896,
+    "2017": 3.272,
+    "2018": 2.852,
+    "2019": 2.401,
+    "2020": 2.588,
+    "2021": 2.623,
+    "2022": 2.31,
+    "2023": 2.263,
+    "2024": 2.273,
+    "2025": 2.323
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 3.3,
+        "2005": 3.1,
+        "2010": 3,
+        "2015": 2.9,
+        "2020": 3,
+        "2023": 3,
+        "2025": 2.8
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

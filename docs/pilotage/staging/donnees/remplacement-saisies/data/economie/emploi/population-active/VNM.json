@@ -1,0 +1,60 @@
+{
+  "country": "VNM",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Viêt Nam",
+  "iso2": "VN",
+  "data": {
+    "1990": 31.496153,
+    "1991": 32.320532,
+    "1992": 33.115526,
+    "1993": 33.938919,
+    "1994": 34.771003,
+    "1995": 35.609733,
+    "1996": 36.468498,
+    "1997": 37.016863,
+    "1998": 37.710949,
+    "1999": 38.384112,
+    "2000": 38.790735,
+    "2001": 40.511879,
+    "2002": 41.102232,
+    "2003": 41.746162,
+    "2004": 42.508994,
+    "2005": 43.513617,
+    "2006": 44.781401,
+    "2007": 46.296491,
+    "2008": 47.894666,
+    "2009": 49.267257,
+    "2010": 50.303014,
+    "2011": 51.197726,
+    "2012": 51.916391,
+    "2013": 53.209344,
+    "2014": 53.885546,
+    "2015": 54.628714,
+    "2016": 54.888312,
+    "2017": 55.533898,
+    "2018": 56.235855,
+    "2019": 56.180127,
+    "2020": 55.149609,
+    "2021": 55.299911,
+    "2022": 56.475416,
+    "2023": 56.381956,
+    "2024": 56.703936,
+    "2025": 57.041323
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 54
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

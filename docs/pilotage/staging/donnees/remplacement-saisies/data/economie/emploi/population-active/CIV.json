@@ -1,0 +1,60 @@
+{
+  "country": "CIV",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Côte d'Ivoire",
+  "iso2": "CI",
+  "data": {
+    "1990": 4.176181,
+    "1991": 4.358646,
+    "1992": 4.551689,
+    "1993": 4.75265,
+    "1994": 4.960891,
+    "1995": 5.176501,
+    "1996": 5.398868,
+    "1997": 5.627257,
+    "1998": 5.858115,
+    "1999": 6.07324,
+    "2000": 6.253233,
+    "2001": 6.429804,
+    "2002": 6.605404,
+    "2003": 6.779544,
+    "2004": 6.954406,
+    "2005": 7.133415,
+    "2006": 7.31709,
+    "2007": 7.505748,
+    "2008": 7.771201,
+    "2009": 8.106769,
+    "2010": 8.433828,
+    "2011": 8.749188,
+    "2012": 9.048653,
+    "2013": 9.300688,
+    "2014": 9.534174,
+    "2015": 9.764168,
+    "2016": 10.013267,
+    "2017": 10.180365,
+    "2018": 10.349949,
+    "2019": 10.522774,
+    "2020": 10.849289,
+    "2021": 11.390094,
+    "2022": 11.906614,
+    "2023": 12.285672,
+    "2024": 12.671518,
+    "2025": 13.067763
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 12
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

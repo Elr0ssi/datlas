@@ -1,0 +1,60 @@
+{
+  "country": "UGA",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Ouganda",
+  "iso2": "UG",
+  "data": {
+    "1990": 6.667137,
+    "1991": 6.880992,
+    "1992": 7.115745,
+    "1993": 7.359348,
+    "1994": 7.599578,
+    "1995": 7.768789,
+    "1996": 7.942008,
+    "1997": 8.149195,
+    "1998": 8.373235,
+    "1999": 8.638863,
+    "2000": 8.905138,
+    "2001": 9.169767,
+    "2002": 9.453754,
+    "2003": 9.755443,
+    "2004": 10.044159,
+    "2005": 10.334763,
+    "2006": 10.633845,
+    "2007": 10.950905,
+    "2008": 11.284786,
+    "2009": 11.635163,
+    "2010": 12.002316,
+    "2011": 13.558282,
+    "2012": 12.226045,
+    "2013": 15.284266,
+    "2014": 14.471843,
+    "2015": 14.730557,
+    "2016": 15.021481,
+    "2017": 15.308568,
+    "2018": 16.685865,
+    "2019": 18.014065,
+    "2020": 18.99671,
+    "2021": 20.121421,
+    "2022": 21.087767,
+    "2023": 21.821722,
+    "2024": 22.581703,
+    "2025": 23.393999
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 22
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

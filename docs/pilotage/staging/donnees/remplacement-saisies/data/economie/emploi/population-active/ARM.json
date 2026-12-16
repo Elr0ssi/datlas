@@ -1,0 +1,60 @@
+{
+  "country": "ARM",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Arménie",
+  "iso2": "AM",
+  "data": {
+    "1990": 1.631762,
+    "1991": 1.655662,
+    "1992": 1.616135,
+    "1993": 1.533771,
+    "1994": 1.475516,
+    "1995": 1.441118,
+    "1996": 1.426441,
+    "1997": 1.412814,
+    "1998": 1.411779,
+    "1999": 1.422494,
+    "2000": 1.47596,
+    "2001": 1.49364,
+    "2002": 1.500767,
+    "2003": 1.502199,
+    "2004": 1.503545,
+    "2005": 1.506023,
+    "2006": 1.509698,
+    "2007": 1.513707,
+    "2008": 1.503687,
+    "2009": 1.531465,
+    "2010": 1.522315,
+    "2011": 1.509387,
+    "2012": 1.499083,
+    "2013": 1.49427,
+    "2014": 1.485574,
+    "2015": 1.477065,
+    "2016": 1.469687,
+    "2017": 1.456321,
+    "2018": 1.448464,
+    "2019": 1.387309,
+    "2020": 1.448279,
+    "2021": 1.467125,
+    "2022": 1.399516,
+    "2023": 1.430641,
+    "2024": 1.467933,
+    "2025": 1.485063
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 1.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

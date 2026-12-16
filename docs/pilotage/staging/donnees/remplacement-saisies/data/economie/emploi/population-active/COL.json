@@ -1,0 +1,60 @@
+{
+  "country": "COL",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Colombie",
+  "iso2": "CO",
+  "data": {
+    "1990": 13.88561,
+    "1991": 14.232845,
+    "1992": 14.632018,
+    "1993": 15.073455,
+    "1994": 15.534013,
+    "1995": 15.992545,
+    "1996": 16.381915,
+    "1997": 16.82079,
+    "1998": 17.193959,
+    "1999": 17.423725,
+    "2000": 17.848151,
+    "2001": 18.236154,
+    "2002": 18.340323,
+    "2003": 18.966234,
+    "2004": 19.153768,
+    "2005": 19.163184,
+    "2006": 19.349955,
+    "2007": 19.533984,
+    "2008": 20.022584,
+    "2009": 21.321685,
+    "2010": 21.788403,
+    "2011": 22.348779,
+    "2012": 22.946523,
+    "2013": 23.081167,
+    "2014": 23.376219,
+    "2015": 23.769792,
+    "2016": 23.971867,
+    "2017": 24.367946,
+    "2018": 24.727292,
+    "2019": 25.000012,
+    "2020": 25.151123,
+    "2021": 25.91591,
+    "2022": 25.828593,
+    "2023": 26.478562,
+    "2024": 26.786696,
+    "2025": 27.099025
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 26
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "country": "KHM",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Cambodge",
+  "iso2": "KH",
+  "data": {
+    "1996": 30.2,
+    "1997": 31.6,
+    "1998": 37.2,
+    "1999": 34.7,
+    "2000": 34.1,
+    "2001": 33.6,
+    "2002": 37.8,
+    "2003": 39.6,
+    "2004": 38.1,
+    "2005": 31.3,
+    "2006": 26.6,
+    "2007": 25.3,
+    "2008": 22.7,
+    "2009": 23.1,
+    "2010": 23.5,
+    "2011": 23.7,
+    "2012": 25,
+    "2013": 24.6,
+    "2014": 24,
+    "2015": 23.4,
+    "2016": 22,
+    "2017": 22.9,
+    "2018": 21.3,
+    "2019": 21.2,
+    "2020": 25.5,
+    "2021": 26.4,
+    "2022": 25.3,
+    "2023": 26.3,
+    "2024": 26.1,
+    "2025": 25.5
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 69,
+        "2005": 57,
+        "2010": 29,
+        "2015": 26,
+        "2020": 39,
+        "2023": 33
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

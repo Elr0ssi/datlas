@@ -1,0 +1,60 @@
+{
+  "country": "CZE",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Tchéquie",
+  "iso2": "CZ",
+  "data": {
+    "1990": 5.000592,
+    "1991": 5.007238,
+    "1992": 5.048967,
+    "1993": 5.090175,
+    "1994": 5.148804,
+    "1995": 5.16968,
+    "1996": 5.173419,
+    "1997": 5.184785,
+    "1998": 5.198829,
+    "1999": 5.2187,
+    "2000": 5.175714,
+    "2001": 5.146214,
+    "2002": 5.14194,
+    "2003": 5.134951,
+    "2004": 5.133307,
+    "2005": 5.175001,
+    "2006": 5.192187,
+    "2007": 5.18886,
+    "2008": 5.203709,
+    "2009": 5.2444,
+    "2010": 5.230927,
+    "2011": 5.223171,
+    "2012": 5.25391,
+    "2013": 5.300303,
+    "2014": 5.296601,
+    "2015": 5.305064,
+    "2016": 5.344644,
+    "2017": 5.370664,
+    "2018": 5.40511,
+    "2019": 5.394887,
+    "2020": 5.343016,
+    "2021": 5.242069,
+    "2022": 5.369986,
+    "2023": 5.53651,
+    "2024": 5.593139,
+    "2025": 5.578235
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 5.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "country": "FIN",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Finlande",
+  "iso2": "FI",
+  "data": {
+    "1995": 56.526,
+    "1996": 57.7134,
+    "1997": 57.4567,
+    "1998": 56.414,
+    "1999": 55.913,
+    "2000": 61.564,
+    "2001": 62.825,
+    "2002": 63.299,
+    "2003": 68.508,
+    "2004": 71.335,
+    "2005": 69.397,
+    "2006": 69.532,
+    "2007": 67.34,
+    "2008": 67.435,
+    "2009": 80.2,
+    "2010": 94.286,
+    "2011": 102.829,
+    "2012": 115.931,
+    "2013": 123.75,
+    "2014": 133.42,
+    "2015": 144.537,
+    "2016": 148.088,
+    "2017": 149.611,
+    "2018": 151.569,
+    "2019": 155.819,
+    "2020": 178.04,
+    "2021": 181.911,
+    "2022": 196.844,
+    "2023": 210.542,
+    "2024": 227.752,
+    "2025": 249.225
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 70,
+        "2014": 140,
+        "2024": 190
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

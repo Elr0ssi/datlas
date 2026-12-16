@@ -1,0 +1,60 @@
+{
+  "country": "IRQ",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Irak",
+  "iso2": "IQ",
+  "data": {
+    "2004": 344.3,
+    "2005": 227.3,
+    "2006": 143.2,
+    "2007": 117.1,
+    "2008": 74.2,
+    "2009": 87.4,
+    "2010": 53.5,
+    "2011": 40.7,
+    "2012": 34.8,
+    "2013": 32,
+    "2014": 27.6,
+    "2015": 48.3,
+    "2016": 60.3,
+    "2017": 55.9,
+    "2018": 44.4,
+    "2019": 41.7,
+    "2020": 72.5,
+    "2021": 54.7,
+    "2022": 39,
+    "2023": 42.1,
+    "2024": 45.7,
+    "2025": 52.8
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 990,
+        "2005": 300,
+        "2010": 38,
+        "2015": 57,
+        "2020": 89,
+        "2023": 48,
+        "2025": 50
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 90,
+        "2014": 57,
+        "2024": 78
+      }
+    }
+  ]
+}

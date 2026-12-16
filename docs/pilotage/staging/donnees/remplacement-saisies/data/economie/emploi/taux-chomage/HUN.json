@@ -1,0 +1,64 @@
+{
+  "country": "HUN",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Hongrie",
+  "iso2": "HU",
+  "data": {
+    "1991": 8.5,
+    "1992": 9.942,
+    "1993": 12.098,
+    "1994": 10.847,
+    "1995": 10.168,
+    "1996": 10.022,
+    "1997": 8.991,
+    "1998": 8.925,
+    "1999": 6.929,
+    "2000": 6.563,
+    "2001": 5.671,
+    "2002": 5.608,
+    "2003": 5.79,
+    "2004": 5.832,
+    "2005": 7.189,
+    "2006": 7.494,
+    "2007": 7.406,
+    "2008": 7.817,
+    "2009": 10.03,
+    "2010": 11.172,
+    "2011": 11.029,
+    "2012": 11.003,
+    "2013": 10.177,
+    "2014": 7.725,
+    "2015": 6.813,
+    "2016": 5.115,
+    "2017": 4.156,
+    "2018": 3.667,
+    "2019": 3.411,
+    "2020": 4.248,
+    "2021": 4.021,
+    "2022": 3.583,
+    "2023": 4.096,
+    "2024": 4.5,
+    "2025": 4.521
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 6.4,
+        "2005": 7.2,
+        "2010": 11.2,
+        "2015": 6.8,
+        "2020": 4.1,
+        "2023": 4.1,
+        "2025": 4.3
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

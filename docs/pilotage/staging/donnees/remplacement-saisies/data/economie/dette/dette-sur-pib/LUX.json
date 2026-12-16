@@ -1,0 +1,59 @@
+{
+  "country": "LUX",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Luxembourg",
+  "iso2": "LU",
+  "data": {
+    "1995": 10.3,
+    "1996": 10.2,
+    "1997": 10.1,
+    "1998": 9.5,
+    "1999": 8.4,
+    "2000": 7.5,
+    "2001": 7.6,
+    "2002": 7.4,
+    "2003": 7.4,
+    "2004": 7.8,
+    "2005": 8,
+    "2006": 8.2,
+    "2007": 8.1,
+    "2008": 14.6,
+    "2009": 15.3,
+    "2010": 19.1,
+    "2011": 18.5,
+    "2012": 20.8,
+    "2013": 22.4,
+    "2014": 21.9,
+    "2015": 21.1,
+    "2016": 19.6,
+    "2017": 21.8,
+    "2018": 20.9,
+    "2019": 22.3,
+    "2020": 24.5,
+    "2021": 24.2,
+    "2022": 24.9,
+    "2023": 24.7,
+    "2024": 26.3,
+    "2025": 26.5
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 6,
+        "2005": 6,
+        "2010": 19,
+        "2015": 22,
+        "2020": 25,
+        "2023": 25
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

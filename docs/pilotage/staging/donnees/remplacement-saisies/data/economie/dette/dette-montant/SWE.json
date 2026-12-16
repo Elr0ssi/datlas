@@ -1,0 +1,56 @@
+{
+  "country": "SWE",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Suède",
+  "iso2": "SE",
+  "data": {
+    "1995": 150.6157,
+    "1996": 157.29139999999998,
+    "1997": 156.9889,
+    "1998": 150.12429999999998,
+    "1999": 160.8345,
+    "2000": 137.66029999999998,
+    "2001": 140.13479999999998,
+    "2002": 141.9543,
+    "2003": 147.35479999999998,
+    "2004": 152.7896,
+    "2005": 153.1479,
+    "2006": 151.9446,
+    "2007": 138.254,
+    "2008": 119.1478,
+    "2009": 134.421,
+    "2010": 154.0549,
+    "2011": 157.8684,
+    "2012": 166.2331,
+    "2013": 177.79510000000002,
+    "2014": 195.37439999999998,
+    "2015": 207.3165,
+    "2016": 199.6919,
+    "2017": 195.9765,
+    "2018": 188.3979,
+    "2019": 174.4411,
+    "2020": 203.7217,
+    "2021": 198.35139999999998,
+    "2022": 179.99679999999998,
+    "2023": 178.6849,
+    "2024": 191.1856,
+    "2025": 215.3826
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 120,
+        "2014": 180,
+        "2024": 230
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

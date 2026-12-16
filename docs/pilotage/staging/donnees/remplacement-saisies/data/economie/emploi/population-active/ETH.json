@@ -1,0 +1,60 @@
+{
+  "country": "ETH",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Éthiopie",
+  "iso2": "ET",
+  "data": {
+    "1990": 20.948603,
+    "1991": 21.887173,
+    "1992": 22.824157,
+    "1993": 23.576334,
+    "1994": 24.344201,
+    "1995": 25.11574,
+    "1996": 25.873998,
+    "1997": 26.611701,
+    "1998": 27.345147,
+    "1999": 28.108768,
+    "2000": 28.90859,
+    "2001": 29.763416,
+    "2002": 30.693682,
+    "2003": 31.680622,
+    "2004": 32.712513,
+    "2005": 33.787143,
+    "2006": 34.890453,
+    "2007": 36.075624,
+    "2008": 37.333059,
+    "2009": 38.658811,
+    "2010": 40.076847,
+    "2011": 41.585929,
+    "2012": 43.1627,
+    "2013": 44.769587,
+    "2014": 45.540789,
+    "2015": 46.289893,
+    "2016": 47.024057,
+    "2017": 47.739835,
+    "2018": 48.392305,
+    "2019": 48.989009,
+    "2020": 49.138941,
+    "2021": 49.963936,
+    "2022": 51.764455,
+    "2023": 53.419507,
+    "2024": 55.099611,
+    "2025": 56.779061
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 55
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

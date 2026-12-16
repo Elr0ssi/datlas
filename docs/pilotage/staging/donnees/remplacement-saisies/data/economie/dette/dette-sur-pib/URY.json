@@ -1,0 +1,64 @@
+{
+  "country": "URY",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Uruguay",
+  "iso2": "UY",
+  "data": {
+    "1999": 24.1,
+    "2000": 30.5,
+    "2001": 39.4,
+    "2002": 90.1,
+    "2003": 91.9,
+    "2004": 73.7,
+    "2005": 66.2,
+    "2006": 61.1,
+    "2007": 52.8,
+    "2008": 46.2,
+    "2009": 46.2,
+    "2010": 40.9,
+    "2011": 41.3,
+    "2012": 49.8,
+    "2013": 50,
+    "2014": 51.1,
+    "2015": 57.8,
+    "2016": 56.4,
+    "2017": 55.8,
+    "2018": 57.9,
+    "2019": 59.6,
+    "2020": 68.2,
+    "2021": 64.1,
+    "2022": 59.4,
+    "2023": 63,
+    "2024": 67.6,
+    "2025": 65.6
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 45,
+        "2005": 71,
+        "2010": 43,
+        "2015": 49,
+        "2020": 73,
+        "2023": 61
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 39,
+        "2014": 58,
+        "2024": 70
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "country": "MUS",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Maurice",
+  "iso2": "MU",
+  "data": {
+    "2000": 56.9,
+    "2001": 58.2,
+    "2002": 63,
+    "2003": 66.9,
+    "2004": 59.4,
+    "2005": 58.3,
+    "2006": 55.3,
+    "2007": 48.8,
+    "2008": 48.8,
+    "2009": 56.8,
+    "2010": 54.4,
+    "2011": 54.9,
+    "2012": 54.2,
+    "2013": 56.5,
+    "2014": 59.1,
+    "2015": 63,
+    "2016": 62.6,
+    "2017": 61.3,
+    "2018": 63.1,
+    "2019": 81.1,
+    "2020": 91.9,
+    "2021": 86.1,
+    "2022": 81.8,
+    "2023": 81.5,
+    "2024": 86.3,
+    "2025": 86.8
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

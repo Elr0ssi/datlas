@@ -1,0 +1,60 @@
+{
+  "country": "SYR",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Syrie",
+  "iso2": "SY",
+  "data": {
+    "1990": 3.42869,
+    "1991": 3.562419,
+    "1992": 3.696179,
+    "1993": 3.841771,
+    "1994": 3.92839,
+    "1995": 4.009358,
+    "1996": 4.167038,
+    "1997": 4.327467,
+    "1998": 4.493812,
+    "1999": 4.704871,
+    "2000": 4.923495,
+    "2001": 4.998848,
+    "2002": 5.072868,
+    "2003": 5.144334,
+    "2004": 5.239465,
+    "2005": 5.339779,
+    "2006": 5.571945,
+    "2007": 5.847208,
+    "2008": 6.012322,
+    "2009": 6.009823,
+    "2010": 6.130225,
+    "2011": 6.346859,
+    "2012": 5.662953,
+    "2013": 5.074803,
+    "2014": 4.607761,
+    "2015": 4.353793,
+    "2016": 4.3297,
+    "2017": 4.403603,
+    "2018": 4.59087,
+    "2019": 4.920535,
+    "2020": 4.944498,
+    "2021": 5.237189,
+    "2022": 5.706897,
+    "2023": 6.103412,
+    "2024": 6.464691,
+    "2025": 6.764801
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 9
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

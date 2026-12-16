@@ -1,0 +1,60 @@
+{
+  "country": "NAM",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Namibie",
+  "iso2": "NA",
+  "data": {
+    "1990": 0.435534,
+    "1991": 0.450691,
+    "1992": 0.465311,
+    "1993": 0.480507,
+    "1994": 0.495826,
+    "1995": 0.506113,
+    "1996": 0.516044,
+    "1997": 0.525413,
+    "1998": 0.541861,
+    "1999": 0.558646,
+    "2000": 0.575679,
+    "2001": 0.593289,
+    "2002": 0.610372,
+    "2003": 0.627019,
+    "2004": 0.643871,
+    "2005": 0.662309,
+    "2006": 0.682001,
+    "2007": 0.701719,
+    "2008": 0.721316,
+    "2009": 0.74062,
+    "2010": 0.759361,
+    "2011": 0.778067,
+    "2012": 0.800026,
+    "2013": 0.881059,
+    "2014": 0.892359,
+    "2015": 0.914121,
+    "2016": 0.93571,
+    "2017": 0.947334,
+    "2018": 0.95863,
+    "2019": 0.984283,
+    "2020": 0.96025,
+    "2021": 0.994464,
+    "2022": 1.064363,
+    "2023": 1.094377,
+    "2024": 1.124198,
+    "2025": 1.152801
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 1.4
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

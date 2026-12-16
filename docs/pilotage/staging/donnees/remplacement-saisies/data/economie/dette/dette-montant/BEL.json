@@ -1,0 +1,56 @@
+{
+  "country": "BEL",
+  "indicator": "DEBT_AMOUNT",
+  "unit": "MD_EUR",
+  "source": "Eurostat (gov_10dd_edpt1)",
+  "name": "Belgique",
+  "iso2": "BE",
+  "data": {
+    "1995": 288.51709999999997,
+    "1996": 278.5048,
+    "1997": 275.6993,
+    "1998": 277.5972,
+    "1999": 279.6298,
+    "2000": 281.3668,
+    "2001": 286.74440000000004,
+    "2002": 288.48920000000004,
+    "2003": 286.37890000000004,
+    "2004": 288.5417,
+    "2005": 295.285,
+    "2006": 297.59009999999995,
+    "2007": 300.59929999999997,
+    "2008": 327.72270000000003,
+    "2009": 347.3179,
+    "2010": 364.3525,
+    "2011": 389.5359,
+    "2012": 404.89840000000004,
+    "2013": 414.6298,
+    "2014": 431.8708,
+    "2015": 439.1967,
+    "2016": 453.2119,
+    "2017": 455.13190000000003,
+    "2018": 460.2768,
+    "2019": 468.40479999999997,
+    "2020": 516.4937,
+    "2021": 550.3216,
+    "2022": 580.3792,
+    "2023": 617.2149000000001,
+    "2024": 644.0274000000001,
+    "2025": 692.8319
+  },
+  "notes": [
+    "Eurostat gov_10dd_edpt1 : dette brute consolidée des administrations publiques (Maastricht, S13, GD), millions d'euros convertis en milliards. Pays de l'UE/EEE seulement ; les autres pays gardent l'ancienne série. Mise à jour de la source : 2026-10-21T11:00:00+0200. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "MD_EUR",
+      "data": {
+        "2000": 250,
+        "2014": 530,
+        "2024": 680
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

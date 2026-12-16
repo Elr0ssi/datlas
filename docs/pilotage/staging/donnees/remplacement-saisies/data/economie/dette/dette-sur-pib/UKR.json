@@ -1,0 +1,67 @@
+{
+  "country": "UKR",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Ukraine",
+  "iso2": "UA",
+  "data": {
+    "1997": 29.9,
+    "1998": 48.1,
+    "1999": 61,
+    "2000": 43.7,
+    "2001": 35.3,
+    "2002": 32.3,
+    "2003": 28.3,
+    "2004": 23.9,
+    "2005": 17.1,
+    "2006": 14.3,
+    "2007": 11.8,
+    "2008": 19.7,
+    "2009": 34.1,
+    "2010": 39.1,
+    "2011": 35.5,
+    "2012": 36.1,
+    "2013": 39,
+    "2014": 70.3,
+    "2015": 79.3,
+    "2016": 79.5,
+    "2017": 71.6,
+    "2018": 60.4,
+    "2019": 50.5,
+    "2020": 60.5,
+    "2021": 48.9,
+    "2022": 77.7,
+    "2023": 81.2,
+    "2024": 89.7,
+    "2025": 107.1
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 60,
+        "2005": 17,
+        "2010": 40,
+        "2015": 79,
+        "2020": 60,
+        "2023": 87,
+        "2025": 90
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 61,
+        "2014": 70,
+        "2024": 90
+      }
+    }
+  ]
+}

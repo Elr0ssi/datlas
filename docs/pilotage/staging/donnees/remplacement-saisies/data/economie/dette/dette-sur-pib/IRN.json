@@ -1,0 +1,68 @@
+{
+  "country": "IRN",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Iran",
+  "iso2": "IR",
+  "data": {
+    "1996": 29.3,
+    "1997": 30.9,
+    "1998": 29.6,
+    "1999": 22.2,
+    "2000": 18.2,
+    "2001": 21,
+    "2002": 23.4,
+    "2003": 21.9,
+    "2004": 21.1,
+    "2005": 18.3,
+    "2006": 15.2,
+    "2007": 13.5,
+    "2008": 10.6,
+    "2009": 11.5,
+    "2010": 12.8,
+    "2011": 10.6,
+    "2012": 11.7,
+    "2013": 10.2,
+    "2014": 10.9,
+    "2015": 32.1,
+    "2016": 45.9,
+    "2017": 43.2,
+    "2018": 41.6,
+    "2019": 44.6,
+    "2020": 47.1,
+    "2021": 39.9,
+    "2022": 34.5,
+    "2023": 29.6,
+    "2024": 31.2,
+    "2025": 35.6
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 21,
+        "2005": 17,
+        "2010": 11,
+        "2015": 11,
+        "2020": 31,
+        "2023": 31,
+        "2025": 34
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 12,
+        "2014": 12,
+        "2024": 35
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "country": "MMR",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Birmanie",
+  "iso2": "MM",
+  "data": {
+    "1991": 0.828,
+    "1992": 0.796,
+    "1993": 0.779,
+    "1994": 0.739,
+    "1995": 0.754,
+    "1996": 0.753,
+    "1997": 0.764,
+    "1998": 0.772,
+    "1999": 0.75,
+    "2000": 0.712,
+    "2001": 0.689,
+    "2002": 0.685,
+    "2003": 0.686,
+    "2004": 0.677,
+    "2005": 0.672,
+    "2006": 0.676,
+    "2007": 0.684,
+    "2008": 0.7,
+    "2009": 0.712,
+    "2010": 0.725,
+    "2011": 0.749,
+    "2012": 0.768,
+    "2013": 0.775,
+    "2014": 0.763,
+    "2015": 0.766,
+    "2016": 1.058,
+    "2017": 1.356,
+    "2018": 0.767,
+    "2019": 0.407,
+    "2020": 1.476,
+    "2021": 4.34,
+    "2022": 3.063,
+    "2023": 2.977,
+    "2024": 2.887,
+    "2025": 3.047
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 4,
+        "2005": 4.2,
+        "2010": 3.5,
+        "2015": 2,
+        "2020": 2,
+        "2023": 2.8
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "LVA",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Lettonie",
+  "iso2": "LV",
+  "data": {
+    "1990": 1.268859,
+    "1991": 1.261078,
+    "1992": 1.264591,
+    "1993": 1.237449,
+    "1994": 1.209338,
+    "1995": 1.191497,
+    "1996": 1.177291,
+    "1997": 1.161105,
+    "1998": 1.151595,
+    "1999": 1.126521,
+    "2000": 1.094541,
+    "2001": 1.093896,
+    "2002": 1.115802,
+    "2003": 1.096482,
+    "2004": 1.097352,
+    "2005": 1.091799,
+    "2006": 1.119868,
+    "2007": 1.137729,
+    "2008": 1.151245,
+    "2009": 1.10493,
+    "2010": 1.058829,
+    "2011": 1.033285,
+    "2012": 1.039646,
+    "2013": 1.019762,
+    "2014": 1.005662,
+    "2015": 1.007753,
+    "2016": 1.000347,
+    "2017": 0.995587,
+    "2018": 0.994948,
+    "2019": 0.982724,
+    "2020": 0.982835,
+    "2021": 0.950956,
+    "2022": 0.962817,
+    "2023": 0.968514,
+    "2024": 0.960324,
+    "2025": 0.948428
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 0.9
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

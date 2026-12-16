@@ -1,0 +1,64 @@
+{
+  "country": "COL",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Colombie",
+  "iso2": "CO",
+  "data": {
+    "1991": 10.12,
+    "1992": 9.44,
+    "1993": 7.8,
+    "1994": 8.25,
+    "1995": 8.72,
+    "1996": 11.81,
+    "1997": 12.14,
+    "1998": 15,
+    "1999": 20.06,
+    "2000": 20.52,
+    "2001": 15.04,
+    "2002": 14.481,
+    "2003": 13.221,
+    "2004": 13.717,
+    "2005": 11.062,
+    "2006": 11.088,
+    "2007": 11.204,
+    "2008": 11.273,
+    "2009": 12.066,
+    "2010": 11.153,
+    "2011": 10.288,
+    "2012": 9.959,
+    "2013": 9.246,
+    "2014": 8.799,
+    "2015": 8.572,
+    "2016": 8.922,
+    "2017": 9.086,
+    "2018": 9.36,
+    "2019": 10.28,
+    "2020": 15.983,
+    "2021": 13.898,
+    "2022": 10.541,
+    "2023": 9.591,
+    "2024": 9.619,
+    "2025": 8.29
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 17.3,
+        "2005": 11.7,
+        "2010": 11.8,
+        "2015": 8.9,
+        "2020": 16.1,
+        "2023": 10.8,
+        "2025": 10.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

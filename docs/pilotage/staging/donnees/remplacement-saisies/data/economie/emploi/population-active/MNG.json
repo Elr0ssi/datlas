@@ -1,0 +1,60 @@
+{
+  "country": "MNG",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Mongolie",
+  "iso2": "MN",
+  "data": {
+    "1990": 0.704004,
+    "1991": 0.739313,
+    "1992": 0.753082,
+    "1993": 0.762259,
+    "1994": 0.779174,
+    "1995": 0.798759,
+    "1996": 0.820969,
+    "1997": 0.842595,
+    "1998": 0.866031,
+    "1999": 0.8922,
+    "2000": 0.921234,
+    "2001": 0.949903,
+    "2002": 0.978725,
+    "2003": 1.006251,
+    "2004": 1.029993,
+    "2005": 1.054193,
+    "2006": 1.077494,
+    "2007": 1.100221,
+    "2008": 1.111016,
+    "2009": 1.138353,
+    "2010": 1.160567,
+    "2011": 1.19956,
+    "2012": 1.217413,
+    "2013": 1.234106,
+    "2014": 1.255944,
+    "2015": 1.27283,
+    "2016": 1.258931,
+    "2017": 1.286695,
+    "2018": 1.310964,
+    "2019": 1.45106,
+    "2020": 1.418986,
+    "2021": 1.389087,
+    "2022": 1.442982,
+    "2023": 1.426526,
+    "2024": 1.441482,
+    "2025": 1.457964
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 1.8
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "country": "EST",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Estonie",
+  "iso2": "EE",
+  "data": {
+    "1995": 8.7,
+    "1996": 7.3,
+    "1997": 6,
+    "1998": 5.4,
+    "1999": 5.9,
+    "2000": 5.1,
+    "2001": 4.9,
+    "2002": 5.7,
+    "2003": 5.6,
+    "2004": 5.2,
+    "2005": 4.7,
+    "2006": 4.7,
+    "2007": 3.9,
+    "2008": 4.7,
+    "2009": 8,
+    "2010": 8,
+    "2011": 7.6,
+    "2012": 11.1,
+    "2013": 11.4,
+    "2014": 11.6,
+    "2015": 10.8,
+    "2016": 10.2,
+    "2017": 9.4,
+    "2018": 8.5,
+    "2019": 9,
+    "2020": 19.1,
+    "2021": 18.4,
+    "2022": 19.1,
+    "2023": 20.3,
+    "2024": 23.5,
+    "2025": 24
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 4.7,
+        "2014": 10.5,
+        "2024": 21
+      }
+    }
+  ]
+}

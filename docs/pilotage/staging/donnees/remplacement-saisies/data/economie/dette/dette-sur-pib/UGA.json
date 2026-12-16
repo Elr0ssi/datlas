@@ -1,0 +1,53 @@
+{
+  "country": "UGA",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Ouganda",
+  "iso2": "UG",
+  "data": {
+    "1997": 44.2,
+    "1998": 45.1,
+    "1999": 47.7,
+    "2000": 48.5,
+    "2001": 51.4,
+    "2002": 54.7,
+    "2003": 55.1,
+    "2004": 49,
+    "2005": 42.6,
+    "2006": 27.8,
+    "2007": 17,
+    "2008": 15.7,
+    "2009": 14.8,
+    "2010": 18.4,
+    "2011": 18,
+    "2012": 19.5,
+    "2013": 22.1,
+    "2014": 24.8,
+    "2015": 28,
+    "2016": 31.3,
+    "2017": 33.6,
+    "2018": 35,
+    "2019": 38,
+    "2020": 46.8,
+    "2021": 50.3,
+    "2022": 49.9,
+    "2023": 50.4,
+    "2024": 51.8,
+    "2025": 53.2
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 51.6,
+        "2014": 27.6,
+        "2024": 52
+      }
+    }
+  ]
+}

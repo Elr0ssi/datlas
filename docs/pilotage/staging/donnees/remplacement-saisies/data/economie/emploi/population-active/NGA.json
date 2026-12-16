@@ -1,0 +1,60 @@
+{
+  "country": "NGA",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Nigeria",
+  "iso2": "NG",
+  "data": {
+    "1990": 43.425556,
+    "1991": 45.040095,
+    "1992": 46.738488,
+    "1993": 48.405331,
+    "1994": 50.215133,
+    "1995": 51.813787,
+    "1996": 53.211071,
+    "1997": 54.708361,
+    "1998": 56.231989,
+    "1999": 57.821632,
+    "2000": 59.281872,
+    "2001": 60.772025,
+    "2002": 62.2358,
+    "2003": 63.693782,
+    "2004": 65.217367,
+    "2005": 66.741004,
+    "2006": 68.316893,
+    "2007": 69.975807,
+    "2008": 71.669029,
+    "2009": 73.499013,
+    "2010": 75.284751,
+    "2011": 77.22515,
+    "2012": 79.317244,
+    "2013": 81.303065,
+    "2014": 83.458627,
+    "2015": 85.773802,
+    "2016": 88.256929,
+    "2017": 90.905566,
+    "2018": 93.615892,
+    "2019": 96.335866,
+    "2020": 97.041268,
+    "2021": 100.887576,
+    "2022": 105.269418,
+    "2023": 110.075281,
+    "2024": 113.320742,
+    "2025": 116.581818
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 65
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "IRN",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Iran",
+  "iso2": "IR",
+  "data": {
+    "1990": 15.383995,
+    "1991": 15.745963,
+    "1992": 15.968046,
+    "1993": 15.864775,
+    "1994": 15.81318,
+    "1995": 16.072242,
+    "1996": 16.376911,
+    "1997": 17.026577,
+    "1998": 17.783993,
+    "1999": 18.602325,
+    "2000": 19.476868,
+    "2001": 20.409991,
+    "2002": 21.17901,
+    "2003": 22.044846,
+    "2004": 23.217005,
+    "2005": 24.431517,
+    "2006": 24.828699,
+    "2007": 25.004744,
+    "2008": 24.252328,
+    "2009": 25.11662,
+    "2010": 25.068937,
+    "2011": 24.409383,
+    "2012": 25.434392,
+    "2013": 25.379809,
+    "2014": 25.523109,
+    "2015": 26.47676,
+    "2016": 27.579337,
+    "2017": 28.624101,
+    "2018": 29.067669,
+    "2019": 29.16125,
+    "2020": 27.655908,
+    "2021": 27.754866,
+    "2022": 27.880537,
+    "2023": 29.02652,
+    "2024": 29.306871,
+    "2025": 29.521716
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 42
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

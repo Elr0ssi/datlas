@@ -1,0 +1,38 @@
+{
+  "country": "SLE",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Sierra Leone",
+  "iso2": "SL",
+  "data": {
+    "2001": 113.5,
+    "2002": 99.8,
+    "2003": 99.8,
+    "2004": 93.2,
+    "2005": 78.9,
+    "2006": 61.9,
+    "2007": 26.4,
+    "2008": 46.1,
+    "2009": 31.1,
+    "2010": 28.9,
+    "2011": 25.8,
+    "2012": 24.1,
+    "2013": 22.3,
+    "2014": 26.8,
+    "2015": 28.4,
+    "2016": 34.7,
+    "2017": 44.2,
+    "2018": 44.2,
+    "2019": 45.3,
+    "2020": 46.4,
+    "2021": 47.1,
+    "2022": 54,
+    "2023": 49.4,
+    "2024": 47,
+    "2025": 51.4
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

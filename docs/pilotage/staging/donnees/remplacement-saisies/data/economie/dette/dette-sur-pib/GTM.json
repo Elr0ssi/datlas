@@ -1,0 +1,63 @@
+{
+  "country": "GTM",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Guatemala",
+  "iso2": "GT",
+  "data": {
+    "2000": 18,
+    "2001": 19.1,
+    "2002": 17.4,
+    "2003": 19.8,
+    "2004": 20.6,
+    "2005": 20,
+    "2006": 20.9,
+    "2007": 20.8,
+    "2008": 19.6,
+    "2009": 22.8,
+    "2010": 24,
+    "2011": 23.8,
+    "2012": 24.6,
+    "2013": 25,
+    "2014": 24.7,
+    "2015": 24.8,
+    "2016": 24.9,
+    "2017": 25.1,
+    "2018": 26.4,
+    "2019": 26.4,
+    "2020": 31.5,
+    "2021": 30.6,
+    "2022": 29,
+    "2023": 27.2,
+    "2024": 26.3,
+    "2025": 26.7
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 22,
+        "2005": 21,
+        "2010": 24,
+        "2015": 24,
+        "2020": 32,
+        "2023": 28
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 22,
+        "2014": 25,
+        "2024": 29
+      }
+    }
+  ]
+}

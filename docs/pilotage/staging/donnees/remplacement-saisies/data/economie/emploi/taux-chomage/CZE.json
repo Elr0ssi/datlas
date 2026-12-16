@@ -1,0 +1,64 @@
+{
+  "country": "CZE",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Tchéquie",
+  "iso2": "CZ",
+  "data": {
+    "1991": 2.27,
+    "1992": 2.6,
+    "1993": 4.349,
+    "1994": 4.284,
+    "1995": 4.082,
+    "1996": 3.852,
+    "1997": 4.674,
+    "1998": 6.455,
+    "1999": 8.702,
+    "2000": 8.764,
+    "2001": 8.128,
+    "2002": 7.28,
+    "2003": 7.777,
+    "2004": 8.298,
+    "2005": 7.927,
+    "2006": 7.141,
+    "2007": 5.316,
+    "2008": 4.392,
+    "2009": 6.662,
+    "2010": 7.281,
+    "2011": 6.712,
+    "2012": 6.979,
+    "2013": 6.953,
+    "2014": 6.108,
+    "2015": 5.048,
+    "2016": 3.952,
+    "2017": 2.893,
+    "2018": 2.246,
+    "2019": 2.015,
+    "2020": 2.55,
+    "2021": 2.803,
+    "2022": 2.224,
+    "2023": 2.579,
+    "2024": 2.6,
+    "2025": 2.825
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 8.7,
+        "2005": 7.9,
+        "2010": 7.3,
+        "2015": 5.1,
+        "2020": 2.6,
+        "2023": 2.7,
+        "2025": 2.6
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "MMR",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Birmanie",
+  "iso2": "MM",
+  "data": {
+    "1990": 17.336251,
+    "1991": 17.699764,
+    "1992": 18.016005,
+    "1993": 18.34841,
+    "1994": 18.683139,
+    "1995": 19.025231,
+    "1996": 19.375156,
+    "1997": 19.742466,
+    "1998": 20.122608,
+    "1999": 20.47864,
+    "2000": 20.800913,
+    "2001": 21.102417,
+    "2002": 21.367504,
+    "2003": 21.594103,
+    "2004": 21.805694,
+    "2005": 22.008149,
+    "2006": 22.204774,
+    "2007": 22.403892,
+    "2008": 22.585838,
+    "2009": 22.768679,
+    "2010": 22.995561,
+    "2011": 23.266915,
+    "2012": 23.537336,
+    "2013": 23.798826,
+    "2014": 24.050959,
+    "2015": 24.298397,
+    "2016": 24.084188,
+    "2017": 23.847667,
+    "2018": 24.244077,
+    "2019": 23.76737,
+    "2020": 23.870997,
+    "2021": 22.117425,
+    "2022": 22.343279,
+    "2023": 22.552833,
+    "2024": 22.744175,
+    "2025": 22.940495
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 27
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

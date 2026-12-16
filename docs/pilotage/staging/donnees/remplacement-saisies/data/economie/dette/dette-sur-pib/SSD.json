@@ -1,0 +1,28 @@
+{
+  "country": "SSD",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Soudan du Sud",
+  "iso2": "SS",
+  "data": {
+    "2011": 0,
+    "2012": 8.9,
+    "2013": 17.6,
+    "2014": 39.6,
+    "2015": 58.2,
+    "2016": 128.9,
+    "2017": 77.5,
+    "2018": 84.3,
+    "2019": 43.4,
+    "2020": 48.3,
+    "2021": 56.4,
+    "2022": 42.1,
+    "2023": 60.7,
+    "2024": 53.7,
+    "2025": 64.2
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

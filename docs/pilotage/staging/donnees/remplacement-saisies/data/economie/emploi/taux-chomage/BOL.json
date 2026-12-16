@@ -1,0 +1,63 @@
+{
+  "country": "BOL",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Bolivie",
+  "iso2": "BO",
+  "data": {
+    "1991": 2.935,
+    "1992": 3.03,
+    "1993": 3.05,
+    "1994": 3.08,
+    "1995": 2.664,
+    "1996": 2.375,
+    "1997": 2.08,
+    "1998": 2.121,
+    "1999": 2.299,
+    "2000": 2.439,
+    "2001": 2.623,
+    "2002": 2.603,
+    "2003": 2.654,
+    "2004": 2.615,
+    "2005": 2.598,
+    "2006": 2.575,
+    "2007": 2.614,
+    "2008": 2.603,
+    "2009": 2.973,
+    "2010": 2.609,
+    "2011": 2.255,
+    "2012": 2.066,
+    "2013": 2.437,
+    "2014": 2.021,
+    "2015": 3.111,
+    "2016": 3.498,
+    "2017": 3.655,
+    "2018": 3.519,
+    "2019": 3.682,
+    "2020": 7.903,
+    "2021": 5.089,
+    "2022": 3.552,
+    "2023": 3.024,
+    "2024": 3.274,
+    "2025": 2.967
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 7.5,
+        "2005": 8.2,
+        "2010": 4,
+        "2015": 3.5,
+        "2020": 5.8,
+        "2023": 3.6
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

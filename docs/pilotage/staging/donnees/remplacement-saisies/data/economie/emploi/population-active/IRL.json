@@ -1,0 +1,60 @@
+{
+  "country": "IRL",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Irlande",
+  "iso2": "IE",
+  "data": {
+    "1990": 1.549892,
+    "1991": 1.581106,
+    "1992": 1.5837,
+    "1993": 1.619467,
+    "1994": 1.653279,
+    "1995": 1.68827,
+    "1996": 1.74974,
+    "1997": 1.765358,
+    "1998": 1.821792,
+    "1999": 1.863306,
+    "2000": 1.915533,
+    "2001": 1.95832,
+    "2002": 1.998009,
+    "2003": 2.031456,
+    "2004": 2.07472,
+    "2005": 2.168734,
+    "2006": 2.248503,
+    "2007": 2.335586,
+    "2008": 2.354963,
+    "2009": 2.303368,
+    "2010": 2.252552,
+    "2011": 2.23058,
+    "2012": 2.224068,
+    "2013": 2.246922,
+    "2014": 2.257992,
+    "2015": 2.285573,
+    "2016": 2.332726,
+    "2017": 2.363157,
+    "2018": 2.413701,
+    "2019": 2.467948,
+    "2020": 2.459907,
+    "2021": 2.604356,
+    "2022": 2.70577,
+    "2023": 2.846866,
+    "2024": 2.857089,
+    "2025": 2.912741
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 2.6
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

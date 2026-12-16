@@ -1,0 +1,60 @@
+{
+  "country": "POL",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Pologne",
+  "iso2": "PL",
+  "data": {
+    "1990": 17.481761,
+    "1991": 17.681067,
+    "1992": 17.735672,
+    "1993": 17.696732,
+    "1994": 17.644559,
+    "1995": 17.478907,
+    "1996": 17.446425,
+    "1997": 17.333653,
+    "1998": 17.356075,
+    "1999": 17.324365,
+    "2000": 17.100972,
+    "2001": 17.478771,
+    "2002": 17.337681,
+    "2003": 17.31531,
+    "2004": 17.306665,
+    "2005": 17.46608,
+    "2006": 17.355521,
+    "2007": 17.361678,
+    "2008": 17.601086,
+    "2009": 17.886033,
+    "2010": 18.144753,
+    "2011": 18.210344,
+    "2012": 18.334357,
+    "2013": 18.319899,
+    "2014": 18.420604,
+    "2015": 18.407499,
+    "2016": 18.466235,
+    "2017": 18.534927,
+    "2018": 18.503688,
+    "2019": 18.45412,
+    "2020": 18.197725,
+    "2021": 18.351011,
+    "2022": 18.378935,
+    "2023": 18.449404,
+    "2024": 18.269205,
+    "2025": 18.174157
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 17
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

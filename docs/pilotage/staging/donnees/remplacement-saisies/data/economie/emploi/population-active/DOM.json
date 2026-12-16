@@ -1,0 +1,60 @@
+{
+  "country": "DOM",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "République dominicaine",
+  "iso2": "DO",
+  "data": {
+    "1990": 2.483685,
+    "1991": 2.54783,
+    "1992": 2.629118,
+    "1993": 2.705093,
+    "1994": 2.77407,
+    "1995": 2.849794,
+    "1996": 2.92683,
+    "1997": 3.009885,
+    "1998": 3.090644,
+    "1999": 3.171281,
+    "2000": 3.248886,
+    "2001": 3.248577,
+    "2002": 3.333649,
+    "2003": 3.348018,
+    "2004": 3.431434,
+    "2005": 3.488715,
+    "2006": 3.602821,
+    "2007": 3.668718,
+    "2008": 3.765044,
+    "2009": 3.69635,
+    "2010": 3.849571,
+    "2011": 4.020502,
+    "2012": 4.180944,
+    "2013": 4.239112,
+    "2014": 4.32734,
+    "2015": 4.581646,
+    "2016": 4.689168,
+    "2017": 4.755988,
+    "2018": 4.93594,
+    "2019": 5.117215,
+    "2020": 4.805608,
+    "2021": 5.099149,
+    "2022": 5.169749,
+    "2023": 5.323558,
+    "2024": 5.42414,
+    "2025": 5.512758
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 5.3
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

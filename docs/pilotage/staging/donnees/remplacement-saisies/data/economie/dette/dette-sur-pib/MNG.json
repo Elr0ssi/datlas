@@ -1,0 +1,48 @@
+{
+  "country": "MNG",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Mongolie",
+  "iso2": "MN",
+  "data": {
+    "2006": 40.9,
+    "2007": 36.1,
+    "2008": 31,
+    "2009": 48.5,
+    "2010": 31,
+    "2011": 32.7,
+    "2012": 43.7,
+    "2013": 49.4,
+    "2014": 44,
+    "2015": 50.5,
+    "2016": 78.7,
+    "2017": 86.9,
+    "2018": 76.5,
+    "2019": 66.8,
+    "2020": 83.4,
+    "2021": 67.3,
+    "2022": 64.5,
+    "2023": 46.7,
+    "2024": 44.1,
+    "2025": 45
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 79,
+        "2005": 66,
+        "2010": 40,
+        "2015": 47,
+        "2020": 74,
+        "2023": 82
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

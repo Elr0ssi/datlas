@@ -1,0 +1,64 @@
+{
+  "country": "DZA",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Algérie",
+  "iso2": "DZ",
+  "data": {
+    "1991": 20.6,
+    "1992": 24.38,
+    "1993": 26.23,
+    "1994": 27.74,
+    "1995": 31.84,
+    "1996": 28.268,
+    "1997": 25.43,
+    "1998": 26.85,
+    "1999": 28.575,
+    "2000": 29.77,
+    "2001": 27.3,
+    "2002": 25.9,
+    "2003": 23.72,
+    "2004": 17.65,
+    "2005": 15.27,
+    "2006": 12.27,
+    "2007": 13.79,
+    "2008": 11.33,
+    "2009": 10.16,
+    "2010": 9.96,
+    "2011": 9.96,
+    "2012": 10.97,
+    "2013": 9.82,
+    "2014": 10.207,
+    "2015": 11.206,
+    "2016": 10.202,
+    "2017": 12,
+    "2018": 12.112,
+    "2019": 12.302,
+    "2020": 14.08,
+    "2021": 13.656,
+    "2022": 12.382,
+    "2023": 11.645,
+    "2024": 11.655,
+    "2025": 11.633
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 29.5,
+        "2005": 15.3,
+        "2010": 10,
+        "2015": 11.2,
+        "2020": 11.7,
+        "2023": 12.4,
+        "2025": 11
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

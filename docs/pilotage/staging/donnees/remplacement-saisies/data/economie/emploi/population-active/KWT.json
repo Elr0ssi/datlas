@@ -1,0 +1,60 @@
+{
+  "country": "KWT",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Koweït",
+  "iso2": "KW",
+  "data": {
+    "1990": 0.699846,
+    "1991": 0.562036,
+    "1992": 0.677551,
+    "1993": 0.706594,
+    "1994": 0.730334,
+    "1995": 0.753549,
+    "1996": 0.780283,
+    "1997": 0.808458,
+    "1998": 0.83919,
+    "1999": 0.872956,
+    "2000": 0.910204,
+    "2001": 0.951041,
+    "2002": 0.995195,
+    "2003": 1.042008,
+    "2004": 1.090522,
+    "2005": 1.147148,
+    "2006": 1.216034,
+    "2007": 1.292295,
+    "2008": 1.374046,
+    "2009": 1.462198,
+    "2010": 1.557069,
+    "2011": 1.692834,
+    "2012": 1.839553,
+    "2013": 1.951899,
+    "2014": 2.05602,
+    "2015": 2.168535,
+    "2016": 2.28207,
+    "2017": 2.397105,
+    "2018": 2.510334,
+    "2019": 2.58064,
+    "2020": 2.417086,
+    "2021": 2.459769,
+    "2022": 2.75675,
+    "2023": 2.922258,
+    "2024": 2.946067,
+    "2025": 2.92789
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 2
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

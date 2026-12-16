@@ -1,0 +1,64 @@
+{
+  "country": "MAR",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Maroc",
+  "iso2": "MA",
+  "data": {
+    "1991": 13.502,
+    "1992": 13.781,
+    "1993": 14.026,
+    "1994": 13.858,
+    "1995": 14.054,
+    "1996": 13.362,
+    "1997": 14.025,
+    "1998": 13.359,
+    "1999": 13.94,
+    "2000": 13.58,
+    "2001": 12.46,
+    "2002": 11.59,
+    "2003": 11.92,
+    "2004": 10.83,
+    "2005": 11.01,
+    "2006": 9.67,
+    "2007": 9.56,
+    "2008": 9.57,
+    "2009": 8.96,
+    "2010": 9.09,
+    "2011": 8.91,
+    "2012": 8.99,
+    "2013": 9.23,
+    "2014": 9.7,
+    "2015": 9.46,
+    "2016": 9.3,
+    "2017": 9.22,
+    "2018": 9.272,
+    "2019": 9.191,
+    "2020": 11.189,
+    "2021": 10.551,
+    "2022": 9.413,
+    "2023": 8.896,
+    "2024": 9.103,
+    "2025": 9
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 13.4,
+        "2005": 11,
+        "2010": 9.1,
+        "2015": 9.7,
+        "2020": 11.9,
+        "2023": 13,
+        "2025": 12.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

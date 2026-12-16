@@ -1,0 +1,60 @@
+{
+  "country": "YEM",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Yémen",
+  "iso2": "YE",
+  "data": {
+    "1990": 3.005968,
+    "1991": 3.114591,
+    "1992": 3.228874,
+    "1993": 3.353058,
+    "1994": 3.483901,
+    "1995": 3.654887,
+    "1996": 3.833542,
+    "1997": 4.018166,
+    "1998": 4.21302,
+    "1999": 4.420595,
+    "2000": 4.51939,
+    "2001": 4.622334,
+    "2002": 4.72895,
+    "2003": 4.840323,
+    "2004": 4.959009,
+    "2005": 5.102583,
+    "2006": 5.269013,
+    "2007": 5.442713,
+    "2008": 5.624158,
+    "2009": 5.811858,
+    "2010": 6.001445,
+    "2011": 6.114378,
+    "2012": 6.230735,
+    "2013": 6.349911,
+    "2014": 6.474957,
+    "2015": 5.811186,
+    "2016": 6.044703,
+    "2017": 6.279018,
+    "2018": 6.505806,
+    "2019": 6.735232,
+    "2020": 6.884754,
+    "2021": 7.037044,
+    "2022": 7.408746,
+    "2023": 7.664536,
+    "2024": 7.928543,
+    "2025": 8.155939
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 12
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

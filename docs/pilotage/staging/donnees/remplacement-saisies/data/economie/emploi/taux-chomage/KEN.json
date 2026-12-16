@@ -1,0 +1,64 @@
+{
+  "country": "KEN",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Kenya",
+  "iso2": "KE",
+  "data": {
+    "1991": 2.78,
+    "1992": 2.894,
+    "1993": 2.979,
+    "1994": 2.955,
+    "1995": 2.848,
+    "1996": 2.773,
+    "1997": 2.818,
+    "1998": 2.843,
+    "1999": 2.884,
+    "2000": 2.884,
+    "2001": 2.876,
+    "2002": 2.916,
+    "2003": 2.869,
+    "2004": 2.844,
+    "2005": 2.739,
+    "2006": 2.673,
+    "2007": 2.642,
+    "2008": 2.751,
+    "2009": 2.816,
+    "2010": 2.793,
+    "2011": 2.699,
+    "2012": 2.678,
+    "2013": 2.762,
+    "2014": 2.767,
+    "2015": 2.762,
+    "2016": 2.757,
+    "2017": 3.542,
+    "2018": 4.284,
+    "2019": 5.014,
+    "2020": 5.613,
+    "2021": 5.693,
+    "2022": 5.565,
+    "2023": 5.409,
+    "2024": 5.487,
+    "2025": 5.449
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 12.2,
+        "2005": 12,
+        "2010": 12,
+        "2015": 9.4,
+        "2020": 7.5,
+        "2023": 5.7,
+        "2025": 5.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

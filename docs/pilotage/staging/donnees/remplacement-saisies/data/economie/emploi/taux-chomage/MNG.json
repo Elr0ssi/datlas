@@ -1,0 +1,63 @@
+{
+  "country": "MNG",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Mongolie",
+  "iso2": "MN",
+  "data": {
+    "1991": 5.665,
+    "1992": 5.857,
+    "1993": 5.859,
+    "1994": 5.709,
+    "1995": 5.5,
+    "1996": 5.53,
+    "1997": 5.608,
+    "1998": 5.752,
+    "1999": 5.844,
+    "2000": 5.992,
+    "2001": 6.111,
+    "2002": 6.2,
+    "2003": 6.768,
+    "2004": 6.851,
+    "2005": 7.015,
+    "2006": 7.193,
+    "2007": 7.2,
+    "2008": 5.565,
+    "2009": 5.86,
+    "2010": 6.549,
+    "2011": 4.769,
+    "2012": 3.905,
+    "2013": 4.231,
+    "2014": 4.798,
+    "2015": 4.861,
+    "2016": 7.235,
+    "2017": 6.359,
+    "2018": 5.377,
+    "2019": 9.024,
+    "2020": 6.413,
+    "2021": 7.871,
+    "2022": 5.954,
+    "2023": 5.178,
+    "2024": 5.158,
+    "2025": 5.233
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 4.6,
+        "2005": 3.3,
+        "2010": 3.3,
+        "2015": 7.6,
+        "2020": 8.4,
+        "2023": 6.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "country": "MDV",
+  "indicator": "IMPORTS",
+  "unit": "MD_USD",
+  "source": "Banque mondiale · WDI (NE.IMP.GNFS.CD)",
+  "name": "Maldives",
+  "iso2": "MV",
+  "data": {
+    "2014": 2.7613726930532496,
+    "2015": 2.77885636460649,
+    "2016": 3.2089643898053697,
+    "2017": 3.50889474723709,
+    "2018": 4.1096161306886705,
+    "2019": 4.10056029622075,
+    "2020": 2.4548002603166097,
+    "2021": 3.49332071052199,
+    "2022": 4.91529625892618,
+    "2023": 4.986030514218879,
+    "2024": 5.5263962132914495
+  },
+  "notes": [
+    "Banque mondiale WDI NE.IMP.GNFS.CD (USD courants), converti en milliards (÷ 1e9, sans arrondi). Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ]
+}

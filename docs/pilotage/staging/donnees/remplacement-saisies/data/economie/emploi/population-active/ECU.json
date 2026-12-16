@@ -1,0 +1,60 @@
+{
+  "country": "ECU",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Équateur",
+  "iso2": "EC",
+  "data": {
+    "1990": 4.043976,
+    "1991": 4.169617,
+    "1992": 4.280876,
+    "1993": 4.390835,
+    "1994": 4.516529,
+    "1995": 4.62967,
+    "1996": 4.74053,
+    "1997": 4.912617,
+    "1998": 5.196031,
+    "1999": 5.202482,
+    "2000": 5.202036,
+    "2001": 5.375207,
+    "2002": 5.554493,
+    "2003": 5.740735,
+    "2004": 6.069723,
+    "2005": 6.169877,
+    "2006": 6.409972,
+    "2007": 6.449993,
+    "2008": 6.581958,
+    "2009": 6.478792,
+    "2010": 6.48952,
+    "2011": 6.540161,
+    "2012": 6.757347,
+    "2013": 6.882742,
+    "2014": 7.072058,
+    "2015": 7.577726,
+    "2016": 7.985502,
+    "2017": 8.229598,
+    "2018": 8.250992,
+    "2019": 8.39324,
+    "2020": 7.753251,
+    "2021": 8.597736,
+    "2022": 8.739737,
+    "2023": 8.695838,
+    "2024": 8.842169,
+    "2025": 8.977208
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 8.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

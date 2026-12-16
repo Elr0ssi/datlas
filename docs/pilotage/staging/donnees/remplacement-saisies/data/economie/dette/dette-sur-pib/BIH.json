@@ -1,0 +1,41 @@
+{
+  "country": "BIH",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Bosnie-Herzégovine",
+  "iso2": "BA",
+  "data": {
+    "1998": 54.4,
+    "1999": 56,
+    "2000": 34.6,
+    "2001": 35.1,
+    "2002": 31.1,
+    "2003": 27.6,
+    "2004": 25.5,
+    "2005": 24.9,
+    "2006": 20.6,
+    "2007": 18.2,
+    "2008": 30.3,
+    "2009": 36.4,
+    "2010": 42.2,
+    "2011": 40.9,
+    "2012": 43.6,
+    "2013": 43.8,
+    "2014": 47.1,
+    "2015": 46.4,
+    "2016": 44.9,
+    "2017": 39.3,
+    "2018": 35.1,
+    "2019": 33.5,
+    "2020": 37.2,
+    "2021": 36.2,
+    "2022": 31.3,
+    "2023": 29.1,
+    "2024": 28.9,
+    "2025": 28.8
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ]
+}

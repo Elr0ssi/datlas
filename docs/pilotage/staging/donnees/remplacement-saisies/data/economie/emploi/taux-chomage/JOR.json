@@ -1,0 +1,63 @@
+{
+  "country": "JOR",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Jordanie",
+  "iso2": "JO",
+  "data": {
+    "1991": 21.439,
+    "1992": 19.947,
+    "1993": 19.7,
+    "1994": 16.894,
+    "1995": 14.6,
+    "1996": 13.7,
+    "1997": 13.74,
+    "1998": 13.841,
+    "1999": 13.763,
+    "2000": 13.7,
+    "2001": 14.7,
+    "2002": 15.3,
+    "2003": 14.5,
+    "2004": 14.626,
+    "2005": 14.8,
+    "2006": 14,
+    "2007": 13.1,
+    "2008": 12.7,
+    "2009": 12.9,
+    "2010": 12.5,
+    "2011": 12.9,
+    "2012": 12.2,
+    "2013": 12.6,
+    "2014": 11.9,
+    "2015": 13.075,
+    "2016": 15.275,
+    "2017": 18.12,
+    "2018": 18.257,
+    "2019": 16.801,
+    "2020": 19.213,
+    "2021": 19.837,
+    "2022": 18.2,
+    "2023": 16.62,
+    "2024": 16.693,
+    "2025": 16.535
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 13.7,
+        "2005": 14.8,
+        "2010": 12.5,
+        "2015": 13.1,
+        "2020": 23,
+        "2023": 21.9
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

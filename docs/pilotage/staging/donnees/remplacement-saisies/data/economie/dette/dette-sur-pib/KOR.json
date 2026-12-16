@@ -1,0 +1,52 @@
+{
+  "country": "KOR",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Corée du Sud",
+  "iso2": "KR",
+  "data": {
+    "2012": 33.5,
+    "2013": 36,
+    "2014": 37.9,
+    "2015": 38.8,
+    "2016": 39.1,
+    "2017": 38,
+    "2018": 37.9,
+    "2019": 39.7,
+    "2020": 45.9,
+    "2021": 47.9,
+    "2022": 49.7,
+    "2023": 50.6,
+    "2024": 49.6,
+    "2025": 52.4
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 17,
+        "2005": 27,
+        "2010": 31,
+        "2015": 38,
+        "2020": 48,
+        "2023": 54,
+        "2025": 58
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 23.5,
+        "2014": 34.7,
+        "2024": 55
+      }
+    }
+  ]
+}

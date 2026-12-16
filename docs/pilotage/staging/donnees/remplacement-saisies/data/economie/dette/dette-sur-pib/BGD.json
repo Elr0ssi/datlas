@@ -1,0 +1,61 @@
+{
+  "country": "BGD",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Bangladesh",
+  "iso2": "BD",
+  "data": {
+    "2003": 37,
+    "2004": 36.6,
+    "2005": 35.6,
+    "2006": 35.3,
+    "2007": 35,
+    "2008": 33.9,
+    "2009": 33,
+    "2010": 29.6,
+    "2011": 29.4,
+    "2012": 29.1,
+    "2013": 28.3,
+    "2014": 28.7,
+    "2015": 28.2,
+    "2016": 27.7,
+    "2017": 28.3,
+    "2018": 29.6,
+    "2019": 32,
+    "2020": 34.5,
+    "2021": 35.6,
+    "2022": 37.9,
+    "2023": 39.7,
+    "2024": 41,
+    "2025": 42
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 36,
+        "2005": 40,
+        "2010": 35,
+        "2015": 32,
+        "2020": 36,
+        "2023": 40,
+        "2025": 35
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    },
+    {
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "unit": "PCT",
+      "data": {
+        "2000": 52.5,
+        "2014": 28,
+        "2024": 37
+      }
+    }
+  ]
+}

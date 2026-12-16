@@ -1,0 +1,60 @@
+{
+  "country": "ZAF",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Afrique du Sud",
+  "iso2": "ZA",
+  "data": {
+    "1990": 14.739816,
+    "1991": 15.115009,
+    "1992": 15.381627,
+    "1993": 15.744688,
+    "1994": 16.012767,
+    "1995": 16.155006,
+    "1996": 16.358427,
+    "1997": 16.607141,
+    "1998": 16.939801,
+    "1999": 17.269604,
+    "2000": 17.579103,
+    "2001": 17.886684,
+    "2002": 18.21375,
+    "2003": 18.543438,
+    "2004": 18.856474,
+    "2005": 19.148046,
+    "2006": 19.425615,
+    "2007": 19.701783,
+    "2008": 19.985153,
+    "2009": 19.627941,
+    "2010": 19.313604,
+    "2011": 19.595642,
+    "2012": 20.077789,
+    "2013": 20.69642,
+    "2014": 21.191119,
+    "2015": 22.199948,
+    "2016": 22.454382,
+    "2017": 22.888401,
+    "2018": 23.325105,
+    "2019": 23.899064,
+    "2020": 22.347803,
+    "2021": 23.480812,
+    "2022": 24.587967,
+    "2023": 25.707269,
+    "2024": 26.362253,
+    "2025": 26.731522
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 22
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

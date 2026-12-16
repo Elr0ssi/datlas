@@ -1,0 +1,92 @@
+{
+  "genereLe": "2026-12-16T20:06:01.435Z",
+  "bilan": {
+    "actualisation-wdi/pib-total": {
+      "fichiers": 0,
+      "revisions": 0,
+      "ajouts": 0,
+      "conservees": 0,
+      "nouveauxPays": 0
+    },
+    "actualisation-wdi/pib-par-habitant": {
+      "fichiers": 0,
+      "revisions": 0,
+      "ajouts": 0,
+      "conservees": 0,
+      "nouveauxPays": 0
+    },
+    "actualisation-wdi/balance-commerciale": {
+      "fichiers": 0,
+      "revisions": 0,
+      "ajouts": 0,
+      "conservees": 0,
+      "nouveauxPays": 0
+    },
+    "actualisation-wdi/inflation": {
+      "fichiers": 39,
+      "revisions": 881,
+      "ajouts": 15,
+      "conservees": 0,
+      "nouveauxPays": 0
+    },
+    "actualisation-wdi/data-countries": {
+      "fichiers": 39
+    },
+    "remplacement-saisies/exportations": {
+      "fichiers": 194,
+      "valeursRemplacees": 57,
+      "ajouts": 8988,
+      "paysNonCouverts": 0,
+      "nouveauxPays": 134,
+      "ecartsSup10": 43
+    },
+    "remplacement-saisies/importations": {
+      "fichiers": 194,
+      "valeursRemplacees": 57,
+      "ajouts": 8997,
+      "paysNonCouverts": 0,
+      "nouveauxPays": 134,
+      "ecartsSup10": 46
+    },
+    "remplacement-saisies/dette-sur-pib": {
+      "fichiers": 194,
+      "valeursRemplacees": 641,
+      "ajouts": 5286,
+      "paysNonCouverts": 2,
+      "nouveauxPays": 92,
+      "ecartsSup10": 226
+    },
+    "remplacement-saisies/dette-montant": {
+      "fichiers": 27,
+      "valeursRemplacees": 69,
+      "ajouts": 762,
+      "paysNonCouverts": 65,
+      "nouveauxPays": 4,
+      "ecartsSup10": 49
+    },
+    "remplacement-saisies/taux-chomage": {
+      "fichiers": 187,
+      "valeursRemplacees": 663,
+      "ajouts": 5868,
+      "paysNonCouverts": 0,
+      "nouveauxPays": 88,
+      "ecartsSup10": 51
+    },
+    "remplacement-saisies/population-active": {
+      "fichiers": 187,
+      "valeursRemplacees": 121,
+      "ajouts": 6597,
+      "paysNonCouverts": 1,
+      "nouveauxPays": 64,
+      "ecartsSup10": 49
+    },
+    "remplacement-saisies/nombre-habitants": {
+      "fichiers": 217,
+      "valeursRemplacees": 693,
+      "ajouts": 13599,
+      "paysNonCouverts": 0,
+      "nouveauxPays": 118,
+      "ecartsSup10": 15
+    }
+  }
+}

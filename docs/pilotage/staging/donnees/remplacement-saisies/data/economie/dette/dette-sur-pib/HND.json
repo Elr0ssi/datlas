@@ -1,0 +1,64 @@
+{
+  "country": "HND",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Honduras",
+  "iso2": "HN",
+  "data": {
+    "1990": 236.5,
+    "1991": 135.4,
+    "1992": 123.2,
+    "1993": 111.7,
+    "1994": 85.5,
+    "1995": 65.4,
+    "1996": 64.6,
+    "1997": 70.8,
+    "1998": 67.4,
+    "1999": 75.8,
+    "2000": 65.8,
+    "2001": 63.4,
+    "2002": 64.2,
+    "2003": 67.8,
+    "2004": 60.9,
+    "2005": 55.6,
+    "2006": 39.2,
+    "2007": 24,
+    "2008": 22.3,
+    "2009": 25.5,
+    "2010": 23.4,
+    "2011": 26,
+    "2012": 28.4,
+    "2013": 38.6,
+    "2014": 36.3,
+    "2015": 39.3,
+    "2016": 40.3,
+    "2017": 42.2,
+    "2018": 43.2,
+    "2019": 44.1,
+    "2020": 54.3,
+    "2021": 52.7,
+    "2022": 46.9,
+    "2023": 42,
+    "2024": 42.2,
+    "2025": 40.3
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 56,
+        "2005": 40,
+        "2010": 35,
+        "2015": 45,
+        "2020": 54,
+        "2023": 48
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

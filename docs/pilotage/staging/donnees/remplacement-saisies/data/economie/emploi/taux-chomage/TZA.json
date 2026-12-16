@@ -1,0 +1,64 @@
+{
+  "country": "TZA",
+  "indicator": "UNEMPLOYMENT",
+  "unit": "PCT",
+  "source": "Banque mondiale · WDI (SL.UEM.TOTL.ZS)",
+  "name": "Tanzanie",
+  "iso2": "TZ",
+  "data": {
+    "1991": 3.6,
+    "1992": 3.683,
+    "1993": 3.892,
+    "1994": 3.861,
+    "1995": 3.672,
+    "1996": 3.475,
+    "1997": 3.342,
+    "1998": 3.283,
+    "1999": 3.219,
+    "2000": 3.129,
+    "2001": 2.994,
+    "2002": 3.023,
+    "2003": 3.053,
+    "2004": 3.105,
+    "2005": 3.193,
+    "2006": 3.299,
+    "2007": 3.023,
+    "2008": 2.775,
+    "2009": 2.5,
+    "2010": 3.03,
+    "2011": 3.47,
+    "2012": 3.223,
+    "2013": 2.93,
+    "2014": 2.125,
+    "2015": 2.009,
+    "2016": 1.931,
+    "2017": 1.854,
+    "2018": 1.792,
+    "2019": 1.735,
+    "2020": 1.792,
+    "2021": 1.876,
+    "2022": 1.573,
+    "2023": 1.565,
+    "2024": 1.557,
+    "2025": 1.572
+  },
+  "notes": [
+    "Banque mondiale WDI SL.UEM.TOTL.ZS : estimations modélisées de l'OIT (ILOEST), 15 ans et plus, définition BIT. Pour l'UE, Eurostat une_rt_a donne la mesure d'enquête. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 2,
+        "2005": 1.9,
+        "2010": 2,
+        "2015": 1.9,
+        "2020": 2,
+        "2023": 2.1,
+        "2025": 2.5
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "country": "CMR",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Cameroun",
+  "iso2": "CM",
+  "data": {
+    "1990": 5.015683,
+    "1991": 5.162902,
+    "1992": 5.313963,
+    "1993": 5.472246,
+    "1994": 5.636469,
+    "1995": 5.80525,
+    "1996": 5.980972,
+    "1997": 6.16404,
+    "1998": 6.351361,
+    "1999": 6.540493,
+    "2000": 6.732947,
+    "2001": 6.932629,
+    "2002": 7.143935,
+    "2003": 7.362216,
+    "2004": 7.58344,
+    "2005": 7.807548,
+    "2006": 8.035172,
+    "2007": 8.27485,
+    "2008": 8.349018,
+    "2009": 8.40482,
+    "2010": 8.44078,
+    "2011": 8.576769,
+    "2012": 8.709448,
+    "2013": 8.842713,
+    "2014": 9.008472,
+    "2015": 9.206366,
+    "2016": 9.380946,
+    "2017": 9.535157,
+    "2018": 9.68711,
+    "2019": 9.850728,
+    "2020": 9.926685,
+    "2021": 10.140896,
+    "2022": 10.499324,
+    "2023": 10.831875,
+    "2024": 11.175287,
+    "2025": 11.46601
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 12
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

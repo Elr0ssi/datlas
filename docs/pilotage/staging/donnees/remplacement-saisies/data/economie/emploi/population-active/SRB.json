@@ -1,0 +1,60 @@
+{
+  "country": "SRB",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Serbie",
+  "iso2": "RS",
+  "data": {
+    "1990": 3.75437,
+    "1991": 3.633046,
+    "1992": 3.643104,
+    "1993": 3.644897,
+    "1994": 3.625553,
+    "1995": 3.600364,
+    "1996": 3.564333,
+    "1997": 3.513727,
+    "1998": 3.48272,
+    "1999": 3.53007,
+    "2000": 3.502798,
+    "2001": 3.480405,
+    "2002": 3.463531,
+    "2003": 3.442922,
+    "2004": 3.415613,
+    "2005": 3.38862,
+    "2006": 3.363954,
+    "2007": 3.362194,
+    "2008": 3.309218,
+    "2009": 3.186654,
+    "2010": 3.096867,
+    "2011": 3.083122,
+    "2012": 3.094915,
+    "2013": 3.141511,
+    "2014": 3.153169,
+    "2015": 3.113181,
+    "2016": 3.20302,
+    "2017": 3.222414,
+    "2018": 3.23035,
+    "2019": 3.219618,
+    "2020": 3.157142,
+    "2021": 3.290058,
+    "2022": 3.257209,
+    "2023": 3.295577,
+    "2024": 3.339034,
+    "2025": 3.321043
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 3.2
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "country": "NPL",
+  "indicator": "DEBT_TO_GDP",
+  "unit": "PCT",
+  "source": "FMI · World Economic Outlook (October 2026) (GGXWDG_NGDP)",
+  "name": "Népal",
+  "iso2": "NP",
+  "data": {
+    "2000": 50.8,
+    "2001": 50.8,
+    "2002": 51.8,
+    "2003": 53,
+    "2004": 51.3,
+    "2005": 45.1,
+    "2006": 42.9,
+    "2007": 37.9,
+    "2008": 36.8,
+    "2009": 39.5,
+    "2010": 35.4,
+    "2011": 32.4,
+    "2012": 34.5,
+    "2013": 31.9,
+    "2014": 27.6,
+    "2015": 25.7,
+    "2016": 25,
+    "2017": 25,
+    "2018": 31.1,
+    "2019": 34,
+    "2020": 43.3,
+    "2021": 43.3,
+    "2022": 42.7,
+    "2023": 47,
+    "2024": 47.9,
+    "2025": 47.4
+  },
+  "notes": [
+    "FMI, World Economic Outlook : dette brute des administrations publiques (GGXWDG_NGDP). Seules les années ≤ N-1 sont reprises ; la dernière (N-1) est une estimation FMI pour une partie des pays. Les projections (N et suivantes) ne sont pas reprises. Mise à jour de la source : 2026-10-08 14:43:40. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "unit": "PCT",
+      "data": {
+        "2000": 61,
+        "2005": 57,
+        "2010": 37,
+        "2015": 26,
+        "2020": 44,
+        "2023": 44
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

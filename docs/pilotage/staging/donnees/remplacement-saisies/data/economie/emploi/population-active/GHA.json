@@ -1,0 +1,60 @@
+{
+  "country": "GHA",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Ghana",
+  "iso2": "GH",
+  "data": {
+    "1990": 6.15709,
+    "1991": 6.322267,
+    "1992": 6.492065,
+    "1993": 6.67851,
+    "1994": 6.87567,
+    "1995": 7.072775,
+    "1996": 7.268201,
+    "1997": 7.484566,
+    "1998": 7.723595,
+    "1999": 7.967563,
+    "2000": 8.217643,
+    "2001": 8.489686,
+    "2002": 8.780391,
+    "2003": 9.07166,
+    "2004": 9.363454,
+    "2005": 9.656788,
+    "2006": 9.952251,
+    "2007": 10.253841,
+    "2008": 10.557369,
+    "2009": 10.856911,
+    "2010": 11.144747,
+    "2011": 11.424206,
+    "2012": 11.707315,
+    "2013": 11.99706,
+    "2014": 12.101554,
+    "2015": 12.200598,
+    "2016": 12.308859,
+    "2017": 12.411296,
+    "2018": 12.431335,
+    "2019": 12.437098,
+    "2020": 12.333934,
+    "2021": 12.396107,
+    "2022": 12.434883,
+    "2023": 12.737097,
+    "2024": 13.049107,
+    "2025": 13.250486
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 14
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}

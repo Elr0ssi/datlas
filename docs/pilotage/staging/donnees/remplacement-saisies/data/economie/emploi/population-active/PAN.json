@@ -1,0 +1,60 @@
+{
+  "country": "PAN",
+  "indicator": "ACTIVE_POPULATION",
+  "unit": "MILLIONS_HAB",
+  "source": "Banque mondiale · WDI (SL.TLF.TOTL.IN)",
+  "name": "Panama",
+  "iso2": "PA",
+  "data": {
+    "1990": 0.855036,
+    "1991": 0.932805,
+    "1992": 0.977692,
+    "1993": 1.023138,
+    "1994": 1.056265,
+    "1995": 1.098366,
+    "1996": 1.129964,
+    "1997": 1.162155,
+    "1998": 1.216031,
+    "1999": 1.2439,
+    "2000": 1.282474,
+    "2001": 1.321605,
+    "2002": 1.361258,
+    "2003": 1.397969,
+    "2004": 1.444961,
+    "2005": 1.482872,
+    "2006": 1.498098,
+    "2007": 1.541403,
+    "2008": 1.614819,
+    "2009": 1.597065,
+    "2010": 1.666955,
+    "2011": 1.653884,
+    "2012": 1.741559,
+    "2013": 1.799983,
+    "2014": 1.836682,
+    "2015": 1.874167,
+    "2016": 1.929484,
+    "2017": 1.960954,
+    "2018": 2.053703,
+    "2019": 2.125347,
+    "2020": 2.098423,
+    "2021": 2.018222,
+    "2022": 2.169258,
+    "2023": 2.170438,
+    "2024": 2.249161,
+    "2025": 2.287522
+  },
+  "notes": [
+    "La source ne publie qu'une valeur, datée 2023. Elle est rangée sous 2023 et non répétée sur les autres années : aucune année n'est inventée.",
+    "Banque mondiale WDI SL.TLF.TOTL.IN : main-d'œuvre totale, 15 ans et plus, estimations modélisées de l'OIT, convertie en millions. Le libellé « 15-64 ans » de l'indicateur ne correspond ni à l'ancienne saisie ni à cette série : à corriger. Mise à jour de la source : 2026-11-11. Récupéré le 2026-12-16."
+  ],
+  "autres_sources": [
+    {
+      "source": "OCDE · OIT · estimations 2023",
+      "unit": "MILLIONS_HAB",
+      "data": {
+        "2023": 2.2
+      },
+      "note": "Ancienne série principale (saisie manuelle), conservée telle quelle."
+    }
+  ]
+}
