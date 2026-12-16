@@ -29,14 +29,14 @@ export default function DatlasHomeV2() {
     return [{ asie: index < 3, nom, fr: pays.fr, valeur: pays.pib.v, texte: indicateur.fmt(pays.pib.v),
       annee: pays.pib.annee, href: "/pays/" + pays.slug }];
   });
-  const palmares = ["pib", "population", "pib-par-habitant"].map(slug => {
+  const palmares = ["pib", "population", "pib-par-habitant", "densite", "balance-commerciale"].map(slug => {
     const ind = indicateurParSlug(slug)!;
     const top = classementDe(ind).lignes.slice(0, 5);
     return {
       slug, titre: ind.court, source: ind.source,
       pays: top.map(({ pays, m }) => ({
         nom: pays.fr, drapeau: drapeau(pays.iso2), href: "/pays/" + pays.slug,
-        valeur: ind.fmt(m.v), annee: m.annee, part: m.v / top[0].m.v,
+        valeur: ind.fmt(m.v), annee: m.annee, part: top[0].m.v > 0 ? Math.max(0, Math.min(1, m.v / top[0].m.v)) : 0,
       })),
     };
   });

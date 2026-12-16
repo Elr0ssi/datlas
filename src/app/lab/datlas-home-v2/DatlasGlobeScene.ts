@@ -26,9 +26,10 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
     })
     .catch(() => { /* Le texte et les liens restent disponibles hors ligne. */ });
 
-  function draw(progress: number, drift: number, pointer: Point, still: boolean) {
+  function draw(progress: number, drift: number, pointer: Point, still: boolean, reveal: number) {
 
     const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
     const mobile = w <= 920 && h >= w;
     const dpr = Math.min(window.devicePixelRatio, mobile ? 1.6 : 1.4, Math.sqrt(3200000 / (w*h)));
     const camera = { ...chapters[0].camera };
@@ -89,13 +90,13 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     paint?.(ctx, v, economy * .22, compare * .22, night);
-    relief3D?.(ctx, v, economy, compare, night);
+    relief3D?.(ctx, v, economy, compare, night, reveal);
     if (!flow && !sea && !economy && !compare && gpu) overlay.hidden = true;
     ctx.strokeStyle = night ? "#decfff" : "#5725d7";
     ctx.lineWidth = 1.7;
     ctx.lineCap = "round";
     ctx.shadowColor = night ? "#452ab7" : "#fff";
-    ctx.shadowBlur = 5;
+    ctx.shadowBlur = still ? 0 : 4;
     if (flow) connections.slice(0, mobile ? 4 : undefined).forEach(([a,b], i) => {
       const start = project(cities[a], v), end = project(cities[b], v);
       if (!start.visible || !end.visible) return;

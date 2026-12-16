@@ -9,10 +9,12 @@ export function carteRelief(geo: FeatureCollection, values: Relief[]) {
   mask.width = 1080;
   mask.height = 540;
   const g = mask.getContext("2d", { willReadFrequently: true })!;
+  const origines: Record<string, [number, number]> = { China: [104, 35], India: [79, 23], Japan: [138, 37] };
   const tiles = values.map(({ nom, valeur, asie }) => {
     const group = values.filter(d => d.asie === asie);
     const index = group.findIndex(d => d.nom === nom);
     const shape = geo.features.find(f => f.properties?.name === nom)?.geometry as Polygon | MultiPolygon | undefined;
+    const origine = origines[nom];
     const points: { lon: number; lat: number; delay: number }[] = [];
     if (!shape) return { points, asie, index, height: 0 };
     g.clearRect(0,0,1080,540);
@@ -33,14 +35,16 @@ export function carteRelief(geo: FeatureCollection, values: Relief[]) {
       const dx = step / Math.cos(lat*rad);
       for (let lon = -75; lon < 150; lon += dx) {
         if (pixels[4*(Math.floor((90-lat)*3)*1080 + Math.floor((lon+180)*3))+3] < 128) continue;
-        const delay = asie ? (lon - 66)/84 : (lat + 35)/90;
+        const delay = origine ? Math.min(1, Math.hypot((lon - origine[0]) * .72, lat - origine[1]) / 24) : (lat + 35)/90;
         points.push({lon, lat, delay});
       }
     }
     return { points, index, asie, height: .108 * valeur / Math.max(...group.map(d => d.valeur)) };
   });
 
-  return (ctx: CanvasRenderingContext2D, v: View, asia: number, comparison: number, night: boolean) => {
+  // Les deux séries se déploient depuis l’intérieur de chaque territoire.
+  // Les points définissent une silhouette, pas une distribution locale du PIB.
+  return (ctx: CanvasRenderingContext2D, v: View, asia: number, comparison: number, night: boolean, reveal: number) => {
     const amount = Math.max(asia, comparison);
     if (!amount) return;
     ctx.save();
@@ -49,10 +53,11 @@ export function carteRelief(geo: FeatureCollection, values: Relief[]) {
     const rows = tiles.flatMap(({points,height,index,asie}) => {
       const wave = asie ? asia : comparison;
       if (!wave) return [];
+      const sweep = asie ? reveal : wave;
       return points.map(({lon,lat,delay}) => {
-        const rise = ease((wave - .16 - delay*.38) / .46);
+        const rise = ease((sweep - (asie ? .09 + index * .105 + delay * .33 : .16 + delay * .38)) / .36);
         const base = project([lon,lat],v);
-        const cap = project([lon,lat],v,1 + height*rise);
+        const cap = project([lon,lat],v,1 + height*rise * (.74 + .26 * wave));
         return { base, cap, rise, index };
       });
     }).filter(t => t.base.visible && t.rise > 0).sort((a,b) => a.base.depth - b.base.depth);

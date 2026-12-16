@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, ArrowUpRight, Landmark, Pause, Play, Globe2, Users, Boxes, ChartNoAxesCombined, GlobeLock, Ship, Newspaper, MessagesSquare } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Landmark, Globe2, Users, Boxes, ChartNoAxesCombined, GlobeLock, Ship, Newspaper, MessagesSquare } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -35,18 +35,17 @@ function Chapter({ index, relief }: { index: number; relief: Relief[] }) {
   const pays = relief.filter(p => item.step === (p.asie ? "economy" : "compare"));
   return (
     <article data-chapter={index} data-step={item.step} className={styles.chapter} inert={index !== 0}>
-      <div className="ax-etiq">{item.label}</div>
       <Heading className="ax-h1">
         {title.map((line, i) => (
           <span key={line} style={{ "--line": i } as CSSProperties}>
-            {i === title.length - 1 ? <em className="ax-h1-v">{line}</em> : <strong>{line}</strong>}{" "}
+            <strong>{line}</strong>{" "}
           </span>
         ))}
       </Heading>
       {pays.length > 0 && <div className={styles.table}>
         {pays.map((p,i) => <Link key={p.nom} href={p.href} prefetch={false}
           style={{ "--row": i, "--part": p.valeur / Math.max(...pays.map(d => d.valeur)) } as CSSProperties}>
-          <span>{p.fr}</span><b>{p.texte}</b><ArrowUpRight size={14}/>
+          <span>{p.fr}</span><b>{p.texte}</b><ArrowUpRight size={14} aria-hidden="true"/>
         </Link>)}
         <small>Banque mondiale · FMI · {Array.from(new Set(pays.map(d => d.annee))).join(" / ")}</small>
       </div>}
@@ -55,7 +54,7 @@ function Chapter({ index, relief }: { index: number; relief: Relief[] }) {
       </nav>}
       {item.action && (
         <div className={styles.actions}>
-          <Link prefetch={false} className="ax-bouton ax-bouton-vif" href={item.action[1]}>{item.action[0]} <ArrowUpRight aria-label="↗" size={18}/></Link>
+          <Link prefetch={false} className="ax-bouton ax-bouton-vif" href={item.action[1]}>{item.action[0]} <ArrowUpRight aria-hidden="true" size={18}/></Link>
         </div>
       )}
       {item.step === "sea" && <span className="sr-only">Canal de Suez, mer Rouge et détroit de Bab el-Mandeb.</span>}
@@ -85,16 +84,16 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
   const root = useRef<HTMLDivElement>(null);
   const [repere, setRepere] = useState(0);
   const [chapter, setChapter] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const pause = useRef(false);
 
   useEffect(() => {
     const track = root.current!;
     const stage = track.firstElementChild as HTMLElement;
     const blocks = chapters.map((_, i) => stage.querySelector<HTMLElement>(`[data-chapter="${i}"]`)!);
     const figures = chapters.findIndex(c => c.step === "figures");
+    const economy = chapters.findIndex(c => c.step === "economy");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0, last = 0, elapsed = 0, dirty = true, visible = true;
+    let entered = 0;
     let active = -1, progress = -1, precedent = -1;
     let settling = false;
     const pointer: Point = [0,0], target: Point = [0,0];
@@ -108,7 +107,7 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
     function update(time: number) {
       frame = 0;
       const dt = Math.min(80, time - last);
-      if (!dirty && !settling && dt < 1000 / motion.fps - 1) {
+      if (!dirty && dt < 1000 / motion.fps - 1) {
         frame = requestAnimationFrame(update);
         return;
       }
@@ -123,6 +122,8 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
       const index = chapters.reduce((current, ch, i) => p >= ch.start ? i : current, 0);
       if (active !== index) {
         active = index;
+        entered = time;
+        stage.dataset.chapter = chapters[index].step;
         setChapter(index);
         blocks.forEach((b, i) => { b.inert = i !== index; });
       }
@@ -151,9 +152,12 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
           setRepere(numero);
         }
       }
-      const moving = available && !still && !pause.current;
-      if (moving) elapsed += dt / 1000;
-      const drift = 26 * Math.sin(elapsed * motion.degreesPerSecond / 26);
+      const moving = available && !still;
+      const intro = moving && index === 0;
+      // Mouvement d’ouverture bref, pas de lecture automatique en boucle.
+      if (intro) elapsed = Math.min(3.2, elapsed + dt / 1000);
+      const drift = 15 * ease(elapsed / 3.2);
+      const reveal = still ? 1 : clamp((time - entered) / 1180);
       let pan = false;
       for (let i=0; i<2; i++) {
         const d = target[i] - pointer[i];
@@ -164,9 +168,9 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
       }
       const scale = 1 - arrivee(progress, 1);
       const hand = drag.current;
-      scene.draw(progress, drift, [pointer[0] + hand.lon * scale, pointer[1] + hand.lat * scale], still);
+      scene.draw(progress, drift, [pointer[0] + hand.lon * scale, pointer[1] + hand.lat * scale], still, index === economy ? reveal : 1);
       if (stage.dataset.spin !== String(available)) stage.dataset.spin = String(available);
-      if (settling || (moving && (pan || index === 0 || index === chapters.length - 1))) {
+      if (settling || (moving && pan) || (intro && elapsed < 3.2) || (!still && index === economy && reveal < 1)) {
         frame = requestAnimationFrame(update);
       }
     }
@@ -187,7 +191,7 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
         wake();
         return;
       }
-      if (e.pointerType !== "mouse" || reduced.matches || pause.current) return;
+      if (e.pointerType !== "mouse" || reduced.matches) return;
       target[0] = (e.clientX / window.innerWidth - .5) * motion.parallax;
       target[1] = (.5 - e.clientY / window.innerHeight) * motion.parallax;
       wake();
@@ -221,7 +225,7 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
 
   return (
     <div ref={root} className={styles.track} style={{ "--screens": motion.scrollScreens } as CSSProperties}>
-      <div className={styles.stage} data-paused={paused} data-rotating={chapter === 0 || chapter === chapters.length - 1}>
+      <div className={styles.stage} data-rotating={chapter === 0}>
         <div className={styles.halo} aria-hidden />
         <div data-field className={styles.field}>
           <div data-globe className={styles.globe}>
@@ -266,18 +270,7 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
           <button className={`ax-bouton ax-bouton-vif ${styles.down}`} onClick={() => goTo(root.current!, chapter+1)} aria-label={chapter === chapters.length - 1 ? "Revenir au globe" : "Défiler pour explorer ↓"}>
             {chapter === chapters.length - 1 ? <ArrowUp size={19}/> : <ArrowDown size={19}/>}
           </button>
-          <nav aria-label="Chapitres">
-            {chapters.map(({name}, i) => (
-              <button key={name} onClick={() => goTo(root.current!, i)} aria-label={name}
-                title={name} aria-current={chapter === i ? "step" : undefined} />
-            ))}
-          </nav>
-          <div className={styles.rotation}>
-            <button aria-label={paused ? "Reprendre la rotation" : "Suspendre la rotation"} onClick={() => {
-              pause.current = !pause.current;
-              setPaused(pause.current);
-            }}>{paused ? <Play size={14} /> : <Pause size={14} />}</button>
-          </div>
+
         </div>
       </div>
       {escales.map(({ id, position }) =>
