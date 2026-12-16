@@ -6,10 +6,11 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useTheme } from "@/components/concept/Theme";
 import { webglDisponible } from "@/components/globe/webgl";
-import { arrivee, chapters, cities, escales, clamp, ease, sections, motion, stopAt, straits, type Point, type Relief } from "./config";
+import { arrivee, chapters, cities, escales, clamp, ease, sections, motion, stopAt, straits, type Point, type Relief, type PaysCompare, type Comparaison } from "./config";
 import { DatlasGlobeScene } from "./DatlasGlobeScene";
 import { Exploration, type ExplorationProps } from "./Exploration";
 import styles from "./home.module.css";
+import { ComparateurPIB } from "./ComparateurPIB";
 
 const GlobePoints = dynamic(() => import("@/components/globe/InteractiveGlobeIcons"), { ssr: false });
 type Chiffre = { chiffre: string; label: string; source: string };
@@ -71,7 +72,7 @@ function goTo(root: HTMLElement, index: number) {
   });
 }
 
-export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffres: Chiffre[]; relief: Relief[] } & ExplorationProps) {
+export function DatlasScrollDirector({ chiffres, relief, paysComparables, ...donnees }: { chiffres: Chiffre[]; relief: Relief[]; paysComparables: PaysCompare[] } & ExplorationProps) {
   const [theme] = useTheme();
   const sombre = theme === "nuit";
   const [gpu, setGpu] = useState(false);
@@ -84,6 +85,12 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
   const root = useRef<HTMLDivElement>(null);
   const [repere, setRepere] = useState(0);
   const [chapter, setChapter] = useState(0);
+  const selection = useRef<Comparaison>({ selection: paysComparables.slice(0, 2).map(p => p.nom), cible: null, version: 0 });
+  const redraw = useRef<() => void>(() => {});
+  function comparer(next: Pick<Comparaison, "selection" | "cible">) {
+    selection.current = { ...next, version: selection.current.version + 1 };
+    redraw.current();
+  }
 
   useEffect(() => {
     const track = root.current!;
@@ -91,15 +98,17 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
     const blocks = chapters.map((_, i) => stage.querySelector<HTMLElement>(`[data-chapter="${i}"]`)!);
     const figures = chapters.findIndex(c => c.step === "figures");
     const economy = chapters.findIndex(c => c.step === "economy");
+    const comparison = chapters.findIndex(c => c.step === "compare");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0, last = 0, elapsed = 0, dirty = true, visible = true;
-    let entered = 0;
+    let entered = 0, changed = 0, version = -1;
     let active = -1, progress = -1, precedent = -1;
     let settling = false;
     const pointer: Point = [0,0], target: Point = [0,0];
     const available = webglDisponible();
     setGpu(available);
-    const scene = DatlasGlobeScene(stage, vue.current, available, wake, relief);
+    const scene = DatlasGlobeScene(stage, vue.current, available, wake, relief, paysComparables);
+    redraw.current = wake;
     function wake() {
       dirty = true;
       if (!frame && visible) frame = requestAnimationFrame(update);
@@ -158,6 +167,12 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
       if (intro) elapsed = Math.min(3.2, elapsed + dt / 1000);
       const drift = 15 * ease(elapsed / 3.2);
       const reveal = still ? 1 : clamp((time - entered) / 1180);
+      if (version !== selection.current.version) {
+        changed = time;
+        version = selection.current.version;
+      }
+      const focus = still ? 1 : clamp((time - changed) / 880);
+      const deploiement = still ? 1 : clamp((time - Math.max(changed, entered)) / 1120);
       let pan = false;
       for (let i=0; i<2; i++) {
         const d = target[i] - pointer[i];
@@ -168,9 +183,9 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
       }
       const scale = 1 - arrivee(progress, 1);
       const hand = drag.current;
-      scene.draw(progress, drift, [pointer[0] + hand.lon * scale, pointer[1] + hand.lat * scale], still, index === economy ? reveal : 1);
+      scene.draw(progress, drift, [pointer[0] + hand.lon * scale, pointer[1] + hand.lat * scale], still, index === economy ? reveal : 1, selection.current, focus, index === comparison ? deploiement : 1);
       if (stage.dataset.spin !== String(available)) stage.dataset.spin = String(available);
-      if (settling || (moving && pan) || (intro && elapsed < 3.2) || (!still && index === economy && reveal < 1)) {
+      if (settling || (moving && pan) || (intro && elapsed < 3.2) || (!still && ((index === economy && reveal < 1) || (index === comparison && deploiement < 1)))) {
         frame = requestAnimationFrame(update);
       }
     }
@@ -213,6 +228,7 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
     return () => {
       cancelAnimationFrame(frame);
       scene.dispose();
+      redraw.current = () => {};
       observer.disconnect();
       resize.disconnect();
       window.removeEventListener("scroll", wake);
@@ -221,7 +237,7 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
       stage.removeEventListener("click", wake);
       reduced.removeEventListener("change", wake);
     };
-  }, [theme, relief]);
+  }, [theme, relief, paysComparables]);
 
   return (
     <div ref={root} className={styles.track} style={{ "--screens": motion.scrollScreens } as CSSProperties}>
@@ -264,7 +280,9 @@ export function DatlasScrollDirector({ chiffres, relief, ...donnees }: { chiffre
         {chapters.map(({ step }, index) => (
           step === "figures" || step === "articles" || step === "ranking"
             ? <Exploration key={step} {...donnees} index={index} step={step} actif={repere} choisir={setRepere}/>
-            : <Chapter index={index} relief={relief} key={step} />
+            : step === "compare"
+              ? <ComparateurPIB key={step} index={index} pays={paysComparables} changer={comparer}/>
+              : <Chapter index={index} relief={relief} key={step} />
         ))}
         <div className={styles.controls}>
           <button className={`ax-bouton ax-bouton-vif ${styles.down}`} onClick={() => goTo(root.current!, chapter+1)} aria-label={chapter === chapters.length - 1 ? "Revenir au globe" : "Défiler pour explorer ↓"}>

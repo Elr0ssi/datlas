@@ -43,7 +43,7 @@
 .globe:active { cursor: grabbing; }
 .pin { position: absolute; top: -13px; left: -13px; width: 26px; height: 26px; pointer-events: auto; }
 .pin::before, .pin::after { content: ""; position: absolute; border-radius: 50%; inset: 7px; background: var(--violet); border: 2px solid var(--ax-carte); }
-.pin::after { inset: 3px; background: transparent; border: 1px solid var(--violet); animation: pulse 2.4s infinite; }
+.pin::after { inset: 3px; background: transparent; border: 1px solid var(--violet); animation: pulse 2.4s 2; }
 .pin span {
   position: absolute;
   background: color-mix(in srgb, var(--ax-carte) 90%, transparent);
@@ -148,7 +148,7 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
   .home *, .home *::before, .home *::after { animation: none !important; transition: none !important; }
 }
 
-.shortcuts { display: flex; gap: clamp(10px,1.5vw,25px); margin-top: 2.4svh; }
+.shortcuts { display: flex; flex-wrap: wrap; gap: clamp(10px,1.5vw,25px); margin-top: 2.4svh; }
 .shortcuts a {
   display: inline-flex; gap: .3em; align-items: center; padding: 5px 0;
   color: var(--violet); font-size: clamp(12px,1.1vw,16px); font-weight: 700;

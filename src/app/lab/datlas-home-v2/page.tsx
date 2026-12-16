@@ -7,6 +7,7 @@ import { drapeau } from "@/lib/drapeau";
 import { paysParNom } from "@/data/seo/pays";
 import { DatlasScrollDirector } from "./DatlasScrollDirector";
 import styles from "./home.module.css";
+import { comparables, type PaysCompare } from "./config";
 
 export const metadata: Metadata = {
   title: "Test · Le monde en perspective",
@@ -23,10 +24,16 @@ export default function DatlasHomeV2() {
   ];
 
   const indicateur = indicateurParSlug("pib")!;
-  const relief = ["China", "India", "Japan", "France", "Brazil"].flatMap((nom,index) => {
+  const relief = ["China", "India", "Japan"].flatMap(nom => {
     const pays = paysParNom(nom);
     if (!pays?.pib) return [];
-    return [{ asie: index < 3, nom, fr: pays.fr, valeur: pays.pib.v, texte: indicateur.fmt(pays.pib.v),
+    return [{ asie: true, nom, fr: pays.fr, valeur: pays.pib.v, texte: indicateur.fmt(pays.pib.v),
+      annee: pays.pib.annee, href: "/pays/" + pays.slug }];
+  });
+  const paysComparables = comparables.flatMap(({ nom, geo, centre }): PaysCompare[] => {
+    const pays = paysParNom(nom);
+    if (!pays?.pib || pays.pib.v <= 0) return [];
+    return [{ nom, geo: geo ?? nom, centre, fr: pays.fr, valeur: pays.pib.v, texte: indicateur.fmt(pays.pib.v),
       annee: pays.pib.annee, href: "/pays/" + pays.slug }];
   });
   const palmares = ["pib", "population", "pib-par-habitant", "densite", "balance-commerciale"].map(slug => {
@@ -44,7 +51,7 @@ export default function DatlasHomeV2() {
   return (
     <PageAccueil ouvertureTest={cartes =>
       <main className={styles.home}>
-        <DatlasScrollDirector chiffres={chiffres} relief={relief}
+        <DatlasScrollDirector chiffres={chiffres} relief={relief} paysComparables={paysComparables}
           reperes={[
             { ...chiffres[0], href: "/economie" },
             { ...chiffres[1], label: "Population mondiale", href: "/demographie" },

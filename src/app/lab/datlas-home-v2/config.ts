@@ -15,6 +15,21 @@ export const motion = {
   scrollScreens: 7.8, transition: .079, parallax: 4, fps: 30,
 };
 
+export const comparables: { nom: string; geo?: string; centre: Point }[] = [
+  { nom: "France", centre: [2, 46] },
+  { nom: "Brazil", centre: [-53, -12] },
+  { nom: "India", centre: [79, 22] },
+  { nom: "China", centre: [104, 35] },
+  { nom: "Japan", centre: [138, 37] },
+  { nom: "Germany", centre: [10, 51] },
+  { nom: "United States of America", centre: [-99, 38] },
+  { nom: "Indonesia", centre: [118, -4] },
+];
+
+export type PaysCompare = Omit<Relief, "asie"> & { geo: string; centre: Point };
+export type Comparaison = { selection: string[]; cible: string | null; version: number };
+export const couleursPIB = ["#fc697c", "#935bff", "#38bdb1"];
+
 type Step = "intro" | "flow" | "economy" | "figures" | "sea" | "articles" | "compare" | "ranking" | "end";
 type Chapter = {
   step: Step;
@@ -59,7 +74,7 @@ export const chapters: Chapter[] = [
   },
   {
     step: "compare", start: .69, name: "Comparer",
-    title: ["France", "et Brésil."],
+    title: ["Comparer les PIB"],
     camera: { lon: -23, lat: 15, zoom: 1.15, x: .72, y: .505 },
     action: ["Comparer", links.compare],
   },
@@ -105,6 +120,7 @@ export function stopAt(index: number) {
 export const escales = [
   { id: "chiffres-cles", step: "figures" },
   { id: "articles", step: "articles" },
+  { id: "comparer-les-pib", step: "compare" },
   { id: "top-pays", step: "ranking" },
 ].map(({ id, step }) => {
   const index = chapters.findIndex(c => c.step === step);

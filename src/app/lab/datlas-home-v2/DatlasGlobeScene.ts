@@ -1,5 +1,5 @@
 import type { VuePilotee } from "@/components/globe/InteractiveGlobeIcons";
-import { arrivee, chapters, cities, connections, ease, passage, presence, straits, type Relief, type Point } from "./config";
+import { arrivee, chapters, cities, connections, ease, passage, presence, straits, type Relief, type Point, type Comparaison, type PaysCompare } from "./config";
 import { carteRelief } from "./relief";
 import { diameter, geography, project, rad, type View } from "./earth";
 
@@ -8,7 +8,7 @@ const flowIndex = etape("flow"), seaIndex = etape("sea"), economyIndex = etape("
 const compareIndex = etape("compare"), figuresIndex = etape("figures"), articlesIndex = etape("articles");
 const rankingIndex = etape("ranking");
 
-export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boolean, wake: () => void, relief: Relief[]) {
+export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boolean, wake: () => void, relief: Relief[], paysComparables: PaysCompare[]) {
   const overlay = stage.querySelector<HTMLCanvasElement>("[data-overlay]")!;
   const ctx = overlay.getContext("2d")!;
   const pins = Array.from(stage.querySelectorAll<HTMLElement>("[data-pin]"));
@@ -20,13 +20,20 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
     .then(res => res.json())
     .then(geo => {
       if (request.signal.aborted) return;
-      relief3D = carteRelief(geo, relief);
+      relief3D = carteRelief(geo, relief, paysComparables);
       paint = geography(geo, !gpu);
       wake();
     })
     .catch(() => { /* Le texte et les liens restent disponibles hors ligne. */ });
 
-  function draw(progress: number, drift: number, pointer: Point, still: boolean, reveal: number) {
+  const vues = new Map(paysComparables.map(p => [p.nom, p.centre]));
+  const defaut: Point = [chapters[compareIndex].camera.lon, chapters[compareIndex].camera.lat];
+  const nomsGeo = new Map(paysComparables.map(p => [p.nom, p.geo]));
+  let selectionGeo = new Set<string>();
+  let origine = defaut, position = defaut, revision = -1;
+  const longitudeVers = (a: number, b: number) => (((b - a + 180) % 360 + 360) % 360) - 180;
+
+  function draw(progress: number, drift: number, pointer: Point, still: boolean, reveal: number, choix: Comparaison, focus: number, deploiement: number) {
 
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
@@ -42,6 +49,16 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
     }
     const layer = (i: number) => presence(progress, i);
     const sea = layer(seaIndex), economy = layer(economyIndex), compare = layer(compareIndex);
+    if (revision !== choix.version) {
+      origine = position;
+      selectionGeo = new Set(choix.selection.map(n => nomsGeo.get(n) ?? n));
+      revision = choix.version;
+    }
+    const cible = choix.cible ? vues.get(choix.cible) ?? defaut : defaut;
+    const t = ease(focus);
+    position = [origine[0] + longitudeVers(origine[0], cible[0]) * t, origine[1] + (cible[1] - origine[1]) * t];
+    camera.lon += longitudeVers(defaut[0], position[0]) * compare;
+    camera.lat += (position[1] - defaut[1]) * compare;
     const intro = layer(0);
     const exit = layer(chapters.length - 1);
     const figures = layer(figuresIndex), articles = layer(articlesIndex), ranking = layer(rankingIndex);
@@ -54,7 +71,7 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
     const v: View = {
       r,
       cx: w / 2 + (mobile ? 0 : layout * (camera.x - .5)),
-      cy: h * (mobile ? .665 - centre * .20 - intro * (compact ? .085 : .052) : landscape ? .43 + economy * .103 : camera.y),
+      cy: h * (mobile ? .665 - centre * .20 - intro * (compact ? .085 : .052) + compare * .105 : landscape ? .43 + economy * .103 : camera.y),
       lon: (camera.lon + (still ? 0 : (drift * intro + drift * exit * .4 + pointer[0]))) * rad,
       lat: (camera.lat + (still ? 0 : pointer[1])) * rad,
     };
@@ -89,8 +106,8 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    paint?.(ctx, v, economy * .22, compare * .22, night);
-    relief3D?.(ctx, v, economy, compare, night, reveal);
+    paint?.(ctx, v, economy * .22, compare * .22, night, selectionGeo);
+    relief3D?.(ctx, v, economy, compare, night, reveal, choix, deploiement);
     if (!flow && !sea && !economy && !compare && gpu) overlay.hidden = true;
     ctx.strokeStyle = night ? "#decfff" : "#5725d7";
     ctx.lineWidth = 1.7;
