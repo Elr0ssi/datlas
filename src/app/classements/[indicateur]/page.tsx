@@ -5,40 +5,59 @@ import { EnTete, Pied } from "@/components/concept/pieces";
 import { Faq, Fil, JsonLd, schemaFaq, schemaFil } from "@/components/seo/Elements";
 import { classementDe, indicateurParSlug, INDICATEURS } from "@/data/seo/classements";
 import { drapeau } from "@/lib/drapeau";
-import { aNom, avec } from "@/data/seo/francais";
-import { SITE_URL, urlAbs } from "@/lib/site";
+import { aNom } from "@/data/seo/francais";
+import { ID_ORGANISATION, SITE_URL, urlAbs } from "@/lib/site";
 import "@/components/concept/concept.css";
 import "@/components/seo/seo.css";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => INDICATEURS.map((i) => ({ indicateur: i.slug }));
 
+function millesimes(lignes: ReturnType<typeof classementDe>["lignes"]) {
+  const annees = [...new Set(lignes.map(l => l.m.annee))].sort((a, b) => a - b);
+  const premier = annees[0];
+  const dernier = annees.at(-1);
+  return {
+    dernier, multiples: annees.length > 1,
+    couverture: annees.length > 1 ? `${premier}/${dernier}` : dernier ? String(dernier) : undefined,
+    etiquette: annees.length > 1 ? "dernières données disponibles" : dernier ? String(dernier) : "données disponibles",
+  };
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ indicateur: string }> }): Promise<Metadata> {
   const ind = indicateurParSlug((await params).indicateur);
   if (!ind) return {};
-  const { lignes, annee } = classementDe(ind);
-  const top = lignes.slice(0, 3).map((l) => `${l.pays.fr} (${ind.fmt(l.m.v)})`).join(", ");
+  const { lignes } = classementDe(ind);
+  const { multiples, etiquette } = millesimes(lignes);
+  const nom = multiples ? ind.titre : `${ind.titre} (${etiquette})`;
   return {
-    title: { absolute: `${ind.titre} (${annee}) | Datlas` },
-    description: `${ind.court} par pays en ${annee} : ${top}… Le classement complet de ${lignes.length} pays, sourcé.`.slice(0, 158),
+    title: { absolute: `${nom} | Datlas` },
+    description: `${ind.court} : classement de ${lignes.length} pays selon la dernière donnée disponible. Les années et les sources sont indiquées.`,
     alternates: { canonical: `/classements/${ind.slug}` },
-    openGraph: { type: "article", url: urlAbs(`/classements/${ind.slug}`), title: `${ind.titre} (${annee})`, description: ind.description },
+    openGraph: { type: "article", url: urlAbs(`/classements/${ind.slug}`), title: nom, description: ind.description },
   };
 }
 
 export default async function Page({ params }: { params: Promise<{ indicateur: string }> }) {
   const ind = indicateurParSlug((await params).indicateur);
   if (!ind) notFound();
-  const { lignes, annee } = classementDe(ind);
-  const premier = lignes[0];
+  const { lignes } = classementDe(ind);
+  if (!lignes.length) notFound();
+  const { multiples, etiquette, couverture } = millesimes(lignes);
+  const nom = multiples ? ind.titre : `${ind.titre} (${etiquette})`;
+  const detail = multiples
+    ? "Les années peuvent différer : cet ordre ne compare pas tous les pays à une même date."
+    : "Toutes les valeurs de ce classement portent sur la même année.";
+  const valeurDatee = (l: typeof lignes[number]) => `${l.pays.fr} (${ind.fmt(l.m.v)} en ${l.m.annee})`;
+  const tete = lignes.slice(0, 3).map(valeurDatee).join("; ");
   const dernier = lignes[lignes.length - 1];
   const france = lignes.find((l) => l.pays.slug === "france");
   const url = urlAbs(`/classements/${ind.slug}`);
 
   const faq = [
     {
-      q: ind.question,
-      r: `D'après la dernière valeur publiée, le premier rang revient ${aNom(premier.pays.fr)} (${ind.fmt(premier.m.v)} en ${premier.m.annee}), devant ${avec(lignes[1].pays.fr)} (${ind.fmt(lignes[1].m.v)}) et ${avec(lignes[2].pays.fr)} (${ind.fmt(lignes[2].m.v)}).`,
+      q: "Quels pays figurent en tête de ce classement ?",
+      r: `Les premières lignes du tableau sont : ${tete}. ${detail}`,
     },
     {
       q: `Quel pays a ${ind.nom} ${ind.bas} ?`,
@@ -47,7 +66,7 @@ export default async function Page({ params }: { params: Promise<{ indicateur: s
     ...(france
       ? [{ q: `Où se situe la France pour ${ind.nom} ?`, r: `La France est ${france.rang === 1 ? "1re" : `${france.rang}e`} sur ${lignes.length}, avec ${ind.fmt(france.m.v)} en ${france.m.annee}.` }]
       : []),
-    { q: `Comment ${ind.nom} est-il mesuré ?`, r: `${ind.definition} Source : ${ind.source}.` },
+    { q: "Comment lire cet indicateur ?", r: `${ind.definition} Source : ${ind.source}.`, sources: [{ label: "Méthodologie des données et sources", href: "/methodologie-donnees" }] },
   ];
 
   const schema = [
@@ -58,20 +77,20 @@ export default async function Page({ params }: { params: Promise<{ indicateur: s
     ]),
     {
       "@type": "Dataset",
-      name: `${ind.titre} (${annee})`,
-      description: ind.description,
+      name: nom,
+      description: `${ind.description} ${detail}`,
       url,
       inLanguage: "fr",
-      temporalCoverage: String(annee),
+      temporalCoverage: couverture,
       spatialCoverage: "Monde",
       variableMeasured: ind.court,
       isAccessibleForFree: true,
-      creator: { "@type": "Organization", name: "Datlas", url: SITE_URL },
+      creator: { "@id": ID_ORGANISATION },
       citation: ind.source,
     },
     {
       "@type": "ItemList",
-      name: `${ind.titre} (${annee})`,
+      name: nom,
       numberOfItems: lignes.length,
       itemListElement: lignes.slice(0, 20).map((l) => ({ "@type": "ListItem", position: l.rang, name: `${l.pays.fr} : ${ind.fmt(l.m.v)}`, url: urlAbs(`/pays/${l.pays.slug}`) })),
     },
@@ -85,11 +104,11 @@ export default async function Page({ params }: { params: Promise<{ indicateur: s
       <main className="sg-page">
         <Fil items={[{ label: "Accueil", href: "/" }, { label: "Classements", href: "/classements" }, { label: ind.court }]} />
         <h1 className="sg-h1">
-          {ind.titre} <span>({annee})</span>
+          {ind.titre} <span>({etiquette})</span>
         </h1>
         <p className="sg-intro">
-          En tête : {avec(premier.pays.fr)} ({ind.fmt(premier.m.v)}), devant {avec(lignes[1].pays.fr)} et {avec(lignes[2].pays.fr)}. {lignes.length} pays sont
-          classés, chacun à sa dernière valeur publiée. {ind.definition}
+          Les premières lignes sont : {tete}. {lignes.length} pays figurent dans ce tableau. {detail}
+          {" "}{ind.definition}
         </p>
         <div className="sg-cta">
           <Link href={ind.rubrique.href} className="sg-bouton">{ind.rubrique.label}</Link>
@@ -124,7 +143,7 @@ export default async function Page({ params }: { params: Promise<{ indicateur: s
           </div>
           <p className="sg-note">
             Source : {ind.source}. Chaque pays figure à sa dernière valeur publiée ; un pays sans donnée n&apos;est pas classé. Voir la{" "}
-            <Link href="/methodologie">méthodologie</Link>.
+            <Link href="/methodologie-donnees">méthodologie des données</Link>.
           </p>
         </section>
 

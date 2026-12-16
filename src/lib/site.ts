@@ -16,3 +16,8 @@ const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.NEXT_PUB
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000")).replace(/\/$/, "");
 export const NOM_SITE = "Datlas";
 export const urlAbs = (chemin: string) => `${SITE_URL}${chemin.startsWith("/") ? chemin : `/${chemin}`}`;
+
+export const TITRE_ACCUEIL = "Datlas : atlas des données mondiales et comparateur de pays";
+export const DESCRIPTION_SITE = "Datlas est un atlas de données publiques pour comparer les pays par PIB, population, dette et autres indicateurs, avec des cartes, des classements et des analyses sourcées.";
+export const ID_ORGANISATION = `${SITE_URL}/#organization`;
+export const ID_SITE = `${SITE_URL}/#website`;

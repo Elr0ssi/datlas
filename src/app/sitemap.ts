@@ -11,21 +11,17 @@ import { pagesRessources } from "@/data/seo/ressources";
 import { paysAvecRessources } from "@/data/seo/ressourcesAnalyse";
 import { MAJ_LEGAL } from "@/data/legal";
 
-const LAST_MODIFIED_STATIC = new Date("2025-07-01");
-
 export default function sitemap(): MetadataRoute.Sitemap {
   /* « dette-publique-france-2025-enjeux » redirige vers l'article long : il est déclaré par le catalogue. */
   const articlePages = ARTICLES.filter((a) => a.slug !== "dette-publique-france-2025-enjeux").map((article) => ({
     url: `${siteUrl}/articles/${article.slug}`,
-    lastModified: new Date(article.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
-  /* Les articles à la une : leurs chiffres sont recalculés à chaque construction. */
+  /* Articles à la une sans date fiable de dernière modification. */
   const articlesUne = CATALOGUE_UNE.map((a) => ({
     url: `${siteUrl}${adresseUne(a.slug)}`,
-    lastModified: new Date(a.publie),
     changeFrequency: "monthly" as const,
     priority: 0.9,
   }));
@@ -49,15 +45,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/forum`, priority: 0.7, changeFrequency: "daily" as const },
     { url: `${siteUrl}/methodologie-donnees`, priority: 0.5, changeFrequency: "monthly" as const },
     { url: `${siteUrl}/a-propos`, priority: 0.6, changeFrequency: "monthly" as const },
-  ].map((r) => ({ ...r, lastModified: new Date("2026-09-22") }));
+  ];
 
   /* Une page par pays, et les comparaisons les plus recherchées. Les autres
      paires existent aussi (toute combinaison se construit à la demande) ;
      on déclare ici celles qui comptent. */
-  const aujourdhui = new Date();
+  // Sans date de modification vérifiable, omettre lastmod au lieu de dater le déploiement.
   const pays = tousLesPays().map((p) => ({
     url: `${siteUrl}/pays/${p.slug}`,
-    lastModified: aujourdhui,
+
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -67,39 +63,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const s = slugPaire(a, b);
     if (vus.has(s)) return;
     vus.add(s);
-    paires.push({ url: `${siteUrl}/comparer/${s}`, lastModified: aujourdhui, changeFrequency: "monthly", priority: 0.6 });
+    paires.push({ url: `${siteUrl}/comparer/${s}`, changeFrequency: "monthly", priority: 0.6 });
   };
   for (const [a, b] of pairesVedettes(36)) ajoute(a, b);
   const grands = paysVedettes(8);
   for (const p of tousLesPays()) for (const g of grands) if (p.nom !== g.nom) ajoute(p, g);
 
   const dettes = [
-    { url: `${siteUrl}/dette-publique`, priority: 0.85, changeFrequency: "monthly" as const, lastModified: aujourdhui },
-    ...ANALYSES.map((a) => ({ url: `${siteUrl}/dette-publique/analyses/${a.slug}`, priority: 0.75, changeFrequency: "monthly" as const, lastModified: aujourdhui })),
+    { url: `${siteUrl}/dette-publique`, priority: 0.85, changeFrequency: "monthly" as const },
+    ...ANALYSES.map((a) => ({ url: `${siteUrl}/dette-publique/analyses/${a.slug}`, priority: 0.75, changeFrequency: "monthly" as const })),
     ...tousLesDossiers().filter((d) => !estRedige(d.slug)).map((d) => ({
       url: `${siteUrl}/dette-publique/${d.slug}`,
       priority: 0.65,
       changeFrequency: "monthly" as const,
-      lastModified: aujourdhui,
+
     })),
   ];
   const outils = [
     { url: `${siteUrl}/comparer`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: `${siteUrl}/pays`, priority: 0.85, changeFrequency: "weekly" as const },
-  ].map((r) => ({ ...r, lastModified: aujourdhui }));
+  ];
 
-  /* Les pages de confiance et les pages légales, à la date de leur dernière révision. */
+  /* La date du registre légal ne vaut pas pour les pages de confiance. */
   const confiance = [
     ["/methodologie", 0.6], ["/sources", 0.6], ["/contact", 0.5], ["/plan-du-site", 0.4],
     ["/mentions-legales", 0.3], ["/confidentialite", 0.3], ["/cookies", 0.3], ["/cgu", 0.3], ["/moderation", 0.3], ["/accessibilite", 0.3],
-  ].map(([c, p]) => ({ url: `${siteUrl}${c}`, priority: p as number, changeFrequency: "yearly" as const, lastModified: new Date(MAJ_LEGAL) }));
+  ].map(([c, p]) => ({ url: `${siteUrl}${c}`, priority: p as number, changeFrequency: "yearly" as const, ...(["/mentions-legales", "/confidentialite", "/cookies", "/cgu", "/moderation", "/accessibilite"].includes(c as string) ? { lastModified: new Date(MAJ_LEGAL) } : {}) }));
 
   /* Une page par classement, une page par ressource : les réponses précises. */
   const precises = [
-    { url: `${siteUrl}/classements`, priority: 0.85, changeFrequency: "monthly" as const, lastModified: aujourdhui },
-    ...INDICATEURS.map((i) => ({ url: `${siteUrl}/classements/${i.slug}`, priority: 0.8, changeFrequency: "monthly" as const, lastModified: aujourdhui })),
-    ...pagesRessources().map((r) => ({ url: `${siteUrl}/ressources/${r.slug}`, priority: 0.8, changeFrequency: "yearly" as const, lastModified: aujourdhui })),
-    ...paysAvecRessources().map((s) => ({ url: `${siteUrl}/pays/${s}/ressources`, priority: 0.6, changeFrequency: "yearly" as const, lastModified: aujourdhui })),
+    { url: `${siteUrl}/classements`, priority: 0.85, changeFrequency: "monthly" as const },
+    ...INDICATEURS.map((i) => ({ url: `${siteUrl}/classements/${i.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
+    ...pagesRessources().map((r) => ({ url: `${siteUrl}/ressources/${r.slug}`, priority: 0.8, changeFrequency: "yearly" as const })),
+    ...paysAvecRessources().map((s) => ({ url: `${siteUrl}/pays/${s}/ressources`, priority: 0.6, changeFrequency: "yearly" as const })),
   ];
 
   return [
@@ -114,13 +110,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...rubriques,
     {
       url: siteUrl,
-      lastModified: LAST_MODIFIED_STATIC,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${siteUrl}/articles`,
-      lastModified: LAST_MODIFIED_STATIC,
       changeFrequency: "weekly" as const,
       priority: 0.7,
     },

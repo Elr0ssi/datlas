@@ -16,12 +16,11 @@ import { CONTACT, EQUIPE } from "@/data/equipe";
    que le reste du projet refuse.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-import { SITE_URL as siteUrl } from "@/lib/site";
+import { DESCRIPTION_SITE, ID_ORGANISATION, ID_SITE, SITE_URL as siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "À propos : qui nous sommes et comment nous travaillons | Datlas" },
-  description:
-    "Datlas rend lisibles les données publiques du monde : sources diversifiées, chiffres recoupés et datés. Notre mission, notre méthode, nos limites.",
+  title: { absolute: "À propos de Datlas : atlas des données mondiales" },
+  description: DESCRIPTION_SITE,
   keywords: ["à propos", "qui sommes-nous", "équipe", "méthode éditoriale", "données publiques"],
   alternates: { canonical: "/a-propos" },
   openGraph: {
@@ -43,12 +42,13 @@ export default function Page() {
     "@type": "AboutPage",
     name: "À propos de Datlas",
     url: `${siteUrl}/a-propos`,
+    isPartOf: { "@id": ID_SITE },
     mainEntity: {
     "@type": "Organization",
+    "@id": ID_ORGANISATION,
     name: "Datlas",
     url: siteUrl,
-    description:
-      "Datlas rend lisibles des données publiques en diversifiant ses sources, en les recoupant et en rendant chaque chiffre traçable jusqu'à sa publication d'origine.",
+    description: DESCRIPTION_SITE,
     ...(CONTACT ? { email: CONTACT } : {}),
     contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${siteUrl}/contact` },
     ...(EQUIPE.length
@@ -84,19 +84,18 @@ export default function Page() {
           <span>À propos</span>
         </nav>
 
-        <h1 className="hub-h1">À propos</h1>
+        <h1 className="hub-h1">À propos de Datlas</h1>
         <p className="hub-chapo">
-          Datlas rend lisibles des données publiques. Pas plus, et pas moins : nous ne
-          produisons aucune mesure, nous reprenons celles d’institutions qui les publient, et
-          nous nous rendons responsables de la manière dont elles sont présentées.
+          Datlas est un atlas de données publiques pour comparer les pays et comprendre
+          l’économie, la démographie et la géopolitique. Nous ne réalisons pas d’enquêtes statistiques ;
+          nous rendons lisibles les données publiées par les institutions et expliquons leurs limites.
         </p>
 
         <h2 className="hub-h2">Ce que nous faisons</h2>
         <ul className="hub-puces">
           <li>
-            <b>Diversifier les sources.</b> Un chiffre confirmé par une seule publication reste un
-            chiffre fragile. Nous cherchons systématiquement une deuxième institution qui mesure la
-            même chose, même quand elle la mesure autrement.
+            <b>Revenir à la source primaire.</b> Nous cherchons la publication d’origine et
+            croisons les sources quand elles mesurent un phénomène comparable.
           </li>
           <li>
             <b>Recouper.</b> Quand deux sources divergent, nous ne choisissons pas la plus
@@ -123,9 +122,8 @@ export default function Page() {
             raccourcis économiquement faux. Nous ne les employons pas.
           </li>
           <li>
-            <b>Nous ne prétendons pas à la neutralité.</b> Choisir un indicateur, une période, une
-            échelle, c’est déjà un point de vue. Nous rendons ces choix visibles plutôt que
-            de les présenter comme une objectivité de machine.
+            <b>Nous explicitons les choix de présentation.</b> L’indicateur, la période et
+            l’échelle influencent ce qu’on observe. Nous séparons ces choix des faits mesurés.
           </li>
         </ul>
 

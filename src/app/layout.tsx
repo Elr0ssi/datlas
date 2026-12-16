@@ -14,7 +14,7 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-import { SITE_URL as siteUrl } from "@/lib/site";
+import { DESCRIPTION_SITE, TITRE_ACCUEIL, ID_ORGANISATION, ID_SITE, SITE_URL as siteUrl } from "@/lib/site";
 
 /* L'écran entier : le fond de la page passe sous l'encoche et l'heure, comme sur une app. */
 export const viewport: Viewport = {
@@ -24,47 +24,20 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Datlas · Maîtriser le monde en données : apprendre en s'amusant",
+    default: TITRE_ACCUEIL,
     template: "%s | Datlas",
   },
-  description:
-    "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
-  keywords: [
-    "PIB par pays",
-    "population par pays",
-    "comparer deux pays",
-    "dette publique par pays",
-    "inflation par pays",
-    "taux de chômage par pays",
-    "classement des pays",
-    "carte du monde interactive",
-    "globe interactif",
-    "données économiques mondiales",
-    "données démographiques",
-    "évolution du PIB depuis 1960",
-    "population mondiale en temps réel",
-    "statistiques par pays",
-    "apprendre la géopolitique",
-    "comprendre l'économie mondiale",
-    "apprentissage ludique et interactif",
-    "réviser avec des cartes",
-    "apprendre l'anglais en lisant l'actualité",
-  ],
+  description: DESCRIPTION_SITE,
   metadataBase: new URL(siteUrl),
   openGraph: {
     type: "website",
     siteName: "Datlas",
     locale: "fr_FR",
     url: siteUrl,
-    title: "Datlas · Maîtriser le monde en données : apprendre en s'amusant",
-    description:
-      "Géopolitique, économie, démographie, conflits, ressources : apprendre de façon ludique et interactive, et retenir dans le temps.",
+    title: TITRE_ACCUEIL,
+    description: DESCRIPTION_SITE,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Datlas · Maîtriser le monde en données : apprendre en s'amusant",
-    description: "Géopolitique, économie, démographie : apprendre de façon ludique et interactive, et retenir dans le temps.",
-  },
+  twitter: { card: "summary_large_image", title: TITRE_ACCUEIL, description: DESCRIPTION_SITE },
   /* La vérification de propriété des outils pour webmasters, si elle passe par une balise (la vérification DNS du domaine n'en a pas besoin).
      Les valeurs viennent des variables d'environnement : aucun identifiant n'est écrit dans le code. */
   verification: {
@@ -90,26 +63,22 @@ export default function RootLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": ID_SITE,
     name: "Datlas",
-    description:
-      "Apprendre le monde de façon ludique et interactive : géopolitique, économie, démographie, conflits et ressources, sur des globes, des classements et des articles sourcés, avec révision espacée et traduction en anglais.",
+    description: DESCRIPTION_SITE,
     url: siteUrl,
     inLanguage: "fr",
-    copyrightHolder: { "@type": "Organization", name: "Datlas" },
-    publisher: {
-      "@type": "Organization",
-      name: "Datlas",
-      url: siteUrl,
-    },
+    copyrightHolder: { "@id": ID_ORGANISATION },
+    publisher: { "@id": ID_ORGANISATION },
   };
 
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ID_ORGANISATION,
     name: "Datlas",
     url: siteUrl,
-    description:
-      "Plateforme d'apprentissage par les données : maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde, de façon ludique et interactive, pour retenir dans le temps.",
+    description: DESCRIPTION_SITE,
     logo: { "@type": "ImageObject", url: `${siteUrl}/icon-512.png`, width: 512, height: 512 },
     contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${siteUrl}/contact`, availableLanguage: ["French", "English"] },
     publishingPrinciples: `${siteUrl}/methodologie`,
@@ -118,7 +87,6 @@ export default function RootLayout({
     ownershipFundingInfo: `${siteUrl}/mentions-legales`,
     actionableFeedbackPolicy: `${siteUrl}/contact`,
     knowsAbout: ["Économie mondiale", "Produit intérieur brut", "Dette publique", "Démographie", "Population mondiale", "Conflits armés", "Géopolitique", "Production agricole mondiale"],
-    sameAs: [],
   };
 
   return (

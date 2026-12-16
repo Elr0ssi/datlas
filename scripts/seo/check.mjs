@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+
+const base = new URL(process.argv[2] ?? "http://127.0.0.1:3000");
+const canonical = new URL(process.argv[3] ?? "https://www.datlas.world");
+const publicUrl = (p) => new URL(p, canonical).href;
+async function body(p) {
+  const response = await fetch(new URL(p, base), { redirect: "manual", signal: AbortSignal.timeout(65_000) });
+  assert.equal(response.status, 200, p);
+  return response.text();
+}
+
+const [home, about, ranking, test, sitemap, robots, llms] = await Promise.all(
+  ["/", "/a-propos", "/classements/pib", "/lab/datlas-home-v2", "/sitemap.xml", "/robots.txt", "/llms.txt"].map(body)
+);
+function metaElements(html, type) {
+  return [...html.matchAll(new RegExp(`<${type}\\b[^>]*>`, "gi"))].map(m => m[0]);
+}
+function canon(html, p) {
+  const tag = metaElements(html, "link").find(x => x.includes('rel="canonical"'));
+  assert.ok(tag, `Canonicité absente : ${p}`);
+  const href = /href="([^"]*)"/.exec(tag)?.[1];
+  assert.ok(href);
+  assert.equal(new URL(href).href, publicUrl(p));
+}
+canon(home, "/");
+canon(about, "/a-propos");
+canon(ranking, "/classements/pib");
+for (const path of ["/a-propos", "/methodologie", "/sources"]) assert.ok(home.includes(`href="${path}"`), path);
+assert.match(home, /<title>Datlas : atlas des données mondiales et comparateur de pays<\/title>/);
+assert.match(home, /atlas des données publiques pour comprendre le monde et comparer les pays/);
+assert.match(home, /id="datlas-origine-donnees"/);
+assert.ok(home.includes('href="https://data.worldbank.org/"'));
+assert.ok(metaElements(test, "meta").some(x => x.includes('name="robots"') && x.includes("noindex")));
+assert.ok(!sitemap.includes("/lab/datlas-home-v2"));
+assert.ok(!sitemap.includes("/france/economie"));
+const loc = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/gs)].map(m=>m[1].trim());
+assert.ok(loc.length > 2000, "Sitemap incomplet");
+assert.equal(new Set(loc).size, loc.length);
+assert.ok(loc.every(u => new URL(u).origin === canonical.origin));
+const pairs = (sitemap.split("</url>").filter(x => /<loc>[^<]*\/comparer\//.test(x)));
+assert.ok(pairs.length > 100 && pairs.every(x => !x.includes("<lastmod>")), "Dates des comparaisons non vérifiées");
+assert.match(robots, /OAI-SearchBot/i);
+assert.ok(!llms.includes("/pays/<pays>/ressources"));
+function entities(html) {
+  return [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+    .flatMap(m => { const data = JSON.parse(m[1]); return data["@graph"] ?? [data]; });
+}
+assert.ok(entities(home).some(node => node["@type"] === "WebSite" && node["@id"] === publicUrl("/#website") && node.publisher?.["@id"] === publicUrl("/#organization")));
+assert.ok(entities(about).some(node => node["@type"] === "AboutPage" && node.mainEntity?.["@id"] === publicUrl("/#organization")));
+const dataset = entities(ranking).find(node => node["@type"] === "Dataset");
+assert.match(dataset?.temporalCoverage, /^\d{4}(?:\/\d{4})?$/);
+if (dataset.temporalCoverage.includes("/")) {
+  assert.match(ranking, /dernières données disponibles/);
+  assert.match(ranking, /cet ordre ne compare pas tous les pays à une même date/);
+}
+console.log(`SEO vérifié : ${loc.length} URLs, ${pairs.length} comparaisons, identité cohérente, FAQ visible, Test hors index.`);

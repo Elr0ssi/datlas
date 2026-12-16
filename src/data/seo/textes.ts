@@ -8,6 +8,8 @@ import { statutDemographie } from "@/data/demographie/meta";
 export interface QR {
   q: string;
   r: string;
+  id?: string;
+  sources?: { label: string; href: string }[];
 }
 
 const SRC_ECO = "Banque mondiale (WDI), FMI";
