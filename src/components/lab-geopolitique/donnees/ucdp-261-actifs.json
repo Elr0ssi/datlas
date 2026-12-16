@@ -1,0 +1,1402 @@
+{
+ "source": {
+  "organisme": "Uppsala Conflict Data Program (UCDP), Université d'Uppsala",
+  "jeux": [
+   {
+    "nom": "UCDP/PRIO Armed Conflict Dataset",
+    "version": "26.1",
+    "fichier": "UcdpPrioConflict_v26_1.csv",
+    "sha256": "2aea044f1bcae7b050bb6c79fb796743e787edeed3b90e74e146cfc4e5b05447",
+    "url": "https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-261-csv.zip"
+   },
+   {
+    "nom": "UCDP Battle-Related Deaths Dataset (conflict-level)",
+    "version": "26.1",
+    "fichier": "BattleDeaths_v26_1_conf.csv",
+    "sha256": "b34ecb57f1fc0e73d4bfd7b080212da429af3135a8d360b1c902e45506f81147",
+    "url": "https://ucdp.uu.se/downloads/brd/ucdp-brd-conf-261-csv.zip"
+   }
+  ],
+  "licence": "CC BY 4.0",
+  "attribution": "Uppsala Conflict Data Program (UCDP)",
+  "references": [
+   "Davies, Shawn, Therése Pettersson & Magnus Öberg (2026). Organized violence 1989–2025, and violent political protests. Journal of Peace Research. https://doi.org/10.1093/jopres/xjag046",
+   "Gleditsch, Nils Petter et al. (2002). Armed Conflict 1946–2001: A New Dataset. Journal of Peace Research 39(5)."
+  ],
+  "date_recuperation": "2026-12-15"
+ },
+ "version": "26.1",
+ "annees": [
+  2023,
+  2024,
+  2025
+ ],
+ "derniere_annee": 2025,
+ "conflits": [
+  {
+   "id": 13243,
+   "lieu": "Russia (Soviet Union), Ukraine",
+   "campA": "Government of Russia (Soviet Union)",
+   "campB": "Government of Ukraine",
+   "incompatibilite": 3,
+   "territoire": "Crimea",
+   "type": 2,
+   "intensite": 2,
+   "debut": "2014-03-18",
+   "region": "1",
+   "deces": {
+    "2023": 76254,
+    "2024": 102120,
+    "2025": 94741
+   },
+   "fourchette": {
+    "basse": 87321,
+    "haute": 140889
+   }
+  },
+  {
+   "id": 234,
+   "lieu": "Israel",
+   "campA": "Government of Israel",
+   "campB": "Hamas, Palestinian Mujahideen Movement, PIJ, PRC",
+   "incompatibilite": 1,
+   "territoire": "Palestine",
+   "type": 3,
+   "intensite": 2,
+   "debut": "1948-05-15",
+   "region": "2",
+   "deces": {
+    "2023": 26789,
+    "2024": 21595,
+    "2025": 14434
+   },
+   "fourchette": {
+    "basse": 13818,
+    "haute": 15110
+   }
+  },
+  {
+   "id": 309,
+   "lieu": "Sudan",
+   "campA": "Government of Sudan",
+   "campB": "RSF, SFA, SPLM/A-North",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 2,
+   "debut": "1971-07-22",
+   "region": "4",
+   "deces": {
+    "2023": 11760,
+    "2024": 4684,
+    "2025": 12269
+   },
+   "fourchette": {
+    "basse": 11718,
+    "haute": 12661
+   }
+  },
+  {
+   "id": 283,
+   "lieu": "DR Congo (Zaire)",
+   "campA": "Government of DR Congo (Zaire)",
+   "campB": "AFC, CRP",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 4,
+   "intensite": 2,
+   "debut": "1964-01-03",
+   "region": "4",
+   "deces": {
+    "2023": 202,
+    "2024": 909,
+    "2025": 4428
+   },
+   "fourchette": {
+    "basse": 4253,
+    "haute": 21297
+   }
+  },
+  {
+   "id": 16069,
+   "lieu": "Ethiopia",
+   "campA": "Government of Ethiopia",
+   "campB": "Fano",
+   "incompatibilite": 3,
+   "territoire": "Amhara",
+   "type": 3,
+   "intensite": 2,
+   "debut": "2023-05-25",
+   "region": "4",
+   "deces": {
+    "2023": 1255,
+    "2024": 2191,
+    "2025": 3835
+   },
+   "fourchette": {
+    "basse": 2275,
+    "haute": 12282
+   }
+  },
+  {
+   "id": 337,
+   "lieu": "Somalia",
+   "campA": "Government of Somalia",
+   "campB": "Al-Shabaab",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 4,
+   "intensite": 2,
+   "debut": "1982-01-18",
+   "region": "4",
+   "deces": {
+    "2023": 3859,
+    "2024": 2191,
+    "2025": 2989
+   },
+   "fourchette": {
+    "basse": 2963,
+    "haute": 3567
+   }
+  },
+  {
+   "id": 360,
+   "lieu": "Burkina Faso",
+   "campA": "Government of Burkina Faso",
+   "campB": "JNIM",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 4,
+   "intensite": 2,
+   "debut": "1987-10-15",
+   "region": "4",
+   "deces": {
+    "2023": 3989,
+    "2024": 2136,
+    "2025": 2939
+   },
+   "fourchette": {
+    "basse": 2870,
+    "haute": 4367
+   }
+  },
+  {
+   "id": 404,
+   "lieu": "Pakistan",
+   "campA": "Government of Pakistan",
+   "campB": "HGB, IMP, TTP",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 2,
+   "debut": "1990-02-11",
+   "region": "3",
+   "deces": {
+    "2023": 872,
+    "2024": 1305,
+    "2025": 2511
+   },
+   "fourchette": {
+    "basse": 2437,
+    "haute": 2763
+   }
+  },
+  {
+   "id": 13641,
+   "lieu": "Nigeria",
+   "campA": "Government of Nigeria",
+   "campB": "IS",
+   "incompatibilite": 1,
+   "territoire": "Islamic State",
+   "type": 4,
+   "intensite": 2,
+   "debut": "2015-03-15",
+   "region": "4",
+   "deces": {
+    "2023": 1545,
+    "2024": 1163,
+    "2025": 1662
+   },
+   "fourchette": {
+    "basse": 1489,
+    "haute": 1863
+   }
+  },
+  {
+   "id": 222,
+   "lieu": "Myanmar (Burma)",
+   "campA": "Government of Myanmar (Burma)",
+   "campB": "NUG, PSLF",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 2,
+   "debut": "1948-02-29",
+   "region": "3",
+   "deces": {
+    "2023": 1690,
+    "2024": 1232,
+    "2025": 1353
+   },
+   "fourchette": {
+    "basse": 1349,
+    "haute": 1992
+   }
+  },
+  {
+   "id": 14609,
+   "lieu": "Iran, Israel",
+   "campA": "Government of Iran",
+   "campB": "Government of Israel",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 2,
+   "intensite": 2,
+   "debut": "2017-03-19",
+   "region": "2",
+   "deces": {
+    "2023": 160,
+    "2024": 549,
+    "2025": 1222
+   },
+   "fourchette": {
+    "basse": 1094,
+    "haute": 1224
+   }
+  },
+  {
+   "id": 381,
+   "lieu": "Haiti",
+   "campA": "Government of Haiti",
+   "campB": "Viv Ansanm",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 4,
+   "intensite": 2,
+   "debut": "1989-04-03",
+   "region": "5",
+   "deces": {
+    "2023": null,
+    "2024": 217,
+    "2025": 1211
+   },
+   "fourchette": {
+    "basse": 1113,
+    "haute": 1336
+   }
+  },
+  {
+   "id": 11347,
+   "lieu": "Mali",
+   "campA": "Government of Mali",
+   "campB": "JNIM",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 4,
+   "intensite": 2,
+   "debut": "2009-06-10",
+   "region": "4",
+   "deces": {
+    "2023": 886,
+    "2024": 760,
+    "2025": 1086
+   },
+   "fourchette": {
+    "basse": 1043,
+    "haute": 1455
+   }
+  },
+  {
+   "id": 16099,
+   "lieu": "United Kingdom, United States of America, Yemen (North Yemen)",
+   "campA": "Government of United Kingdom, Government of United States of America",
+   "campB": "Government of Yemen (North Yemen)",
+   "incompatibilite": 1,
+   "territoire": "Red Sea, Bab al Mandab and Gulf of Aden",
+   "type": 2,
+   "intensite": 1,
+   "debut": "2023-12-31",
+   "region": "1, 2, 5",
+   "deces": {
+    "2023": null,
+    "2024": 130,
+    "2025": 781
+   },
+   "fourchette": {
+    "basse": 337,
+    "haute": 1044
+   }
+  },
+  {
+   "id": 13639,
+   "lieu": "Niger",
+   "campA": "Government of Niger",
+   "campB": "IS",
+   "incompatibilite": 1,
+   "territoire": "Islamic State",
+   "type": 4,
+   "intensite": 1,
+   "debut": "2015-03-26",
+   "region": "4",
+   "deces": {
+    "2023": 247,
+    "2024": 485,
+    "2025": 535
+   },
+   "fourchette": {
+    "basse": 521,
+    "haute": 641
+   }
+  },
+  {
+   "id": 325,
+   "lieu": "Pakistan",
+   "campA": "Government of Pakistan",
+   "campB": "BRAS",
+   "incompatibilite": 1,
+   "territoire": "Balochistan",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1973-05-18",
+   "region": "3",
+   "deces": {
+    "2023": 110,
+    "2024": 318,
+    "2025": 526
+   },
+   "fourchette": {
+    "basse": 475,
+    "haute": 1815
+   }
+  },
+  {
+   "id": 299,
+   "lieu": "Syria",
+   "campA": "Government of Syria",
+   "campB": "Military Council for the Liberation of Syria",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "1966-02-23",
+   "region": "2",
+   "deces": {
+    "2023": 1001,
+    "2024": 1459,
+    "2025": 500
+   },
+   "fourchette": {
+    "basse": 500,
+    "haute": 500
+   }
+  },
+  {
+   "id": 413,
+   "lieu": "Ethiopia",
+   "campA": "Government of Ethiopia",
+   "campB": "OLA",
+   "incompatibilite": 1,
+   "territoire": "Oromiya",
+   "type": 4,
+   "intensite": 1,
+   "debut": "1974-08-31",
+   "region": "4",
+   "deces": {
+    "2023": 464,
+    "2024": 685,
+    "2025": 477
+   },
+   "fourchette": {
+    "basse": 421,
+    "haute": 4420
+   }
+  },
+  {
+   "id": 230,
+   "lieu": "Yemen (North Yemen)",
+   "campA": "Government of Yemen (North Yemen)",
+   "campB": "Forces of the Presidential Leadership Council",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 4,
+   "intensite": 1,
+   "debut": "1948-03-15",
+   "region": "2",
+   "deces": {
+    "2023": 808,
+    "2024": 779,
+    "2025": 444
+   },
+   "fourchette": {
+    "basse": 405,
+    "haute": 450
+   }
+  },
+  {
+   "id": 227,
+   "lieu": "India",
+   "campA": "Government of India",
+   "campB": "CPI-Maoist",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "1948-05-01",
+   "region": "3",
+   "deces": {
+    "2023": 96,
+    "2024": 326,
+    "2025": 417
+   },
+   "fourchette": {
+    "basse": 415,
+    "haute": 430
+   }
+  },
+  {
+   "id": 426,
+   "lieu": "Israel",
+   "campA": "Government of Israel",
+   "campB": "Hezbollah",
+   "incompatibilite": 1,
+   "territoire": "Southern Lebanon",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1986-09-30",
+   "region": "2",
+   "deces": {
+    "2023": 139,
+    "2024": 4362,
+    "2025": 337
+   },
+   "fourchette": {
+    "basse": 337,
+    "haute": 339
+   }
+  },
+  {
+   "id": 289,
+   "lieu": "Colombia",
+   "campA": "Government of Colombia",
+   "campB": "ELN, EMBF, FARC-EMC",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "1964-12-31",
+   "region": "5",
+   "deces": {
+    "2023": 89,
+    "2024": 226,
+    "2025": 298
+   },
+   "fourchette": {
+    "basse": 279,
+    "haute": 330
+   }
+  },
+  {
+   "id": 223,
+   "lieu": "Myanmar (Burma)",
+   "campA": "Government of Myanmar (Burma)",
+   "campB": "ULA",
+   "incompatibilite": 1,
+   "territoire": "Arakan",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1948-01-31",
+   "region": "3",
+   "deces": {
+    "2023": 80,
+    "2024": 515,
+    "2025": 286
+   },
+   "fourchette": {
+    "basse": 286,
+    "haute": 321
+   }
+  },
+  {
+   "id": 11345,
+   "lieu": "South Sudan",
+   "campA": "Government of South Sudan",
+   "campB": "SPLM/A - IO",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "2011-08-20",
+   "region": "4",
+   "deces": {
+    "2023": null,
+    "2024": null,
+    "2025": 282
+   },
+   "fourchette": {
+    "basse": 277,
+    "haute": 446
+   }
+  },
+  {
+   "id": 294,
+   "lieu": "Cambodia (Kampuchea), Thailand",
+   "campA": "Government of Cambodia (Kampuchea)",
+   "campB": "Government of Thailand",
+   "incompatibilite": 1,
+   "territoire": "Common Border",
+   "type": 2,
+   "intensite": 1,
+   "debut": "1975-12-15",
+   "region": "3",
+   "deces": {
+    "2023": null,
+    "2024": null,
+    "2025": 252
+   },
+   "fourchette": {
+    "basse": 249,
+    "haute": 442
+   }
+  },
+  {
+   "id": 14845,
+   "lieu": "Mozambique",
+   "campA": "Government of Mozambique",
+   "campB": "IS",
+   "incompatibilite": 1,
+   "territoire": "Islamic State",
+   "type": 4,
+   "intensite": 1,
+   "debut": "2019-06-04",
+   "region": "4",
+   "deces": {
+    "2023": 176,
+    "2024": 151,
+    "2025": 245
+   },
+   "fourchette": {
+    "basse": 164,
+    "haute": 285
+   }
+  },
+  {
+   "id": 231,
+   "lieu": "Myanmar (Burma)",
+   "campA": "Government of Myanmar (Burma)",
+   "campB": "KIO",
+   "incompatibilite": 1,
+   "territoire": "Kachin",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1949-12-31",
+   "region": "3",
+   "deces": {
+    "2023": 293,
+    "2024": 283,
+    "2025": 220
+   },
+   "fourchette": {
+    "basse": 190,
+    "haute": 253
+   }
+  },
+  {
+   "id": 416,
+   "lieu": "Central African Republic",
+   "campA": "Government of Central African Republic",
+   "campB": "CMSPR, CPC, CPC-F",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 4,
+   "intensite": 1,
+   "debut": "2001-05-27",
+   "region": "4",
+   "deces": {
+    "2023": 230,
+    "2024": 177,
+    "2025": 197
+   },
+   "fourchette": {
+    "basse": 193,
+    "haute": 213
+   }
+  },
+  {
+   "id": 297,
+   "lieu": "Nigeria",
+   "campA": "Government of Nigeria",
+   "campB": "JAS",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 4,
+   "intensite": 1,
+   "debut": "1966-01-15",
+   "region": "4",
+   "deces": {
+    "2023": 464,
+    "2024": 222,
+    "2025": 195
+   },
+   "fourchette": {
+    "basse": 148,
+    "haute": 220
+   }
+  },
+  {
+   "id": 14113,
+   "lieu": "Mali",
+   "campA": "Government of Mali",
+   "campB": "IS",
+   "incompatibilite": 1,
+   "territoire": "Islamic State",
+   "type": 4,
+   "intensite": 1,
+   "debut": "2017-02-04",
+   "region": "4",
+   "deces": {
+    "2023": 182,
+    "2024": 128,
+    "2025": 189
+   },
+   "fourchette": {
+    "basse": 188,
+    "haute": 236
+   }
+  },
+  {
+   "id": 11639,
+   "lieu": "Afghanistan, Pakistan",
+   "campA": "Government of Afghanistan",
+   "campB": "Government of Pakistan",
+   "incompatibilite": 1,
+   "territoire": "Durand line",
+   "type": 2,
+   "intensite": 1,
+   "debut": "2005-01-03",
+   "region": "3",
+   "deces": {
+    "2023": null,
+    "2024": 61,
+    "2025": 178
+   },
+   "fourchette": {
+    "basse": 86,
+    "haute": 426
+   }
+  },
+  {
+   "id": 13809,
+   "lieu": "Syria",
+   "campA": "Government of Syria",
+   "campB": "SDF",
+   "incompatibilite": 3,
+   "territoire": "Rojava Kurdistan",
+   "type": 4,
+   "intensite": 1,
+   "debut": "2015-12-06",
+   "region": "2",
+   "deces": {
+    "2023": 40,
+    "2024": 78,
+    "2025": 171
+   },
+   "fourchette": {
+    "basse": 170,
+    "haute": 193
+   }
+  },
+  {
+   "id": 430,
+   "lieu": "Niger",
+   "campA": "Government of Niger",
+   "campB": "JNIM",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "1991-10-25",
+   "region": "4",
+   "deces": {
+    "2023": 48,
+    "2024": 440,
+    "2025": 167
+   },
+   "fourchette": {
+    "basse": 153,
+    "haute": 198
+   }
+  },
+  {
+   "id": 16470,
+   "lieu": "Israel, Yemen (North Yemen)",
+   "campA": "Government of Israel",
+   "campB": "Government of Yemen (North Yemen)",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 2,
+   "intensite": 1,
+   "debut": "2024-12-26",
+   "region": "2",
+   "deces": {
+    "2023": null,
+    "2024": null,
+    "2025": 164
+   },
+   "fourchette": {
+    "basse": 94,
+    "haute": 197
+   }
+  },
+  {
+   "id": 221,
+   "lieu": "Myanmar (Burma)",
+   "campA": "Government of Myanmar (Burma)",
+   "campB": "KNU",
+   "incompatibilite": 1,
+   "territoire": "Karen",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1948-12-31",
+   "region": "3",
+   "deces": {
+    "2023": 191,
+    "2024": 177,
+    "2025": 151
+   },
+   "fourchette": {
+    "basse": 151,
+    "haute": 320
+   }
+  },
+  {
+   "id": 15256,
+   "lieu": "Benin",
+   "campA": "Government of Benin",
+   "campB": "JNIM",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "2020-02-09",
+   "region": "4",
+   "deces": {
+    "2023": 28,
+    "2024": 77,
+    "2025": 149
+   },
+   "fourchette": {
+    "basse": 140,
+    "haute": 193
+   }
+  },
+  {
+   "id": 209,
+   "lieu": "Philippines",
+   "campA": "Government of Philippines",
+   "campB": "CPP",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "1946-07-31",
+   "region": "3",
+   "deces": {
+    "2023": 164,
+    "2024": 133,
+    "2025": 141
+   },
+   "fourchette": {
+    "basse": 135,
+    "haute": 141
+   }
+  },
+  {
+   "id": 14129,
+   "lieu": "Cameroon",
+   "campA": "Government of Cameroon",
+   "campB": "Ambazonia insurgents",
+   "incompatibilite": 1,
+   "territoire": "Ambazonia",
+   "type": 3,
+   "intensite": 1,
+   "debut": "2017-09-16",
+   "region": "4",
+   "deces": {
+    "2023": 193,
+    "2024": 168,
+    "2025": 133
+   },
+   "fourchette": {
+    "basse": 130,
+    "haute": 136
+   }
+  },
+  {
+   "id": 14197,
+   "lieu": "Somalia",
+   "campA": "Government of Somalia",
+   "campB": "IS",
+   "incompatibilite": 1,
+   "territoire": "Islamic State",
+   "type": 4,
+   "intensite": 1,
+   "debut": "2018-02-08",
+   "region": "4",
+   "deces": {
+    "2023": null,
+    "2024": null,
+    "2025": 106
+   },
+   "fourchette": {
+    "basse": 72,
+    "haute": 106
+   }
+  },
+  {
+   "id": 291,
+   "lieu": "Indonesia",
+   "campA": "Government of Indonesia",
+   "campB": "OPM",
+   "incompatibilite": 1,
+   "territoire": "West Papua",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1965-07-28",
+   "region": "3",
+   "deces": {
+    "2023": 59,
+    "2024": 57,
+    "2025": 104
+   },
+   "fourchette": {
+    "basse": 74,
+    "haute": 132
+   }
+  },
+  {
+   "id": 364,
+   "lieu": "India",
+   "campA": "Government of India",
+   "campB": "Kashmir insurgents",
+   "incompatibilite": 1,
+   "territoire": "Kashmir",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1984-02-06",
+   "region": "3",
+   "deces": {
+    "2023": 119,
+    "2024": 112,
+    "2025": 93
+   },
+   "fourchette": {
+    "basse": 87,
+    "haute": 158
+   }
+  },
+  {
+   "id": 13840,
+   "lieu": "Burkina Faso",
+   "campA": "Government of Burkina Faso",
+   "campB": "IS",
+   "incompatibilite": 1,
+   "territoire": "Islamic State",
+   "type": 4,
+   "intensite": 1,
+   "debut": "2017-10-23",
+   "region": "4",
+   "deces": {
+    "2023": 817,
+    "2024": 63,
+    "2025": 92
+   },
+   "fourchette": {
+    "basse": 92,
+    "haute": 124
+   }
+  },
+  {
+   "id": 16038,
+   "lieu": "Mali",
+   "campA": "Government of Mali",
+   "campB": "FLA",
+   "incompatibilite": 3,
+   "territoire": "Azawad",
+   "type": 4,
+   "intensite": 1,
+   "debut": "2023-08-04",
+   "region": "4",
+   "deces": {
+    "2023": 170,
+    "2024": 123,
+    "2025": 82
+   },
+   "fourchette": {
+    "basse": 81,
+    "haute": 144
+   }
+  },
+  {
+   "id": 259,
+   "lieu": "Iraq",
+   "campA": "Government of Iraq",
+   "campB": "IS",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 4,
+   "intensite": 1,
+   "debut": "1958-07-14",
+   "region": "2",
+   "deces": {
+    "2023": 203,
+    "2024": 217,
+    "2025": 77
+   },
+   "fourchette": {
+    "basse": 75,
+    "haute": 85
+   }
+  },
+  {
+   "id": 253,
+   "lieu": "Myanmar (Burma)",
+   "campA": "Government of Myanmar (Burma)",
+   "campB": "KNPP",
+   "incompatibilite": 1,
+   "territoire": "Karenni",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1957-12-31",
+   "region": "3",
+   "deces": {
+    "2023": 150,
+    "2024": 28,
+    "2025": 73
+   },
+   "fourchette": {
+    "basse": 73,
+    "haute": 93
+   }
+  },
+  {
+   "id": 358,
+   "lieu": "Togo",
+   "campA": "Government of Togo",
+   "campB": "JNIM",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "1986-09-23",
+   "region": "4",
+   "deces": {
+    "2023": 29,
+    "2024": 46,
+    "2025": 69
+   },
+   "fourchette": {
+    "basse": 18,
+    "haute": 69
+   }
+  },
+  {
+   "id": 218,
+   "lieu": "India, Pakistan",
+   "campA": "Government of India",
+   "campB": "Government of Pakistan",
+   "incompatibilite": 1,
+   "territoire": "Kashmir",
+   "type": 2,
+   "intensite": 1,
+   "debut": "1948-12-31",
+   "region": "3",
+   "deces": {
+    "2023": null,
+    "2024": null,
+    "2025": 67
+   },
+   "fourchette": {
+    "basse": 64,
+    "haute": 94
+   }
+  },
+  {
+   "id": 13638,
+   "lieu": "Cameroon",
+   "campA": "Government of Cameroon",
+   "campB": "IS",
+   "incompatibilite": 1,
+   "territoire": "Islamic State",
+   "type": 4,
+   "intensite": 1,
+   "debut": "2015-03-19",
+   "region": "4",
+   "deces": {
+    "2023": 53,
+    "2024": null,
+    "2025": 62
+   },
+   "fourchette": {
+    "basse": 62,
+    "haute": 77
+   }
+  },
+  {
+   "id": 374,
+   "lieu": "Rwanda",
+   "campA": "Government of Rwanda",
+   "campB": "FDLR-FOCA",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "1990-10-01",
+   "region": "4",
+   "deces": {
+    "2023": 132,
+    "2024": 44,
+    "2025": 60
+   },
+   "fourchette": {
+    "basse": 12,
+    "haute": 84
+   }
+  },
+  {
+   "id": 13637,
+   "lieu": "Afghanistan",
+   "campA": "Government of Afghanistan",
+   "campB": "IS",
+   "incompatibilite": 1,
+   "territoire": "Islamic State",
+   "type": 3,
+   "intensite": 1,
+   "debut": "2015-02-09",
+   "region": "3",
+   "deces": {
+    "2023": 163,
+    "2024": 105,
+    "2025": 56
+   },
+   "fourchette": {
+    "basse": 27,
+    "haute": 85
+   }
+  },
+  {
+   "id": 354,
+   "lieu": "Turkey",
+   "campA": "Government of Turkey",
+   "campB": "PKK",
+   "incompatibilite": 1,
+   "territoire": "Kurdistan",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1983-05-01",
+   "region": "2",
+   "deces": {
+    "2023": 386,
+    "2024": 239,
+    "2025": 55
+   },
+   "fourchette": {
+    "basse": 52,
+    "haute": 90
+   }
+  },
+  {
+   "id": 13936,
+   "lieu": "Pakistan",
+   "campA": "Government of Pakistan",
+   "campB": "IS",
+   "incompatibilite": 1,
+   "territoire": "Islamic State",
+   "type": 3,
+   "intensite": 1,
+   "debut": "2016-02-12",
+   "region": "3",
+   "deces": {
+    "2023": 86,
+    "2024": null,
+    "2025": 54
+   },
+   "fourchette": {
+    "basse": 51,
+    "haute": 54
+   }
+  },
+  {
+   "id": 338,
+   "lieu": "Iran",
+   "campA": "Government of Iran",
+   "campB": "Jaish al-Adl",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "1972-08-13",
+   "region": "2",
+   "deces": {
+    "2023": 34,
+    "2024": 113,
+    "2025": 52
+   },
+   "fourchette": {
+    "basse": 44,
+    "haute": 65
+   }
+  },
+  {
+   "id": 332,
+   "lieu": "Mozambique",
+   "campA": "Government of Mozambique",
+   "campB": "Naparama",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "1977-12-31",
+   "region": "4",
+   "deces": {
+    "2023": null,
+    "2024": null,
+    "2025": 51
+   },
+   "fourchette": {
+    "basse": 34,
+    "haute": 64
+   }
+  },
+  {
+   "id": 303,
+   "lieu": "Nigeria",
+   "campA": "Government of Nigeria",
+   "campB": "IPOB",
+   "incompatibilite": 1,
+   "territoire": "Biafra",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1967-07-06",
+   "region": "4",
+   "deces": {
+    "2023": 116,
+    "2024": 194,
+    "2025": 48
+   },
+   "fourchette": {
+    "basse": 30,
+    "haute": 67
+   }
+  },
+  {
+   "id": 353,
+   "lieu": "Cameroon",
+   "campA": "Government of Cameroon",
+   "campB": "JAS",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 4,
+   "intensite": 1,
+   "debut": "1960-01-31",
+   "region": "4",
+   "deces": {
+    "2023": 113,
+    "2024": 63,
+    "2025": 45
+   },
+   "fourchette": {
+    "basse": 32,
+    "haute": 53
+   }
+  },
+  {
+   "id": 13646,
+   "lieu": "Kenya",
+   "campA": "Government of Kenya",
+   "campB": "Al-Shabaab",
+   "incompatibilite": 1,
+   "territoire": "Northeastern Province and Coast",
+   "type": 3,
+   "intensite": 1,
+   "debut": "2015-03-13",
+   "region": "4",
+   "deces": {
+    "2023": 196,
+    "2024": 52,
+    "2025": 44
+   },
+   "fourchette": {
+    "basse": 43,
+    "haute": 94
+   }
+  },
+  {
+   "id": 423,
+   "lieu": "Thailand",
+   "campA": "Government of Thailand",
+   "campB": "Patani insurgents",
+   "incompatibilite": 1,
+   "territoire": "Patani",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1965-12-31",
+   "region": "3",
+   "deces": {
+    "2023": 30,
+    "2024": 34,
+    "2025": 36
+   },
+   "fourchette": {
+    "basse": 19,
+    "haute": 37
+   }
+  },
+  {
+   "id": 14692,
+   "lieu": "DR Congo (Zaire)",
+   "campA": "Government of DR Congo (Zaire)",
+   "campB": "IS",
+   "incompatibilite": 1,
+   "territoire": "Islamic State",
+   "type": 4,
+   "intensite": 1,
+   "debut": "2017-11-22",
+   "region": "4",
+   "deces": {
+    "2023": 348,
+    "2024": 150,
+    "2025": 36
+   },
+   "fourchette": {
+    "basse": 32,
+    "haute": 106
+   }
+  },
+  {
+   "id": 302,
+   "lieu": "Israel, Syria",
+   "campA": "Government of Israel",
+   "campB": "Government of Syria",
+   "incompatibilite": 1,
+   "territoire": "Golan Heights",
+   "type": 2,
+   "intensite": 1,
+   "debut": "1967-06-05",
+   "region": "2",
+   "deces": {
+    "2023": null,
+    "2024": null,
+    "2025": 35
+   },
+   "fourchette": {
+    "basse": 35,
+    "haute": 35
+   }
+  },
+  {
+   "id": 13604,
+   "lieu": "Syria",
+   "campA": "Government of Syria",
+   "campB": "IS",
+   "incompatibilite": 1,
+   "territoire": "Islamic State",
+   "type": 4,
+   "intensite": 1,
+   "debut": "2013-03-26",
+   "region": "2",
+   "deces": {
+    "2023": 459,
+    "2024": 629,
+    "2025": 29
+   },
+   "fourchette": {
+    "basse": 29,
+    "haute": 29
+   }
+  },
+  {
+   "id": 13653,
+   "lieu": "India",
+   "campA": "Government of India",
+   "campB": "UNLFW",
+   "incompatibilite": 1,
+   "territoire": "Western South East Asia",
+   "type": 3,
+   "intensite": 1,
+   "debut": "2015-04-19",
+   "region": "3",
+   "deces": {
+    "2023": null,
+    "2024": null,
+    "2025": 27
+   },
+   "fourchette": {
+    "basse": 27,
+    "haute": 27
+   }
+  },
+  {
+   "id": 333,
+   "lieu": "Afghanistan",
+   "campA": "Government of Afghanistan",
+   "campB": "NRF",
+   "incompatibilite": 2,
+   "territoire": null,
+   "type": 3,
+   "intensite": 1,
+   "debut": "1975-07-02",
+   "region": "3",
+   "deces": {
+    "2023": 78,
+    "2024": 29,
+    "2025": 25
+   },
+   "fourchette": {
+    "basse": 11,
+    "haute": 109
+   }
+  },
+  {
+   "id": 387,
+   "lieu": "Angola",
+   "campA": "Government of Angola",
+   "campB": "FLEC-FAC-TN",
+   "incompatibilite": 1,
+   "territoire": "Cabinda",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1989-08-04",
+   "region": "4",
+   "deces": {
+    "2023": null,
+    "2024": 25,
+    "2025": 25
+   },
+   "fourchette": {
+    "basse": 5,
+    "haute": 95
+   }
+  },
+  {
+   "id": 402,
+   "lieu": "Yemen (North Yemen)",
+   "campA": "Government of Yemen (North Yemen)",
+   "campB": "STC",
+   "incompatibilite": 1,
+   "territoire": "South Yemen",
+   "type": 3,
+   "intensite": 1,
+   "debut": "1994-02-21",
+   "region": "2",
+   "deces": {
+    "2023": null,
+    "2024": null,
+    "2025": 25
+   },
+   "fourchette": {
+    "basse": 20,
+    "haute": 25
+   }
+  }
+ ]
+}
