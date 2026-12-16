@@ -1,0 +1,123 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# PROPOSITION — INACTIVE. Ce fichier n'est PAS dans .github/workflows/ :
+# GitHub ne l'exécute pas. Pour l'activer, le fondateur le copie dans
+# .github/workflows/donnees-hebdo.yml (décision P1 du rapport 07-architecture).
+#
+# Ce que fait ce workflow, chaque lundi à 05:17 UTC (ou à la demande) :
+#   1. installe le dépôt (npm ci, sans build) ;
+#   2. VERROU : contrôle de forme de data/** + tests unitaires. Échec = arrêt ;
+#   3. interroge la Banque mondiale (lecture seule) et écrit un rapport de
+#      fraîcheur + des propositions dans docs/pilotage/ — JAMAIS dans data/ ;
+#   4. si des nouveautés ou révisions existent : pousse une branche
+#      donnees/hebdo-<date> et ouvre une PULL REQUEST (brouillon) étiquetée
+#      « donnees ». Aucun push sur main, aucune fusion automatique ;
+#   5. en cas d'échec : ouvre (ou commente) une issue « pipeline-donnees ».
+#
+# Garde-fous : permissions minimales, concurrence 1, refus explicite si un
+# fichier de data/ est modifié, aucun secret autre que GITHUB_TOKEN.
+# Recommandé à l'activation : protéger main (PR obligatoire + vérification
+# « verrou » requise) et ajouter un CODEOWNERS sur data/ (fondateur).
+# ═══════════════════════════════════════════════════════════════════════════
+name: Données · veille hebdomadaire
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: "Codes WDI à limiter (séparés par des virgules), vide = tous"
+        required: false
+        default: ""
+
+permissions:
+  contents: write        # pousser la branche de proposition (jamais main)
+  pull-requests: write   # ouvrir la PR de données
+  issues: write          # alerte en cas d'échec
+
+concurrency:
+  group: donnees-hebdo
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4   # à épingler par SHA à l'activation
+        with:
+          fetch-depth: 1
+
+      - name: Node 22
+        uses: actions/setup-node@v4  # à épingler par SHA à l'activation
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Installer (sans build)
+        run: npm ci --no-audit --no-fund
+
+      - name: Verrou — forme de data/ et tests
+        run: npm run pipeline:verrou
+
+      - name: Fraîcheur Banque mondiale (lecture seule)
+        id: fraicheur
+        env:
+          CODES: ${{ github.event.inputs.codes }}   # passé par l'environnement, jamais interpolé dans le script
+        run: |
+          ARGS="--proposition"
+          if [ -n "$CODES" ]; then
+            [[ "$CODES" =~ ^[A-Z0-9._,]+$ ]] || { echo "::error::codes invalides"; exit 1; }
+            ARGS="$ARGS --codes $CODES"
+          fi
+          node scripts/pipeline-donnees/fraicheur-banque-mondiale.mjs $ARGS
+          JOUR=$(date -u +%F)
+          echo "jour=$JOUR" >> "$GITHUB_OUTPUT"
+          echo "changements=$(node -e "console.log(require('./docs/pilotage/pipeline/fraicheur-banque-mondiale-$JOUR.json').changements)")" >> "$GITHUB_OUTPUT"
+
+      - name: Refuser toute écriture dans data/
+        run: |
+          if git status --porcelain -- data | grep -q .; then
+            echo "::error::Le pipeline a modifié data/ — interdit."; git status --porcelain -- data; exit 1
+          fi
+
+      - name: Conserver les rapports (artefact, 90 jours)
+        uses: actions/upload-artifact@v4  # à épingler par SHA à l'activation
+        with:
+          name: rapports-donnees-${{ steps.fraicheur.outputs.jour }}
+          path: |
+            docs/pilotage/pipeline/
+            docs/pilotage/staging/pipeline/
+          retention-days: 90
+
+      - name: Ouvrir une pull request de données (brouillon)
+        if: steps.fraicheur.outputs.changements == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JOUR: ${{ steps.fraicheur.outputs.jour }}
+        run: |
+          BRANCHE="donnees/hebdo-$JOUR"
+          git config user.name  "datlas-pipeline"
+          git config user.email "datlas-pipeline@users.noreply.github.com"
+          git switch -c "$BRANCHE"
+          git add docs/pilotage/pipeline docs/pilotage/staging/pipeline
+          git commit -m "Données : veille Banque mondiale du $JOUR (proposition, non appliquée)"
+          git push --force-with-lease origin "$BRANCHE"
+          gh label create donnees --color 0E8A16 --description "Proposition de données" 2>/dev/null || true
+          if ! gh pr view "$BRANCHE" >/dev/null 2>&1; then
+            gh pr create --draft --base main --head "$BRANCHE" --label donnees \
+              --title "Données · veille Banque mondiale du $JOUR" \
+              --body-file "docs/pilotage/pipeline/fraicheur-banque-mondiale-$JOUR.md"
+          fi
+
+      - name: Alerte en cas d'échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          gh label create pipeline-donnees --color B60205 2>/dev/null || true
+          N=$(gh issue list --label pipeline-donnees --state open --json number -q '.[0].number')
+          if [ -n "$N" ]; then gh issue comment "$N" --body "Nouvel échec : $URL"
+          else gh issue create --label pipeline-donnees --title "Pipeline de données en échec" --body "Échec du $(date -u +%F) : $URL"; fi

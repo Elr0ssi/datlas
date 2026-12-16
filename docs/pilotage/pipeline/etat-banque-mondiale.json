@@ -1,0 +1,29 @@
+{
+  "genere_le": "2026-12-16T19:56:23.380Z",
+  "source": {
+    "nom": "World Development Indicators",
+    "lastupdated": "2026-11-11"
+  },
+  "series": {
+    "FP.CPI.TOTL.ZG": {
+      "lastupdated": "2026-11-11",
+      "empreinteNote": "eb18bb9cad207d32",
+      "verifie_le": "2026-12-16T19:56:23.959Z"
+    },
+    "NE.RSB.GNFS.CD": {
+      "lastupdated": "2026-11-11",
+      "empreinteNote": "8f7a1070480879ed",
+      "verifie_le": "2026-12-16T19:56:24.258Z"
+    },
+    "NY.GDP.PCAP.CD": {
+      "lastupdated": "2026-11-11",
+      "empreinteNote": "813d3e568dd4cecc",
+      "verifie_le": "2026-12-16T19:56:24.492Z"
+    },
+    "NY.GDP.MKTP.CD": {
+      "lastupdated": "2026-11-11",
+      "empreinteNote": "1e3c8a369df752fd",
+      "verifie_le": "2026-12-16T19:56:24.662Z"
+    }
+  }
+}

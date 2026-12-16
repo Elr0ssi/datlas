@@ -1,0 +1,172 @@
+{
+  "jour": "2026-12-16",
+  "compte": {
+    "json": 1906,
+    "csv": 19,
+    "autres": 6,
+    "pays": 1672,
+    "descripteurs": 13,
+    "countries": 217,
+    "valeurs": 45035
+  },
+  "erreurs": [],
+  "avertissements": [
+    "countries/AND balance_commerciale : série vide",
+    "countries/AND inflation : série vide",
+    "countries/ASM inflation : série vide",
+    "countries/BDI balance_commerciale : série vide",
+    "countries/BMU inflation : série vide",
+    "countries/BRB balance_commerciale : série vide",
+    "countries/CHI balance_commerciale : série vide",
+    "countries/CHI inflation : série vide",
+    "countries/CUB inflation : série vide",
+    "countries/DMA balance_commerciale : série vide",
+    "countries/ERI inflation : série vide",
+    "countries/FRO inflation : série vide",
+    "countries/GIB balance_commerciale : série vide",
+    "countries/GIB inflation : série vide",
+    "countries/GIB pib : série vide",
+    "countries/GIB pib_par_habitant : série vide",
+    "countries/GRD balance_commerciale : série vide",
+    "countries/GRL inflation : série vide",
+    "countries/GUM inflation : série vide",
+    "countries/IMN balance_commerciale : série vide",
+    "countries/IMN inflation : série vide",
+    "countries/JAM balance_commerciale : série vide",
+    "countries/KNA balance_commerciale : série vide",
+    "countries/LBR balance_commerciale : série vide",
+    "countries/LCA balance_commerciale : série vide",
+    "countries/LIE balance_commerciale : série vide",
+    "countries/LIE inflation : série vide",
+    "countries/MAF balance_commerciale : série vide",
+    "countries/MAF inflation : série vide",
+    "countries/MCO balance_commerciale : série vide",
+    "countries/MCO inflation : série vide",
+    "countries/MHL inflation : série vide",
+    "countries/MMR balance_commerciale : série vide",
+    "countries/MNP inflation : série vide",
+    "countries/PRI inflation : série vide",
+    "countries/PRK balance_commerciale : série vide",
+    "countries/PRK inflation : série vide",
+    "countries/PRK pib : série vide",
+    "countries/PRK pib_par_habitant : série vide",
+    "countries/PYF inflation : série vide",
+    "countries/SOM inflation : série vide",
+    "countries/SXM balance_commerciale : série vide",
+    "countries/TCA balance_commerciale : série vide",
+    "countries/TCA inflation : série vide",
+    "countries/TKM inflation : série vide",
+    "countries/TTO balance_commerciale : série vide",
+    "countries/TUV balance_commerciale : série vide",
+    "countries/VCT balance_commerciale : série vide",
+    "countries/VGB balance_commerciale : série vide",
+    "countries/VGB inflation : série vide",
+    "countries/VGB pib : série vide",
+    "countries/VGB pib_par_habitant : série vide",
+    "countries/VIR inflation : série vide",
+    "data/economie/dette/dette-sur-pib/_indicateur.json : paysCouverts=99 mais 104 fichiers pays",
+    "economie/dette/dette-sur-pib/EST : source principale nulle et série principale vide (seules autres_sources portent des valeurs)",
+    "economie/dette/dette-sur-pib/EST : série vide",
+    "economie/dette/dette-sur-pib/LTU : source principale nulle et série principale vide (seules autres_sources portent des valeurs)",
+    "economie/dette/dette-sur-pib/LTU : série vide",
+    "economie/dette/dette-sur-pib/LVA : source principale nulle et série principale vide (seules autres_sources portent des valeurs)",
+    "economie/dette/dette-sur-pib/LVA : série vide",
+    "economie/dette/dette-sur-pib/RWA : source principale nulle et série principale vide (seules autres_sources portent des valeurs)",
+    "economie/dette/dette-sur-pib/RWA : série vide",
+    "economie/dette/dette-sur-pib/UGA : source principale nulle et série principale vide (seules autres_sources portent des valeurs)",
+    "economie/dette/dette-sur-pib/UGA : série vide"
+  ],
+  "parDossier": {
+    "demographie/population/nombre-habitants": {
+      "fichiers": 99,
+      "unite": "MILLIONS_HAB",
+      "source": "ONU · Banque mondiale · estimations sur 7 dates repères",
+      "erreurs": 0,
+      "avertissements": 0
+    },
+    "economie/dette/dette-montant": {
+      "fichiers": 88,
+      "unite": "MD_EUR",
+      "source": "Economy · Capital · PIB et dettes du monde (relevés 2000, 2014, 2024)",
+      "erreurs": 0,
+      "avertissements": 0
+    },
+    "economie/dette/dette-sur-pib": {
+      "fichiers": 104,
+      "unite": "PCT",
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "erreurs": 0,
+      "avertissements": 11
+    },
+    "economie/dette/inflation": {
+      "fichiers": 193,
+      "unite": "PCT",
+      "source": "Banque mondiale · WDI (FP.CPI.TOTL.ZG) · FMI, International Financial Statistics",
+      "erreurs": 0,
+      "avertissements": 0
+    },
+    "economie/emploi/age-retraite": {
+      "fichiers": 124,
+      "unite": "ANNEES",
+      "source": "OCDE · OIT · estimations 2023",
+      "erreurs": 0,
+      "avertissements": 0
+    },
+    "economie/emploi/population-active": {
+      "fichiers": 124,
+      "unite": "MILLIONS_HAB",
+      "source": "OCDE · OIT · estimations 2023",
+      "erreurs": 0,
+      "avertissements": 0
+    },
+    "economie/emploi/taux-chomage": {
+      "fichiers": 99,
+      "unite": "PCT",
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "erreurs": 0,
+      "avertissements": 0
+    },
+    "economie/entreprises/nombre-entreprises": {
+      "fichiers": 99,
+      "unite": "MILLIERS",
+      "source": "Saisie manuelle du site (Banque mondiale, FMI, OIT) · 7 dates repères",
+      "erreurs": 0,
+      "avertissements": 0
+    },
+    "economie/pib/balance-commerciale": {
+      "fichiers": 194,
+      "unite": "USD",
+      "source": "Banque mondiale · WDI (NE.RSB.GNFS.CD)",
+      "erreurs": 0,
+      "avertissements": 0
+    },
+    "economie/pib/exportations": {
+      "fichiers": 60,
+      "unite": "MD_USD",
+      "source": "OMC · FMI (WEO) · Banque mondiale (BOP)",
+      "erreurs": 0,
+      "avertissements": 0
+    },
+    "economie/pib/importations": {
+      "fichiers": 60,
+      "unite": "MD_USD",
+      "source": "OMC · FMI (WEO) · Banque mondiale (BOP)",
+      "erreurs": 0,
+      "avertissements": 0
+    },
+    "economie/pib/pib-par-habitant": {
+      "fichiers": 214,
+      "unite": "USD",
+      "source": "Banque mondiale · WDI (NY.GDP.PCAP.CD)",
+      "erreurs": 0,
+      "avertissements": 0
+    },
+    "economie/pib/pib-total": {
+      "fichiers": 214,
+      "unite": "USD",
+      "source": "Banque mondiale · WDI (NY.GDP.MKTP.CD)",
+      "erreurs": 0,
+      "avertissements": 0
+    }
+  }
+}
