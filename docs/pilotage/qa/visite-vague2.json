@@ -1,0 +1,3196 @@
+{
+ "base": "http://localhost:3100",
+ "webgl": true,
+ "date": "2026-12-16T20:28:05.159Z",
+ "resultats": [
+  {
+   "route": "/",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1003357,
+   "http": 200,
+   "chargementMs": 343,
+   "title": "Datlas : maîtriser le monde en données, en s'amusant",
+   "description": "Maîtrisez l'économie, la démographie, les conflits et les ressources de 200 pays : globes interactifs, classements et articles sourcés, pour apprendre en jouant.",
+   "canonical": "http://localhost:3000",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Datlas"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 11657,
+   "capture": "docs/pilotage/qa/captures-vague2/accueil-bureau.jpg"
+  },
+  {
+   "route": "/economie",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 812196,
+   "http": 200,
+   "chargementMs": 461,
+   "title": "Économie mondiale : PIB, dette et chômage par pays | Datlas",
+   "description": "PIB, PIB par habitant, dette, inflation et chômage de 207 pays depuis 1960, sur un globe interactif avec classements et compteurs. Banque mondiale, FMI.",
+   "canonical": "http://localhost:3000/economie",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Économie"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 6300,
+   "capture": "docs/pilotage/qa/captures-vague2/economie-bureau.jpg"
+  },
+  {
+   "route": "/demographie",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 229373,
+   "http": 200,
+   "chargementMs": 365,
+   "title": "Démographie mondiale : population et natalité par pays | Datlas",
+   "description": "Population, natalité, mortalité et causes de décès de 219 pays, de 1960 à 2026, sur un globe interactif. Source : Nations Unies (WPP 2024).",
+   "canonical": "http://localhost:3000/demographie",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Démographie"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5563
+  },
+  {
+   "route": "/conflits",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1114097,
+   "http": 200,
+   "chargementMs": 463,
+   "title": "Conflits dans le monde : la carte des conflits armés | Datlas",
+   "description": "68 foyers de conflits armés, violences et tensions géopolitiques sur un globe interactif, par région. Fiches sourcées, inventaire du 31 octobre 2026.",
+   "canonical": "http://localhost:3000/conflits",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Conflits"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5921,
+   "capture": "docs/pilotage/qa/captures-vague2/conflits-bureau.jpg"
+  },
+  {
+   "route": "/ressources",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 829051,
+   "http": 200,
+   "chargementMs": 444,
+   "title": "Ressources : la production agricole mondiale par pays | Datlas",
+   "description": "Production, surface et rendement agricoles par pays de 1961 à 2024 sur un globe interactif : blé, riz, cacao, huile d'olive… Données FAOSTAT.",
+   "canonical": "http://localhost:3000/ressources",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Ressources"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 8538
+  },
+  {
+   "route": "/forum",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 820295,
+   "http": 200,
+   "chargementMs": 333,
+   "title": "Forum : débattre des chiffres publiés | Datlas",
+   "description": "Des fils ouverts sur des chiffres publiés, économie, démographie, épidémies, politique. On discute, on conteste, on apporte une source.",
+   "canonical": "http://localhost:3000/forum",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Forum"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 2493
+  },
+  {
+   "route": "/comparer",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 356413,
+   "http": 200,
+   "chargementMs": 368,
+   "title": "Comparer des pays : PIB, population, dette, inflation | Datlas",
+   "description": "Comparez jusqu'à quatre pays sur le PIB, la population, la dette, l'inflation ou le chômage, de 1960 à aujourd'hui : face-à-face, évolution et profil.",
+   "canonical": "http://localhost:3000/comparer",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Comparaison"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5724
+  },
+  {
+   "route": "/articles",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 725898,
+   "http": 200,
+   "chargementMs": 204,
+   "title": "Tous les articles : dette publique, économie, démographie | Datlas",
+   "description": "Tous les articles de Datlas, rangés par thématique, par pays et par type : dossiers de dette publique, analyses comparatives, lectures sur l'économie, les épidémies et l'histoire.",
+   "canonical": "http://localhost:3000/articles",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Les articles"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 13144
+  },
+  {
+   "route": "/lab/datlas-home-v2",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 602022,
+   "http": 200,
+   "chargementMs": 211,
+   "title": "Test · Le monde en perspective | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Le monde en chiffres."
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 7920
+  },
+  {
+   "route": "/classements",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 417060,
+   "http": 200,
+   "chargementMs": 169,
+   "title": "Classements des pays du monde : PIB, population, chômage | Datlas",
+   "description": "Tous les classements mondiaux de Datlas : PIB, PIB par habitant, population, inflation, chômage, natalité, mortalité, densité, dette publique.",
+   "canonical": "http://localhost:3000/classements",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Les classements des pays du monde"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 1493
+  },
+  {
+   "route": "/pays",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/speed-insights/script.js",
+    "404 http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "jsOctets": 538210,
+   "http": 200,
+   "chargementMs": 171,
+   "title": "Tous les pays du monde : population, PIB, dette, inflation | Datlas",
+   "description": "La fiche de plus de 200 pays : population, PIB, PIB par habitant, dette, inflation, chômage, superficie. Évolution depuis 1960 et comparaisons.",
+   "canonical": "http://localhost:3000/pays",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Tous les pays en chiffres"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5024
+  },
+  {
+   "route": "/dette-publique",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1030005,
+   "http": 200,
+   "chargementMs": 186,
+   "title": "Dette publique dans le monde : classement des pays par % du PIB | Datlas",
+   "description": "Quels pays sont les plus endettés ? Classement de la dette publique de près de 90 pays : montant, poids dans le PIB et évolution depuis 2000, avec une page dédiée à chacun.",
+   "canonical": "http://localhost:3000/dette-publique",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Dette publique dans le monde"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 7461
+  },
+  {
+   "route": "/carnet",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 905490,
+   "http": 200,
+   "chargementMs": 187,
+   "title": "Mon carnet | Datlas",
+   "description": "Vos traductions à réviser et vos passages mémorisés.",
+   "canonical": "http://localhost:3000/carnet",
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Mon carnet"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 900
+  },
+  {
+   "route": "/compte",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1011127,
+   "http": 200,
+   "chargementMs": 282,
+   "title": "Se connecter | Datlas",
+   "description": "Créez un compte pour écrire dans le forum et répondre aux articles.",
+   "canonical": "http://localhost:3000/compte/connexion",
+   "robots": "noindex, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Votre espace"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 900
+  },
+  {
+   "route": "/compte/connexion",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 875957,
+   "http": 200,
+   "chargementMs": 198,
+   "title": "Se connecter | Datlas",
+   "description": "Créez un compte pour écrire dans le forum et répondre aux articles.",
+   "canonical": "http://localhost:3000/compte/connexion",
+   "robots": "noindex, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Votre espace"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 900
+  },
+  {
+   "route": "/lab",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 879414,
+   "http": 200,
+   "chargementMs": 117,
+   "title": "Lab — versions expérimentales | Datlas",
+   "description": "Prototypes Datlas en cours d'évaluation. Pages non publiées.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Lab — versions expérimentales"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 1742,
+   "capture": "docs/pilotage/qa/captures-vague2/lab-bureau.jpg"
+  },
+  {
+   "route": "/lab/geopolitique-v2",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 832592,
+   "http": 200,
+   "chargementMs": 237,
+   "title": "Géopolitique V2 — Test (expérimental) | Datlas",
+   "description": "Prototype : alliances et organisations internationales, chronologies sourcées et conflits actifs selon UCDP 26.1.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Alliances, organisations et conflits armés"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 13796,
+   "capture": "docs/pilotage/qa/captures-vague2/lab_geopolitique-v2-bureau.jpg"
+  },
+  {
+   "route": "/lab/passages-maritimes",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 51296,
+   "http": 200,
+   "chargementMs": 168,
+   "title": "Passages maritimes : détroits, canaux et flux (2026) — Lab | Datlas",
+   "description": "Ormuz, Malacca, Suez, Panama, Bab el-Mandeb, Bosphore : navires par jour, pétrole, GNL, péages, détours et perturbations, chiffres datés et sourcés (PortWatch, EIA).",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Passages maritimes : détroits, canaux et flux mondiaux (2026)"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 7465,
+   "capture": "docs/pilotage/qa/captures-vague2/lab_passages-maritimes-bureau.jpg"
+  },
+  {
+   "route": "/a-propos",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 980765,
+   "http": 200,
+   "chargementMs": 125,
+   "title": "À propos : qui nous sommes et comment nous travaillons | Datlas",
+   "description": "Datlas rend lisibles les données publiques du monde : sources diversifiées, chiffres recoupés et datés. Notre mission, notre méthode, nos limites.",
+   "canonical": "http://localhost:3000/a-propos",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "À propos"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 2152
+  },
+  {
+   "route": "/methodologie",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 977624,
+   "http": 200,
+   "chargementMs": 136,
+   "title": "Méthodologie : sources, recoupement et usage de l'IA | Datlas",
+   "description": "Comment Datlas choisit ses sources, recoupe et date chaque chiffre, traite les données manquantes, utilise l'IA sous relecture humaine et corrige ses erreurs.",
+   "canonical": "http://localhost:3000/methodologie",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Méthodologie"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3216
+  },
+  {
+   "route": "/methodologie-donnees",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1245819,
+   "http": 200,
+   "chargementMs": 104,
+   "title": "Méthodologie de la base de données | Datlas",
+   "description": "Comment la base est construite, contrôlée et publiée : structure, unités, périmètres, règle des données manquantes, contrôles automatiques et sources par indicateur.",
+   "canonical": "http://localhost:3000/methodologie-donnees",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Méthodologie de la base de données"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3442
+  },
+  {
+   "route": "/sources",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 742883,
+   "http": 200,
+   "chargementMs": 120,
+   "title": "Sources des données : Banque mondiale, FMI, ONU, FAO | Datlas",
+   "description": "Toutes les sources de Datlas, rubrique par rubrique : Banque mondiale, FMI, Nations Unies, FAOSTAT, INSEE, Eurostat, inventaires de conflits, avec leur couverture.",
+   "canonical": "http://localhost:3000/sources",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Sources des données"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5878
+  },
+  {
+   "route": "/contact",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1212817,
+   "http": 200,
+   "chargementMs": 150,
+   "title": "Contact : écrire à Datlas | Datlas",
+   "description": "Une question, une erreur dans un chiffre, une demande RGPD ou un contenu à signaler : écrivez à l'équipe de Datlas, chaque message est lu.",
+   "canonical": "http://localhost:3000/contact",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Nous écrire"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 2048
+  },
+  {
+   "route": "/plan-du-site",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 707454,
+   "http": 200,
+   "chargementMs": 266,
+   "title": "Plan du site | Datlas",
+   "description": "Toutes les pages de Datlas en un coup d'œil : rubriques, classements, ressources, pays, comparaisons, articles de dette publique et pages d'information.",
+   "canonical": "http://localhost:3000/plan-du-site",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Plan du site"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 15481
+  },
+  {
+   "route": "/mentions-legales",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 829449,
+   "http": 200,
+   "chargementMs": 133,
+   "title": "Mentions légales | Datlas",
+   "description": "Éditeur, directeur de la publication, hébergeur, propriété intellectuelle, liens et contact de Datlas : toutes les informations légales du site.",
+   "canonical": "http://localhost:3000/mentions-legales",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Mentions légales"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3265
+  },
+  {
+   "route": "/confidentialite",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1148224,
+   "http": 200,
+   "chargementMs": 151,
+   "title": "Politique de confidentialité (RGPD) | Datlas",
+   "description": "Données collectées par Datlas, finalités, bases légales, durées, destinataires, transferts et vos droits RGPD : une politique complète et lisible.",
+   "canonical": "http://localhost:3000/confidentialite",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Politique de confidentialité"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 6318
+  },
+  {
+   "route": "/cookies",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 586577,
+   "http": 200,
+   "chargementMs": 137,
+   "title": "Cookies et stockage local | Datlas",
+   "description": "Aucun traceur publicitaire, une mesure d'audience sans cookie : la liste complète de ce que Datlas range dans votre navigateur, et comment gérer vos choix.",
+   "canonical": "http://localhost:3000/cookies",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Cookies et stockage local"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 2896
+  },
+  {
+   "route": "/cgu",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1002147,
+   "http": 200,
+   "chargementMs": 125,
+   "title": "Conditions générales d'utilisation | Datlas",
+   "description": "Les règles d'utilisation de Datlas : accès gratuit, compte, forum, carnet, traduction, données et sources, propriété intellectuelle, responsabilité.",
+   "canonical": "http://localhost:3000/cgu",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Conditions générales d'utilisation"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3954
+  },
+  {
+   "route": "/moderation",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1060773,
+   "http": 200,
+   "chargementMs": 145,
+   "title": "Charte de modération et signalement | Datlas",
+   "description": "Règles du forum Datlas, comment signaler un contenu illicite, délais de traitement, mesures possibles et voies de recours (règlement européen DSA).",
+   "canonical": "http://localhost:3000/moderation",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Charte de modération et signalement"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3061
+  },
+  {
+   "route": "/accessibilite",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1097552,
+   "http": 200,
+   "chargementMs": 119,
+   "title": "Accessibilité | Datlas",
+   "description": "État de l'accessibilité de Datlas : mesures prises (clavier, contrastes, textes alternatifs, tableaux de données), limites connues et comment nous signaler un obstacle.",
+   "canonical": "http://localhost:3000/accessibilite",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Accessibilité"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 1949
+  },
+  {
+   "route": "/essais/accueil-b",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1116841,
+   "http": 200,
+   "chargementMs": 198,
+   "title": "Essai : accueil B | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Toutes les données expliquées, interactives, comparablesToutes les donn expliqué"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 11657
+  },
+  {
+   "route": "/essais/donnees-cles",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1172718,
+   "http": 200,
+   "chargementMs": 194,
+   "title": "Essai : données clés | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 0,
+   "h1Texte": [],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 2404
+  },
+  {
+   "route": "/essais/tableau-de-bord",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1410328,
+   "http": 200,
+   "chargementMs": 146,
+   "title": "Essai : tableau de bord | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Le monde, en un coup d'œil"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 1887
+  },
+  {
+   "route": "/articles/ukraine-pourquoi-strategique-economiquement",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 721231,
+   "http": 200,
+   "chargementMs": 183,
+   "title": "Pourquoi l'Ukraine est-elle si stratégique économiquement ? | Datlas",
+   "description": "Huile de tournesol, blé, pommes de terre, ports de la mer Noire : ce que pèse l'Ukraine dans l'économie mondiale, et ce que la guerre a changé.",
+   "canonical": "http://localhost:3000/articles/ukraine-pourquoi-strategique-economiquement",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "L'Ukraine, 2e producteur mondial d'huile de tournesol26,7%"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 6211
+  },
+  {
+   "route": "/lecture/ukraine-pourquoi-strategique-economiquement",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/lecture/ukraine-pourquoi-strategique-economiquement",
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1257167,
+   "http": 404,
+   "chargementMs": 188,
+   "title": "Article introuvable | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Cette page n’existe pas."
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 900
+  },
+  {
+   "route": "/classements/pib",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 630977,
+   "http": 200,
+   "chargementMs": 181,
+   "title": "Classement des pays par PIB (2025) | Datlas",
+   "description": "PIB par pays en 2025 : États-Unis (30,8 T$), Chine (19,5 T$), Allemagne (5,1 T$)… Le classement complet de 207 pays, sourcé.",
+   "canonical": "http://localhost:3000/classements/pib",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Classement des pays par PIB (2025)"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 12325
+  },
+  {
+   "route": "/comparer/chine-vs-etats-unis",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 647726,
+   "http": 200,
+   "chargementMs": 175,
+   "title": "Chine ou États-Unis : comparaison PIB et population | Datlas",
+   "description": "Chine et États-Unis face à face, population : 1,41 Md contre 349 M ; pib : 19,5 T$ contre 30,8 T$ ; pib par habitant : 13 862 $ contre 90 027 $. Dette, inflation, chômage depuis 1960.",
+   "canonical": "http://localhost:3000/comparer/chine-vs-etats-unis",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Chine ou États-Unis : la comparaison"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3443
+  },
+  {
+   "route": "/dette-publique/belgique",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1142710,
+   "http": 200,
+   "chargementMs": 206,
+   "title": "Dette publique de la Belgique : montant et % du PIB | Datlas",
+   "description": "Dette publique de la Belgique : 680 Md€ en 2024, soit 108,0 % du PIB (107,6 % en 2000). Évolution depuis 2000 et créanciers.",
+   "canonical": "http://localhost:3000/dette-publique/belgique",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "🇧🇪Dette publique de la Belgique"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3890
+  },
+  {
+   "route": "/dette-publique/analyses/pays-les-plus-endettes",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 411838,
+   "http": 200,
+   "chargementMs": 155,
+   "title": "Les pays les plus endettés du monde : classement de la dette publique en % du PIB | Datlas",
+   "description": "Quels pays sont les plus endettés ? Soudan (265,0 % du PIB), Japon (260,0 %), Zimbabwe (200,4 %)… Classement de 88 pays en 2024, avec l'évolution depuis 2000.",
+   "canonical": "http://localhost:3000/dette-publique/analyses/pays-les-plus-endettes",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Les pays les plus endettés du monde"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3379
+  },
+  {
+   "route": "/lecture/pib-par-pays-2025-classement-complet",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1004849,
+   "http": 200,
+   "chargementMs": 195,
+   "title": "Classement PIB par pays 2025 : les 20 premières économies mondiales · Lecture | Datlas | Datlas",
+   "description": "États-Unis (30 337 Md $), Chine (19 535 Md $), Allemagne (4 460 Md $)... Le classement complet des PIB nominaux 2025 selon les projections FMI d'avril, avec analyse des tendances et cartes.",
+   "canonical": "http://localhost:3000/lecture/pib-par-pays-2025-classement-complet",
+   "robots": "noindex, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Classement PIB par pays 2025 : les 20 premières économies mondiales"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 6425
+  },
+  {
+   "route": "/pays/france",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 826431,
+   "http": 200,
+   "chargementMs": 165,
+   "title": "France : population, PIB, dette, inflation (2025) | Datlas",
+   "description": "France en chiffres : 66,7 millions d'habitants (2026), PIB de 3,4 T$, 48 986 $ par habitant, dette de 113,0 % du PIB. Évolution depuis 1960 et rangs mondiaux.",
+   "canonical": "http://localhost:3000/pays/france",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "France"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3752
+  },
+  {
+   "route": "/pays/france/dette-publique",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 859594,
+   "http": 200,
+   "chargementMs": 259,
+   "title": "Dette publique française : montant, évolution, coût et détenteurs | Datlas",
+   "description": "La dette publique française expliquée simplement : montant, évolution, dette/PIB, déficit, détenteurs, intérêts, remboursement et comparaison européenne.",
+   "canonical": "http://localhost:3000/pays/france/dette-publique",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Dette publique de la France3 536,1Md€"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 11237
+  },
+  {
+   "route": "/pays/france/ressources",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/speed-insights/script.js",
+    "404 http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "jsOctets": 707316,
+   "http": 200,
+   "chargementMs": 170,
+   "title": "Ressources de la France : production agricole et classement | Datlas",
+   "description": "13 ressources suivies par Datlas sont produites dans ce pays. Points forts : vin (1er), viande de canard (2e), lait de vache (8e). Rang mondial, part et évolu",
+   "canonical": "http://localhost:3000/pays/france/ressources",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "🇫🇷Les ressources de la France"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3052
+  },
+  {
+   "route": "/ressources/ble",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1031938,
+   "http": 200,
+   "chargementMs": 195,
+   "title": "Production mondiale de blé (2024) : premiers producteurs | Datlas",
+   "description": "Blé : 798,5 millions de tonnes dans le monde en 2024. En tête : la Chine continentale, devant l'Inde. Classement, évolution depuis 1961, rendements.",
+   "canonical": "http://localhost:3000/ressources/ble",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Production mondiale de blé en 2024798,5M t"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 8184
+  },
+  {
+   "route": "/page-inexistante-qa",
+   "profil": "bureau",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/page-inexistante-qa",
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 917892,
+   "http": 404,
+   "chargementMs": 138,
+   "title": "Page introuvable | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "noindex",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Cette page n’existe pas."
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 900
+  },
+  {
+   "route": "/",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 405942,
+   "http": 200,
+   "chargementMs": 255,
+   "title": "Datlas : maîtriser le monde en données, en s'amusant",
+   "description": "Maîtrisez l'économie, la démographie, les conflits et les ressources de 200 pays : globes interactifs, classements et articles sourcés, pour apprendre en jouant.",
+   "canonical": "http://localhost:3000",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Datlas"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 13889,
+   "capture": "docs/pilotage/qa/captures-vague2/accueil-mobile.jpg"
+  },
+  {
+   "route": "/economie",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/speed-insights/script.js",
+    "404 http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "jsOctets": 783567,
+   "http": 200,
+   "chargementMs": 264,
+   "title": "Économie mondiale : PIB, dette et chômage par pays | Datlas",
+   "description": "PIB, PIB par habitant, dette, inflation et chômage de 207 pays depuis 1960, sur un globe interactif avec classements et compteurs. Banque mondiale, FMI.",
+   "canonical": "http://localhost:3000/economie",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Économie"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 7911,
+   "capture": "docs/pilotage/qa/captures-vague2/economie-mobile.jpg"
+  },
+  {
+   "route": "/demographie",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/speed-insights/script.js",
+    "404 http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "jsOctets": 1084273,
+   "http": 200,
+   "chargementMs": 210,
+   "title": "Démographie mondiale : population et natalité par pays | Datlas",
+   "description": "Population, natalité, mortalité et causes de décès de 219 pays, de 1960 à 2026, sur un globe interactif. Source : Nations Unies (WPP 2024).",
+   "canonical": "http://localhost:3000/demographie",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Démographie"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 6595
+  },
+  {
+   "route": "/conflits",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1052585,
+   "http": 200,
+   "chargementMs": 267,
+   "title": "Conflits dans le monde : la carte des conflits armés | Datlas",
+   "description": "68 foyers de conflits armés, violences et tensions géopolitiques sur un globe interactif, par région. Fiches sourcées, inventaire du 31 octobre 2026.",
+   "canonical": "http://localhost:3000/conflits",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Conflits"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 7796,
+   "capture": "docs/pilotage/qa/captures-vague2/conflits-mobile.jpg"
+  },
+  {
+   "route": "/ressources",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 1007892,
+   "http": 200,
+   "chargementMs": 237,
+   "title": "Ressources : la production agricole mondiale par pays | Datlas",
+   "description": "Production, surface et rendement agricoles par pays de 1961 à 2024 sur un globe interactif : blé, riz, cacao, huile d'olive… Données FAOSTAT.",
+   "canonical": "http://localhost:3000/ressources",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Ressources"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 11103
+  },
+  {
+   "route": "/forum",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 670960,
+   "http": 200,
+   "chargementMs": 180,
+   "title": "Forum : débattre des chiffres publiés | Datlas",
+   "description": "Des fils ouverts sur des chiffres publiés, économie, démographie, épidémies, politique. On discute, on conteste, on apporte une source.",
+   "canonical": "http://localhost:3000/forum",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Forum"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 2925
+  },
+  {
+   "route": "/comparer",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 623388,
+   "http": 200,
+   "chargementMs": 178,
+   "title": "Comparer des pays : PIB, population, dette, inflation | Datlas",
+   "description": "Comparez jusqu'à quatre pays sur le PIB, la population, la dette, l'inflation ou le chômage, de 1960 à aujourd'hui : face-à-face, évolution et profil.",
+   "canonical": "http://localhost:3000/comparer",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Comparaison"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 8565
+  },
+  {
+   "route": "/articles",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/speed-insights/script.js",
+    "404 http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "jsOctets": 630413,
+   "http": 200,
+   "chargementMs": 207,
+   "title": "Tous les articles : dette publique, économie, démographie | Datlas",
+   "description": "Tous les articles de Datlas, rangés par thématique, par pays et par type : dossiers de dette publique, analyses comparatives, lectures sur l'économie, les épidémies et l'histoire.",
+   "canonical": "http://localhost:3000/articles",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Les articles"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 32811
+  },
+  {
+   "route": "/lab/datlas-home-v2",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/speed-insights/script.js",
+    "404 http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "jsOctets": 401071,
+   "http": 200,
+   "chargementMs": 186,
+   "title": "Test · Le monde en perspective | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Le monde en chiffres."
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5843
+  },
+  {
+   "route": "/classements",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 375187,
+   "http": 200,
+   "chargementMs": 128,
+   "title": "Classements des pays du monde : PIB, population, chômage | Datlas",
+   "description": "Tous les classements mondiaux de Datlas : PIB, PIB par habitant, population, inflation, chômage, natalité, mortalité, densité, dette publique.",
+   "canonical": "http://localhost:3000/classements",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Les classements des pays du monde"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 2643
+  },
+  {
+   "route": "/pays",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 361511,
+   "http": 200,
+   "chargementMs": 133,
+   "title": "Tous les pays du monde : population, PIB, dette, inflation | Datlas",
+   "description": "La fiche de plus de 200 pays : population, PIB, PIB par habitant, dette, inflation, chômage, superficie. Évolution depuis 1960 et comparaisons.",
+   "canonical": "http://localhost:3000/pays",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Tous les pays en chiffres"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 8362
+  },
+  {
+   "route": "/dette-publique",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 804239,
+   "http": 200,
+   "chargementMs": 154,
+   "title": "Dette publique dans le monde : classement des pays par % du PIB | Datlas",
+   "description": "Quels pays sont les plus endettés ? Classement de la dette publique de près de 90 pays : montant, poids dans le PIB et évolution depuis 2000, avec une page dédiée à chacun.",
+   "canonical": "http://localhost:3000/dette-publique",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Dette publique dans le monde"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 10730
+  },
+  {
+   "route": "/carnet",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 602299,
+   "http": 200,
+   "chargementMs": 112,
+   "title": "Mon carnet | Datlas",
+   "description": "Vos traductions à réviser et vos passages mémorisés.",
+   "canonical": "http://localhost:3000/carnet",
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Mon carnet"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 1584
+  },
+  {
+   "route": "/compte",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 671175,
+   "http": 200,
+   "chargementMs": 146,
+   "title": "Se connecter | Datlas",
+   "description": "Créez un compte pour écrire dans le forum et répondre aux articles.",
+   "canonical": "http://localhost:3000/compte/connexion",
+   "robots": "noindex, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Votre espace"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 742
+  },
+  {
+   "route": "/compte/connexion",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 370607,
+   "http": 200,
+   "chargementMs": 129,
+   "title": "Se connecter | Datlas",
+   "description": "Créez un compte pour écrire dans le forum et répondre aux articles.",
+   "canonical": "http://localhost:3000/compte/connexion",
+   "robots": "noindex, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Votre espace"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 742
+  },
+  {
+   "route": "/lab",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 334162,
+   "http": 200,
+   "chargementMs": 107,
+   "title": "Lab — versions expérimentales | Datlas",
+   "description": "Prototypes Datlas en cours d'évaluation. Pages non publiées.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Lab — versions expérimentales"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 2801,
+   "capture": "docs/pilotage/qa/captures-vague2/lab-mobile.jpg"
+  },
+  {
+   "route": "/lab/geopolitique-v2",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 760350,
+   "http": 200,
+   "chargementMs": 212,
+   "title": "Géopolitique V2 — Test (expérimental) | Datlas",
+   "description": "Prototype : alliances et organisations internationales, chronologies sourcées et conflits actifs selon UCDP 26.1.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Alliances, organisations et conflits armés"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 38013,
+   "capture": "docs/pilotage/qa/captures-vague2/lab_geopolitique-v2-mobile.jpg"
+  },
+  {
+   "route": "/lab/passages-maritimes",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/speed-insights/script.js",
+    "404 http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "jsOctets": 68207,
+   "http": 200,
+   "chargementMs": 140,
+   "title": "Passages maritimes : détroits, canaux et flux (2026) — Lab | Datlas",
+   "description": "Ormuz, Malacca, Suez, Panama, Bab el-Mandeb, Bosphore : navires par jour, pétrole, GNL, péages, détours et perturbations, chiffres datés et sourcés (PortWatch, EIA).",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Passages maritimes : détroits, canaux et flux mondiaux (2026)"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 12851,
+   "capture": "docs/pilotage/qa/captures-vague2/lab_passages-maritimes-mobile.jpg"
+  },
+  {
+   "route": "/a-propos",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 689521,
+   "http": 200,
+   "chargementMs": 106,
+   "title": "À propos : qui nous sommes et comment nous travaillons | Datlas",
+   "description": "Datlas rend lisibles les données publiques du monde : sources diversifiées, chiffres recoupés et datés. Notre mission, notre méthode, nos limites.",
+   "canonical": "http://localhost:3000/a-propos",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "À propos"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3472
+  },
+  {
+   "route": "/methodologie",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 606640,
+   "http": 200,
+   "chargementMs": 124,
+   "title": "Méthodologie : sources, recoupement et usage de l'IA | Datlas",
+   "description": "Comment Datlas choisit ses sources, recoupe et date chaque chiffre, traite les données manquantes, utilise l'IA sous relecture humaine et corrige ses erreurs.",
+   "canonical": "http://localhost:3000/methodologie",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Méthodologie"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5044
+  },
+  {
+   "route": "/methodologie-donnees",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 473642,
+   "http": 200,
+   "chargementMs": 124,
+   "title": "Méthodologie de la base de données | Datlas",
+   "description": "Comment la base est construite, contrôlée et publiée : structure, unités, périmètres, règle des données manquantes, contrôles automatiques et sources par indicateur.",
+   "canonical": "http://localhost:3000/methodologie-donnees",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Méthodologie de la base de données"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 4918
+  },
+  {
+   "route": "/sources",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 671445,
+   "http": 200,
+   "chargementMs": 133,
+   "title": "Sources des données : Banque mondiale, FMI, ONU, FAO | Datlas",
+   "description": "Toutes les sources de Datlas, rubrique par rubrique : Banque mondiale, FMI, Nations Unies, FAOSTAT, INSEE, Eurostat, inventaires de conflits, avec leur couverture.",
+   "canonical": "http://localhost:3000/sources",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Sources des données"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 11886
+  },
+  {
+   "route": "/contact",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/speed-insights/script.js",
+    "404 http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "jsOctets": 384023,
+   "http": 200,
+   "chargementMs": 176,
+   "title": "Contact : écrire à Datlas | Datlas",
+   "description": "Une question, une erreur dans un chiffre, une demande RGPD ou un contenu à signaler : écrivez à l'équipe de Datlas, chaque message est lu.",
+   "canonical": "http://localhost:3000/contact",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Nous écrire"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 2998
+  },
+  {
+   "route": "/plan-du-site",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 511844,
+   "http": 200,
+   "chargementMs": 177,
+   "title": "Plan du site | Datlas",
+   "description": "Toutes les pages de Datlas en un coup d'œil : rubriques, classements, ressources, pays, comparaisons, articles de dette publique et pages d'information.",
+   "canonical": "http://localhost:3000/plan-du-site",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Plan du site"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 46245
+  },
+  {
+   "route": "/mentions-legales",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 683688,
+   "http": 200,
+   "chargementMs": 107,
+   "title": "Mentions légales | Datlas",
+   "description": "Éditeur, directeur de la publication, hébergeur, propriété intellectuelle, liens et contact de Datlas : toutes les informations légales du site.",
+   "canonical": "http://localhost:3000/mentions-legales",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Mentions légales"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 4916
+  },
+  {
+   "route": "/confidentialite",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 412979,
+   "http": 200,
+   "chargementMs": 128,
+   "title": "Politique de confidentialité (RGPD) | Datlas",
+   "description": "Données collectées par Datlas, finalités, bases légales, durées, destinataires, transferts et vos droits RGPD : une politique complète et lisible.",
+   "canonical": "http://localhost:3000/confidentialite",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Politique de confidentialité"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 10768
+  },
+  {
+   "route": "/cookies",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 139125,
+   "http": 200,
+   "chargementMs": 137,
+   "title": "Cookies et stockage local | Datlas",
+   "description": "Aucun traceur publicitaire, une mesure d'audience sans cookie : la liste complète de ce que Datlas range dans votre navigateur, et comment gérer vos choix.",
+   "canonical": "http://localhost:3000/cookies",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Cookies et stockage local"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5170
+  },
+  {
+   "route": "/cgu",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 669017,
+   "http": 200,
+   "chargementMs": 190,
+   "title": "Conditions générales d'utilisation | Datlas",
+   "description": "Les règles d'utilisation de Datlas : accès gratuit, compte, forum, carnet, traduction, données et sources, propriété intellectuelle, responsabilité.",
+   "canonical": "http://localhost:3000/cgu",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Conditions générales d'utilisation"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 6148
+  },
+  {
+   "route": "/moderation",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 675504,
+   "http": 200,
+   "chargementMs": 137,
+   "title": "Charte de modération et signalement | Datlas",
+   "description": "Règles du forum Datlas, comment signaler un contenu illicite, délais de traitement, mesures possibles et voies de recours (règlement européen DSA).",
+   "canonical": "http://localhost:3000/moderation",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Charte de modération et signalement"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 4735
+  },
+  {
+   "route": "/accessibilite",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 583674,
+   "http": 200,
+   "chargementMs": 179,
+   "title": "Accessibilité | Datlas",
+   "description": "État de l'accessibilité de Datlas : mesures prises (clavier, contrastes, textes alternatifs, tableaux de données), limites connues et comment nous signaler un obstacle.",
+   "canonical": "http://localhost:3000/accessibilite",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Accessibilité"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 2961
+  },
+  {
+   "route": "/essais/accueil-b",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 877711,
+   "http": 200,
+   "chargementMs": 298,
+   "title": "Essai : accueil B | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Toutes les données expliquées, interactives, comparablesToutes les donn expliqué"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 13910
+  },
+  {
+   "route": "/essais/donnees-cles",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 124621,
+   "http": 200,
+   "chargementMs": 248,
+   "title": "Essai : données clés | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 0,
+   "h1Texte": [],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 3668
+  },
+  {
+   "route": "/essais/tableau-de-bord",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 677139,
+   "http": 200,
+   "chargementMs": 145,
+   "title": "Essai : tableau de bord | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "noindex, nofollow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Le monde, en un coup d'œil"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 2374
+  },
+  {
+   "route": "/articles/ukraine-pourquoi-strategique-economiquement",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 225534,
+   "http": 200,
+   "chargementMs": 173,
+   "title": "Pourquoi l'Ukraine est-elle si stratégique économiquement ? | Datlas",
+   "description": "Huile de tournesol, blé, pommes de terre, ports de la mer Noire : ce que pèse l'Ukraine dans l'économie mondiale, et ce que la guerre a changé.",
+   "canonical": "http://localhost:3000/articles/ukraine-pourquoi-strategique-economiquement",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "L'Ukraine, 2e producteur mondial d'huile de tournesol26,7%"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 8592
+  },
+  {
+   "route": "/lecture/ukraine-pourquoi-strategique-economiquement",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/lecture/ukraine-pourquoi-strategique-economiquement",
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 561744,
+   "http": 404,
+   "chargementMs": 251,
+   "title": "Article introuvable | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Cette page n’existe pas."
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 664
+  },
+  {
+   "route": "/classements/pib",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 369000,
+   "http": 200,
+   "chargementMs": 267,
+   "title": "Classement des pays par PIB (2025) | Datlas",
+   "description": "PIB par pays en 2025 : États-Unis (30,8 T$), Chine (19,5 T$), Allemagne (5,1 T$)… Le classement complet de 207 pays, sourcé.",
+   "canonical": "http://localhost:3000/classements/pib",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Classement des pays par PIB (2025)"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 15255
+  },
+  {
+   "route": "/comparer/chine-vs-etats-unis",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 306055,
+   "http": 200,
+   "chargementMs": 217,
+   "title": "Chine ou États-Unis : comparaison PIB et population | Datlas",
+   "description": "Chine et États-Unis face à face, population : 1,41 Md contre 349 M ; pib : 19,5 T$ contre 30,8 T$ ; pib par habitant : 13 862 $ contre 90 027 $. Dette, inflation, chômage depuis 1960.",
+   "canonical": "http://localhost:3000/comparer/chine-vs-etats-unis",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Chine ou États-Unis : la comparaison"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 4917
+  },
+  {
+   "route": "/dette-publique/belgique",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 414539,
+   "http": 200,
+   "chargementMs": 234,
+   "title": "Dette publique de la Belgique : montant et % du PIB | Datlas",
+   "description": "Dette publique de la Belgique : 680 Md€ en 2024, soit 108,0 % du PIB (107,6 % en 2000). Évolution depuis 2000 et créanciers.",
+   "canonical": "http://localhost:3000/dette-publique/belgique",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "🇧🇪Dette publique de la Belgique"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5707
+  },
+  {
+   "route": "/dette-publique/analyses/pays-les-plus-endettes",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 462891,
+   "http": 200,
+   "chargementMs": 233,
+   "title": "Les pays les plus endettés du monde : classement de la dette publique en % du PIB | Datlas",
+   "description": "Quels pays sont les plus endettés ? Soudan (265,0 % du PIB), Japon (260,0 %), Zimbabwe (200,4 %)… Classement de 88 pays en 2024, avec l'évolution depuis 2000.",
+   "canonical": "http://localhost:3000/dette-publique/analyses/pays-les-plus-endettes",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Les pays les plus endettés du monde"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5039
+  },
+  {
+   "route": "/lecture/pib-par-pays-2025-classement-complet",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 259826,
+   "http": 200,
+   "chargementMs": 212,
+   "title": "Classement PIB par pays 2025 : les 20 premières économies mondiales · Lecture | Datlas | Datlas",
+   "description": "États-Unis (30 337 Md $), Chine (19 535 Md $), Allemagne (4 460 Md $)... Le classement complet des PIB nominaux 2025 selon les projections FMI d'avril, avec analyse des tendances et cartes.",
+   "canonical": "http://localhost:3000/lecture/pib-par-pays-2025-classement-complet",
+   "robots": "noindex, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Classement PIB par pays 2025 : les 20 premières économies mondiales"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 7414
+  },
+  {
+   "route": "/pays/france",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 632031,
+   "http": 200,
+   "chargementMs": 151,
+   "title": "France : population, PIB, dette, inflation (2025) | Datlas",
+   "description": "France en chiffres : 66,7 millions d'habitants (2026), PIB de 3,4 T$, 48 986 $ par habitant, dette de 113,0 % du PIB. Évolution depuis 1960 et rangs mondiaux.",
+   "canonical": "http://localhost:3000/pays/france",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "France"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5599
+  },
+  {
+   "route": "/pays/france/dette-publique",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 571342,
+   "http": 200,
+   "chargementMs": 234,
+   "title": "Dette publique française : montant, évolution, coût et détenteurs | Datlas",
+   "description": "La dette publique française expliquée simplement : montant, évolution, dette/PIB, déficit, détenteurs, intérêts, remboursement et comparaison européenne.",
+   "canonical": "http://localhost:3000/pays/france/dette-publique",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Dette publique de la France3 536,1Md€"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 15339
+  },
+  {
+   "route": "/pays/france/ressources",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 456217,
+   "http": 200,
+   "chargementMs": 183,
+   "title": "Ressources de la France : production agricole et classement | Datlas",
+   "description": "13 ressources suivies par Datlas sont produites dans ce pays. Points forts : vin (1er), viande de canard (2e), lait de vache (8e). Rang mondial, part et évolu",
+   "canonical": "http://localhost:3000/pays/france/ressources",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "🇫🇷Les ressources de la France"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 5754
+  },
+  {
+   "route": "/ressources/ble",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/_vercel/insights/script.js",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js"
+   ],
+   "jsOctets": 186061,
+   "http": 200,
+   "chargementMs": 169,
+   "title": "Production mondiale de blé (2024) : premiers producteurs | Datlas",
+   "description": "Blé : 798,5 millions de tonnes dans le monde en 2024. En tête : la Chine continentale, devant l'Inde. Classement, évolution depuis 1961, rendements.",
+   "canonical": "http://localhost:3000/ressources/ble",
+   "robots": "index, follow",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Production mondiale de blé en 2024798,5M t"
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 10858
+  },
+  {
+   "route": "/page-inexistante-qa",
+   "profil": "mobile",
+   "consoleErreurs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/speed-insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+   ],
+   "pageErreurs": [],
+   "requetesEchec": [
+    "net::ERR_ABORTED http://localhost:3100/_vercel/speed-insights/script.js",
+    "net::ERR_ABORTED http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "reponses4xx5xx": [
+    "404 http://localhost:3100/page-inexistante-qa",
+    "404 http://localhost:3100/_vercel/speed-insights/script.js",
+    "404 http://localhost:3100/_vercel/insights/script.js"
+   ],
+   "jsOctets": 682681,
+   "http": 404,
+   "chargementMs": 157,
+   "title": "Page introuvable | Datlas",
+   "description": "Datlas vous fait maîtriser la géopolitique, l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements, comparaisons et articles sourcés pour apprendre en jouant et retenir dans le temps, avec un carnet de révision et la traduction en anglais.",
+   "canonical": null,
+   "robots": "noindex",
+   "lang": "fr",
+   "h1": 1,
+   "h1Texte": [
+    "Cette page n’existe pas."
+   ],
+   "debordement": 0,
+   "imagesSansAlt": 0,
+   "hauteur": 664
+  }
+ ],
+ "techniques": [
+  {
+   "route": "/explorer",
+   "http": 307,
+   "location": "/",
+   "type": null
+  },
+  {
+   "route": "/france",
+   "http": 308,
+   "location": "/pays/france",
+   "type": null
+  },
+  {
+   "route": "/comparaison",
+   "http": 308,
+   "location": "/comparer",
+   "type": null
+  },
+  {
+   "route": "/methodology",
+   "http": 308,
+   "location": "/methodologie",
+   "type": null
+  },
+  {
+   "route": "/map/economy/x",
+   "http": 308,
+   "location": "/economie",
+   "type": null
+  },
+  {
+   "route": "/soutenance-1",
+   "http": 308,
+   "location": "/",
+   "type": null
+  },
+  {
+   "route": "/robots.txt",
+   "http": 200,
+   "location": null,
+   "type": "text/plain"
+  },
+  {
+   "route": "/sitemap.xml",
+   "http": 200,
+   "location": null,
+   "type": "application/xml"
+  },
+  {
+   "route": "/llms.txt",
+   "http": 200,
+   "location": null,
+   "type": "text/plain; charset=utf-8"
+  },
+  {
+   "route": "/llms-full.txt",
+   "http": 200,
+   "location": null,
+   "type": "text/plain; charset=utf-8"
+  },
+  {
+   "route": "/manifest.webmanifest",
+   "http": 200,
+   "location": null,
+   "type": "application/manifest+json"
+  },
+  {
+   "route": "/economie/socle.json",
+   "http": 200,
+   "location": null,
+   "type": "application/json"
+  },
+  {
+   "route": "/demographie/socle.json",
+   "http": 200,
+   "location": null,
+   "type": "application/json"
+  },
+  {
+   "route": "/opengraph-image",
+   "http": 200,
+   "location": null,
+   "type": "image/png"
+  },
+  {
+   "route": "/api/series",
+   "http": 200,
+   "location": null,
+   "type": "application/json"
+  }
+ ],
+ "entetes": {
+  "cache-control": "s-maxage=31536000",
+  "connection": "keep-alive",
+  "content-encoding": "gzip",
+  "content-type": "text/html; charset=utf-8",
+  "date": "Wed, 16 Dec 2026 20:28:05 GMT",
+  "etag": "\"uu5ww3eq1r3hx0\"",
+  "keep-alive": "timeout=5",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+  "transfer-encoding": "chunked",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "SAMEORIGIN",
+  "x-nextjs-cache": "HIT",
+  "x-nextjs-prerender": "1, 1",
+  "x-nextjs-stale-time": "300",
+  "x-powered-by": "Next.js",
+  "x-xss-protection": "1; mode=block"
+ }
+}

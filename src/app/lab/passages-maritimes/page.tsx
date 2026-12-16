@@ -154,7 +154,7 @@ export default function Page() {
         <p className={styles.intro}>
           Quelques détroits et canaux concentrent le commerce maritime mondial. Au premier semestre 2025, 20,9 millions de barils de pétrole
           passaient chaque jour par Ormuz et 23,2 millions par Malacca (EIA). Depuis mars 2026, Ormuz est presque fermé
-          {ormuz?.dernierMois ? ` : ${nf(ormuz.dernierMois.parJour ?? 0)} navires par jour en ${ormuz.dernierMois.periode} (IMF PortWatch)` : ""}.
+          {ormuz?.dernierMois ? ` : ${nf(ormuz.dernierMois.parJour ?? 0)} navires par jour en ${ormuz.dernierMois.periode}${ormuz.dernierMois.jours < 28 ? `, mois en cours (${ormuz.dernierMois.jours} jours publiés)` : ""} (IMF PortWatch)` : ""}.
         </p>
         <p className={styles.maj}>Mise à jour : {MAJ}. Transits IMF PortWatch récupérés le {PORTWATCH_META.recupereLe} (jeu modifié le {PORTWATCH_META.modifieLe ?? "n.d."}).</p>
       </header>
