@@ -62,3 +62,13 @@
   .test :global(.cg-header) :global(.cg-pill-corps),
   .test :global(.cg-header) :global(.cg-nav) a { transition: none; animation: none; }
 }
+
+.test > :global(.cg-header) :global(.cg-logo-m-test) {
+  color: var(--mn-vif-2);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.test > :global(.cg-header) :global(.cg-logo)::before,
+.test > :global(.cg-header) :global(.cg-logo)::after { content: none; }

@@ -34,14 +34,7 @@
   transform: translate(-50%, -50%) scale(var(--scale));
 }
 .globe > div { pointer-events: none; }
-.stage[data-rotating=true][data-spin=true] .globe {
-  pointer-events: auto;
-  touch-action: pan-y;
-  cursor: grab;
-  user-select: none;
-}
-.globe:active { cursor: grabbing; }
-.pin { position: absolute; top: -13px; left: -13px; width: 26px; height: 26px; pointer-events: auto; }
+.pin { position: absolute; top: -13px; left: -13px; width: 26px; height: 26px; pointer-events: none; }
 .pin::before, .pin::after { content: ""; position: absolute; border-radius: 50%; inset: 7px; background: var(--violet); border: 2px solid var(--ax-carte); }
 .pin::after { inset: 3px; background: transparent; border: 1px solid var(--violet); animation: pulse 2.4s 2; }
 .pin span {
@@ -58,9 +51,8 @@
   box-shadow: var(--ax-ombre);
 }
 .pin span { top: 50%; left: 32px; translate: 0 -50%; }
-button.pin span { left: 50%; top: -4px; translate: -50% -100%; visibility: hidden; }
-button.pin:is(:hover, :focus) { z-index: 1; }
-button.pin:is(:hover, :focus) span { visibility: visible; }
+.pointVille span { display: none; }
+.pointVille:is([data-pin="Paris"],[data-pin="New York"]) span { display: block; }
 .pin[data-pin="Mer Rouge"] span { left: auto; right: 32px; }
 .chapter {
   position: absolute;
@@ -120,7 +112,6 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
   .actions a { font-size: 13px; padding: 9px 16px; }
   .pin span { padding: 4px 6px; font-size: 11px; }
   .pin[data-pin="Bab el-Mandeb"] span { left: 24px; }
-  .globe > div > div { width: clamp(106px, 29vw, 150px) !important; padding: 8px 10px !important; }
 }
 @media (max-height: 695px) and (orientation: portrait) {
   .chapter { top: 33%; }
@@ -128,7 +119,6 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
   .chapter h2, .chapter[data-chapter="6"] h2 { font-size: min(7.5vw,4.3svh); }
   .chapter .actions a { padding-block: 7px; }
   .controls { bottom: calc(74px + env(safe-area-inset-bottom)); }
-  .globe > div > div { padding: 5px 8px !important; }
 }
 @media (max-height: 560px) and (orientation: landscape) {
   .chapter { top: 48%; }
@@ -148,25 +138,6 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
   .home *, .home *::before, .home *::after { animation: none !important; transition: none !important; }
 }
 
-.shortcuts { display: flex; flex-wrap: wrap; gap: clamp(10px,1.5vw,25px); margin-top: 2.4svh; }
-.shortcuts a {
-  display: inline-flex; gap: .3em; align-items: center; padding: 5px 0;
-  color: var(--violet); font-size: clamp(12px,1.1vw,16px); font-weight: 700;
-  border-bottom: 1px solid var(--ax-doux); white-space: nowrap;
-}
-.shortcuts a:hover { border-color: currentColor; }
-@media (max-width: 920px) and (orientation: portrait) {
-  .chapter:first-of-type { top: 29%; }
-  .shortcuts { margin-top: 1svh; gap: 3vw; }
-  .shortcuts a { font-size: clamp(11px,3.2vw,15px); }
-}
-@media (max-width: 370px), (max-height: 580px) {
-  .shortcuts svg { display: none; }
-  .shortcuts { margin-top: 0; }
-}
-
-@media (max-width: 420px) {
-}
 /* Un seul espace de projection pour les repères et la lumière du globe. */
 .halo {
   position: absolute; pointer-events: none; left: var(--halo-x); top: var(--halo-y);
@@ -254,28 +225,44 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
   .directory a { padding: 6px; font-size: 13px; gap: 6px; }
   .stage .down { height: 36px; width: 36px; }
 }
-.orbit, .fallback {
-  position: absolute; width: calc(2.84 * var(--radius)); left: var(--x); top: var(--y);
-  translate: -50% -50%; opacity: var(--intro,0); pointer-events: none;
+/* Le diamètre SVG correspond au rayon réel de la sphère, quel que soit le cadrage. */
+.orbit {
+  position: absolute; width: calc(2.9 * var(--radius)); height: auto;
+  left: var(--x); top: var(--y); translate: -50% -50%;
+  color: var(--violet); opacity: var(--intro,0); pointer-events: none;
+  animation: premiereOrbite 1.2s .25s var(--ax-ease) backwards;
 }
-.orbit { color: var(--violet); rotate: -19deg; }
-.orbit path { stroke-dasharray: 1; opacity: .6; animation: trajet 1.8s .4s var(--ax-ease) backwards; }
-.orbit circle { animation: allume 1.5s .55s both; transform-origin: 248px 126px; }
-@keyframes trajet { from { stroke-dashoffset: 1; } }
-.fallback { width: calc(2 * var(--radius)); aspect-ratio: 1; }
-.fallback > div {
-  position: absolute; top: 16%; left: -3%; background: var(--ax-carte); border: 1px solid var(--bord);
-  color: var(--encre-2); font-size: 11px; padding: 10px 15px; border-radius: 14px; box-shadow: var(--ax-ombre);
+.orbitRear { stroke-width: 1.1; opacity: .43; }
+.orbitFront { stroke-width: 1.6; opacity: .82; }
+@keyframes premiereOrbite { from { opacity: 0; scale: .98; } }
+
+.introDetails > p { max-width: 38ch; margin: 20px 0 23px; color: var(--encre-2); font-size: clamp(15px,1.42vw,21px); line-height: 1.48; text-wrap: pretty; }
+.explorer { pointer-events: auto; display: inline-flex; gap: 12px; align-items: center; }
+.introDetails dl {
+  display: flex; width: fit-content; gap: clamp(15px,2vw,28px);
+  margin: clamp(18px,3.8svh,38px) 0 0; padding: 12px 0 0; border-top: 1px solid var(--bord);
 }
-.fallback > div b { display: block; font-size: clamp(16px,1.35vw,22px); color: var(--encre); }
-.fallback > div:nth-child(2) { left: auto; right: 0; top: 33%; }
-.fallback > div:nth-child(3) { top: 75%; left: 10%; }
-.globe > div > div, .fallback > div { animation: repere .95s .6s var(--ax-ease) backwards; }
-.globe > div > div:nth-child(2), .fallback > div:nth-child(2) { animation-delay: .78s; }
-.globe > div > div:nth-child(3), .fallback > div:nth-child(3) { animation-delay: .96s; }
-@keyframes repere { from { scale: .2; translate: 25% 35%; rotate: y 60deg; opacity: 0; } }
+.introDetails dt { color: var(--encre-2); font-size: clamp(11px,1vw,14px); }
+.introDetails dd { margin: 0; }
+.introDetails dd b { display: block; color: var(--encre); font-size: clamp(20px,2.1vw,32px); line-height: 1.25; letter-spacing: -.05em; }
+.introDetails dd small { color: var(--encre-2); font-size: clamp(9px,.86vw,12px); }
 @media (max-width: 920px) and (orientation: portrait) {
-  .fallback > div { padding: 6px 9px; font-size: 10px; }
+  .chapter[data-step=intro] { top: max(86px,11svh); translate: none; }
+  .introDetails > p { max-width: 30ch; margin-block: 10px 12px; font-size: clamp(13px,3.55vw,16px); }
+  .introDetails dl { margin-top: 14px; padding-top: 7px; }
+  .introDetails .explorer { padding: 7px 15px; min-height: 36px; font-size: 13px; }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .chapter[data-step=intro] { top: 76px; }
+  .introDetails > p { margin-block: 7px 8px; }
+  .introDetails dl { margin-top: 9px; }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .introDetails > p { margin-block: 6px 9px; font-size: 13px; }
+  .introDetails dl { margin-top: 10px; padding-top: 4px; }
+  .introDetails .explorer { padding: 5px 13px; min-height: 30px; font-size: 12px; }
+}
+@media (max-width: 920px) and (orientation: portrait) {
   .chapter[data-step=economy] .actions { margin-top: 1svh; }
   .chapter:is([data-step=economy],[data-step=compare]) .table { margin-top: 1svh; }
 }
@@ -285,9 +272,6 @@ button.pin:is(:hover, :focus) span { visibility: visible; }
   .chapter:is([data-step=economy],[data-step=compare]) .actions a { padding: 5px 13px; font-size: 12px; }
 }
 :global(.cg.ax):has(> .home) { padding-bottom: 0; }
-@media (max-height: 640px) and (orientation: portrait) {
-  .fallback > div:nth-child(3) { top: 67%; }
-}
 
 /* Le titre reste uni; seules les données portent l’accent chromatique. */
 .chapter :is(h1,h2) { color: var(--encre); }

@@ -395,7 +395,7 @@ export function EnTete({ actif, menuTest = false }: { actif?: string; menuTest?:
             }
           }}
         >
-          <MarqueDatlas />
+          {menuTest ? <MarqueDatlasTest /> : <MarqueDatlas />}
           <span className="cg-logo-t">Datlas</span>
         </Link>
 
@@ -511,6 +511,17 @@ export function Pied() {
 
 /** La marque de Datlas : un D dont la partie arrondie est un globe (un méridien, l'équateur), et un point de donnée en orbite.
     Dessinée sur une grille de 32 avec des traits de 2 : nette jusqu'à 16 pixels. La même que l'icône de l'onglet (src/app/icon.svg). */
+function MarqueDatlasTest() {
+  return (
+    <span className="cg-logo-m cg-logo-m-test" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="100%" height="100%" fill="currentColor">
+        <path fillRule="evenodd" d="M4 3.5h11.3C23.4 3.5 29 8.6 29 16s-5.6 12.5-13.7 12.5H4v-25ZM9 8v16h6.2C20.8 24 24 20.8 24 16s-3.2-8-8.8-8H9Z" />
+        <path d="M11 17h2.5v4H11zm4-3h2.5v7H15zm4-3h2.5v9H19z" />
+      </svg>
+    </span>
+  );
+}
+
 export function MarqueDatlas() {
   const id = `cg-marque-${useId().replace(/:/g, "")}`;
   return (

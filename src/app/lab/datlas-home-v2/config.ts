@@ -12,7 +12,7 @@ export const sections = [
 export type Relief = { asie: boolean; nom: string; fr: string; valeur: number; texte: string; annee: number; href: string };
 
 export const motion = {
-  scrollScreens: 7.8, transition: .079, parallax: 4, fps: 30,
+  scrollScreens: 7.8, transition: .079, fps: 30,
 };
 
 export const comparables: { nom: string; geo?: string; centre: Point }[] = [

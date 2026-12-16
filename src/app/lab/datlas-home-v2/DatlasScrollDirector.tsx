@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowDown, ArrowUp, ArrowUpRight, Landmark, Globe2, Users, Boxes, ChartNoAxesCombined, GlobeLock, Ship, Newspaper, MessagesSquare } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Globe2, Users, Boxes, ChartNoAxesCombined, GlobeLock, Ship, Newspaper, MessagesSquare } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { useTheme } from "@/components/concept/Theme";
 import { webglDisponible } from "@/components/globe/webgl";
 import { arrivee, chapters, cities, escales, clamp, ease, sections, motion, stopAt, straits, type Point, type Relief, type PaysCompare, type Comparaison } from "./config";
@@ -14,11 +14,14 @@ import { ComparateurPIB } from "./ComparateurPIB";
 
 const GlobePoints = dynamic(() => import("@/components/globe/InteractiveGlobeIcons"), { ssr: false });
 type Chiffre = { chiffre: string; label: string; source: string };
-const anchors = [[-39, 38], [55, 24], [-12, -16]];
+const SANS_MARQUEURS: [] = [];
+const AVANT_MOUVEMENT: Point = [0, 0];
 
 const pictos = [ChartNoAxesCombined, Globe2, GlobeLock, Users, Boxes, Ship, Newspaper, MessagesSquare];
 
-function Chapter({ index, relief }: { index: number; relief: Relief[] }) {
+function Chapter({ index, relief, chiffres, explorer }: {
+  index: number; relief: Relief[]; chiffres: Chiffre[]; explorer: () => void;
+}) {
   const item = chapters[index];
   if (item.step === "end") return (
     <nav data-chapter={index} className={styles.directory} aria-label="Rubriques Datlas" inert>
@@ -33,7 +36,7 @@ function Chapter({ index, relief }: { index: number; relief: Relief[] }) {
   const title = item.title;
   if (!title) return null;
   const Heading = index ? "h2" : "h1";
-  const pays = relief.filter(p => item.step === (p.asie ? "economy" : "compare"));
+  const pays = item.step === "economy" ? relief : [];
   return (
     <article data-chapter={index} data-step={item.step} className={styles.chapter} inert={index !== 0}>
       <Heading className="ax-h1">
@@ -50,9 +53,20 @@ function Chapter({ index, relief }: { index: number; relief: Relief[] }) {
         </Link>)}
         <small>Banque mondiale · FMI · {Array.from(new Set(pays.map(d => d.annee))).join(" / ")}</small>
       </div>}
-      {index === 0 && <nav className={styles.shortcuts} aria-label="Accès direct">
-        {escales.map(({ id, nom }) => <a key={id} href={`#${id}`}>{nom}<ArrowDown size={14} /></a>)}
-      </nav>}
+      {index === 0 && <div className={styles.introDetails}>
+        <p>Économie, population, commerce : ce que les chiffres racontent du monde.</p>
+        <button type="button" className={`ax-bouton ax-bouton-vif ${styles.explorer}`} onClick={explorer}>
+          Explorer <ArrowDown size={17} aria-hidden="true"/>
+        </button>
+        <dl aria-label="Repères mondiaux">
+          {chiffres.slice(0, 2).map(({ label, chiffre, source }) => (
+            <div key={label}>
+              <dt>{label}{label === "Population" ? " mondiale" : ""}</dt>
+              <dd><b>{chiffre}</b><small>{source}</small></dd>
+            </div>
+          ))}
+        </dl>
+      </div>}
       {item.action && (
         <div className={styles.actions}>
           <Link prefetch={false} className="ax-bouton ax-bouton-vif" href={item.action[1]}>{item.action[0]} <ArrowUpRight aria-hidden="true" size={18}/></Link>
@@ -77,11 +91,7 @@ export function DatlasScrollDirector({ chiffres, relief, paysComparables, ...don
   const sombre = theme === "nuit";
   const [gpu, setGpu] = useState(false);
   const vue = useRef({ lat: 0, lon: 0, etiquettes: 1 });
-  const drag = useRef({ x: 0, y: 0, lon: 0, lat: 0 });
-  const markers = useMemo(() => chiffres.map(({ chiffre, label, source }, i) => ({
-    id: label, icon: Landmark, lat: anchors[i][1], lon: anchors[i][0],
-    texte: { chiffre, label, source },
-  })), [chiffres]);
+  const masqueOrbite = useId();
   const root = useRef<HTMLDivElement>(null);
   const [repere, setRepere] = useState(0);
   const [chapter, setChapter] = useState(0);
@@ -104,7 +114,6 @@ export function DatlasScrollDirector({ chiffres, relief, paysComparables, ...don
     let entered = 0, changed = 0, version = -1;
     let active = -1, progress = -1, precedent = -1;
     let settling = false;
-    const pointer: Point = [0,0], target: Point = [0,0];
     const available = webglDisponible();
     setGpu(available);
     const scene = DatlasGlobeScene(stage, vue.current, available, wake, relief, paysComparables);
@@ -161,8 +170,7 @@ export function DatlasScrollDirector({ chiffres, relief, paysComparables, ...don
           setRepere(numero);
         }
       }
-      const moving = available && !still;
-      const intro = moving && index === 0;
+      const intro = !still && index === 0;
       // Mouvement d’ouverture bref, pas de lecture automatique en boucle.
       if (intro) elapsed = Math.min(3.2, elapsed + dt / 1000);
       const drift = 15 * ease(elapsed / 3.2);
@@ -173,44 +181,11 @@ export function DatlasScrollDirector({ chiffres, relief, paysComparables, ...don
       }
       const focus = still ? 1 : clamp((time - changed) / 880);
       const deploiement = still ? 1 : clamp((time - Math.max(changed, entered)) / 1120);
-      let pan = false;
-      for (let i=0; i<2; i++) {
-        const d = target[i] - pointer[i];
-        if (moving && Math.abs(d) > .005) {
-          pointer[i] += d * (1 - Math.exp(-dt / 180));
-          pan = true;
-        }
-      }
-      const scale = 1 - arrivee(progress, 1);
-      const hand = drag.current;
-      scene.draw(progress, drift, [pointer[0] + hand.lon * scale, pointer[1] + hand.lat * scale], still, index === economy ? reveal : 1, selection.current, focus, index === comparison ? deploiement : 1);
-      if (stage.dataset.spin !== String(available)) stage.dataset.spin = String(available);
-      if (settling || (moving && pan) || (intro && elapsed < 3.2) || (!still && ((index === economy && reveal < 1) || (index === comparison && deploiement < 1)))) {
+      scene.draw(progress, drift, AVANT_MOUVEMENT, still, index === economy ? reveal : 1, selection.current, focus, index === comparison ? deploiement : 1);
+      if (settling || (intro && elapsed < 3.2) || (!still && ((index === economy && reveal < 1) || (index === comparison && deploiement < 1)))) {
         frame = requestAnimationFrame(update);
       }
     }
-    const globe = stage.querySelector<HTMLElement>("[data-globe]")!;
-    const start = (e: PointerEvent) => {
-      if (!available || active !== 0 || reduced.matches) return;
-      globe.setPointerCapture(e.pointerId);
-      drag.current.x = e.clientX;
-      drag.current.y = e.clientY;
-    };
-    const move = (e: PointerEvent) => {
-      if (globe.hasPointerCapture(e.pointerId)) {
-        const hand = drag.current;
-        hand.lon = Math.max(-155, Math.min(155, hand.lon - (e.clientX - hand.x) * .35));
-        hand.lat = Math.max(-55, Math.min(55, hand.lat + (e.clientY - hand.y) * .2));
-        hand.x = e.clientX;
-        hand.y = e.clientY;
-        wake();
-        return;
-      }
-      if (e.pointerType !== "mouse" || reduced.matches) return;
-      target[0] = (e.clientX / window.innerWidth - .5) * motion.parallax;
-      target[1] = (.5 - e.clientY / window.innerHeight) * motion.parallax;
-      wake();
-    };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) wake();
@@ -220,9 +195,6 @@ export function DatlasScrollDirector({ chiffres, relief, paysComparables, ...don
     const resize = new ResizeObserver(wake);
     resize.observe(stage);
     window.addEventListener("scroll", wake, { passive: true });
-    globe.addEventListener("pointerdown", start);
-    stage.addEventListener("pointermove", move);
-    stage.addEventListener("click", wake);
     reduced.addEventListener("change", wake);
     wake();
     return () => {
@@ -232,9 +204,6 @@ export function DatlasScrollDirector({ chiffres, relief, paysComparables, ...don
       observer.disconnect();
       resize.disconnect();
       window.removeEventListener("scroll", wake);
-      globe.removeEventListener("pointerdown", start);
-      stage.removeEventListener("pointermove", move);
-      stage.removeEventListener("click", wake);
       reduced.removeEventListener("change", wake);
     };
   }, [theme, relief, paysComparables]);
@@ -243,34 +212,37 @@ export function DatlasScrollDirector({ chiffres, relief, paysComparables, ...don
     <div ref={root} className={styles.track} style={{ "--screens": motion.scrollScreens } as CSSProperties}>
       <div className={styles.stage} data-rotating={chapter === 0}>
         <div className={styles.halo} aria-hidden />
-        <div data-field className={styles.field}>
+        <div data-field className={styles.field} aria-hidden="true">
           <div data-globe className={styles.globe}>
             {gpu && <GlobePoints
               vue={vue}
-              markers={markers}
+              markers={SANS_MARQUEURS}
               accent="#8b5cff"
               sphereColor={sombre ? "#15102c" : "#f6f3ff"}
-              carte={sombre ? undefined : {
-                fond: "rgba(255,255,255,0.82)", bord: "rgba(91,45,224,0.16)",
-                ombre: "0 12px 28px rgba(60,30,140,0.2)", chiffre: "#17112e", label: "rgba(23,17,46,0.62)",
-              }}
               atmosphere={false}
               doux
             />}
           </div>
           <canvas data-overlay aria-hidden />
-          <svg className={styles.orbit} viewBox="0 0 300 220" fill="none" aria-hidden>
-            <path d="M75 91C-72 106 54 154 230 129C301 119 311 96 225 91" pathLength="1" stroke="currentColor" strokeWidth=".55"/>
-            <circle cx="248" cy="126" r="3.1" fill="currentColor"/>
-            <circle cx="248" cy="126" r="6" stroke="currentColor" opacity=".5" strokeWidth=".55"/>
+          <svg className={styles.orbit} viewBox="-145 -145 290 290" fill="none" aria-hidden="true">
+            <defs>
+              <mask id={masqueOrbite} maskUnits="userSpaceOnUse" x="-145" y="-145" width="290" height="290">
+                <rect x="-145" y="-145" width="290" height="290" fill="white"/>
+                {/* Un disque du rayon de la sphère masque l’arc qui passe derrière. */}
+                <circle cx="0" cy="0" r="101" fill="black"/>
+              </mask>
+            </defs>
+            <g transform="rotate(-21)" stroke="currentColor" strokeLinecap="round">
+              <path className={styles.orbitRear} mask={`url(#${masqueOrbite})`} data-orbite="arriere"
+                d="M-126 0 A126 43 0 0 1 126 0" vectorEffect="non-scaling-stroke"/>
+              <path className={styles.orbitFront} data-orbite="avant"
+                d="M126 0 A126 43 0 0 1 -126 0" vectorEffect="non-scaling-stroke"/>
+            </g>
           </svg>
-          {!gpu && <div className={styles.fallback}>
-            {chiffres.map(({ chiffre, label }) => <div key={label}><b>{chiffre}</b>{label}</div>)}
-          </div>}
           {Object.keys(cities).map(city => (
-            <button type="button" className={styles.pin} key={city} data-pin={city} aria-label={city} onClick={e => e.currentTarget.focus({ preventScroll: true })} hidden>
+            <div className={`${styles.pin} ${styles.pointVille}`} key={city} data-pin={city} hidden>
               <span>{city}</span>
-            </button>
+            </div>
           ))}
           {Object.keys(straits).map(name => (
             <div className={styles.pin} key={name} data-pin={name} hidden><span>{name}</span></div>
@@ -282,14 +254,13 @@ export function DatlasScrollDirector({ chiffres, relief, paysComparables, ...don
             ? <Exploration key={step} {...donnees} index={index} step={step} actif={repere} choisir={setRepere}/>
             : step === "compare"
               ? <ComparateurPIB key={step} index={index} pays={paysComparables} changer={comparer}/>
-              : <Chapter index={index} relief={relief} key={step} />
+              : <Chapter index={index} relief={relief} chiffres={chiffres} explorer={() => goTo(root.current!, 1)} key={step} />
         ))}
-        <div className={styles.controls}>
+        {chapter !== 0 && <div className={styles.controls}>
           <button className={`ax-bouton ax-bouton-vif ${styles.down}`} onClick={() => goTo(root.current!, chapter+1)} aria-label={chapter === chapters.length - 1 ? "Revenir au globe" : "Défiler pour explorer ↓"}>
             {chapter === chapters.length - 1 ? <ArrowUp size={19}/> : <ArrowDown size={19}/>}
           </button>
-
-        </div>
+        </div>}
       </div>
       {escales.map(({ id, position }) =>
         <div key={id} id={id} className={styles.anchor} style={{ top: (position * motion.scrollScreens * 100) + "svh" }}/>)}

@@ -67,11 +67,11 @@ export function DatlasGlobeScene(stage: HTMLElement, vue: VuePilotee, gpu: boole
     const compact = mobile && h < 696;
     const landscape = !mobile && w <= 900 && h <= 560;
     const base = mobile ? Math.min(w * .39, h * (compact ? .145 : .178)) : Math.min(layout * .219, h * (landscape ? .28 : .342));
-    const r = base * (1 + (camera.zoom - 1) * (mobile ? .85 : 1));
+    const r = base * (1 + (camera.zoom - 1) * (mobile ? .85 : 1)) * (mobile ? 1 - intro * .09 : 1);
     const v: View = {
       r,
       cx: w / 2 + (mobile ? 0 : layout * (camera.x - .5)),
-      cy: h * (mobile ? .665 - centre * .20 - intro * (compact ? .085 : .052) + compare * .105 : landscape ? .43 + economy * .103 : camera.y),
+      cy: h * (mobile ? .665 - centre * .20 + intro * (compact ? .020 : .036) + compare * .105 : landscape ? .43 + economy * .103 : camera.y),
       lon: (camera.lon + (still ? 0 : (drift * intro + drift * exit * .4 + pointer[0]))) * rad,
       lat: (camera.lat + (still ? 0 : pointer[1])) * rad,
     };
