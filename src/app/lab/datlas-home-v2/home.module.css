@@ -227,7 +227,7 @@
 }
 /* Le diamètre SVG correspond au rayon réel de la sphère, quel que soit le cadrage. */
 .orbit {
-  position: absolute; width: calc(2.9 * var(--radius)); height: auto;
+  position: absolute; width: calc(2.9 * var(--radius)); max-width: none; height: auto;
   left: var(--x); top: var(--y); translate: -50% -50%;
   color: var(--violet); opacity: var(--intro,0); pointer-events: none;
   animation: premiereOrbite 1.2s .25s var(--ax-ease) backwards;
