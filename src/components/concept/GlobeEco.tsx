@@ -314,9 +314,12 @@ export function GlobeEco({
             <div className="gc-ech" aria-hidden="true">
               <b>{metrique.label} · {annee.year}</b>
               <div className="gc-ech-barre">{RAMPE.map((c) => <i key={c} style={{ background: c }} />)}</div>
-              <div className="gc-ech-b"><span>Faible</span><span>Élevé</span></div>
+              <div className="gc-ech-b"><span>Faible</span>{metrique.id === "gdp" ? <span className="gc-ech-log">échelle log.</span> : null}<span>Élevé</span></div>
               <span className="gc-ech-nd"><i />Indisponible</span>
             </div>
+            <p className="sr-only">
+              Légende du globe : {metrique.label}, {annee.year}, de faible (clair) à élevé (foncé){metrique.id === "gdp" ? ", échelle logarithmique" : ""}. En gris : donnée indisponible.
+            </p>
           </GlobeCompact>
           {sousLeGlobe && !etroit && <div className="ge-sous">{sousLeGlobe}</div>}
         </div>

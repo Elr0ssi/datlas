@@ -325,7 +325,18 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     if (!el) return;
     geoPays.current = lirePays(geo);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    /* Défense en profondeur : un contexte WebGL refusé (pilote, limite de contextes, politique) ne doit pas emporter toute la page. */
+    const renderer = (() => {
+      try {
+        return new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      } catch {
+        return null;
+      }
+    })();
+    if (!renderer) {
+      el.dataset.sansWebgl = "1";
+      return;
+    }
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab";
     el.prepend(renderer.domElement);

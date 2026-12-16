@@ -433,6 +433,8 @@ export default function InteractiveGlobeIcons({
     mount.addEventListener("touchstart", onTouchStart, { passive: true });
     mount.addEventListener("touchmove", onTouchMove, { passive: true });
     mount.addEventListener("touchend", onTouchEnd);
+    /* Un geste interrompu (appel, notification) relâche aussi le globe. */
+    mount.addEventListener("touchcancel", onTouchEnd);
 
     // --- RAF loop ---
     let frameId: number;
@@ -531,6 +533,7 @@ export default function InteractiveGlobeIcons({
       mount.removeEventListener("touchstart", onTouchStart);
       mount.removeEventListener("touchmove", onTouchMove);
       mount.removeEventListener("touchend", onTouchEnd);
+      mount.removeEventListener("touchcancel", onTouchEnd);
       scene.traverse((obj) => {
         const m = obj as THREE.Mesh;
         if (m.geometry) m.geometry.dispose();

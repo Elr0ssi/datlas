@@ -2,10 +2,11 @@
 import type * as GeoJSON from "geojson";
 
 import dynamic from "next/dynamic";
-import { forwardRef, useCallback, useState } from "react";
+import { forwardRef, useCallback, useEffect, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import type { Coloration, GlobeExplorerHandle, VueGlobe } from "./GlobeExplorer";
 import type { Repere } from "@/data/explorer/couches";
+import { webglDisponible } from "@/components/globe/webgl";
 import "./explorer.css";
 import "./globe-compact.css";
 
@@ -62,11 +63,14 @@ export const GlobeCompact = forwardRef<GlobeExplorerHandle, Props>(function Glob
   const [large, setLarge] = useState(0);
   const mesure = useCallback((el: HTMLDivElement | null) => { if (el) setLarge(el.clientWidth); }, []);
   const bulle = info && !p.repereSurvole ? p.infoBulle?.(info.nom) ?? null : null;
+  /* Sans WebGL (navigateur, politique d'entreprise, pilote), la scène ne se monte pas : la page garde ses fiches et ses listes. */
+  const [gl, setGl] = useState<boolean | null>(null);
+  useEffect(() => setGl(webglDisponible()), []);
   const zoomer = (f: number) => (ref as React.RefObject<GlobeExplorerHandle | null>)?.current?.zoomer(f);
 
   return (
     <div className={`ge-scene gc-scene ${p.className ?? ""}`} ref={mesure} {...p.sceneProps}>
-      {p.geo ? (
+      {p.geo && gl ? (
         <GlobeExplorer
           ref={ref}
           compact
@@ -92,13 +96,17 @@ export const GlobeCompact = forwardRef<GlobeExplorerHandle, Props>(function Glob
           onPays={p.onPays}
           onPaysSurvol={setInfo}
         />
+      ) : gl === false ? (
+        <div className="xp-attente gc-sans-webgl" role="note">
+          <p>Le globe nécessite WebGL, indisponible sur ce navigateur. Les chiffres restent consultables dans la fiche et les listes de la page.</p>
+        </div>
       ) : (
         <div className="xp-attente" aria-hidden="true"><span /></div>
       )}
-      <div className="gc-zoom">
+      {gl !== false && <div className="gc-zoom">
         <button type="button" aria-label="Zoomer" onClick={() => zoomer(0.78)}><Plus size={16} aria-hidden="true" /></button>
         <button type="button" aria-label="Dézoomer" onClick={() => zoomer(1.28)}><Minus size={16} aria-hidden="true" /></button>
-      </div>
+      </div>}
       {info && bulle && (
         <div className={`gc-tip${info.x > large - 190 ? " gc-tip-g" : ""}`} style={{ left: info.x, top: info.y }} aria-hidden="true">
           <b>{bulle.titre}</b>

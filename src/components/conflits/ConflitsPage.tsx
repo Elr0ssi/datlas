@@ -411,6 +411,10 @@ export function ConflitsPage({ articles, debats, avantPied }: { articles: FicheA
                     )}
                     <em>{typesPresents.length > 0 && arcsLL.length > 0 ? "Un trait relie la capitale de l’acteur au point, sans être une trajectoire." : "Des catégories, pas un score de gravité."}</em>
                   </div>
+                  <p className="sr-only">
+                    Légende du globe : pays colorés par catégorie ({CATEGORIES.map((c) => c.pluriel).join(", ")}). Des catégories, pas un score de gravité.
+                    {typesPresents.length > 0 ? ` Points : ${typesPresents.map((t) => TYPES[t].pluriel).join(", ")}.` : ""}
+                  </p>
                 </GlobeCompact>
               </div>
 

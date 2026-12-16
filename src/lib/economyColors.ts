@@ -38,7 +38,10 @@ export function getValueIntensity(
     if (max === min) return 0.5;
     return (v - min) / (max - min);
   }
-  if (v === 0) return null;
+  /* Vague 2 (agent 6) : un 0 est une mesure (inflation de 0,0 %, par exemple), pas une absence.
+     Les absences arrivent ici en `undefined` (les pages convertissent null en undefined) et sont
+     écartées plus haut ; seule une valeur non finie reste traitée comme indisponible. */
+  if (!Number.isFinite(v)) return null;
   // log scale for GDP/companies/debt amount (huge range), linear for ratios/percentages
   if (metric === "gdp" || metric === "companies" || metric === "debt_amount") {
     return Math.log10(v + 1) / Math.log10(maxValue + 1);

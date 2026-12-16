@@ -331,6 +331,9 @@ export function GlobeDemographie({
               <div className="gc-ech-b"><span>Faible</span><span>Élevé</span></div>
               <span className="gc-ech-nd"><i />Indisponible</span>
             </div>
+            <p className="sr-only">
+              Légende du globe : {metrique.label}{pour100k ? " pour 100 000 habitants" : ""}, {annee.year}, de faible (clair) à élevé (foncé). En gris : donnée indisponible.
+            </p>
           </GlobeCompact>
           {sousLeGlobe && !etroit && <div className="ge-sous">{sousLeGlobe}</div>}
         </div>

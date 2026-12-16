@@ -235,3 +235,55 @@ Limites : rendu GPU logiciel, mode dev, pas d'appareil réel, pas de lecteur d'�
 3. Valider E1 (zoom Monde → régions NUTS 2, Eurostat) comme premier prototype « Globe V2 — Test ».
 4. Accepter une qualité de texture réduite sur mobile (C4), en échange de −3 Mo par page et d'environ −128 Mo de mémoire graphique.
 5. Statut du globe en points de l'accueil (décoratif) : le garder en scène éditoriale, ou le remplacer à terme par un globe qui porte une vraie donnée.
+
+---
+
+## Vague 2 — corrections appliquées (16/12/2026)
+
+Périmètre : C1, C2, C3, C5, C6, C7, C8, C10, C14, et le correctif `economyColors.ts:41`. **Non appliqués**, comme demandé : C4, C9, C11, C12, C13. Aucun fichier de `data/`, `scripts/`, `tests/` ni `package.json` n'a été touché, et rien n'est commité.
+
+### Modifications (fichier:ligne, diff résumé)
+
+| Correction | Fichier:ligne | Diff résumé |
+|---|---|---|
+| C1 | `src/components/explorer/GlobeCompact.tsx:5, 9, 66-68, 73, 99-102, 106-109` | Import de `useEffect` et `webglDisponible`. État `gl` (null, puis le résultat du test au montage). Le globe ne se monte que si `p.geo && gl`. Si `gl === false` : `div.gc-sans-webgl role="note"` avec un message, et les boutons de zoom (inutiles) ne sont pas rendus. Comportement inchangé quand WebGL est disponible. |
+| C2 | `src/components/explorer/GlobeExplorer.tsx:328-339` | `new THREE.WebGLRenderer` dans un `try/catch` (IIFE). En cas d'échec : `el.dataset.sansWebgl = "1"` et sortie de l'effet avant toute allocation. |
+| C3 | `src/components/explorer/globe-compact.css:43-45` | `.gc-scene canvas:focus-visible { outline: 2px solid … !important }` |
+| C14 | `src/components/explorer/globe-compact.css:46-47` | `@media (pointer: coarse) { .gc-zoom button { 44×44 } }` |
+| C1 (style) | `src/components/explorer/globe-compact.css:48-50` | Mise en forme de `.gc-sans-webgl`. |
+| C8 (style) | `src/components/explorer/globe-compact.css:51-52` | `.gc-ech-log` |
+| C5 | `src/components/articles/ArticleWorldMap.tsx:69-111, 122-123, 157-158, 171-172` | La jointure alpha-3 existante reste le **premier choix**. En secours : `parNom[props.name]`, construit à partir des clés de l'article via `ALIAS_NOM` (7 alias) et `ISO2_NOM` (172 codes ISO2 → nom Natural Earth, tirés de `socle-economie.json`, plus EL/TW/KP/UK). L'infobulle reprend la clé d'origine de l'article. |
+| C6 | `src/components/articles/ArticleWorldMap.tsx:147-148, 171, 181-186` | `role="img" aria-label={title}` sur `ComposableMap`, `tabIndex={-1}` sur chaque `Geography`, et `<ul className="sr-only">` qui liste les pays et leurs libellés. |
+| C7 | `src/components/concept/GlobeEco.tsx:320-322`, `src/components/concept/GlobeDemographie.tsx:334-336`, `src/components/conflits/ConflitsPage.tsx:414-417` | Ajout d'un `<p className="sr-only">Légende du globe : …</p>` à côté des légendes visuelles `aria-hidden`, qui restent inchangées. |
+| C8 | `src/components/concept/GlobeEco.tsx:317` | Mention « échelle log. » dans la légende, pour le PIB seulement. |
+| C10 | `src/components/globe/InteractiveGlobeIcons.tsx:436-437, 536` | Écouteur `touchcancel` ajouté (même gestionnaire que `touchend`) et retiré au nettoyage. |
+| B8 | `src/lib/economyColors.ts:41-44` | `if (v === 0) return null` remplacé par `if (!Number.isFinite(v)) return null`. |
+
+**Vérification préalable pour B8** : les absences n'arrivent jamais sous forme de 0 dans `getValueIntensity`.
+- `EconomiePage.tsx:795-797` : le lecteur de socle rend `null` pour toute valeur absente ou non finie.
+- `EconomiePage.tsx:844-854` : `?? undefined`, si bien que les absences sont écartées par `if (v === undefined) return null` (`economyColors.ts:30`).
+- Dans `socle-economie.json`, les zéros observés sont `inflation` (33 valeurs, de vraies mesures arrondies à 0) et `trade_balance` (131 valeurs, traitées avant cette ligne). Le PIB et le PIB/hab n'ont aucun zéro.
+- Seul appelant hors de la bibliothèque : `GlobeEco.tsx:236`.
+- En échelle logarithmique, 0 donne log10(1) = 0, donc la classe la plus basse et non une erreur.
+
+### Tests
+
+- `npx tsc --noEmit` : **OK** (code de sortie 0).
+- Serveur `next dev -p 3106` puis Playwright (Chromium 1243). Le serveur a été tué deux fois de l'extérieur (SIGTERM, sans doute par un autre agent) : les phases ont été relancées une par une avec redémarrage. Le serveur est arrêté à la fin.
+
+| Test | Avant | Après |
+|---|---|---|
+| Sans WebGL (`--disable-webgl --disable-webgl2`) : /conflits | « This page couldn't load » | **OK** : page complète (8 299 caractères), repli affiché, 0 erreur. Capture `v2-conflits-sans-webgl-bureau.png`. |
+| Sans WebGL : /ressources | Plantage | **OK** (16 692 caractères, repli, 0 erreur) |
+| Sans WebGL : /economie | Plantage | **OK** (9 769 caractères, repli, 0 erreur) |
+| Sans WebGL : /demographie | Plantage | **OK** (6 327 caractères, repli, 0 erreur) |
+| Avec WebGL : /conflits, /ressources, /economie, /demographie (bureau) | 1 canevas, 2 boutons de zoom | Identique : 1 canevas, 2 boutons, pas de repli, **0 erreur console nouvelle**. Le focus du canevas est désormais `solid 2px` (avant : `none`). |
+| Avec WebGL : /conflits (iPhone 13) | — | OK, 0 erreur |
+| Boutons de zoom (iPhone 13, /economie) | 36×36 | **44×44** |
+| Légende lisible par lecteur d'écran | Absente | Présente sur /conflits, /economie, /demographie. /ressources n'était pas dans le périmètre de C7. |
+| Carte d'article `pib-par-pays-2025-classement-complet` (clés : noms) | **0/177** chemins colorés, 177 `tabindex=0` | **15/177** colorés (les 15 pays de l'article), 0 `tabindex=0`, `role="img"` + `aria-label`, 15 entrées dans la liste `sr-only`. Capture `v2-article-carte-coloree-bureau.png`. |
+| Carte d'article `democratie-en-recul-2025` (clés : ISO2) | 0 coloré (même cause, déduit du code : ni l'alpha-3 ni l'ISO2 n'étaient joignables) | **24/177** colorés, 24 entrées dans la liste `sr-only`. |
+
+Une erreur WebSocket HMR est apparue une fois sur /ressources : le serveur dev a été tué pendant la visite. Elle n'est pas liée au code et n'a pas été reproduite à la relance.
+
+**Constat éditorial nouveau, transmis à l'agent articles** : maintenant que les cartes s'affichent, on voit que certaines couleurs de pays ne correspondent pas à la légende de l'article. Sur la carte PIB, le Brésil et l'Australie sont en orange alors que la légende ne prévoit pas cette teinte. Ce sont les données de `src/data/*/articles.ts`, hors de mon périmètre.

@@ -40,3 +40,13 @@
 .gc-ech-nd { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; color: var(--encre-3); }
 .gc-ech-nd i { width: 9px; height: 7px; border-radius: 2px; background: #8b8fa3; opacity: 0.4; }
 @media (max-width: 700px) { .gc-ech { left: 10px; bottom: 10px; width: 150px; } }
+
+/* Vague 2 (agent 6) : le focus clavier du globe se voit (le canevas force outline:none en ligne). */
+.gc-scene canvas:focus-visible { outline: 2px solid var(--v2-vif, #7c4dff) !important; outline-offset: -3px; border-radius: 28px; }
+/* Cibles tactiles de 44 px sur écran tactile. */
+@media (pointer: coarse) { .gc-zoom button { width: 44px; height: 44px; } }
+/* Repli sans WebGL : un message lisible à la place du globe. */
+.gc-sans-webgl { display: grid; place-items: center; padding: 24px; text-align: center; }
+.gc-sans-webgl p { max-width: 34ch; margin: 0; font-size: 14px; line-height: 1.5; color: var(--encre-2, inherit); }
+/* Mention d'échelle logarithmique dans la légende (PIB). */
+.gc-ech-log { font-size: 9.5px; font-style: italic; color: var(--encre-3); }
