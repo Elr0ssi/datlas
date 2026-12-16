@@ -8,11 +8,16 @@ import { statutDemographie } from "@/data/demographie/meta";
 export interface QR {
   q: string;
   r: string;
+  id?: string;
+  sources?: { label: string; href: string }[];
 }
 
 const SRC_ECO = "Banque mondiale (WDI), FMI";
 const SRC_DEMO = "Nations Unies (World Population Prospects 2024)";
 
+export const URL_WPP = "https://population.un.org/wpp/";
+export const phrasePopulation = (f: FichePays, m: Mesure) =>
+  `Au milieu de l’année ${m.annee}, la population ${deNom(f.fr)} est de ${fmtHab(m.v)} selon les Nations Unies (${statutDemographie("population", m.annee)}, révision 2024).`;
 const an = (m: Mesure) => m.annee;
 const libelleDemo = (m: Mesure) => `${m.annee}, ${statutDemographie("population", m.annee)} ONU`;
 const resumePopulation = (m: Mesure) => `${fmtHab(m.v)} en ${m.annee} (${statutDemographie("population", m.annee)} ONU)`;
@@ -32,9 +37,9 @@ export interface Ligne {
 export const LIGNES: Ligne[] = [
   { id: "population", label: "Population", fmt: fmtHabCourt, get: (f) => f.population, qui: "le plus peuplé", source: SRC_DEMO, ratioOk: true },
   { id: "pib", label: "PIB", fmt: fmtMdCourt, get: (f) => f.pib, qui: "la plus grande économie", source: SRC_ECO, ratioOk: true },
-  { id: "pibHab", label: "PIB par habitant", fmt: (v) => `${nf(v)} $`, get: (f) => f.pibHab, qui: "le plus riche par habitant", source: SRC_ECO, ratioOk: true },
+  { id: "pibHab", label: "PIB par habitant", fmt: (v) => `${nf(v)} $`, get: (f) => f.pibHab, qui: "celui dont le PIB nominal par habitant est le plus élevé", source: SRC_ECO, ratioOk: true },
   { id: "superficie", label: "Superficie", fmt: (v) => `${nf(v)} km²`, get: (f) => (f.superficie ? { v: f.superficie, annee: 0 } : undefined), qui: "le plus étendu", source: "Fond de carte Natural Earth (valeur approchée)", ratioOk: true },
-  { id: "densite", label: "Densité", fmt: (v) => `${nf(v, v < 10 ? 1 : 0)} hab./km²`, get: (f) => (f.densite ? { v: f.densite, annee: 0 } : undefined), qui: "le plus dense", source: "Calcul : population / superficie", ratioOk: true },
+  { id: "densite", label: "Densité", fmt: (v) => `${nf(v, v < 10 ? 1 : 0)} hab./km²`, get: (f) => (f.densite ? { v: f.densite, annee: f.population?.annee ?? 0 } : undefined), qui: "le plus dense", source: "Calcul : population / superficie", ratioOk: true },
   { id: "dette", label: "Dette publique / PIB", fmt: (v) => `${nf(v, 1)} %`, get: (f) => f.dette, qui: "le plus endetté", source: SRC_ECO, ratioOk: false },
   { id: "inflation", label: "Inflation", fmt: (v) => `${nf(v, 1)} %`, get: (f) => f.inflation, qui: "celui où l'inflation est la plus forte", source: SRC_ECO, ratioOk: false },
   { id: "chomage", label: "Chômage", fmt: (v) => `${nf(v, 1)} %`, get: (f) => f.chomage, qui: "celui où le chômage est le plus élevé", source: SRC_ECO, ratioOk: false },
@@ -50,18 +55,18 @@ const sup = (n: number | undefined) => (n ? nf(n) : "");
    ═══════════════════════════════════════════════════════════════════════════ */
 
 export function titrePays(f: FichePays): string {
-  const a = f.pib?.annee ?? f.population?.annee ?? 2025;
-  return `${f.fr} : population, PIB, dette, inflation (${a}) | Datlas`;
+  const sujets = [f.population && "population", f.pib && "PIB", (f.detteNationale || f.dette) && "dette publique", f.inflation && "inflation"].filter(Boolean).slice(0, 3);
+  return `${sujets.length ? `${f.fr} : ${sujets.join(", ")}` : `${f.fr} en chiffres`} | Datlas`;
 }
 
 export function descriptionPays(f: FichePays): string {
   const b: string[] = [];
   if (f.population) b.push(resumePopulation(f.population));
-  if (f.pib) b.push(`PIB de ${fmtMdCourt(f.pib.v)}`);
-  if (f.pibHab) b.push(`${nf(f.pibHab.v)} $ par habitant`);
+  if (f.pib) b.push(`PIB de ${fmtMdCourt(f.pib.v)} en ${f.pib.annee}`);
+  if (f.pibHab) b.push(`${nf(f.pibHab.v)} $ par habitant en ${f.pibHab.annee}`);
   if (f.detteNationale) b.push(`dette de Maastricht de ${nf(f.detteNationale.v, 1)} % du PIB à fin ${f.detteNationale.annee}`);
-  else if (f.dette) b.push(`dette de ${nf(f.dette.v, 1)} % du PIB`);
-  return `${f.fr} en chiffres : ${b.join(", ")}. Évolution depuis 1960 et rangs mondiaux.`;
+  else if (f.dette) b.push(`dette de ${nf(f.dette.v, 1)} % du PIB en ${f.dette.annee}`);
+  return b.length ? `${f.fr} en chiffres : ${b.join(", ")}.` : `Fiche et indicateurs disponibles pour ${avec(f.fr)}, sur Datlas.`;
 }
 
 export function introPays(f: FichePays): string {
@@ -80,8 +85,10 @@ export function faqPays(f: FichePays): QR[] {
   const q: QR[] = [];
   if (f.population)
     q.push({
-      q: `Quelle est la population ${de} ?`,
-      r: `Population ${de} : environ ${resumePopulation(f.population)}. Source : ${SRC_DEMO}.`,
+      id: "population-au-milieu-de-lannee",
+      q: `Quelle est la population ${de} en ${f.population.annee} ?`,
+      r: phrasePopulation(f, f.population),
+      sources: [{ label: SRC_DEMO, href: URL_WPP }],
     });
   if (f.pib)
     q.push({
@@ -114,7 +121,7 @@ export function faqPays(f: FichePays): QR[] {
     });
   q.push({
     q: `Comment comparer ${avec(f.fr)} avec un autre pays ?`,
-    r: `Datlas propose un comparateur gratuit : choisissez ${avec(f.fr)} et jusqu'à trois autres pays, puis comparez la population, le PIB, la dette, l'inflation ou le chômage, année par année depuis 1960.`,
+    r: `Datlas propose un comparateur gratuit : choisissez ${avec(f.fr)} et jusqu'à trois autres pays, puis comparez la population, le PIB, la dette, l’inflation ou le chômage, sur les années couvertes pour chaque indicateur.`,
   });
   return q;
 }
@@ -137,22 +144,22 @@ export function descriptionDuel(a: FichePays, b: FichePays): string {
   const l = LIGNES.filter((x) => ["population", "pib", "pibHab"].includes(x.id)).flatMap((x) => {
     const va = x.get(a);
     const vb = x.get(b);
-    return va && vb ? [`${x.label.toLowerCase()} : ${x.fmt(va.v)} contre ${x.fmt(vb.v)}`] : [];
+    return va && vb && va.annee === vb.annee ? [`${x.label.toLowerCase()} en ${va.annee} : ${x.fmt(va.v)} contre ${x.fmt(vb.v)}`] : [];
   });
-  return `${a.fr} et ${b.fr} face à face${l.length ? `, ${l.join(" ; ")}` : ""}. Dette, inflation, chômage depuis 1960.`;
+  return `${a.fr} et ${b.fr} face à face${l.length ? `, ${l.join(" ; ")}` : ""}. Comparez les indicateurs disponibles et leurs années de référence.`;
 }
 
 export function introDuel(a: FichePays, b: FichePays): string {
   const p: string[] = [];
   const pa = a.population;
   const pb = b.population;
-  if (pa && pb) {
+  if (pa && pb && pa.annee === pb.annee && pa.v !== pb.v) {
     const [g, pt] = pa.v >= pb.v ? [a, b] : [b, a];
-    p.push(`${cap(avec(g.fr))} compte plus d'habitants que ${avec(pt.fr)} : ${fmtHab(Math.max(pa.v, pb.v))} contre ${fmtHab(Math.min(pa.v, pb.v))}, soit ${fois(pa.v, pb.v)} plus.`);
+    p.push(`À la mi-${pa.annee}, ${avec(g.fr)} compte ${fmtHab(Math.max(pa.v, pb.v))} contre ${fmtHab(Math.min(pa.v, pb.v))} pour ${avec(pt.fr)} (ONU, ${statutDemographie("population", pa.annee)}).`);
   }
-  if (a.pib && b.pib) {
+  if (a.pib && b.pib && a.pib.annee === b.pib.annee && a.pib.v !== b.pib.v) {
     const [g, pt] = a.pib.v >= b.pib.v ? [a, b] : [b, a];
-    p.push(`L'économie ${deNom(g.fr)} pèse ${fmtMdCourt(Math.max(a.pib.v, b.pib.v))} contre ${fmtMdCourt(Math.min(a.pib.v, b.pib.v))} pour ${avec(pt.fr)}.`);
+    p.push(`En ${a.pib.annee}, l’économie ${deNom(g.fr)} pèse ${fmtMdCourt(Math.max(a.pib.v, b.pib.v))} contre ${fmtMdCourt(Math.min(a.pib.v, b.pib.v))} pour ${avec(pt.fr)}.`);
   }
   if (a.superficie && b.superficie) {
     const [g, pt] = a.superficie >= b.superficie ? [a, b] : [b, a];
@@ -170,16 +177,16 @@ export function faqDuel(a: FichePays, b: FichePays): QR[] {
     if (!l) return;
     const va = l.get(a);
     const vb = l.get(b);
-    if (!va || !vb || va.v === vb.v) return;
+    if (!va || !vb || va.v === vb.v || va.annee !== vb.annee) return;
     const [g, pt, vg, vp] = va.v > vb.v ? [a, b, va, vb] : [b, a, vb, va];
-    q.push({ q: question, r: phrase(g, pt, vg, vp, l) });
+    q.push({ q: question, r: phrase(g, pt, vg, vp, l), ...(id === "population" ? { sources: [{ label: SRC_DEMO, href: URL_WPP }] } : {}) });
   };
   duel("population", `Quel pays a le plus d'habitants : ${a.fr} ou ${b.fr} ?`, (g, pt, vg, vp, l) =>
-    `${cap(avec(g.fr))}, avec ${fmtHab(vg.v)} contre ${fmtHab(vp.v)} pour ${avec(pt.fr)} (${l.source}) : ${fois(vg.v, vp.v)} plus d'habitants.`);
+    `À la mi-${vg.annee}, ${avec(g.fr)} compte ${fmtHab(vg.v)} contre ${fmtHab(vp.v)} pour ${avec(pt.fr)} (${l.source}, ${statutDemographie("population", vg.annee)}).`);
   duel("pib", `Quelle économie est la plus grande : ${a.fr} ou ${b.fr} ?`, (g, pt, vg, vp, l) =>
     `L'économie ${deNom(g.fr)} est la plus grande : ${fmtMd(vg.v)} (${an(vg)}) contre ${fmtMd(vp.v)} pour ${avec(pt.fr)} (${l.source}), soit ${fois(vg.v, vp.v)}.`);
-  duel("pibHab", `Qui est le plus riche par habitant : ${a.fr} ou ${b.fr} ?`, (g, pt, vg, vp, l) =>
-    `${cap(avec(g.fr))} : ${nf(vg.v)} dollars par habitant contre ${nf(vp.v)} pour ${avec(pt.fr)} (${l.source}).`);
+  duel("pibHab", `Quel pays a le PIB nominal par habitant le plus élevé : ${a.fr} ou ${b.fr} ?`, (g, pt, vg, vp, l) =>
+    `${cap(avec(g.fr))} : ${nf(vg.v)} dollars par habitant contre ${nf(vp.v)} pour ${avec(pt.fr)} en ${vg.annee} (${l.source}).`);
   duel("superficie", `Quelle est la différence de taille entre ${A} et ${B} ?`, (g, pt, vg, vp) =>
     `La superficie ${deNom(g.fr)} est ${fois(vg.v, vp.v)} supérieure à celle ${deNom(pt.fr)} : environ ${nf(vg.v)} km² contre ${nf(vp.v)} km² (valeurs approchées, fond de carte Natural Earth).`);
   duel("densite", `Quel pays est le plus densément peuplé : ${a.fr} ou ${b.fr} ?`, (g, pt, vg, vp) =>
@@ -192,7 +199,7 @@ export function faqDuel(a: FichePays, b: FichePays): QR[] {
     `${cap(avec(g.fr))} : ${nf(vg.v, 1)} % de la population active (${an(vg)}) contre ${nf(vp.v, 1)} % pour ${avec(pt.fr)} (${an(vp)}) (${l.source}).`);
   q.push({
     q: `Comment comparer ${A} et ${B} année par année ?`,
-    r: `Le comparateur de Datlas trace l'évolution de la population, du PIB, de la dette ou de l'inflation de ${A} et de ${B} depuis 1960, avec un curseur d'année et la possibilité d'ajouter jusqu'à deux autres pays.`,
+    r: `Le comparateur de Datlas trace l'évolution de la population, du PIB, de la dette ou de l'inflation de ${A} et de ${B} sur les années disponibles, avec un curseur d’année et la possibilité d'ajouter jusqu'à deux autres pays.`,
   });
   return q;
 }

@@ -5,7 +5,7 @@ import { classementDe, INDICATEURS } from "@/data/seo/classements";
 import { ficheRessource, pagesRessources } from "@/data/seo/ressources";
 import { paysVedettes } from "@/data/seo/pays";
 import { nf } from "@/data/seo/francais";
-import { SITE_URL } from "@/lib/site";
+import { DESCRIPTION_SITE, SITE_URL } from "@/lib/site";
 
 /* llms.txt (https://llmstxt.org) : la carte du site écrite pour les assistants d'IA. Un titre, un résumé, puis des
    liens commentés vers les pages qui répondent chacune à une question précise. La version « full » ajoute les chiffres
@@ -16,10 +16,10 @@ const u = (c: string) => `${SITE_URL}${c}`;
 export function llmsCourt(): string {
   const l: string[] = [];
   l.push("# Datlas", "");
-  l.push("> Datlas est un site francophone, gratuit et sans publicité, pour apprendre et retenir l'économie, la démographie, les conflits et les ressources du monde : globes interactifs, classements par pays, comparateur, articles de dette publique sourcés, forum et carnet de révision avec traduction en anglais. Chaque chiffre est daté et renvoie à sa source officielle (Banque mondiale, FMI, Nations Unies, FAOSTAT, INSEE, Eurostat).", "");
-  l.push("Les pages sont en français. Pour citer un chiffre, renvoyez vers la page précise qui l'affiche : chaque section porte une ancre stable.", "");
+  l.push(`> ${DESCRIPTION_SITE}`, "");
+  l.push("Les pages sont en français. Pour citer une valeur, vérifiez l’indicateur, sa définition, son unité, son année et sa source sur la page qui l’affiche.", "");
   l.push("## Rubriques");
-  l.push(`- [Économie](${u("/economie")}): PIB, PIB par habitant, dette, inflation, chômage, balance commerciale de 207 pays depuis 1960, sur un globe.`);
+  l.push(`- [Économie](${u("/economie")}): PIB, PIB par habitant, dette, inflation, chômage, balance commerciale. La couverture dépend de l’indicateur.`);
   l.push(`- [Démographie](${u("/demographie")}): population, natalité, mortalité, accroissement naturel et causes de décès par pays, Nations Unies WPP 2024.`);
   l.push(`- [Conflits](${u("/conflits")}): inventaire daté des conflits armés, violences armées et tensions géopolitiques, fiches sourcées.`);
   l.push(`- [Ressources](${u("/ressources")}): production, surface et rendement agricoles par pays de 1961 à 2024 (FAOSTAT).`);
@@ -29,7 +29,7 @@ export function llmsCourt(): string {
   l.push(`- [Pays les plus endettés](${u("/dette-publique/analyses/pays-les-plus-endettes")}): dette publique en % du PIB.`, "");
   l.push("## Production mondiale par ressource");
   for (const r of pagesRessources()) l.push(`- [Production mondiale : ${r.nom}](${u(`/ressources/${r.slug}`)}): article complet : premiers producteurs, évolution depuis 1961, continents, rendements, usages, place de la France.`);
-  l.push(`- Les ressources de chaque pays : ${u("/pays/<pays>/ressources")} (rang mondial, part, évolution sur dix ans, rendement), par exemple ${u("/pays/france/ressources")}.`);
+  l.push(`- [Ressources de la France](${u("/pays/france/ressources")}) : rang mondial, part et évolution selon les séries disponibles.`);
   l.push("");
   l.push("## Dette publique");
   l.push(`- [La dette publique par pays](${u("/dette-publique")}): montants, % du PIB et évolution depuis 2000.`);
@@ -57,8 +57,11 @@ export function llmsComplet(): string {
   const l: string[] = [llmsCourt(), "", "# Chiffres clés", ""];
   l.push("Valeurs lues dans la base de Datlas à la construction du site. Chaque ligne donne la dernière valeur publiée et son année ; la page indiquée donne le classement complet et la source.", "");
   for (const i of INDICATEURS) {
-    const { lignes, annee } = classementDe(i);
-    l.push(`## ${i.titre} (${annee}) · ${u(`/classements/${i.slug}`)}`);
+    const { lignes } = classementDe(i);
+    const annees = new Set(lignes.map(x => x.m.annee));
+    const millesime = annees.size === 1 ? [...annees][0] : "dernières valeurs disponibles";
+    l.push(`## ${i.titre} (${millesime}) · ${u(`/classements/${i.slug}`)}`);
+    if (annees.size > 1) l.push("Les années diffèrent selon les pays : ne pas lire ce classement comme un instantané à date unique.");
     l.push(`Source : ${i.source}. ${i.definition}`);
     for (const x of lignes.slice(0, 10)) l.push(`${x.rang}. ${x.pays.fr} : ${i.fmt(x.m.v)} (${x.m.annee})`);
     const fr = lignes.find((x) => x.pays.slug === "france");

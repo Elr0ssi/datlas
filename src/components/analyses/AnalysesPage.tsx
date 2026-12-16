@@ -274,7 +274,7 @@ function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
                 <Mots texte="Datlas" />
               </h1>
               <p className="ax-ouv-s ax-in" style={{ "--d": "150ms" } as React.CSSProperties}>
-                Maîtriser le monde, en jouant avec ses chiffres.
+                L’atlas des données publiques pour comprendre le monde et comparer les pays.
               </p>
             </>
           )}
@@ -335,8 +335,19 @@ function Presentation() {
         <span id="ax-pr-t">Nos fonctionnalités</span>
       </Rev>
       <Rev as="p" className="ax-sous ax-sous-ligne" d={80}>
-        Des articles pour comprendre, des globes à manipuler, des chiffres en direct, des classements et un forum pour en discuter.
+        Comparez les pays par PIB, population ou dette, et comprenez les chiffres avec nos cartes,
+        classements et analyses sourcées.
       </Rev>
+      <p className="ax-sous ax-sous-ligne">
+        <a href="/pays">Fiches par pays</a>{" · "}
+        <a href="/classements/population">Population par pays</a>{" · "}
+        <a href="/ressources">Production agricole par pays</a>
+      </p>
+      <p className="ax-sous ax-sous-ligne">
+        <a href="/a-propos">À propos de Datlas</a>{" · "}
+        <a href="/methodologie">Méthodologie éditoriale</a>{" · "}
+        <a href="/sources">Sources des données</a>
+      </p>
       <ol className="ax-som">
         {SOMMAIRE.map(({ href, Icone, titre, ligne, action }, i) => (
           <li key={href}>

@@ -7,7 +7,7 @@ import { drapeau } from "@/lib/drapeau";
 import { paireParSlug, pairesVedettes, paysVedettes, slugPaire } from "@/data/seo/pays";
 import { descriptionDuel, faqDuel, fois, introDuel, LIGNES, titreDuel } from "@/data/seo/textes";
 import { avec, cap, deNom, nf } from "@/data/seo/francais";
-import { SITE_URL, urlAbs } from "@/lib/site";
+import { ID_SITE, SITE_URL, urlAbs } from "@/lib/site";
 import "@/components/concept/concept.css";
 import "@/components/seo/seo.css";
 
@@ -64,7 +64,7 @@ export default async function Page({ params }: { params: Promise<{ paire: string
       name: titreDuel(a, b),
       description: descriptionDuel(a, b),
       inLanguage: "fr",
-      isPartOf: { "@type": "WebSite", name: "Datlas", url: SITE_URL },
+      isPartOf: { "@id": ID_SITE },
       about: [
         { "@type": "Country", name: a.fr },
         { "@type": "Country", name: b.fr },
@@ -110,19 +110,21 @@ export default async function Page({ params }: { params: Promise<{ paire: string
             </thead>
             <tbody>
               {lignes.map(({ l, va, vb }) => {
-                const ga = va && vb && va.v > vb.v;
-                const gb = va && vb && vb.v > va.v;
+                const memePeriode = va && vb && va.annee === vb.annee;
+                const ga = memePeriode && va && vb && va.v > vb.v;
+                const gb = memePeriode && va && vb && vb.v > va.v;
                 return (
                   <tr key={l.id}>
                     <th scope="row">{l.label}</th>
                     <td className={ga ? "sg-gagne" : undefined}>{va ? l.fmt(va.v) : "–"}{va?.annee ? <small>{va.annee}</small> : null}</td>
                     <td className={gb ? "sg-gagne" : undefined}>{vb ? l.fmt(vb.v) : "–"}{vb?.annee ? <small>{vb.annee}</small> : null}</td>
-                    <td>{va && vb && va.v > 0 && vb.v > 0 ? `×${nf(Math.max(va.v, vb.v) / Math.min(va.v, vb.v), Math.max(va.v, vb.v) / Math.min(va.v, vb.v) >= 10 ? 0 : 1)}` : "–"}</td>
+                    <td>{memePeriode && l.ratioOk && va && vb && va.v > 0 && vb.v > 0 ? `×${nf(Math.max(va.v, vb.v) / Math.min(va.v, vb.v), Math.max(va.v, vb.v) / Math.min(va.v, vb.v) >= 10 ? 0 : 1)}` : "–"}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
+          <p className="sg-note">Les millésimes figurent sous les valeurs. Un écart n’est calculé que si l’indicateur s’y prête et si les périodes sont identiques. Pour comparer à une autre date, utilisez le comparateur.</p>
         </section>
 
         {(ca || cb) && (
@@ -136,8 +138,8 @@ export default async function Page({ params }: { params: Promise<{ paire: string
                 .filter(Boolean)
                 .join(", ")}{" "}
               (dollars courants).
-              {a.pib && b.pib && a.pib1960 && b.pib1960
-                ? ` L'écart entre les deux économies est aujourd'hui de ${fois(a.pib.v, b.pib.v)}, contre ${fois(a.pib1960.v, b.pib1960.v)} au départ.`
+              {a.pib && b.pib && a.pib.annee === b.pib.annee && a.pib1960 && b.pib1960 && a.pib1960.annee === b.pib1960.annee
+                ? ` L’écart entre les deux économies en ${a.pib.annee} est de ${fois(a.pib.v, b.pib.v)}, contre ${fois(a.pib1960.v, b.pib1960.v)} en ${a.pib1960.annee}.`
                 : ""}
             </p>
           </section>

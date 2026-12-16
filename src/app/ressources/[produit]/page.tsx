@@ -9,7 +9,7 @@ import { USAGES } from "@/data/ressources/usages";
 import { analyseRessource, type Analyse, type Producteur } from "@/data/seo/ressourcesAnalyse";
 import { pagesRessources, ressourceParSlug } from "@/data/seo/ressources";
 import { aNom, avec, cap, deNom, nf } from "@/data/seo/francais";
-import { SITE_URL, urlAbs } from "@/lib/site";
+import { ID_ORGANISATION, SITE_URL, urlAbs } from "@/lib/site";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    L'ARTICLE D'UNE RESSOURCE (/ressources/<produit>)
@@ -54,7 +54,7 @@ function moteur(p: Producteur, a: Analyse): string {
   if (r && r <= a.nRdt / 4)
     return `${nom} produit beaucoup sur une surface ${s ? `moins étendue (${s}e)` : "limitée"} grâce à un rendement élevé : ${nf(p.rdt!)} ${a.uniteRdt}, ${r}e sur ${a.nRdt}.`;
   if (p.rdt && a.uniteRdt) return `${nom} combine ${s ? `une surface classée ${s}e` : "sa surface"} et un rendement de ${nf(p.rdt)} ${a.uniteRdt}${r ? ` (${r}e sur ${a.nRdt})` : ""}.`;
-  return `${nom} pèse ${nf(p.part ?? 0, 1)} % de la production mondiale.`;
+  return p.part === null ? `${nom} figure parmi les producteurs de la série FAOSTAT.` : `${nom} pèse ${nf(p.part, 1)} % du total recalculé.`;
 }
 
 function faqDe(a: Analyse, nom: string) {
@@ -74,12 +74,13 @@ export async function generateMetadata({ params }: { params: Promise<{ produit: 
   const c = chargement((await params).produit);
   if (!c) return {};
   const { a, nom } = c;
-  const [p1, p2] = a.producteurs;
+  const [p1] = a.producteurs;
+  const titre = `Classement des producteurs ${de(nom)} (${a.annee}) | Datlas`;
   return {
-    title: { absolute: `Production mondiale ${de(nom)} (${a.annee}) : premiers producteurs | Datlas` },
-    description: `${a.r.nom} : ${qte(a.total, a.unite)} dans le monde en ${a.annee}. En tête : ${avec(p1.fr)}${p2 ? `, devant ${avec(p2.fr)}` : ""}. Classement, évolution depuis ${a.a0}, rendements.`.slice(0, 158),
+    title: { absolute: titre },
+    description: `${cap(avec(p1.fr))} arrive en tête en ${a.annee} avec ${qte(p1.valeur, a.unite)}. Consultez la production par pays et l’évolution mondiale, d’après FAOSTAT.`,
     alternates: { canonical: `/ressources/${a.r.slug}` },
-    openGraph: { type: "article", url: urlAbs(`/ressources/${a.r.slug}`), title: `Production mondiale ${de(nom)} (${a.annee})` },
+    openGraph: { type: "article", url: urlAbs(`/ressources/${a.r.slug}`), title: titre },
   };
 }
 
@@ -131,9 +132,10 @@ export default async function Page({ params }: { params: Promise<{ produit: stri
       url,
       inLanguage: "fr",
       about: r.nom,
-      author: { "@type": "Organization", name: "Datlas", url: SITE_URL },
-      publisher: { "@type": "Organization", name: "Datlas", url: SITE_URL },
+      author: { "@id": ID_ORGANISATION },
+      publisher: { "@id": ID_ORGANISATION },
       isBasedOn: a.source.url,
+      citation: [a.source.url, a.source.metadonnees].filter(Boolean),
     },
     {
       "@type": "Dataset",
@@ -144,7 +146,7 @@ export default async function Page({ params }: { params: Promise<{ produit: stri
       temporalCoverage: `${a.a0}/${a.annee}`,
       spatialCoverage: "Monde",
       isAccessibleForFree: true,
-      creator: { "@type": "Organization", name: "Datlas", url: SITE_URL },
+      creator: { "@id": ID_ORGANISATION },
       isBasedOn: a.source.url,
     },
     schemaFaq(faq),
@@ -170,7 +172,7 @@ export default async function Page({ params }: { params: Promise<{ produit: stri
         }
         chapo={
           <>
-            <b>{cap(avec(p1.fr))}</b> en tête, devant {avec(p2?.fr ?? "")}{p3 ? ` et ${avec(p3.fr)}` : ""}. {a.nProducteurs} pays producteurs, données FAOSTAT.
+            <b>{cap(avec(p1.fr))}</b> est en tête en {a.annee} avec {qte(p1.valeur, a.unite)}{p2 ? `, devant ${avec(p2.fr)}` : ""}{p3 ? ` et ${avec(p3.fr)}` : ""}. Le classement couvre {a.nProducteurs} pays et territoires producteurs dans les données FAOSTAT.
           </>
         }
         chapitres={chapitres}
@@ -190,7 +192,7 @@ export default async function Page({ params }: { params: Promise<{ produit: stri
           <Cles
             cartes={[
               { icone: "globe" as const, valeur: a.unite === "t" ? enT(a.total) : qte(a.total, a.unite), libelle: `produits dans le monde en ${a.annee}`, texte: `Somme des ${a.entites} pays et territoires publiés par FAOSTAT.` },
-              { icone: "couronne" as const, valeur: `${nf(p1.part ?? 0, 1)} %`, libelle: `de la production pour ${avec(p1.fr)}`, texte: `Premier producteur mondial, avec ${qte(p1.valeur, a.unite)}.` },
+              { icone: "couronne" as const, valeur: p1.part === null ? "Non disponible" : `${nf(p1.part, 1)} %`, libelle: `de la production pour ${avec(p1.fr)}`, texte: `Premier producteur mondial, avec ${qte(p1.valeur, a.unite)}.` },
               { icone: "couches" as const, valeur: `${nf(a.concentration.top3, 0)} %`, libelle: "pour les trois premiers", texte: `Les dix premiers : ${nf(a.concentration.top10, 0)} %.` },
               ...(fois ? [{ icone: "hausse" as const, valeur: `× ${nf(fois, 1)}`, libelle: `depuis ${premier.annee}`, texte: `${qte(premier.v, a.unite)} en ${premier.annee}.` }] : []),
               { icone: "barres" as const, valeur: String(a.nProducteurs), libelle: "pays producteurs", texte: `Classés à leur valeur ${a.annee}.` },
@@ -204,11 +206,28 @@ export default async function Page({ params }: { params: Promise<{ produit: stri
           titre={`Quels pays produisent le plus ${de(nom)} ?`}
           reponse={
             <>
-              {cap(avec(p1.fr))} ({nf(p1.part ?? 0, 1)} %), {avec(p2?.fr ?? "")}{p3 ? <> et {avec(p3.fr)}</> : null} produisent ensemble{" "}
-              <b>{nf(a.concentration.top3, 0)} %</b> {de(nom)} du monde.
+              {cap(avec(p1.fr))} arrive en tête avec <b>{qte(p1.valeur, a.unite)}</b> en {a.annee}.
+              {p3 ? <> Les trois premiers représentent <b>{nf(a.concentration.top3, 0)} %</b> du total recalculé.</> : null}
             </>
           }
         >
+          <div style={{ overflowX: "auto" }}>
+            <table className="cg-tab" id="tableau-production">
+              <caption>{`Les ${Math.min(5, a.producteurs.length)} premiers producteurs ${de(nom)}, ${a.annee}`}</caption>
+              <thead><tr><th scope="col">Rang</th><th scope="col">Pays ou territoire</th><th scope="col">Production ({a.unite})</th><th scope="col">Part du total</th></tr></thead>
+              <tbody>{a.producteurs.slice(0, 5).map((p) => (
+                <tr key={p.m49}>
+                  <td>{p.rang}</td>
+                  <th scope="row">{p.lien ? <a href={p.lien}>{p.fr}</a> : p.fr}</th>
+                  <td>{new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 4 }).format(p.valeur)}</td>
+                  <td>{p.part === null ? "Non disponible" : `${nf(p.part, 1)} %`}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <p>Source : <a href={a.source.url}>{a.source.nom}</a>. {a.source.date_export ? <>Export : <time dateTime={a.source.date_export}>{a.source.date_export}</time>. </> : null}
+            Les valeurs se rapportent à {a.annee}. Le total correspond à la somme des pays et territoires publiés, hors agrégats qui les recoupent.
+          </p>
           <Figure
             id="premiers-producteurs"
             titre={`Les 15 premiers producteurs ${de(nom)}`}

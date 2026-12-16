@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import type { CarteUne } from "@/components/analyses/Une";
 import s from "./exploration.module.css";
+import rank from "./RankingScene.module.css";
 
 type Repere = { chiffre: string; label: string; source: string; href: string };
 type Palmares = {
@@ -51,30 +52,39 @@ function Illustration({ theme }: { theme: CarteUne["teinte"] }) {
 
 function Classement({ palmares }: { palmares: Palmares[] }) {
   const [indice, choisir] = useState(0);
-  const actuel = palmares[indice];
-  return <div className={s.ranking}>
-    <div>
-      <div className="ax-etiq">Top 5</div>
-      <h2>Qui arrive <em>en tête ?</em></h2>
-      <div className={s.options}>
-        {palmares.map(({titre}, i) =>
-          <button key={titre} aria-pressed={i === indice} onClick={() => choisir(i)}>{titre}</button>)}
+  const actuel = palmares[indice] ?? palmares[0];
+  if (!actuel) return null;
+  return <div className={rank.layout}>
+    <header className={rank.intro}>
+      <h2>Les pays en tête</h2>
+      <div className={rank.choices} role="group" aria-label="Choisir un indicateur">
+        {palmares.map(({ slug, titre }, i) =>
+          <button type="button" key={slug} aria-pressed={i === indice} onClick={() => choisir(i)}>{titre}</button>)}
       </div>
-    </div>
-    <div aria-live="polite">
-      <ol key={actuel.slug}>
-        {actuel.pays.map((p, i) => <li key={p.href} style={{ "--i": i } as CSSProperties}>
-          <Link href={p.href} prefetch={false}>
-            <span>0{i+1}</span><b>{p.drapeau} {p.nom}</b><small>{p.annee}</small><strong>{p.valeur}</strong>
-            <i style={{ width: p.part*100+"%" }}/>
-          </Link>
-        </li>)}
+    </header>
+    <div className={rank.sheet}>
+      <div className={rank.heading}>
+        <h3 aria-live="polite">{actuel.titre}</h3>
+        <span>{actuel.pays.length} premiers pays</span>
+      </div>
+      <ol key={actuel.slug} className={rank.rows} role="list">
+        {actuel.pays.map((p, i) => {
+          const part = Number.isFinite(p.part) ? Math.min(1, Math.max(0, p.part)) : 0;
+          return <li key={p.href} style={{ "--i": i, "--part": part } as CSSProperties}>
+            <Link href={p.href} prefetch={false}>
+              <span className={rank.position}>{String(i+1).padStart(2, "0")}</span>
+              <b><span aria-hidden="true">{p.drapeau}</span> {p.nom}</b>
+              <span className={rank.value}><strong>{p.valeur}</strong><small>{p.annee}</small></span>
+              <i className={rank.track} aria-hidden="true"/>
+            </Link>
+          </li>;
+        })}
       </ol>
-      <small>{actuel.source}</small>
+      <footer className={rank.footer}>
+        <small>{actuel.source}</small>
+        <Link href={`/classements/${actuel.slug}`} prefetch={false}>Classement complet <ArrowUpRight size={15}/></Link>
+      </footer>
     </div>
-    <Link className="ax-bouton ax-bouton-vif" href={`/classements/${actuel.slug}`} prefetch={false}>
-      Classement complet <ArrowUpRight size={17}/>
-    </Link>
   </div>;
 }
 

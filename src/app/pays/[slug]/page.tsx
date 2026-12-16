@@ -9,10 +9,10 @@ import { ArticlesPays } from "@/components/seo/ArticlesPays";
 import { articlesDuPays } from "@/data/articles-catalogue";
 import { drapeau } from "@/lib/drapeau";
 import { paysParSlug, paysVedettes, serieDe, slugPaire, tousLesPays, voisinsEco, paysParNom } from "@/data/seo/pays";
-import { descriptionPays, faqPays, introPays, LIGNES, titrePays } from "@/data/seo/textes";
+import { descriptionPays, faqPays, introPays, LIGNES, phrasePopulation, titrePays, URL_WPP } from "@/data/seo/textes";
 import { statutDemographie } from "@/data/demographie/meta";
 import { avec, cap, deNom, fmtHabCourt, fmtMdCourt, rangTexte } from "@/data/seo/francais";
-import { SITE_URL, urlAbs } from "@/lib/site";
+import { ID_ORGANISATION, ID_SITE, SITE_URL, urlAbs } from "@/lib/site";
 import "@/components/concept/concept.css";
 import "@/components/seo/seo.css";
 
@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: { absolute: titrePays(f) },
     description: descriptionPays(f),
     alternates: { canonical: `/pays/${f.slug}` },
-    openGraph: { type: "article", url, title: `${f.fr} en chiffres : population, PIB, dette`, description: descriptionPays(f), siteName: "Datlas", locale: "fr_FR" },
-    twitter: { card: "summary_large_image", title: `${f.fr} en chiffres`, description: descriptionPays(f) },
+    openGraph: { type: "article", url, title: titrePays(f), description: descriptionPays(f), siteName: "Datlas", locale: "fr_FR" },
+    twitter: { card: "summary_large_image", title: titrePays(f), description: descriptionPays(f) },
   };
 }
 
@@ -72,7 +72,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       name: titrePays(f),
       description: descriptionPays(f),
       inLanguage: "fr",
-      isPartOf: { "@type": "WebSite", name: "Datlas", url: SITE_URL },
+      isPartOf: { "@id": ID_SITE },
       about: { "@type": "Country", name: f.fr, ...(f.iso2 ? { identifier: f.iso2 } : {}) },
     },
     {
@@ -80,8 +80,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       name: `${f.fr} : indicateurs économiques et démographiques`,
       description: descriptionPays(f),
       url,
-      creator: { "@type": "Organization", name: "Datlas" },
-      license: "https://creativecommons.org/licenses/by/4.0/",
+      creator: { "@id": ID_ORGANISATION },
       isBasedOn: ["Banque mondiale, World Development Indicators", "Nations Unies, World Population Prospects 2024", ...(f.detteNationale ? [f.detteNationale.url] : [])],
       variableMeasured: cartes.map((c) => c.detteNationale ? c.detteNationale.definition : c.l.label),
       spatialCoverage: f.fr,
@@ -103,6 +102,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div className="sg-cta">
           <Link href={`/comparer?pays=${encodeURIComponent(f.nom)},${encodeURIComponent(autres[0]?.nom ?? "France")}`} className="sg-bouton">Comparer {avec(f.fr)}</Link>
           <Link href="/economie" className="sg-bouton sg-bouton-2">Voir sur le globe</Link>
+          {f.population && <Link href="#population" className="sg-bouton sg-bouton-2">Population {deNom(f.fr)}</Link>}
         </div>
 
         <section className="sg-sec" aria-labelledby="sg-cles">
@@ -122,6 +122,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             ))}
           </div>
         </section>
+
+        {f.population && (
+          <section id="population" className="sg-sec" aria-labelledby="titre-population">
+            <h2 id="titre-population" className="sg-h2">Population {deNom(f.fr)} en {f.population.annee}</h2>
+            <p>{phrasePopulation(f, f.population)}</p>
+            <p className="sg-note"><a href={URL_WPP}>Source : Nations Unies, World Population Prospects 2024</a>{" · "}<Link href="/classements/population">Classement mondial par population</Link></p>
+          </section>
+        )}
 
         {(pib.length > 1 || pop.length > 1) && (
           <section className="sg-sec" aria-labelledby="sg-evo">

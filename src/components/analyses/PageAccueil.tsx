@@ -1,4 +1,5 @@
 import "server-only";
+import menu from "./test-header.module.css";
 import { EnTete } from "@/components/concept/pieces";
 import { AnalysesPage } from "@/components/analyses/AnalysesPage";
 import type { CarteUne } from "@/components/analyses/Une";
@@ -142,9 +143,9 @@ function debatsAccueil(): DebatAccueil[] {
 
 export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: "globe" | "texte"; ouvertureTest?: (cartes: CarteUne[]) => React.ReactNode }) {
   if (ouvertureTest) return (
-    <div className="cg ax">
+    <div className={`cg ax ${menu.test}`}>
       <link rel="preload" href="/geo/ne_110m_admin_0_countries.geojson" as="fetch" crossOrigin="anonymous" />
-      <EnTete actif="Test" />
+      <EnTete actif="Test" menuTest />
       <div className="ax-fond" aria-hidden="true" />
       {ouvertureTest(cartesUne())}
     </div>

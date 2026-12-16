@@ -21,7 +21,7 @@ import { allegerSocle } from "@/data/concept/socleLeger";
    saisie du prototype.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-import { SITE_URL as siteUrl } from "@/lib/site";
+import { ID_ORGANISATION, SITE_URL as siteUrl } from "@/lib/site";
 const chemin = "/demographie";
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     absolute: "Démographie mondiale : population et natalité par pays | Datlas",
   },
   description:
-    "Population, natalité, mortalité et causes de décès de 219 pays, de 1960 à 2026, sur un globe interactif. Source : Nations Unies (WPP 2024).",
+    "Population par pays, natalité et mortalité. Explorez les estimations et projections des Nations unies (World Population Prospects 2024).",
   keywords: [
     "démographie mondiale",
     "population par pays",
@@ -45,12 +45,12 @@ export const metadata: Metadata = {
     url: `${siteUrl}${chemin}`,
     title: "Démographie mondiale : population, natalité et mortalité par pays",
     description:
-      "219 pays et territoires, 1960-2026, comparés sur un globe interactif. Source : Nations Unies, World Population Prospects 2024.",
+      "Comparez la population, la natalité et la mortalité par pays. Données des Nations unies, World Population Prospects 2024.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Démographie mondiale : population, natalité et mortalité par pays",
-    description: "219 pays et territoires, 1960-2026, comparés sur un globe interactif.",
+    description: "Estimations et projections démographiques des Nations unies, par pays et territoire.",
   },
 };
 
@@ -76,7 +76,7 @@ export default function Page() {
       "Accroissement naturel",
       "Solde migratoire net",
     ],
-    creator: { "@type": "Organization", name: "Datlas", url: siteUrl },
+    creator: { "@id": ID_ORGANISATION },
     isBasedOn: [
       {
         "@type": "Dataset",
@@ -120,7 +120,7 @@ export default function Page() {
           <PlusLoin
             groupes={[
               { titre: "Classements", liens: [["Population par pays", "/classements/population"], ["Natalité", "/classements/natalite"], ["Mortalité", "/classements/mortalite"], ["Densité de population", "/classements/densite"]] },
-              { titre: "Pays", liens: [["France", "/pays/france"], ["Inde", "/pays/inde"], ["Chine", "/pays/chine"], ["Nigeria", "/pays/nigeria"], ["Tous les pays", "/pays"]] },
+              { titre: "Pays", liens: [["Population de la France", "/pays/france#population"], ["Population de l’Inde", "/pays/inde#population"], ["Population de la Chine", "/pays/chine#population"], ["Population du Nigeria", "/pays/nigeria#population"], ["Tous les pays", "/pays"]] },
               { titre: "Comparer", liens: [["Inde ou Chine", "/comparer/chine-vs-inde"], ["Comparer des pays", "/comparer"]] },
             ]}
           />

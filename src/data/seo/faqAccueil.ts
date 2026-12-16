@@ -2,35 +2,43 @@ import type { QR } from "./textes";
 
 export const FAQ_ACCUEIL: QR[] = [
   {
-    q: "Qu'est-ce que Datlas ?",
-    r: "Datlas est une plateforme pour maîtriser les grands sujets du monde (géopolitique, économie, démographie, conflits, ressources) par les données : globes à manipuler, compteurs en temps réel, classements, comparaisons et articles sourcés. L'apprentissage est ludique et interactif, et pensé pour durer : ce que vous gardez revient en révision espacée.",
+    id: "datlas-definition",
+    q: "Qu’est-ce que Datlas ?",
+    r: "Datlas est un atlas de données publiques qui permet de comparer les pays par PIB, population, dette et autres indicateurs. Ses cartes, classements et articles expliquent ce que les chiffres mesurent et à quelle période ils se rapportent.",
+    sources: [{ label: "À propos de Datlas", href: "/a-propos" }],
   },
   {
-    q: "Comment Datlas aide-t-il à retenir ?",
-    r: "Sélectionnez un mot, une phrase ou un passage n'importe où sur le site : traduisez-le en anglais et gardez la traduction, ou mémorisez le passage. Tout arrive dans votre carnet : les traductions en cartes (le français d'abord, l'anglais en basculant), qui reviennent de plus en plus espacées à mesure que vous les savez, et les passages à vous réciter.",
+    id: "datlas-origine-donnees",
+    q: "D’où viennent les données de Datlas ?",
+    r: "Les sources dépendent de l’indicateur. La Banque mondiale et le FMI alimentent notamment les données économiques, et la Division de la population de l’ONU publie les estimations et projections démographiques. Pour la dette et les finances publiques françaises, les dossiers s’appuient aussi sur l’Insee, l’Agence France Trésor et Eurostat.",
+    sources: [
+      { label: "Banque mondiale : données et indicateurs", href: "https://data.worldbank.org/" },
+      { label: "Nations unies : World Population Prospects", href: "https://population.un.org/wpp/" },
+      { label: "Catalogue des sources de Datlas", href: "/sources" },
+    ],
   },
   {
-    q: "D'où viennent les données de Datlas ?",
-    r: "Elles viennent de sources publiques : la Banque mondiale (World Development Indicators), le FMI et les Nations Unies (World Population Prospects 2024), complétées pour la France par l'INSEE, la Banque de France et l'Agence France Trésor. Chaque donnée garde sa source et sa date.",
+    id: "datlas-comparaison",
+    q: "Comment comparer les données de deux pays ?",
+    r: "Choisissez les pays, puis un indicateur sur le comparateur. Pour interpréter un écart, comparez la même année, la même unité et le même périmètre. Un PIB total, un PIB par habitant et un PIB en parité de pouvoir d’achat répondent à trois questions différentes.",
+    sources: [{ label: "Ouvrir le comparateur", href: "/comparer" }, { label: "Méthodologie des données", href: "/methodologie-donnees" }],
   },
   {
-    q: "De quelle période disposez-vous ?",
-    r: "Le PIB, le PIB par habitant, la balance commerciale, l'inflation et la population remontent à 1960. Certains indicateurs, comme la dette publique ou le chômage, ne sont publiés que pour des années plus récentes : l'année disponible est toujours indiquée, et une valeur absente reste absente.",
+    id: "datlas-compteurs",
+    q: "Le compteur de PIB mondial est-il une mesure en direct ?",
+    r: "Non. Il répartit une valeur annuelle de référence dans le temps pour illustrer un ordre de grandeur. Ce n’est ni une mesure à la seconde ni une prévision de l’activité économique.",
+    sources: [{ label: "Méthodologie des données", href: "/methodologie-donnees" }],
   },
   {
-    q: "Comment comparer deux pays ?",
-    r: "Ouvrez le comparateur, choisissez jusqu'à quatre pays et un indicateur : les barres montrent l'année choisie, la courbe l'évolution depuis 1960. Chaque paire de pays a aussi sa page, par exemple France ou Allemagne, avec la population, le PIB, la superficie et l'évolution.",
+    id: "datlas-classements",
+    q: "Que veut dire « dernière valeur disponible » dans un classement ?",
+    r: "C’est la donnée la plus récente dont Datlas dispose pour chaque pays. La période peut différer d’un pays à l’autre : vérifiez la colonne « Année » avant d’interpréter un écart. Un pays sans donnée n’est pas assimilé à zéro ni classé dernier.",
+    sources: [{ label: "Voir les classements par indicateur", href: "/classements" }],
   },
   {
-    q: "Que veut dire « en temps réel » pour le PIB mondial ?",
-    r: "Aucune institution ne publie un PIB à la seconde. Le compteur prend la dernière valeur annuelle publiée et la ramène à la seconde, cumulée depuis le 1er janvier : c'est une projection, pas une mesure instantanée. Le même principe s'applique aux dépenses mondiales et à la population.",
-  },
-  {
-    q: "Comment sont construits les classements ?",
-    r: "Chaque classement trie les pays selon la dernière valeur publiée de l'indicateur (PIB, PIB par habitant, dette publique rapportée au PIB, population…). Un pays dont la source ne publie pas la valeur n'est pas classé : il n'est pas considéré comme dernier.",
-  },
-  {
-    q: "Datlas est-il gratuit ?",
-    r: "La consultation des données, des globes et des comparaisons est libre et gratuite, comme le carnet de révision. Un compte sert à participer au forum et à retrouver son carnet et ses articles sur tous ses appareils.",
+    id: "datlas-corriger",
+    q: "Comment signaler une donnée qui semble inexacte ?",
+    r: "Indiquez la page, le chiffre concerné et, si possible, la publication qui vous fait douter. Cela permet de vérifier si l’écart vient de la date, de la définition ou d’une erreur.",
+    sources: [{ label: "Signaler un chiffre ou une source", href: "/contact?objet=erreur" }, { label: "Méthodologie éditoriale", href: "/methodologie" }],
   },
 ];

@@ -12,15 +12,29 @@ export const sections = [
 export type Relief = { asie: boolean; nom: string; fr: string; valeur: number; texte: string; annee: number; href: string };
 
 export const motion = {
-  scrollScreens: 7.8, transition: .068, degreesPerSecond: 1.15, parallax: 4, fps: 30,
+  scrollScreens: 7.8, transition: .079, fps: 30,
 };
+
+export const comparables: { nom: string; geo?: string; centre: Point }[] = [
+  { nom: "France", centre: [2, 46] },
+  { nom: "Brazil", centre: [-53, -12] },
+  { nom: "India", centre: [79, 22] },
+  { nom: "China", centre: [104, 35] },
+  { nom: "Japan", centre: [138, 37] },
+  { nom: "Germany", centre: [10, 51] },
+  { nom: "United States of America", centre: [-99, 38] },
+  { nom: "Indonesia", centre: [118, -4] },
+];
+
+export type PaysCompare = Omit<Relief, "asie"> & { geo: string; centre: Point };
+export type Comparaison = { selection: string[]; cible: string | null; version: number };
+export const couleursPIB = ["#fc697c", "#935bff", "#38bdb1"];
 
 type Step = "intro" | "flow" | "economy" | "figures" | "sea" | "articles" | "compare" | "ranking" | "end";
 type Chapter = {
   step: Step;
   start: number;
   name: string;
-  label?: string;
   title?: string[];
   camera: { lon: number; lat: number; zoom: number; x: number; y: number };
   action?: [string, string];
@@ -28,18 +42,18 @@ type Chapter = {
 
 export const chapters: Chapter[] = [
   {
-    step: "intro", start: 0, name: "Monde", label: "Datlas",
+    step: "intro", start: 0, name: "Monde",
     title: ["Le monde", "en chiffres."],
     camera: { lon: 9, lat: 15, zoom: 1.14, x: .716, y: .51 },
   },
   {
-    step: "flow", start: .095, name: "Connexions", label: "Commerce mondial",
+    step: "flow", start: .095, name: "Connexions",
     title: ["Routes", "atlantiques."],
     camera: { lon: -27, lat: 24, zoom: 1.21, x: .724, y: .52 },
     action: ["Balance commerciale", links.trade],
   },
   {
-    step: "economy", start: .20, name: "Économie", label: "Économie · Asie",
+    step: "economy", start: .20, name: "Économie",
     title: ["PIB par pays"],
     camera: { lon: 108, lat: 19, zoom: 1.86, x: .736, y: .66 },
     action: ["Économie", links.economy],
@@ -49,7 +63,7 @@ export const chapters: Chapter[] = [
     camera: { lon: 66, lat: 20, zoom: 1.08, x: .5, y: .49 },
   },
   {
-    step: "sea", start: .45, name: "Géopolitique", label: "Géopolitique",
+    step: "sea", start: .45, name: "Géopolitique",
     title: ["Le passage", "de Suez."],
     camera: { lon: 38, lat: 21, zoom: 1.58, x: .746, y: .5 },
     action: ["Conflits", links.conflicts],
@@ -59,8 +73,8 @@ export const chapters: Chapter[] = [
     camera: { lon: 29, lat: 37, zoom: 1.28, x: .5, y: .55 },
   },
   {
-    step: "compare", start: .69, name: "Comparer", label: "Comparateur · PIB",
-    title: ["France", "et Brésil."],
+    step: "compare", start: .69, name: "Comparer",
+    title: ["Comparer les PIB"],
     camera: { lon: -23, lat: 15, zoom: 1.15, x: .72, y: .505 },
     action: ["Comparer", links.compare],
   },
@@ -106,6 +120,7 @@ export function stopAt(index: number) {
 export const escales = [
   { id: "chiffres-cles", step: "figures" },
   { id: "articles", step: "articles" },
+  { id: "comparer-les-pib", step: "compare" },
   { id: "top-pays", step: "ranking" },
 ].map(({ id, step }) => {
   const index = chapters.findIndex(c => c.step === step);

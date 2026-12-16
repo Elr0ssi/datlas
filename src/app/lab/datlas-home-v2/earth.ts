@@ -47,7 +47,7 @@ export function geography(geo: FeatureCollection, fallback: boolean) {
     }
   }
 
-  return (ctx: CanvasRenderingContext2D, view: View, eco: number, compare: number, night: boolean) => {
+  return (ctx: CanvasRenderingContext2D, view: View, eco: number, compare: number, night: boolean, selection: ReadonlySet<string>) => {
     ctx.save();
     if (fallback) {
       ctx.fillStyle = night ? "#15102c" : "#f6f3ff";
@@ -63,8 +63,7 @@ export function geography(geo: FeatureCollection, fallback: boolean) {
     }
     ctx.strokeStyle = ctx.fillStyle = night ? "#b493ff" : "#643be0";
     for (const {name, rings} of countries) {
-      const intensity = ["France", "Brazil"].includes(name) ? compare :
-        ["China", "Japan", "India"].includes(name) ? eco : 0;
+      const intensity = Math.max(selection.has(name) ? compare : 0, ["China", "Japan", "India"].includes(name) ? eco : 0);
       if (!intensity && !fallback) continue;
       for (const ring of rings) {
         let start = true, whole = true;

@@ -28,10 +28,13 @@ export function Faq({ titre = "Questions fréquentes", questions }: { titre?: st
     <section className="sg-sec" aria-labelledby="sg-faq">
       <h2 id="sg-faq" className="sg-h2">{titre}</h2>
       <div className="sg-faq">
-        {questions.map((x, i) => (
-          <details key={i}>
+        {questions.map((x) => (
+          <details key={x.id ?? x.q} id={x.id}>
             <summary>{insecable(x.q)}</summary>
             <p>{insecable(x.r)}</p>
+            {x.sources?.length ? <ul>
+              {x.sources.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}
+            </ul> : null}
           </details>
         ))}
       </div>

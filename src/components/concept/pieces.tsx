@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { aReviser, lireLocal, surChangement } from "@/lib/carnet";
-import { FlaskConical, Newspaper, Swords, TrendingUp, Users, Wheat } from "lucide-react";
+import { FlaskConical, Menu, X, Newspaper, Swords, TrendingUp, Users, Wheat } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { LienCompte } from "@/components/compte/LienCompte";
@@ -258,7 +258,8 @@ function Lien({ n, actif, rang }: { n: Onglet; actif?: string; rang: number }) {
   );
 }
 
-export function EnTete({ actif }: { actif?: string }) {
+export function EnTete({ actif, menuTest = false }: { actif?: string; menuTest?: boolean }) {
+  const panneau = useId();
   /* Une pilule. Au repos, elle ne porte que le nom ; on s'en approche, ou on
      la touche, et elle s'ouvre sur les rubriques puis sur les réglages et le
      compte, séparés par un trait.
@@ -350,7 +351,13 @@ export function EnTete({ actif }: { actif?: string }) {
   /* Échap referme, et un clic ailleurs aussi. */
   useEffect(() => {
     if (!ouvert) return;
-    const touche = (e: KeyboardEvent) => e.key === "Escape" && setOuvert(false);
+    const touche = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOuvert(false);
+      if (menuTest && window.matchMedia("(max-width: 900px)").matches && barre.current?.contains(document.activeElement)) {
+        barre.current.querySelector<HTMLButtonElement>(".cg-test-toggle")?.focus();
+      }
+    };
     const ailleurs = (e: PointerEvent) => {
       if (!barre.current?.contains(e.target as Node)) setOuvert(false);
     };
@@ -360,38 +367,43 @@ export function EnTete({ actif }: { actif?: string }) {
       window.removeEventListener("keydown", touche);
       window.removeEventListener("pointerdown", ailleurs);
     };
-  }, [ouvert]);
+  }, [ouvert, menuTest]);
 
   return (
     <>
     <header
       ref={barre}
       className={`cg-header${deplie ? " cg-header-ouvert" : ""}${fini ? " cg-header-fini" : ""}${cache && !ouvert ? " cg-header-cache" : ""}`}
-      onPointerEnter={(e) => e.pointerType === "mouse" && setOuvert(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setOuvert(false)}
-      onFocus={() => setOuvert(true)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && (!menuTest || window.matchMedia("(min-width: 901px)").matches) && setOuvert(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && (!menuTest || window.matchMedia("(min-width: 901px)").matches) && setOuvert(false)}
+      onFocus={() => { if (!menuTest || window.matchMedia("(min-width: 901px)").matches) setOuvert(true); }}
     >
       <div className="cg-pill">
         <Link
           href="/"
           className="cg-logo"
           onPointerDownCapture={(e) => {
+            if (menuTest) return;
             avant.current = deplie;
             /* Pilule fermée, le premier toucher ne fait que l'ouvrir : la barre de chargement n'a rien à attendre. */
             e.currentTarget.toggleAttribute("data-sans-chargement", !deplie);
           }}
           onClick={(e) => {
-            if (!avant.current) {
+            if (!menuTest && !avant.current) {
               e.preventDefault();
               setOuvert(true);
             }
           }}
         >
-          <MarqueDatlas />
+          {menuTest ? <MarqueDatlasTest /> : <MarqueDatlas />}
           <span className="cg-logo-t">Datlas</span>
         </Link>
 
-        <div className="cg-pill-corps">
+        {menuTest && <button className="cg-test-toggle" type="button" aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={ouvert} aria-controls={panneau} onClick={() => setOuvert(o => !o)}>
+          {ouvert ? <X size={19} aria-hidden /> : <Menu size={19} aria-hidden />}
+        </button>}
+        <div className="cg-pill-corps" id={menuTest ? panneau : undefined} inert={menuTest ? !deplie : undefined}>
           <nav
             ref={nav}
             className="cg-nav"
@@ -499,6 +511,17 @@ export function Pied() {
 
 /** La marque de Datlas : un D dont la partie arrondie est un globe (un méridien, l'équateur), et un point de donnée en orbite.
     Dessinée sur une grille de 32 avec des traits de 2 : nette jusqu'à 16 pixels. La même que l'icône de l'onglet (src/app/icon.svg). */
+function MarqueDatlasTest() {
+  return (
+    <span className="cg-logo-m cg-logo-m-test" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="100%" height="100%" fill="currentColor">
+        <path fillRule="evenodd" d="M4 3.5h11.3C23.4 3.5 29 8.6 29 16s-5.6 12.5-13.7 12.5H4v-25ZM9 8v16h6.2C20.8 24 24 20.8 24 16s-3.2-8-8.8-8H9Z" />
+        <path d="M11 17h2.5v4H11zm4-3h2.5v7H15zm4-3h2.5v9H19z" />
+      </svg>
+    </span>
+  );
+}
+
 export function MarqueDatlas() {
   const id = `cg-marque-${useId().replace(/:/g, "")}`;
   return (

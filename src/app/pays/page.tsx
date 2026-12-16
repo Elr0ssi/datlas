@@ -11,9 +11,9 @@ import "@/components/seo/seo.css";
 export const metadata: Metadata = {
   title: { absolute: "Tous les pays du monde : population, PIB, dette, inflation | Datlas" },
   description:
-    "La fiche de plus de 200 pays : population, PIB, PIB par habitant, dette, inflation, chômage, superficie. Évolution depuis 1960 et comparaisons.",
+    "Fiches par pays et territoire : population, PIB, dette, inflation et autres indicateurs, avec l’année et les sources disponibles.",
   alternates: { canonical: "/pays" },
-  openGraph: { type: "website", url: urlAbs("/pays"), title: "Tous les pays du monde en chiffres", description: "Population, PIB, dette, inflation : la fiche de chaque pays." },
+  openGraph: { type: "website", url: urlAbs("/pays"), title: "Population, PIB et autres données par pays", description: "Population, PIB, dette, inflation : la fiche de chaque pays." },
 };
 
 export default function Page() {
@@ -32,15 +32,15 @@ export default function Page() {
         <Fil items={[{ label: "Accueil", href: "/" }, { label: "Pays" }]} />
         <h1 className="sg-h1">Tous les pays <span>en chiffres</span></h1>
         <p className="sg-intro">
-          {pays.length} pays et territoires : population, PIB, PIB par habitant, dette publique, inflation, chômage et superficie, avec leur évolution depuis 1960. Choisissez un pays pour sa fiche, ou comparez-en deux.
+          Les fiches de {pays.length} pays et territoires réunissent population, PIB, dette publique et autres indicateurs selon les données disponibles. Chaque indicateur a sa propre année de référence.
         </p>
         <div className="sg-cta">
           <Link href="/comparer" className="sg-bouton">Comparer des pays</Link>
-          <Link href="/economie" className="sg-bouton sg-bouton-2">Voir le globe</Link>
+          <Link href="/classements/population" className="sg-bouton sg-bouton-2">Population par pays</Link>
         </div>
 
         <section className="sg-sec" aria-labelledby="sg-v">
-          <h2 id="sg-v" className="sg-h2">Les plus consultés</h2>
+          <h2 id="sg-v" className="sg-h2">Quelques pays à explorer</h2>
           <ul className="sg-liens">
             {vedettes.map((p) => (
               <li key={p.slug}><Link href={`/pays/${p.slug}`}>{drapeau(p.iso2)} {p.fr}</Link></li>

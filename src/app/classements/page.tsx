@@ -30,16 +30,16 @@ export default function Page() {
         <h1 className="sg-h1">Les classements <span>des pays du monde</span></h1>
         <p className="sg-intro">
           Qui produit le plus, qui compte le plus d&apos;habitants, où les prix montent le plus vite : chaque classement reprend la dernière valeur publiée par les
-          institutions de référence, pays par pays, avec son année.
+          institutions de référence. L’année est indiquée pour chaque pays ; elle peut varier au sein d’un même classement.
         </p>
         <section className="sg-sec">
           <div className="sg-grille">
-            {blocs.map(({ i, lignes, annee }) => (
+            {blocs.map(({ i, lignes }) => (
               <Link key={i.slug} href={`/classements/${i.slug}`} className="sg-carte sg-carte-lien">
-                <p className="sg-carte-t">{i.court} <small>({annee})</small></p>
+                <p className="sg-carte-t">{i.court}</p>
                 <ol className="sg-podium">
                   {lignes.slice(0, 3).map((l) => (
-                    <li key={l.pays.slug}>{drapeau(l.pays.iso2)} {l.pays.fr} <b>{i.fmt(l.m.v)}</b></li>
+                    <li key={l.pays.slug}>{drapeau(l.pays.iso2)} {l.pays.fr} <b>{i.fmt(l.m.v)}</b> <small>({l.m.annee})</small></li>
                   ))}
                 </ol>
                 <span className="sg-carte-plus">Les {lignes.length} pays →</span>
@@ -51,6 +51,14 @@ export default function Page() {
               <span className="sg-carte-plus">Voir le classement →</span>
             </Link>
           </div>
+        </section>
+        <section className="sg-sec" aria-labelledby="sg-cl-plus">
+          <h2 className="sg-h2" id="sg-cl-plus">Explorer les chiffres par pays et par ressource</h2>
+          <ul className="sg-liens">
+            <li><Link href="/pays">Fiches statistiques par pays et territoire</Link></li>
+            <li><Link href="/ressources">Classements des producteurs agricoles par ressource</Link></li>
+            <li><Link href="/methodologie-donnees">Comment lire et comparer les données</Link></li>
+          </ul>
         </section>
       </main>
       <Pied />
