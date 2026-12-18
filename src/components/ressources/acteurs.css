@@ -1,0 +1,15 @@
+.rs-acteurs { scroll-margin-top: 7rem; }
+.rs-acteurs-filtres { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 1.5rem; }
+.rs-acteurs-filtres label { display: grid; gap: .4rem; min-width: min(13rem, 100%); max-width: 100%; font-weight: 600; }
+.rs-acteurs-filtres select { padding: .55rem; max-width: 100%; color: inherit; background: var(--papier, Canvas); border: 1px solid var(--filet, #929292); border-radius: .4rem; }
+.rs-acteurs-table { max-width: 100%; overflow-x: auto; }
+.rs-acteurs-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.rs-acteurs-table caption { text-align: left; padding-block: .75rem; font-weight: 700; }
+.rs-acteurs-table th, .rs-acteurs-table td { padding: .75rem .5rem; border-bottom: 1px solid var(--filet, #bdbdbd); }
+.rs-acteurs-table td { font-variant-numeric: tabular-nums; }
+.rs-acteurs-table td:last-child { white-space: nowrap; }
+.rs-acteurs-note { margin: 1rem 0; }
+.rs-acteurs a { text-decoration: underline; }
+.rs-acteurs-exemples p { margin-bottom: .25rem; font-weight: 600; }
+.rs-acteurs .rs-btn { margin: .35rem .2rem; }
+.rs-acteurs .rs-btn[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }

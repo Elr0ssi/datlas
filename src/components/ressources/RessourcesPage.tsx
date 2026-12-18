@@ -33,6 +33,8 @@ import "@/components/concept/concept.css";
 import "@/components/concept/v2eco.css";
 import "@/components/explorer/explorer.css";
 import "./ressources.css";
+import { ActeursRessources, type ChoixActeurs } from "./ActeursRessources";
+import { codePaysActeurs, codeRessourceActeurs } from "@/data/ressources/acteurs";
 import eau from "./stressHydrique.json";
 
 const EAU_HISTORIQUE: Readonly<Record<number, Readonly<Record<string, number | undefined>>>> = eau.parAnnee;
@@ -108,6 +110,7 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
   const [ind, setInd] = useState<string>("production");
   const [annee, setAnnee] = useState<number>(2024);
   const [m49, setM49] = useState<string | null>(null);
+  const [choixActeurs, setChoixActeurs] = useState<ChoixActeurs>({ pays: "152", ressource: "cuivre" });
   const [compare, setCompare] = useState<string[] | null>(null);
   const [filtre, setFiltre] = useState("");
   const [col, setCol] = useState<Col>("production");
@@ -408,7 +411,10 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
                   ) : !jeu || !ix ? (
                     <p className="rs-chargement">Chargement des données FAOSTAT…</p>
                   ) : zoneSel ? (
+                    <>
                     <FichePays J={jeu} z={zoneSel} ind={ind} annee={annee} cl={cl} nom={nomZone(zoneSel)} total={total?.valeur ?? null} retour={retour} onInd={setInd} onComparer={comparer} />
+                    {zoneSel.type === "pays" && resId && <a className="rs-btn" href="#acteurs" onClick={() => setChoixActeurs({ pays: codePaysActeurs(zoneSel.m49), ressource: codeRessourceActeurs(resId, nomRes) })}>Voir les acteurs dans ce pays</a>}
+                    </>
                   ) : (
                     <Synthese J={jeu} nomRes={nomRes} ind={ind} annee={annee} total={total} totalAvant={totalAvant} cl={cl} onInd={setInd} onPays={(id) => selectionner(id, false)} nomDe={(id) => nomZone(ix.parM49.get(id)!)} />
                   )}
@@ -425,6 +431,11 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
           </div>
         </div>
       </section>
+
+      <ActeursRessources choix={choixActeurs} onChoix={setChoixActeurs}
+        pays={(jeu?.zones ?? []).filter(z => z.type === "pays").map(z => ({id: codePaysActeurs(z.m49), nom: nomZone(z)}))}
+        ressources={actives.map(r => ({id: codeRessourceActeurs(r.id, r.nomFr), nom: r.nomFr}))}
+      />
 
       {/* ── Les graphiques ──────────────────────────────────────────────────── */}
       {jeu && ix && (
