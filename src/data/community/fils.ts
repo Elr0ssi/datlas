@@ -35,13 +35,13 @@ export interface Fil {
 export const FILS: Fil[] = [
   {
     id: "dette-france",
-    titre: "La dette française à 113 % du PIB : on fait quoi, concrètement ?",
+    titre: "La dette publique française : on fait quoi, concrètement ?",
     corps: [
       "La France emprunte à un niveau que peu de pays de l'OCDE dépassent. Le chiffre circule partout, presque toujours sans son contrepoint : à qui doit-on, à quelle maturité, et à quel taux.",
       "Réduire vite coûte de la croissance. Attendre coûte des intérêts. Entre les deux, il y a une série d'arbitrages concrets, fiscalité, dépense, calendrier, dont personne ne parle en même temps.",
       "Ouvert pour ça : on cherche les arguments qui tiennent avec les chiffres sous les yeux, pas les slogans.",
     ],
-    ancre: { valeur: "113 %", libelle: "dette publique / PIB · France · 2025", source: "Banque mondiale (WDI)" },
+    ancre: { valeur: "115,7 %", libelle: "dette publique / PIB · France · fin 2025", source: "Eurostat · dette de Maastricht" },
     angles: [
       "Le ratio dette/PIB est-il le bon indicateur, ou faut-il regarder la charge d'intérêts ?",
       "Quel poste de dépense passeriez-vous en premier au crible ?",
@@ -49,7 +49,7 @@ export const FILS: Fil[] = [
     ],
     theme: "economy",
     themeLabel: "Économie",
-    article: { slug: "dette-publique-france-2025-enjeux", titre: "La dette publique française à 113 % du PIB en 2025" },
+    article: { slug: "dette-publique-france-2025-enjeux", titre: "La dette publique française, expliquée" },
     carte: "/economie",
     tags: ["Dette", "France", "Budget"],
     ouvertLe: "2026-09-02",

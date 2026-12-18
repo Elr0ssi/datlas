@@ -21,7 +21,7 @@ export const SUJETS: Record<string, Sujet> = {
   "dette-publique-france": {
     globe: { label: "Globe économie", href: "/economie", theme: "economie" },
     forum: [
-      { titre: "La dette française à 113 % du PIB : on fait quoi ?", fil: "dette-france" },
+      { titre: "La dette publique française : on fait quoi ?", fil: "dette-france" },
       { titre: "Chine et États-Unis : la rivalité se joue-t-elle encore sur le PIB ?", fil: "chine-usa" },
     ],
   },

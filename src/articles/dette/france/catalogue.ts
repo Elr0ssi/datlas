@@ -11,7 +11,7 @@ export const entreeFrance: EntreeCatalogue = {
   accroche:
     "Montant, déficit, qui doit et qui détient la dette, intérêts, refinancement : l'article de référence, avec les montants dans la monnaie de votre choix.",
   publie: "2026-09-21",
-  modifie: "2026-10-13",
+  modifie: "2026-12-18",
   url: "/pays/france/dette-publique",
   mots: "dette · endettement · france · maastricht · déficit",
 };

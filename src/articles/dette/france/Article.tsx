@@ -97,7 +97,7 @@ const CHAPITRES: ChapitreDef[] = [
 
 /* La base du dépôt ne porte que sept dates repères pour le ratio : on les
    montre telles quelles, sans tracer de courbe entre elles qui ferait croire
-   à une série annuelle. Pour fin 2025 et le premier trimestre 2026, c'est la
+   à une série annuelle. Pour fin 2025 et les derniers trimestres connus, c'est la
    valeur INSEE qui remplace le relevé manuel de 2025 (113 %), qui la
    contredisait. */
 function GrapheRatio() {
@@ -148,7 +148,7 @@ export function ArticleFrance({ suggestions, sujet }: { suggestions: Suggestion[
       }
       chapo={
         <>
-          <b>{nf(ratioDernier.valeur)} % du PIB</b> à la fin du premier trimestre 2026.{" "}
+          <b>{nf(ratioDernier.valeur)} % du PIB</b> à la {detteDerniere.periode}.{" "}
           <a href={detteDerniere.url} target="_blank" rel="noopener noreferrer">
             INSEE ↗
           </a>
@@ -182,7 +182,7 @@ export function ArticleFrance({ suggestions, sujet }: { suggestions: Suggestion[
               icone: TrendingUp,
               valeur: `+${montant(variationTrimestre.valeur)}`,
               libelle: "en un trimestre",
-              texte: "Entre fin 2025 et fin mars 2026.",
+              texte: variationTrimestre.periode,
             },
             {
               icone: Scale,
@@ -250,7 +250,7 @@ export function ArticleFrance({ suggestions, sujet }: { suggestions: Suggestion[
         reponse={
           <>
             {`Le ratio dette/PIB est passé de 57 % en 2000 à `}
-            <b>{`${nf(ratioDernier.valeur)} % début 2026`}</b>
+            <b>{`${nf(ratioDernier.valeur)} % à la ${detteDerniere.periode}`}</b>
             {`, avec des paliers à la crise de 2008, au Covid-19 puis au choc énergétique.`}
           </>
         }
@@ -258,7 +258,7 @@ export function ArticleFrance({ suggestions, sujet }: { suggestions: Suggestion[
         <Figure
           id="evolution-dette-pib"
           titre="Dette publique française rapportée au PIB depuis 2000"
-          legende="Le ratio dette/PIB de la France à sept dates repères entre 2000 et 2023, puis les valeurs INSEE de fin 2025 et du premier trimestre 2026. Chaque barre se lit en cliquant dessus."
+          legende="Le ratio dette/PIB de la France à sept dates repères entre 2000 et 2023, puis les dernières valeurs trimestrielles de l’Insee. Chaque barre se lit en cliquant dessus."
           source={{ source: "INSEE · dette trimestrielle de Maastricht ; Banque mondiale, FMI", url: detteDerniere.url }}
           voir={[{ href: "#qui-doit", label: "Qui doit cette dette" }]}
         >
@@ -272,7 +272,7 @@ export function ArticleFrance({ suggestions, sujet }: { suggestions: Suggestion[
         titre="Qui doit la dette publique ?"
         reponse={
           <>
-            {`L'État porte `}
+            {`Au ${DETTE_BRUTE.periode}, l’État porte `}
             <b>{`${montant(DETTE_PAR_EMETTEUR[0].md, 0)}`}</b>
             {` (${nf(DETTE_PAR_EMETTEUR[0].pct)} %), la Sécurité sociale ${montant(DETTE_PAR_EMETTEUR[1].md, 0)}, les collectivités ${montant(DETTE_PAR_EMETTEUR[2].md, 0)} et les organismes centraux ${montant(DETTE_PAR_EMETTEUR[3].md, 0)}.`}
           </>
@@ -280,12 +280,12 @@ export function ArticleFrance({ suggestions, sujet }: { suggestions: Suggestion[
       >
         <p className="dos-total">
           <span>Total</span>
-          {`${montantAbs(DETTE_PAR_EMETTEUR.reduce((s, e) => s + e.md, 0))} ≈ ${montantAbs(DETTE_BRUTE.valeur)} : la dette brute de Maastricht, celle du chiffre en tête de page. La dette nette est plus basse (${montantAbs(DETTE_NETTE.valeur)}) car on en retire la trésorerie et certains actifs financiers.`}
+          {`${montantAbs(DETTE_PAR_EMETTEUR.reduce((s, e) => s + e.md, 0))} ≈ ${montantAbs(DETTE_BRUTE.valeur)} : la dette brute de Maastricht, au ${DETTE_BRUTE.periode} (écart dû aux arrondis). La dette nette est plus basse (${montantAbs(DETTE_NETTE.valeur)}) car on en retire la trésorerie et certains actifs financiers.`}
         </p>
         <Figure
           id="dette-par-emetteur"
           titre="Dette publique par émetteur et par instrument"
-          legende="Qui doit l'argent : l'État, la Sécurité sociale, les collectivités locales et les organismes centraux ; et sous quelle forme : titres négociables, crédits, dépôts."
+          legende="Dette de Maastricht au T3 2026. Qui doit l’argent : l'État, la Sécurité sociale, les collectivités locales et les organismes centraux ; et sous quelle forme : titres négociables, crédits, dépôts."
           source={DETTE_BRUTE}
           voir={[{ href: "#qui-detient", label: "Qui détient ces titres" }]}
           reprise
@@ -302,7 +302,7 @@ export function ArticleFrance({ suggestions, sujet }: { suggestions: Suggestion[
         reponse={
           <>
             <b>{`${nf(PORTEURS_MESURE.valeur)} %`}</b>
-            {` de la dette négociable de l'État est détenue par des non-résidents (T1 2026, valeur de marché). Ce taux ne s'applique pas tel quel aux ${montant(detteDerniere.valeur, 0)} de Maastricht ; sur les titres de long terme de l'ensemble des administrations, la Banque de France compte ${nf(nonResidents.valeur)} %.`}
+            {` de la dette négociable de l'État est détenue par des non-résidents (T1 2026, valeur de marché). Ce taux ne s'applique pas tel quel à l’ensemble de la dette publique de Maastricht ; sur les titres de long terme de l'ensemble des administrations, la Banque de France compte ${nf(nonResidents.valeur)} %.`}
           </>
         }
       >

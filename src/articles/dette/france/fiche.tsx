@@ -71,7 +71,7 @@ const metadata: Metadata = {
   openGraph: {
     type: "article",
     url: `${SITE_URL}${URL}`,
-    title: "Dette publique française : comprendre les 3 536 milliards d'euros",
+    title: `Dette publique française : comprendre les ${nb(detteDerniere.valeur)} milliards d’euros`,
     description:
       "Montant, évolution, dette/PIB, déficit, détenteurs, intérêts, remboursement et comparaison européenne. Sources INSEE, Banque de France, AFT, Eurostat.",
     publishedTime: PUBLIE,
@@ -79,7 +79,7 @@ const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dette publique française : comprendre les 3 536 milliards d'euros",
+    title: `Dette publique française : comprendre les ${nb(detteDerniere.valeur)} milliards d’euros`,
     description: "Montant, évolution, dette/PIB, déficit, détenteurs, intérêts, remboursement et comparaison européenne.",
   },
 };
@@ -92,7 +92,7 @@ const FIGURES: [string, string, string, string][] = [
   ["depenses-publiques", "Dépenses des administrations publiques françaises, 2025", "INSEE", "2025"],
   ["qui-cree-le-deficit", "Déficit public français par administration, 2025", "INSEE", "2025"],
   ["evolution-dette-pib", "Dette publique française en pourcentage du PIB, 2000 à 2026", "INSEE, Banque mondiale, FMI", "2000/2026"],
-  ["dette-par-emetteur", "Dette publique française par émetteur et par instrument, T1 2026", "INSEE", "2026-Q1"],
+  ["dette-par-emetteur", "Dette publique française par émetteur et par instrument, T3 2026", "INSEE", "2026-Q3"],
   ["detenteurs-dette", "Détenteurs de la dette négociable de l'État français, T1 2026", "Agence France Trésor", "2026-Q1"],
   ["interets-dette", "Intérêts de la dette publique française, 2025", "INSEE", "2025"],
   ["dette-europe", "Dette publique en pourcentage du PIB en Europe, fin 2025", "Eurostat", "2025-Q4"],
@@ -177,6 +177,6 @@ export const articleFrance: ArticleDette = {
   /* Le résumé que reprend un moteur de réponse : valeur, unité, période, périmètre, source,
      en une phrase et sans graphique à interpréter. */
   resume: () =>
-    `À la fin du premier trimestre 2026, la dette publique française au sens de Maastricht s'élève à ${nb(detteDerniere.valeur)} milliards d'euros, soit ${nb(ratioDernier.valeur)} % du PIB, selon l'INSEE. Au 31 mars 2026, les non-résidents détenaient ${nb(nonResidents.valeur)} % des titres de dette de long terme émis par les administrations publiques françaises, selon la Banque de France. Sur le périmètre de la dette négociable de l'État, en valeur de marché, cette part atteint 57,5 % au premier trimestre 2026 selon l'Agence France Trésor. En 2025, les administrations publiques françaises ont dépensé environ 1 714 milliards d'euros pour environ 1 562 milliards de recettes, soit un déficit public de 152,5 milliards d'euros ; le budget général de l'État a enregistré de son côté 441,2 milliards d'euros de dépenses nettes.`,
+    `À la ${detteDerniere.periode}, la dette publique française au sens de Maastricht s'élève à ${nb(detteDerniere.valeur)} milliards d'euros, soit ${nb(ratioDernier.valeur)} % du PIB, selon l'INSEE. Au 31 mars 2026, les non-résidents détenaient ${nb(nonResidents.valeur)} % des titres de dette de long terme émis par les administrations publiques françaises, selon la Banque de France. Sur le périmètre de la dette négociable de l'État, en valeur de marché, cette part atteint 57,5 % au premier trimestre 2026 selon l'Agence France Trésor. En 2025, les administrations publiques françaises ont dépensé environ 1 714 milliards d'euros pour environ 1 562 milliards de recettes, soit un déficit public de 152,5 milliards d'euros ; le budget général de l'État a enregistré de son côté 441,2 milliards d'euros de dépenses nettes.`,
   Composant: () => <ArticleFrance suggestions={SUGGESTIONS} sujet={SUJETS["dette-publique-france"]} />,
 };

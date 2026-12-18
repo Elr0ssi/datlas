@@ -9,7 +9,7 @@ import {
   PORTEURS,
   PORTEURS_PAR_TITRE,
 } from "@/articles/dette/france/donnees/financesPubliques";
-import { enLettres as mdMots, useVu } from "@/articles/dette/cadre";
+import { useVu } from "@/articles/dette/cadre";
 import { Donnees } from "./Donnees";
 import { Etiquette } from "./Composition";
 import { useRef } from "react";
@@ -160,8 +160,7 @@ export function Porteurs() {
       <div className="dp-garde">
         <p>
           Cette répartition concerne les titres de la <b>dette négociable de l’État</b>,
-          exprimés en valeur de marché. Elle ne correspond pas directement aux {mdMots(3536, 0)}
-          de dette publique de Maastricht.
+          exprimés en valeur de marché. Elle ne correspond pas directement au montant de la dette publique de Maastricht.
         </p>
       </div>
       <Etiquette perimetre="STATE_NEGOTIABLE_DEBT" base="NATIONAL_FINANCIAL_STATISTICS" periode="T1 2026" />

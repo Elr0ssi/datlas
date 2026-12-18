@@ -3,6 +3,9 @@
 import { useState } from "react";
 import {
   DETTE_PAR_EMETTEUR,
+  DETTE_BRUTE,
+  DETTE_NETTE,
+  DETTE_NETTE_PCT,
   DETTE_PAR_INSTRUMENT,
   LIBELLE_BASE,
   LIBELLE_PERIMETRE,
@@ -95,7 +98,7 @@ export function CompositionDette() {
             négociables, et non de prêts bancaires classiques.
           </p>
       </div>
-      <Etiquette perimetre="GENERAL_GOVERNMENT" base="MAASTRICHT" periode="T1 2026" />
+      <Etiquette perimetre="GENERAL_GOVERNMENT" base="MAASTRICHT" periode={DETTE_BRUTE.periode} />
     </div>
   );
 }
@@ -111,10 +114,10 @@ export function BruteNette() {
       <div className="dp-carte-xr" hidden={!ouvert}>
           <div className="dp-vs">
             <span>
-              <b>{md(3536.1, 1)}</b>dette brute de Maastricht, T1 2026
+              <b>{md(DETTE_BRUTE.valeur, 1)}</b>dette brute de Maastricht, {DETTE_BRUTE.periode}
             </span>
             <span>
-              <b>{md(3301.1, 1)}</b>dette nette sur le même champ d’instruments · 109,7 % du PIB
+              <b>{md(DETTE_NETTE.valeur, 1)}</b>dette nette sur le même champ d’instruments · {pct(DETTE_NETTE_PCT.valeur)} du PIB
             </span>
           </div>
           <p>

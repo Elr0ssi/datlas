@@ -73,7 +73,7 @@ const INSEE_COFOG = {
 };
 const INSEE_DETTE = {
   source: "Insee · dette trimestrielle de Maastricht",
-  url: "https://www.insee.fr/fr/statistiques/serie/010565708",
+  url: "https://www.insee.fr/fr/statistiques/9203481",
 };
 const BUDGET = {
   source: "Projet de loi relatif aux résultats de la gestion 2025",
@@ -372,7 +372,7 @@ export const MISSIONS_2025: Poste[] = [
 const dette = (valeur: number): Mesure => ({
   valeur,
   unite: "MD_EUR",
-  periode: "T1 2026",
+  periode: "T3 2026",
   perimetre: "GENERAL_GOVERNMENT",
   base: "MAASTRICHT",
   valorisation: "NOMINAL",
@@ -380,29 +380,29 @@ const dette = (valeur: number): Mesure => ({
 });
 
 export const DETTE_PAR_EMETTEUR: { nom: string; md: number; pct: number }[] = [
-  { nom: "État", md: 2889.0, pct: 81.7 },
-  { nom: "Administrations de sécurité sociale", md: 301.2, pct: 8.5 },
-  { nom: "Administrations publiques locales", md: 276.5, pct: 7.8 },
-  { nom: "Organismes d'administration centrale", md: 69.3, pct: 2.0 },
+  { nom: "État", md: 2987.4, pct: 82.3 },
+  { nom: "Administrations de sécurité sociale", md: 301.1, pct: 8.3 },
+  { nom: "Administrations publiques locales", md: 274.6, pct: 7.6 },
+  { nom: "Organismes d'administration centrale", md: 68.2, pct: 1.9 },
 ];
 
 export const DETTE_PAR_INSTRUMENT: Poste[] = [
   {
     nom: "Titres négociables",
-    md: 3170.8,
+    md: 3258.2,
     part: 89.7,
     enfants: [
-      { nom: "Court terme", md: 282.7 },
-      { nom: "Long terme", md: 2888.1 },
+      { nom: "Court terme", md: 273.7 },
+      { nom: "Long terme", md: 2984.4 },
     ],
   },
-  { nom: "Crédits", md: 322.3, part: 9.1 },
-  { nom: "Dépôts", md: 42.9, part: 1.2 },
+  { nom: "Crédits", md: 324.1, part: 8.9, enfants: [{ nom: "Court terme", md: 19.7 }, { nom: "Long terme", md: 304.4 }] },
+  { nom: "Dépôts", md: 48.9, part: 1.3 },
 ];
 
-export const DETTE_BRUTE = dette(3536.1);
-export const DETTE_NETTE: Mesure = { ...dette(3301.1), statut: "même champ d'instruments" };
-export const DETTE_NETTE_PCT: Mesure = { ...dette(109.7), unite: "PCT" };
+export const DETTE_BRUTE = dette(3631.2);
+export const DETTE_NETTE: Mesure = { ...dette(3409.8), statut: "même champ d'instruments" };
+export const DETTE_NETTE_PCT: Mesure = { ...dette(112.3), unite: "PCT" };
 
 /* ═══ 7. Les détenteurs de la dette négociable de l'État ════════════════ */
 

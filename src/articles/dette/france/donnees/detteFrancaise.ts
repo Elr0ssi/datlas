@@ -41,30 +41,37 @@ export interface Chiffre {
    année, et y ranger du trimestriel demanderait d'en changer la clé. Le
    rapport de l'article le signale comme le prochain jeu à intégrer. */
 export const DETTE_TRIMESTRES: { periode: string; md: number; pctPib: number }[] = [
-  { periode: "2025-T4", md: 3460.5, pctPib: 115.6 },
-  { periode: "2026-T1", md: 3536.1, pctPib: 117.5 },
+  { periode: "2025-T4", md: 3460.1, pctPib: 115.7 },
+  { periode: "2026-T1", md: 3535.9, pctPib: 117.6 },
+  { periode: "2026-T2", md: 3593.8, pctPib: 118.9 },
+  { periode: "2026-T3", md: 3631.2, pctPib: 119.6 },
 ];
 
 const dernier = DETTE_TRIMESTRES[DETTE_TRIMESTRES.length - 1];
 const avant = DETTE_TRIMESTRES[DETTE_TRIMESTRES.length - 2];
 
+const libelleTrimestre = (periode: string) => {
+  const [annee, trimestre] = periode.split("-T");
+  return `${trimestre === "1" ? "1er" : `${trimestre}e`} trimestre ${annee}`;
+};
+
 export const detteDerniere: Chiffre = {
   valeur: dernier.md,
   unite: "MD_EUR",
-  periode: "fin du 1er trimestre 2026",
+  periode: `fin du ${libelleTrimestre(dernier.periode)}`,
   perimetre:
     "dette publique au sens de Maastricht, toutes administrations publiques, après consolidation",
   source: "INSEE · Dette trimestrielle de Maastricht",
-  url: "https://www.insee.fr/fr/statistiques/serie/010565708",
+  url: "https://www.insee.fr/fr/statistiques/9203481",
 };
 
 export const ratioDernier: Chiffre = {
   valeur: dernier.pctPib,
   unite: "PCT",
-  periode: "fin du 1er trimestre 2026",
+  periode: `fin du ${libelleTrimestre(dernier.periode)}`,
   perimetre: "dette publique au sens de Maastricht rapportée au PIB",
   source: "INSEE · Dette trimestrielle de Maastricht",
-  url: "https://www.insee.fr/fr/statistiques/serie/010565708",
+  url: "https://www.insee.fr/fr/statistiques/9203481",
 };
 
 /* La variation n'est pas saisie : elle se déduit des deux derniers
@@ -73,10 +80,10 @@ export const ratioDernier: Chiffre = {
 export const variationTrimestre: Chiffre = {
   valeur: Math.round((dernier.md - avant.md) * 10) / 10,
   unite: "MD_EUR",
-  periode: `entre ${avant.periode.replace("-T", ", trimestre ")} et ${dernier.periode.replace("-T", ", trimestre ")}`,
+  periode: `Entre le ${libelleTrimestre(avant.periode)} et le ${libelleTrimestre(dernier.periode)}.`,
   perimetre: "variation du stock de dette de Maastricht sur un trimestre",
   source: "INSEE · Dette trimestrielle de Maastricht",
-  url: "https://www.insee.fr/fr/statistiques/serie/010565708",
+  url: "https://www.insee.fr/fr/statistiques/9203481",
 };
 
 export const deficit2025: Chiffre = {
@@ -267,7 +274,7 @@ export const FAQ: { q: string; r: string }[] = [
   },
   {
     q: "Quel est le montant de la dette publique française ?",
-    r: `À la fin du premier trimestre 2026, la dette publique française au sens de Maastricht s'élève à ${detteDerniere.valeur.toLocaleString("fr-FR", { minimumFractionDigits: 1 })} milliards d'euros, soit ${ratioDernier.valeur.toLocaleString("fr-FR", { minimumFractionDigits: 1 })} % du PIB, selon l'INSEE.`,
+    r: `À la ${detteDerniere.periode}, la dette publique française au sens de Maastricht s'élève à ${detteDerniere.valeur.toLocaleString("fr-FR", { minimumFractionDigits: 1 })} milliards d'euros, soit ${ratioDernier.valeur.toLocaleString("fr-FR", { minimumFractionDigits: 1 })} % du PIB, selon l'INSEE.`,
   },
   {
     q: "Qui détient les titres de dette de long terme des administrations publiques ?",

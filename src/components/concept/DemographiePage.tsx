@@ -660,6 +660,7 @@ export function DemographiePage({
           </header>
 
           <GlobeDemographie
+            afficherParlement
             annee={anneeDemo}
             metrique={TOUTES.find((m) => m.id === metrique) ?? TOUTES[0]}
             onMetrique={changeMetrique}

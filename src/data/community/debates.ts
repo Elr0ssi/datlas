@@ -41,17 +41,17 @@ export interface Debat {
 export const DEBATS: Debat[] = [
   {
     id: "dette-france",
-    question: "La dette française à 113 % du PIB : faut-il la réduire maintenant ?",
+    question: "La dette publique française : faut-il la réduire maintenant ?",
     contexte:
-      "La France emprunte à un niveau que seuls quelques pays de l'OCDE dépassent. Réduire vite coûte de la croissance ; attendre coûte des intérêts.",
-    ancre: { valeur: "113 %", libelle: "dette publique / PIB · France · 2025", source: "Banque mondiale (WDI)" },
+      "Réduire la dette, c’est arbitrer entre croissance, coût des intérêts et marge de manœuvre budgétaire. Par où commencer ?",
+    ancre: { valeur: "115,7 %", libelle: "dette publique / PIB · France · fin 2025", source: "Eurostat · dette de Maastricht" },
     positions: [
       { id: "reduire", label: "Réduire dès maintenant", ligne: "Chaque année d'attente renchérit le service de la dette." },
       { id: "investir", label: "Investir d'abord", ligne: "La croissance réduit le ratio plus sûrement que l'austérité." },
       { id: "ratio", label: "Le ratio n'est pas le sujet", ligne: "Ce qui compte est à qui l'on doit, et à quelle maturité." },
     ],
     theme: "economy",
-    article: { slug: "dette-publique-france-2025-enjeux", titre: "La dette publique française à 113 % du PIB en 2025 : faut-il s'inquiéter ?" },
+    article: { slug: "dette-publique-france-2025-enjeux", titre: "La dette publique française, expliquée" },
     carte: "/map/economy",
     tags: ["Dette", "France", "Budget"],
     epingle: true,
