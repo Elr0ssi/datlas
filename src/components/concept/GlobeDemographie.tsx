@@ -1,9 +1,5 @@
 "use client";
 import type * as GeoJSON from "geojson";
-import parlement from "@/data/demographie/genere/femmes-parlement-2025.json";
-
-const siegesParPays: Readonly<Partial<Record<string, number>>> = parlement.pays;
-const partDesSieges = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
 
 import { ArrowUpRight } from "lucide-react";
 import { slugDe } from "@/data/seo/francais";
@@ -148,7 +144,6 @@ interface Props {
   nomFr: (nom: string) => string;
   serie: { annee: number; v: number | null }[];
   sousLeGlobe?: React.ReactNode;
-  afficherParlement?: boolean;
   /**
    * Vrai quand l'année affichée est la dernière du socle : les effectifs
    * annuels (naissances, décès, chaque cause) y acceptent alors un compteur
@@ -168,14 +163,12 @@ export function GlobeDemographie({
   nomFr,
   serie,
   sousLeGlobe,
-  afficherParlement = false,
   enDirect,
 }: Props) {
   const fiche: CountryDemographyData | undefined = choisi ? annee.countries[choisi] : undefined;
   const famille = familleDe(metrique.id);
   /* Le repère « pour 100 000 habitants » : seule la famille Mortalité le
      propose, un effectif s'y compare mal d'un pays à l'autre sans lui. */
-  const [parlementActif, setParlementActif] = useState(false);
   const [pour100k, setPour100k] = useState(false);
   useEffect(() => {
     if (famille.id !== "mortalite") setPour100k(false);
@@ -228,25 +221,20 @@ export function GlobeDemographie({
     if (!geo) return [];
     return geo.features.map((f) => {
       const nom = (f.properties as { name: string }).name;
-      const siege = siegesParPays[nom];
-      const t = parlementActif ? (siege === undefined ? null : siege / 100) : getValueIntensityDemo(nom, annee.countries, maxV, metrique.id, pour100k);
+      const t = getValueIntensityDemo(nom, annee.countries, maxV, metrique.id, pour100k);
       if (t === null) return { nom, ...SANS_DONNEE };
       return { nom, couleur: RAMPE[Math.round(Math.max(0, Math.min(1, t)) * (RAMPE.length - 1))], opacite: choisi ? (nom === choisi ? 0.92 : 0.5) : 0.82 };
     });
-  }, [geo, annee, maxV, metrique.id, pour100k, choisi, parlementActif]);
+  }, [geo, annee, maxV, metrique.id, pour100k, choisi]);
   const contours = useMemo(() => (choisi ? [choisi] : []), [choisi]);
   const vueGlobe = useMemo(() => (geo && choisi ? vueDePays(geo, [choisi]) : null), [geo, choisi]);
   const infoBulle = useCallback(
     (nom: string): InfoBulle | null => {
-      if (parlementActif) {
-        const siege = siegesParPays[nom];
-        return { titre: nomFr(nom), ligne: siege === undefined ? `Non publié · ${parlement.annee}` : `${partDesSieges.format(siege)} % des sièges · ${parlement.annee}` };
-      }
       const d = annee.countries[nom];
       const v = d ? versUnite(d[metrique.id] ?? null, d.population) : null;
       return { titre: nomFr(nom), ligne: v === null ? "Indisponible" : pour100k && metrique.unite === "hab" ? `${v.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} /100 000 hab.` : fmtDemo(v, metrique.unite) };
     },
-    [annee, metrique, nomFr, pour100k, versUnite, parlementActif],
+    [annee, metrique, nomFr, pour100k, versUnite],
   );
   const surPays = useCallback((nom: string | null) => onChoisi(nom), [onChoisi]);
 
@@ -307,7 +295,7 @@ export function GlobeDemographie({
     <div className="ge">
       <div className="ge-metriques" role="tablist" aria-label="Indicateur affiché">
         {FAMILLES.map((f) => {
-          const active = !parlementActif && f.id === famille.id;
+          const active = f.id === famille.id;
           const sous = active && metrique.id !== f.membres[0].id ? metrique.label : null;
           return (
             <button
@@ -316,18 +304,13 @@ export function GlobeDemographie({
               role="tab"
               aria-selected={active}
               className={`ge-metrique${active ? " ge-metrique-on" : ""}`}
-              onClick={() => { setParlementActif(false); onMetrique(f.membres[0].id); }}
+              onClick={() => onMetrique(f.membres[0].id)}
             >
               {f.label}
               {sous && <span className="ge-metrique-sous">{sous}</span>}
             </button>
           );
         })}
-        {afficherParlement && <button type="button" role="tab" aria-selected={parlementActif}
-          className={`ge-metrique${parlementActif ? " ge-metrique-on" : ""}`}
-          onClick={() => setParlementActif(true)}>
-          Femmes au parlement
-        </button>}
       </div>
 
       <div className="ge-corps ge-corps-eq">
@@ -343,27 +326,18 @@ export function GlobeDemographie({
             onPays={surPays}
           >
             <div className="gc-ech" aria-hidden="true">
-              <b>{parlementActif ? `Femmes au parlement · ${parlement.annee}` : `${metrique.label}${pour100k ? " /100k" : ""} · ${annee.year}`}</b>
+              <b>{metrique.label}{pour100k ? " /100k" : ""} · {annee.year}</b>
               <div className="gc-ech-barre">{RAMPE.map((c) => <i key={c} style={{ background: c }} />)}</div>
-              <div className="gc-ech-b"><span>{parlementActif ? "0 %" : "Faible"}</span><span>{parlementActif ? "100 %" : "Élevé"}</span></div>
+              <div className="gc-ech-b"><span>Faible</span><span>Élevé</span></div>
               <span className="gc-ech-nd"><i />Indisponible</span>
             </div>
           </GlobeCompact>
-          {!parlementActif && sousLeGlobe && !etroit && <div className="ge-sous">{sousLeGlobe}</div>}
+          {sousLeGlobe && !etroit && <div className="ge-sous">{sousLeGlobe}</div>}
         </div>
 
         <aside className="ge-panneau">
           <div className="ge-fiche">
-            {parlementActif ? (
-              <>
-                <h3 className="ge-nom">{choisi ? nomFr(choisi) : "Femmes au parlement"}</h3>
-                <p className="ge-source" aria-live="polite">
-                  {choisi ? (siegesParPays[choisi] === undefined ? "Donnée non publiée" : `${partDesSieges.format(siegesParPays[choisi]!)} % des sièges`) : "Cliquez sur un pays pour afficher sa valeur."}
-                </p>
-                <p className="ge-source">Part des sièges occupés par des femmes dans la chambre basse ou unique du parlement national. Toutes les valeurs sont pour {parlement.annee} ; les pays sans donnée restent en gris.</p>
-                <p className="ge-source"><a href={parlement.source}>Union interparlementaire · Banque mondiale (WDI)</a> · CC BY 4.0</p>
-              </>
-            ) : fiche && choisi ? (
+            {fiche && choisi ? (
               <>
                 <div className="ge-tete-fiche">
                   <h3 className="ge-nom">
@@ -492,7 +466,7 @@ export function GlobeDemographie({
             )}
           </div>
         </aside>
-        {!parlementActif && sousLeGlobe && etroit && <div className="ge-sous ge-sous-bas">{sousLeGlobe}</div>}
+        {sousLeGlobe && etroit && <div className="ge-sous ge-sous-bas">{sousLeGlobe}</div>}
       </div>
     </div>
   );

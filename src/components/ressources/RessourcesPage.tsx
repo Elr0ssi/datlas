@@ -33,6 +33,15 @@ import "@/components/concept/concept.css";
 import "@/components/concept/v2eco.css";
 import "@/components/explorer/explorer.css";
 import "./ressources.css";
+import eau from "./stressHydrique.json";
+
+const EAU_HISTORIQUE: Readonly<Record<number, Readonly<Record<string, number | undefined>>>> = eau.parAnnee;
+const EAU_ANNEES = Object.keys(EAU_HISTORIQUE).map(Number).sort((a, b) => b - a);
+const EAU_COULEURS = ["#d7eee4", "#a2cdb3", "#e7bf72", "#e28253", "#ba4f46"];
+const EAU_CLASSES = ["< 25 %", "25 à < 50 %", "50 à < 75 %", "75 à 100 %", "> 100 %"];
+const classeEau = (v: number) => v < 25 ? 0 : v < 50 ? 1 : v < 75 ? 2 : v <= 100 ? 3 : 4;
+const eauAffichee = (v: number | undefined) => v === undefined ? "Donnée indisponible" : `${v.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
+
 
 /* ═══════════════════════════════════════════════════════════════════════════
    LA PAGE RESSOURCES
@@ -92,6 +101,10 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
   const [erreur, setErreur] = useState<string | null>(null);
   const [geo, setGeo] = useState<GeoJSON.FeatureCollection | null>(null);
 
+  const [modeEau, setModeEau] = useState(false);
+  const [anneeEau, setAnneeEau] = useState(eau.anneeParDefaut);
+  const valeursEau = EAU_HISTORIQUE[anneeEau];
+  const [paysEau, setPaysEau] = useState<string | null>(null);
   const [ind, setInd] = useState<string>("production");
   const [annee, setAnnee] = useState<number>(2024);
   const [m49, setM49] = useState<string | null>(null);
@@ -174,6 +187,14 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
     });
   }, [geo, valeurParNe, seuil, neSel]);
 
+  const couleursEau = useMemo<Coloration[]>(() => geo?.features.map((f) => {
+    const nom = (f.properties as { name: string }).name;
+    const v = valeursEau[nom];
+    return { nom, couleur: v === undefined ? "#8b8fa3" : EAU_COULEURS[classeEau(v)], opacite: v === undefined ? 0.15 : nom === paysEau ? 0.96 : 0.82 };
+  }) ?? [], [geo, paysEau, valeursEau]);
+  const selectionEau = useMemo(() => paysEau ? [paysEau] : AUCUN_CONTOUR, [paysEau]);
+  const vueEau = useMemo(() => geo && paysEau ? vueDePays(geo, [paysEau]) : null, [geo, paysEau]);
+  const bulleEau = useCallback((nom: string): InfoBulle => ({ titre: countryFr(nom), ligne: eauAffichee(valeursEau[nom]) }), [valeursEau]);
   const contours = useMemo(() => (neSel ? [neSel] : AUCUN_CONTOUR), [neSel]);
   const vue = useMemo<VueGlobe | null>(() => (geo && neSel ? vueDePays(geo, [neSel]) : null), [geo, neSel]);
 
@@ -321,30 +342,48 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
         <div className="cg-wrap">
           <header className="v2-tete">
             <h2 className="v2-h2">Notre globe</h2>
-            <p className="v2-sous">{jeu ? `De ${a0} à ${a1} · ${nomRes}` : "Chargement…"}</p>
+            <p className="v2-sous">{modeEau ? `Stress hydrique · ${anneeEau}` : jeu ? `De ${a0} à ${a1} · ${nomRes}` : "Chargement…"}</p>
           </header>
 
           <div className="ge">
-            {/* Les ressources : un sélecteur à catégories, le même que celui des classements. */}
             <div className="rs-res rs-choix">
+              <label className="rs-choix-l" htmlFor="rs-mode-globe">Couche du globe</label>
+              <select id="rs-mode-globe" value={modeEau ? "eau" : "agriculture"} onChange={(ev) => { setModeEau(ev.target.value === "eau"); setPaysEau(null); }}>
+                <option value="agriculture">Agriculture</option>
+                <option value="eau">Stress hydrique</option>
+              </select>
+            </div>
+            {modeEau && <div className="rs-res rs-choix">
+              <label className="rs-choix-l" htmlFor="rs-annee-eau">Année des données</label>
+              <select id="rs-annee-eau" value={anneeEau} onChange={(ev) => setAnneeEau(Number(ev.target.value))}>
+                {EAU_ANNEES.map((a) => <option key={a} value={a}>{a}</option>)}
+              </select>
+            </div>}
+            {/* Les ressources : un sélecteur à catégories, le même que celui des classements. */}
+            {!modeEau && <div className="rs-res rs-choix">
               <span className="rs-choix-l">Ressource</span>
               <SelecteurGroupes valeur={resId} groupes={groupes} onChange={setResId} label="Ressource affichée" />
-            </div>
+            </div>}
 
             <div className="ge-corps rs-corps" ref={rectangle}>
               <div className="ge-colonne">
                 <GlobeCompact
                   ref={globe}
                   className="rs-scene"
-                  geo={geo && jeu ? geo : null}
+                  geo={geo && (modeEau || jeu) ? geo : null}
                   nuit={theme === "nuit"}
-                  colorations={colorations}
-                  contours={contours}
-                  vue={vue}
-                  infoBulle={infoBulle}
-                  onPays={surPays}
+                  colorations={modeEau ? couleursEau : colorations}
+                  contours={modeEau ? selectionEau : contours}
+                  vue={modeEau ? vueEau : vue}
+                  infoBulle={modeEau ? bulleEau : infoBulle}
+                  onPays={modeEau ? setPaysEau : surPays}
                 >
-                  <div className="rs-leg" aria-hidden="true">
+                  {modeEau ? <div className="rs-leg" aria-hidden="true">
+                    <b>Stress hydrique · {anneeEau}</b>
+                    <div className="rs-leg-barre">{EAU_COULEURS.map((c) => <i key={c} style={{ background: c }} />)}</div>
+                    <div className="rs-leg-b"><span>&lt; 25 %</span><span>&gt; 100 %</span></div>
+                    <span className="rs-leg-nd"><i />Donnée indisponible</span>
+                  </div> : <div className="rs-leg" aria-hidden="true">
                     <b>{NOMS_INDICATEUR[ind] ?? ind} · {annee}</b>
                     <div className="rs-leg-barre">{RAMPE.map((c) => <i key={c} style={{ background: c }} />)}</div>
                     <div className="rs-leg-b">
@@ -352,12 +391,18 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
                       <span>{`≥ ${court(seuil[seuil.length - 1] ?? 0)}`}</span>
                     </div>
                     <span className="rs-leg-nd"><i />Indisponible · {uniteTxt}</span>
-                  </div>
+                  </div>}
                 </GlobeCompact>
               </div>
 
               <aside className="ge-panneau rs-panneau" aria-live="polite">
-                <div className="ge-fiche rs-vue" key={`${resId}|${m49 ?? "-"}`}>
+                {modeEau ? <div className="ge-fiche rs-vue">
+                  <h3>{paysEau ? countryFr(paysEau) : "Stress hydrique"}</h3>
+                  {paysEau ? <p><strong>{eauAffichee(valeursEau[paysEau])}</strong> · {anneeEau}</p> : <p>Sélectionnez un pays pour afficher sa valeur. {Object.keys(valeursEau).length} pays et territoires couverts en {anneeEau}.</p>}
+                  <p>Prélèvements d’eau douce rapportés aux ressources renouvelables disponibles, après prise en compte des besoins des écosystèmes. Une valeur peut dépasser 100 %. Ce n’est pas une mesure de l’accès à l’eau potable.</p>
+                  <ul>{EAU_CLASSES.map((label, i) => <li key={label}><span aria-hidden="true" style={{color: EAU_COULEURS[i]}}>■ </span>{label}</li>)}</ul>
+                  <p><a href="https://data.worldbank.org/indicator/ER.H2O.FWST.ZS">FAO AQUASTAT · Banque mondiale (ODD 6.4.2)</a> · CC BY 4.0</p>
+                </div> : <div className="ge-fiche rs-vue" key={`${resId}|${m49 ?? "-"}`}>
                   {erreur ? (
                     <p className="rs-erreur">{erreur}</p>
                   ) : !jeu || !ix ? (
@@ -367,12 +412,12 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
                   ) : (
                     <Synthese J={jeu} nomRes={nomRes} ind={ind} annee={annee} total={total} totalAvant={totalAvant} cl={cl} onInd={setInd} onPays={(id) => selectionner(id, false)} nomDe={(id) => nomZone(ix.parM49.get(id)!)} />
                   )}
-                </div>
+                </div>}
               </aside>
             </div>
 
             {/* La frise des années, sous le rectangle : la même que celle d'Économie. */}
-            {jeu && (
+            {!modeEau && jeu && (
               <div className="ge-sous">
                 <FriseAnnees annees={jeu.annees} valeur={annee} onAnnee={setAnnee} />
               </div>

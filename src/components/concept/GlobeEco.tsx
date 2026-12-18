@@ -1,5 +1,20 @@
 "use client";
 import type * as GeoJSON from "geojson";
+import industrieMonde from "@/data/economy/genere/industrie-monde.json";
+import industrie from "@/data/economy/genere/industrie-eurostat.json";
+import parlement from "@/data/institutions/femmes-parlement.json";
+
+type IndustrieValeurs = readonly [number | null, number | null];
+const industriePays = industrie.pays as unknown as Record<string, Partial<Record<string, Partial<Record<string, IndustrieValeurs>>>>>;
+const industrieMondePays = industrieMonde.pays as unknown as Record<string, Partial<Record<string, IndustrieValeurs>>>;
+const anneesIndustrieMonde = [...industrieMonde.annees].sort((a, b) => b - a);
+const formatIndustrieMondePct = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
+const secteursIndustrie: Record<string, string> = industrie.secteurs;
+const anneesIndustrie = [...industrie.annees].sort((a, b) => b - a);
+const formatIndustrie = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+const seriesParlement: Record<string, Readonly<Partial<Record<string, number>>>> = parlement.series;
+const anneesParlement = Object.keys(seriesParlement).map(Number).sort((a, b) => b - a);
+const partDesSieges = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
 
 import { ArrowUpRight } from "lucide-react";
 import { slugDe } from "@/data/seo/francais";
@@ -80,7 +95,7 @@ export const FAMILLES: FamilleEco[] = [
   {
     id: "entreprises",
     label: "Entreprises",
-    membres: [{ id: "companies", label: "Entreprises", unite: "k" }],
+    membres: [{ id: "companies", label: "Entreprises (estimations)", unite: "k" }],
   },
 ];
 
@@ -153,6 +168,7 @@ interface Props {
   /** La valeur de la métrique, année par année, pour la courbe d'évolution. */
   serie: { annee: number; v: number | null }[];
   sousLeGlobe?: React.ReactNode;
+  afficherParlement?: boolean;
   /**
    * Le compteur de l'année en cours, quand l'indicateur s'y prête.
    *
@@ -190,8 +206,42 @@ export function GlobeEco({
   creancier,
   serie,
   sousLeGlobe,
+  afficherParlement = false,
   compteur,
 }: Props) {
+  const [parlementActif, setParlementActif] = useState(false);
+  const [anneeParlement, setAnneeParlement] = useState(parlement.anneeDefaut);
+  const [industrieActif, setIndustrieActif] = useState(false);
+  const [anneeIndustrie, setAnneeIndustrie] = useState(anneesIndustrie[0]);
+  const [secteurIndustrie, setSecteurIndustrie] = useState("C");
+  const [mesureIndustrie, setMesureIndustrie] = useState<"nombre" | "moyenne">("nombre");
+  const [industrieGlobale, setIndustrieGlobale] = useState(false);
+  const [anneeIndustrieMonde, setAnneeIndustrieMonde] = useState(2024);
+  const [mesureIndustrieMonde, setMesureIndustrieMonde] = useState<"part" | "montant">("part");
+  const anneeIndustrieAffichee = industrieGlobale ? anneeIndustrieMonde : anneeIndustrie;
+  const libelleIndustrie = industrieGlobale ? (mesureIndustrieMonde === "part" ? "Valeur ajoutée manufacturière / PIB" : "Valeur ajoutée manufacturière") : mesureIndustrie === "nombre" ? "Entreprises actives" : "CA net moyen par entreprise";
+  const valeurIndustrie = useCallback((nom: string) => {
+    if (industrieGlobale) {
+      const v = industrieMondePays[nom]?.[String(anneeIndustrieMonde)]?.[mesureIndustrieMonde === "part" ? 0 : 1];
+      return v === undefined || v === null || !Number.isFinite(v) ? null : v;
+    }
+    const v = industriePays[nom]?.[String(anneeIndustrie)]?.[secteurIndustrie];
+    if (!v) return null;
+    const [n, ca] = v;
+    return mesureIndustrie === "nombre" ? n : n !== null && n > 0 && ca !== null ? ca / n : null;
+  }, [anneeIndustrie, secteurIndustrie, mesureIndustrie, industrieGlobale, anneeIndustrieMonde, mesureIndustrieMonde]);
+  const couvertureIndustrie = useMemo(() => {
+    const valeurs = Object.keys(industrieGlobale ? industrieMondePays : industriePays)
+      .map((nom) => valeurIndustrie(nom)).filter((v): v is number => v !== null);
+    return { nombre: valeurs.length, max: Math.max(0, ...valeurs) };
+  }, [valeurIndustrie, industrieGlobale]);
+  const maxIndustrie = couvertureIndustrie.max;
+  const texteIndustrie = useCallback((valeur: number | null) => {
+    if (valeur === null) return "Donnée non publiée";
+    if (industrieGlobale) return mesureIndustrieMonde === "part" ? `${formatIndustrieMondePct.format(valeur)} % du PIB` : `${formatIndustrie.format(valeur)} $ US courants`;
+    return `${formatIndustrie.format(valeur)} ${mesureIndustrie === "nombre" ? "entreprises" : "€ par entreprise"}`;
+  }, [mesureIndustrie, industrieGlobale, mesureIndustrieMonde]);
+  const siegesParPays = seriesParlement[anneeParlement];
   const fiche: CountryEconomyData | undefined = choisi ? annee.countries[choisi] : undefined;
   const famille = familleDe(metrique.id);
 
@@ -233,19 +283,26 @@ export function GlobeEco({
     if (!geo) return [];
     return geo.features.map((f) => {
       const nom = (f.properties as { name: string }).name;
-      const t = getValueIntensity(nom, annee.countries, maxV, metrique.id);
+      const siege = siegesParPays[nom];
+      const ind = industrieActif ? valeurIndustrie(nom) : null;
+      const t = industrieActif ? (ind === null ? null : industrieGlobale && mesureIndustrieMonde === "part" ? ind / 100 : maxIndustrie > 0 ? Math.log1p(Math.max(0, ind)) / Math.log1p(maxIndustrie) : 0) : parlementActif ? (siege === undefined ? null : siege / 100) : getValueIntensity(nom, annee.countries, maxV, metrique.id);
       if (t === null) return { nom, ...SANS_DONNEE };
       return { nom, couleur: RAMPE[Math.round(Math.max(0, Math.min(1, t)) * (RAMPE.length - 1))], opacite: choisi ? (nom === choisi ? 0.92 : 0.5) : 0.82 };
     });
-  }, [geo, annee, maxV, metrique.id, choisi]);
+  }, [geo, annee, maxV, metrique.id, choisi, parlementActif, siegesParPays, industrieActif, valeurIndustrie, maxIndustrie, industrieGlobale, mesureIndustrieMonde]);
   const contours = useMemo(() => (choisi ? [choisi] : []), [choisi]);
   const vueGlobe = useMemo(() => (geo && choisi ? vueDePays(geo, [choisi]) : null), [geo, choisi]);
   const infoBulle = useCallback(
     (nom: string): InfoBulle | null => {
+      if (industrieActif) return { titre: nomFr(nom), ligne: `${texteIndustrie(valeurIndustrie(nom))} · ${anneeIndustrieAffichee}` };
+      if (parlementActif) {
+        const siege = siegesParPays[nom];
+        return { titre: nomFr(nom), ligne: siege === undefined ? `Non publié · ${anneeParlement}` : `${partDesSieges.format(siege)} % des sièges · ${anneeParlement}` };
+      }
       const v = annee.countries[nom]?.[metrique.id] as number | undefined;
       return { titre: nomFr(nom), ligne: v === undefined || !Number.isFinite(v) ? "Indisponible" : fmtEco(v, metrique.unite) };
     },
-    [annee, metrique, nomFr],
+    [annee, metrique, nomFr, parlementActif, siegesParPays, anneeParlement, industrieActif, texteIndustrie, valeurIndustrie, anneeIndustrieAffichee],
   );
   const surPays = useCallback((nom: string | null) => onChoisi(nom), [onChoisi]);
 
@@ -278,7 +335,7 @@ export function GlobeEco({
       {/* ── Les métriques ────────────────────────────────────────────────── */}
       <div className="ge-metriques" role="tablist" aria-label="Indicateur affiché">
         {FAMILLES.map((f) => {
-          const active = f.id === famille.id;
+          const active = !industrieActif && !parlementActif && f.id === famille.id;
           /* La tête de famille reste allumée quand on regarde l'un de ses
              membres, et dit lequel : sinon, choisir « Inflation » dans la
              fiche éteignait « Dette » et l'on ne savait plus où l'on était. */
@@ -290,13 +347,25 @@ export function GlobeEco({
               role="tab"
               aria-selected={active}
               className={`ge-metrique${active ? " ge-metrique-on" : ""}`}
-              onClick={() => onMetrique(f.membres[0].id)}
+              onClick={() => { setIndustrieActif(false); setParlementActif(false); onMetrique(f.membres[0].id); }}
             >
               {f.label}
               {sous && <span className="ge-metrique-sous">{sous}</span>}
             </button>
           );
         })}
+        {afficherParlement && <button type="button" role="tab" aria-selected={parlementActif}
+          className={`ge-metrique${parlementActif ? " ge-metrique-on" : ""}`}
+          onClick={() => { setIndustrieActif(false); setParlementActif(true); }}>
+          Institutions
+          {parlementActif && <span className="ge-metrique-sous">Femmes au parlement</span>}
+        </button>}
+        {afficherParlement && anneesIndustrie.length > 0 && <button type="button" role="tab" aria-selected={industrieActif}
+          className={`ge-metrique${industrieActif ? " ge-metrique-on" : ""}`}
+          onClick={() => { setParlementActif(false); setIndustrieActif(true); }}>
+          Industrie
+          {industrieActif && <span className="ge-metrique-sous">{industrieGlobale ? "Monde" : "Eurostat"}</span>}
+        </button>}
       </div>
 
       <div className="ge-corps ge-corps-eq">
@@ -312,13 +381,13 @@ export function GlobeEco({
             onPays={surPays}
           >
             <div className="gc-ech" aria-hidden="true">
-              <b>{metrique.label} · {annee.year}</b>
+              <b>{industrieActif ? `${libelleIndustrie} · ${anneeIndustrieAffichee}` : parlementActif ? `Femmes au parlement · ${anneeParlement}` : `${metrique.label} · ${annee.year}`}</b>
               <div className="gc-ech-barre">{RAMPE.map((c) => <i key={c} style={{ background: c }} />)}</div>
-              <div className="gc-ech-b"><span>Faible</span><span>Élevé</span></div>
+              <div className="gc-ech-b"><span>{parlementActif || (industrieActif && industrieGlobale && mesureIndustrieMonde === "part") ? "0 %" : "Faible"}</span><span>{parlementActif || (industrieActif && industrieGlobale && mesureIndustrieMonde === "part") ? "100 %" : "Élevé"}</span></div>
               <span className="gc-ech-nd"><i />Indisponible</span>
             </div>
           </GlobeCompact>
-          {sousLeGlobe && !etroit && <div className="ge-sous">{sousLeGlobe}</div>}
+          {!industrieActif && !parlementActif && sousLeGlobe && !etroit && <div className="ge-sous">{sousLeGlobe}</div>}
         </div>
 
         {/* ── La fiche pays ──────────────────────────────────────────────── */}
@@ -328,7 +397,68 @@ export function GlobeEco({
               leur nouvelle valeur. C'est le mouvement qui dit le changement,
               pas le déplacement du bloc. */}
           <div className="ge-fiche">
-            {fiche && choisi ? (
+            {industrieActif ? (
+              <>
+                <h3 className="ge-nom">{choisi ? nomFr(choisi) : "Industrie"}</h3>
+                <label className="ge-source">Périmètre {" "}
+                  <select style={{ maxWidth: "100%" }} value={industrieGlobale ? "monde" : "europe"} onChange={(e) => setIndustrieGlobale(e.target.value === "monde")}>
+                    <option value="europe">Europe · entreprises</option>
+                    <option value="monde">Monde · valeur ajoutée</option>
+                  </select>
+                </label>
+                {industrieGlobale ? <>
+                  <label className="ge-source">Année {" "}
+                    <select style={{ maxWidth: "100%" }} value={anneeIndustrieMonde} onChange={(e) => setAnneeIndustrieMonde(Number(e.target.value))}>
+                      {anneesIndustrieMonde.map((an) => <option key={an} value={an}>{an}</option>)}
+                    </select>
+                  </label>
+                  <label className="ge-source">Indicateur {" "}
+                    <select style={{ maxWidth: "100%" }} value={mesureIndustrieMonde} onChange={(e) => setMesureIndustrieMonde(e.target.value === "montant" ? "montant" : "part")}>
+                      <option value="part">Valeur ajoutée manufacturière (% du PIB)</option>
+                      <option value="montant">Valeur ajoutée manufacturière ($ US courants)</option>
+                    </select>
+                  </label>
+                  <p className="ge-source">Industrie manufacturière uniquement. La valeur ajoutée correspond à la production moins les consommations intermédiaires ; ce n’est ni du chiffre d’affaires ni un décompte d’entreprises. {mesureIndustrieMonde === "montant" ? "Échelle de couleur logarithmique." : "Échelle de 0 à 100 % du PIB."}</p>
+                  <p className="ge-source"><a href={industrieMonde.links[mesureIndustrieMonde]}>Banque mondiale · World Development Indicators</a></p>
+                </> : <>
+                <label className="ge-source">Secteur {" "}
+                  <select style={{ maxWidth: "100%" }} value={secteurIndustrie} onChange={(e) => setSecteurIndustrie(e.target.value)}>
+                    {Object.entries(secteursIndustrie).map(([code, label]) => <option key={code} value={code}>{label}</option>)}
+                  </select>
+                </label>
+                <label className="ge-source">Année {" "}
+                  <select style={{ maxWidth: "100%" }} value={anneeIndustrie} onChange={(e) => setAnneeIndustrie(Number(e.target.value))}>
+                    {anneesIndustrie.map((an) => <option key={an} value={an}>{an}</option>)}
+                  </select>
+                </label>
+                <label className="ge-source">Indicateur {" "}
+                  <select style={{ maxWidth: "100%" }} value={mesureIndustrie} onChange={(e) => setMesureIndustrie(e.target.value === "moyenne" ? "moyenne" : "nombre")}>
+                    <option value="nombre">Entreprises actives</option>
+                    <option value="moyenne">Chiffre d’affaires net moyen</option>
+                  </select>
+                </label>
+                <p className="ge-source">Couverture Eurostat : 36 pays européens, selon le secteur et l’année. Le chiffre d’affaires moyen est le total net divisé par le nombre d’entreprises du même pays, secteur et millésime, en euros courants. Ce n’est ni un bénéfice ni une médiane. Les couleurs suivent une échelle logarithmique.</p>
+                <p className="ge-source"><a href={industrie.source}>Eurostat · Statistiques structurelles sur les entreprises · NACE Rév. 2</a></p>
+                </>}
+                <p className="ge-source" aria-live="polite">{choisi ? `${texteIndustrie(valeurIndustrie(choisi))} · ${anneeIndustrieAffichee}` : "Cliquez sur un pays pour afficher sa valeur."}</p>
+                <p className="ge-source">{couvertureIndustrie.nombre} pays et territoires renseignés pour ce choix.</p>
+              </>
+            ) : parlementActif ? (
+              <>
+                <h3 className="ge-nom">{choisi ? nomFr(choisi) : "Femmes au parlement"}</h3>
+                <label className="ge-source">
+                  Année du parlement{" "}
+                  <select style={{ maxWidth: "100%" }} value={anneeParlement} onChange={(e) => setAnneeParlement(Number(e.target.value))}>
+                    {anneesParlement.map((an) => <option key={an} value={an}>{an}</option>)}
+                  </select>
+                </label>
+                <p className="ge-source" aria-live="polite">
+                  {choisi ? (siegesParPays[choisi] === undefined ? "Donnée non publiée" : `${partDesSieges.format(siegesParPays[choisi]!)} % des sièges`) : "Cliquez sur un pays pour afficher sa valeur."}
+                </p>
+                <p className="ge-source">Part des sièges occupés par des femmes dans la chambre basse ou unique du parlement national. Toutes les valeurs de la carte sont pour {anneeParlement} ; les pays sans donnée cette année restent en gris.</p>
+                <p className="ge-source"><a href={parlement.source}>Union interparlementaire · Banque mondiale (WDI)</a> · CC BY 4.0</p>
+              </>
+            ) : fiche && choisi ? (
               <>
                 <h3 className="ge-nom">
                   {/* Le nom ouvre la page du pays, dans un nouvel onglet. */}
@@ -431,14 +561,14 @@ export function GlobeEco({
                   vide="Moins de deux dates publiées pour ce pays sur cet indicateur."
                 />
 
-                <p className="ge-source">{metrique.id === "debt_amount" ? "Calcul Datlas : PIB WDI × ratio de dette" : "Banque mondiale (WDI) · FMI"} · {annee.year}</p>
+                <p className="ge-source">{metrique.id === "companies" ? "Estimations historiques Datlas, non comparables aux séries Eurostat" : metrique.id === "debt_amount" ? "Calcul Datlas : PIB WDI × ratio de dette" : "Banque mondiale (WDI) · FMI"} · {annee.year}</p>
               </>
             ) : (
               <p className="ge-vide">Cliquez un pays sur le globe pour ouvrir sa fiche.</p>
             )}
           </div>
         </aside>
-        {sousLeGlobe && etroit && <div className="ge-sous ge-sous-bas">{sousLeGlobe}</div>}
+        {!industrieActif && !parlementActif && sousLeGlobe && etroit && <div className="ge-sous ge-sous-bas">{sousLeGlobe}</div>}
       </div>
     </div>
   );

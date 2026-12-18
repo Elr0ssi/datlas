@@ -132,7 +132,7 @@ const COLONNES: { id: Col; label: string; unite: Unite; famille: string }[] = [
   { id: "chomage", label: "Chômage", unite: "pct", famille: "chomage" },
   { id: "actifs", label: "Population active", unite: "hab", famille: "chomage" },
   { id: "retraite", label: "Retraite", unite: "ans", famille: "chomage" },
-  { id: "entreprises", label: "Entreprises", unite: "k", famille: "entreprises" },
+  { id: "entreprises", label: "Entreprises (estimation)", unite: "k", famille: "entreprises" },
 ];
 
 function val(v: number | null, unite: Unite) {
@@ -1059,6 +1059,7 @@ export function EconomiePage({ socle: socleLeger, socleUrl, pibMonde, sources, a
           )}
 
           <GlobeEco
+            afficherParlement
             annee={anneeEco}
             /* Le compteur : la valeur annuelle publiée, ramenée à la seconde,
                comptée depuis le premier janvier. Rien n'est mesuré en
