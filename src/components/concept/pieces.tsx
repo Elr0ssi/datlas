@@ -8,6 +8,7 @@ import Link from "next/link";
 import { LienCompte } from "@/components/compte/LienCompte";
 import { BoutonTheme } from "./Theme";
 import { ChoixMonnaie } from "./Monnaie";
+import "./menu-site.css";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    LES PETITES PIÈCES DU PROTOTYPE
@@ -395,7 +396,7 @@ export function EnTete({ actif, menuTest = false }: { actif?: string; menuTest?:
             }
           }}
         >
-          {menuTest ? <MarqueDatlasTest /> : <MarqueDatlas />}
+          <MarqueDatlas />
           <span className="cg-logo-t">Datlas</span>
         </Link>
 
@@ -509,35 +510,13 @@ export function Pied() {
   );
 }
 
-/** La marque de Datlas : un D dont la partie arrondie est un globe (un méridien, l'équateur), et un point de donnée en orbite.
-    Dessinée sur une grille de 32 avec des traits de 2 : nette jusqu'à 16 pixels. La même que l'icône de l'onglet (src/app/icon.svg). */
-function MarqueDatlasTest() {
+/** La signature Datlas validée sur Test : un D violet, sans fond ni badge. */
+export function MarqueDatlas() {
   return (
-    <span className="cg-logo-m cg-logo-m-test" aria-hidden="true">
+    <span className="cg-logo-m cg-logo-m-d" aria-hidden="true">
       <svg viewBox="0 0 32 32" width="100%" height="100%" fill="currentColor">
         <path fillRule="evenodd" d="M4 3.5h11.3C23.4 3.5 29 8.6 29 16s-5.6 12.5-13.7 12.5H4v-25ZM9 8v16h6.2C20.8 24 24 20.8 24 16s-3.2-8-8.8-8H9Z" />
         <path d="M11 17h2.5v4H11zm4-3h2.5v7H15zm4-3h2.5v9H19z" />
-      </svg>
-    </span>
-  );
-}
-
-export function MarqueDatlas() {
-  const id = `cg-marque-${useId().replace(/:/g, "")}`;
-  return (
-    <span className="cg-logo-m" aria-hidden="true">
-      <svg viewBox="0 0 32 32" width="100%" height="100%" shapeRendering="geometricPrecision">
-        <defs>
-          <mask id={id}>
-            <path d="M7 6h9a10 10 0 0 1 0 20H7z" fill="#fff" />
-            <g className="cg-marque-g">
-              <rect x="12" y="15" width="16" height="2" fill="#000" />
-              <ellipse cx="17.5" cy="16" rx="4.5" ry="11" fill="none" stroke="#000" strokeWidth="2" />
-            </g>
-          </mask>
-        </defs>
-        <rect width="32" height="32" fill="#fff" mask={`url(#${id})`} />
-        <circle cx="25.5" cy="6.5" r="3.25" fill="#ff6fb5" stroke="#fff" strokeWidth="1.5" className="cg-marque-o" />
       </svg>
     </span>
   );
