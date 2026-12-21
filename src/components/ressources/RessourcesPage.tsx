@@ -445,6 +445,7 @@ export function RessourcesPage({ liste, initial, urlCanonique, avantPied }: Prop
             <div className="ge-corps rs-corps" ref={rectangle}>
               <div className="ge-colonne">
                 <GlobeCompact
+                  carte2D
                   ref={globe}
                   className="rs-scene"
                   geo={geo && (modeEau || jeu) ? geo : null}

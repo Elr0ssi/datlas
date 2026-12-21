@@ -316,6 +316,7 @@ export function GlobeDemographie({
       <div className="ge-corps ge-corps-eq">
         <div className="ge-colonne" ref={colonne}>
           <GlobeCompact
+            carte2D
             ref={globe}
             geo={pretGlobe ? geo : null}
             nuit={theme === "nuit"}

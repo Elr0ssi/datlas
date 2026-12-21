@@ -267,6 +267,9 @@ interface Props {
   onPaysSurvol: (info: { nom: string; x: number; y: number } | null) => void;
   /** Faux : le globe ne tourne jamais seul (il ne bouge que sous la main ou par un cadrage). Vrai par défaut. */
   rotation?: boolean;
+  /** En 2D le WebGL reste en mémoire pour retrouver exactement le globe sans refaire le chargement. */
+  suspendu?: boolean;
+  onIndisponible?: () => void;
   /** Mode compact (la page Conflits) : définition d'image plafonnée, sphère un peu moins détaillée. */
   compact?: boolean;
   /** Des pays peints d'une couleur, sous le contour du pays choisi. */
@@ -331,6 +334,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
       // Certains navigateurs ou ordinateurs professionnels désactivent WebGL.
       // Le reste de la page doit rester accessible sans le globe.
       setIndisponible(true);
+      etat.current.props.onIndisponible?.();
       return;
     }
     setIndisponible(false);
@@ -862,7 +866,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     observateur.observe(el);
     const boucle = () => {
       brut = requestAnimationFrame(boucle);
-      if (!visible || document.hidden) { avant = performance.now(); return; }
+      if (!visible || document.hidden || etat.current.props.suspendu) { avant = performance.now(); return; }
       // La distance cible couvre le zoom manuel comme le cadrage d'un pays.
       if (tout.td < 2.65) chargerDefinition(tout.td < 1.8 ? 2 : 1);
       /* Les mouvements suivent le temps, pas le nombre d'images : sur un appareil lent, le globe arrive au même moment. */
