@@ -724,24 +724,24 @@ export function AnalysesPage(props: Props) {
           ]}/>
           <SceneRoutes/>
           <ScenePIB asie={props.recit.asie}/>
-          <div className="ax-scene ax-scene-direct">
-            <div className="ax-scene-interieur">
+          <div className="ax-recit-scene ax-recit-scene-direct">
+            <div className="ax-recit-scene-interieur">
               <DonneesCles pib={props.pib} population={props.population} variante="C" lisibles/>
             </div>
           </div>
           <SceneSuez pause={pause}/>
-          <div className="ax-scene ax-scene-articles">
-            <div className="ax-scene-interieur">
+          <div className="ax-recit-scene ax-recit-scene-articles">
+            <div className="ax-recit-scene-interieur">
               <Phares cartes={props.une} pause={pause}/>
             </div>
           </div>
           <SceneComparaison pays={props.recit.comparaison}/>
-          <div className="ax-scene ax-scene-classements">
-            <div className="ax-scene-interieur">
+          <div className="ax-recit-scene ax-recit-scene-classements">
+            <div className="ax-recit-scene-interieur">
               <Classements classements={props.classements} annee={props.annee}/>
             </div>
           </div>
-          <div className="ax-col ax-scenes-fin">
+          <div className="ax-col ax-recit-scenes-fin">
             <GlobesCarrousel globes={props.globes} pause={pause}/>
             <Presentation pause={pause}/>
             <ForumAccueil debats={props.debats} pause={pause}/>

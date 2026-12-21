@@ -49,7 +49,7 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE }: {
       depart ??= temps;
       const t = termine || reduit.matches ? 1 : Math.min(1, (temps - depart) / 1150);
       const reveal = ease(t);
-      const nuit = hote.closest(".ax-scene-sombre") !== null || document.documentElement.dataset.concept !== "clair";
+      const nuit = hote.closest(".ax-recit-scene-sombre") !== null || document.documentElement.dataset.concept !== "clair";
       const r = Math.min(w,h) * taille;
       const v: View = { cx:w/2, cy:h*.54, r, lon:(lon - 17 * (1-reveal))*rad, lat:lat*rad };
       ctx.setTransform(ratio,0,0,ratio,0,0);
