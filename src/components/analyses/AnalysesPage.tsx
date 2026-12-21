@@ -34,9 +34,10 @@ import { useGlisser } from "@/lib/useGlisser";
 import { PresseCarousel } from "@/components/presse/PresseCarousel";
 import { PRESSE_MONDE } from "@/data/concept/presse";
 import { ETAPES } from "@/data/concept/conceptData";
-import type { FichePays, Repere } from "@/data/concept/conceptGeo";
+import type { Repere } from "@/data/concept/conceptGeo";
 import "@/components/concept/concept.css";
 import "./analyses.css";
+import "./accueil-immersif.css";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ANALYSES, LA PAGE D'ACCUEIL DE DEMAIN, EN ESSAI
@@ -47,9 +48,12 @@ import "./analyses.css";
    défilement sont deux lectures de position, sans rendu à chaque image.
    ═══════════════════════════════════════════════════════════════════════════ */
 
+export type ClassementsAccueil = Record<"pib" | "pibHab" | "dette" | "population", { fr: string; v: number }[]>;
+
 export interface Props {
   reperes: Repere[];
-  donnees: Record<string, FichePays>;
+  classements: ClassementsAccueil;
+  rangDetteFrance: { rang: number; n: number } | null;
   annee: number;
   dette: { montant: number; ratio: number; deficit: number; periode: string };
   /** Le PIB mondial du dernier millésime, pour le compteur en direct. */
@@ -212,14 +216,8 @@ function Mots({ texte, depart = 0 }: { texte: string; depart?: number }) {
   );
 }
 
-function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
-  const top = useMemo(
-    () =>
-      Object.values(donnees)
-        .filter((d): d is FichePays & { pib: number } => typeof d.pib === "number")
-        .sort((a, b) => b.pib - a.pib),
-    [donnees],
-  );
+function Ouverture({ reperes, classements, annee, dette, variante }: Props) {
+  const top = classements.pib[0];
   const pibMonde = reperes.find((r) => r.nom === "PIB mondial");
   const pop = reperes.find((r) => r.nom === "Population");
 
@@ -252,8 +250,8 @@ function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
   const marqueurs = useMemo(
     () => [
       { id: "pib", lat: 42, lon: -96, icon: Landmark, texte: { chiffre: pibMonde?.valeur ?? "–", label: `PIB mondial ${annee}` } },
-      { id: "top", lat: 34, lon: 108, icon: Landmark, texte: { chiffre: top[0] ? fmtPib(top[0].pib) : "–", label: top[0]?.fr ?? "1re économie" } },
-      { id: "pop", lat: 8, lon: 22, icon: Users, texte: { chiffre: pop?.valeur ?? "–", label: "Population" } },
+      { id: "top", lat: 34, lon: 108, icon: Landmark, texte: { chiffre: top ? fmtPib(top.v) : "–", label: top?.fr ?? "1re économie" } },
+      { id: "pop", lat: 8, lon: 22, icon: Users, texte: { chiffre: pop?.valeur ?? "–", label: pop?.note ? `Population · ${pop.note}` : "Population" } },
       { id: "fr", lat: 47, lon: 3, icon: Banknote, texte: { chiffre: `${nf(dette.ratio)} %`, label: "Dette France / PIB" } },
       { id: "pays", lat: -18, lon: -58, icon: Globe, texte: { chiffre: "200+", label: "pays suivis" } },
     ],
@@ -273,6 +271,7 @@ function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
             </>
           ) : (
             <>
+              <p className="ax-ed-kicker"><span aria-hidden="true" /> Atlas du monde</p>
               <h1 className="ax-h1">
                 <Mots texte="Datlas" />
               </h1>
@@ -286,9 +285,15 @@ function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
               Explorer notre site <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
+          {variante !== "texte" && <dl className="ax-ouv-reperes">
+            <div><dt>PIB · {pibMonde?.note ?? annee}</dt><dd>{pibMonde?.valeur ?? "–"}</dd></div>
+            <div><dt>Population · {pop?.note ?? annee}</dt><dd>{pop?.valeur ?? "–"}</dd></div>
+          </dl>}
         </div>
 
         <div className="ax-globe-zone" ref={zoneGlobe}>
+          {variante !== "texte" && <div className="ax-ed-orbit" aria-hidden="true"><i /><i /><span /></div>}
+          {variante !== "texte" && !globe && <span className="ax-globe-secours" aria-hidden="true"><i /><i /></span>}
           <div className="ax-globe-c" data-zoom={globe && depart ? "1" : "0"} style={depart ? ({ "--dx": `${depart.x}px`, "--dy": `${depart.y}px` } as React.CSSProperties) : undefined}>
             {globe && (
               <GlobePoints
@@ -315,6 +320,7 @@ function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
           </div>
         </div>
       </div>
+      {variante !== "texte" && <a className="ax-ed-scroll" href="#presentation"><ArrowDown size={16} aria-hidden="true" /> Défiler pour explorer</a>}
     </header>
   );
 }
@@ -355,15 +361,15 @@ function Presentation({ pause }: { pause: boolean }) {
         {SOMMAIRE.map(({ href, Icone, titre, ligne, action }, i) => {
           const gele = pause && (href === "#phares" || href === "#forum");
           return (
-          <li key={href}>
-            <Rev as="a" href={href} pause={gele} className="ax-som-e" d={i * 70}>
-              <span className="ax-som-n">{String(i + 1).padStart(2, "0")}</span>
-              <span className="ax-som-i"><Icone size={18} aria-hidden="true" /></span>
-              <h3>{titre}</h3>
-              <p>{ligne}</p>
-              <span className="ax-som-l">{gele ? "En préparation" : <>{action} <ArrowDown size={14} aria-hidden="true" /></>}</span>
-            </Rev>
-          </li>
+            <li key={href}>
+              <Rev as="a" href={href} pause={gele} className="ax-som-e" d={i * 70}>
+                <span className="ax-som-n">{String(i + 1).padStart(2, "0")}</span>
+                <span className="ax-som-i"><Icone size={18} aria-hidden="true" /></span>
+                <h3>{titre}</h3>
+                <p>{ligne}</p>
+                <span className="ax-som-l">{gele ? "En préparation" : <>{action} <ArrowDown size={14} aria-hidden="true" /></>}</span>
+              </Rev>
+            </li>
           );
         })}
       </ol>
@@ -424,19 +430,8 @@ function Change({ texte }: { texte: string }) {
   );
 }
 
-function Classements({ donnees, annee }: { donnees: Record<string, FichePays>; annee: number }) {
-  const fiches = useMemo(
-    () =>
-      INDICS.map((ind) => {
-        const l = Object.values(donnees)
-          .map((d) => ({ fr: d.fr, v: d[ind.id] ?? null }))
-          .filter((o): o is { fr: string; v: number } => typeof o.v === "number" && Number.isFinite(o.v))
-          .sort((a, b) => b.v - a.v)
-          .slice(0, 8);
-        return { ...ind, lignes: l };
-      }),
-    [donnees],
-  );
+function Classements({ classements, annee }: { classements: ClassementsAccueil; annee: number }) {
+  const fiches = useMemo(() => INDICS.map((ind) => ({ ...ind, lignes: classements[ind.id] })), [classements]);
 
   const zone = useRef<HTMLDivElement>(null);
   const [n, setN] = useState(0);
@@ -696,28 +691,51 @@ function Fonctionnement() {
    LA PAGE
    ═══════════════════════════════════════════════════════════════════════════ */
 
+/** Progression décorative : les liens, le texte et les valeurs ne dépendent pas du défilement. */
+function Chapitre({ numero, titre, className = "", children }: { numero: string; titre: string; className?: string; children: React.ReactNode }) {
+  return (
+    <div className={`ax-chapitre ${className}`}>
+      <div className="ax-col">
+        <p className="ax-chapitre-ligne" aria-hidden="true">
+          <span>{numero}</span><b>{titre}</b><i />
+        </p>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export function AnalysesPage(props: Props) {
   const pause = useRubriquesEnPause();
   const racine = useRef<HTMLDivElement>(null);
   useApparitions(racine);
 
   return (
-    <div className="cg ax" ref={racine}>
+    <div className="cg ax ax-ed" ref={racine}>
       <EnTete actif={props.ouvertureTest ? "Test" : undefined} />
       <div className="ax-fond" aria-hidden="true" />
+      <div className="ax-ed-progress" aria-hidden="true" />
 
       {props.ouvertureTest ?? <Ouverture {...props} />}
       <div className="ax-col ax-col-haut">
         <Presentation pause={pause} />
       </div>
 
-      <div className="ax-col">
+      <Chapitre numero="01" titre="À la une" className="ax-chapitre-noir ax-chapitre-une">
         <Phares cartes={props.une} pause={pause} />
+      </Chapitre>
+      <Chapitre numero="02" titre="Cartographier" className="ax-chapitre-globes">
         <GlobesCarrousel globes={props.globes} pause={pause} />
-        <DonneesCles pib={props.pib} population={props.population} variante="C" />
-        <Classements donnees={props.donnees} annee={props.annee} />
+      </Chapitre>
+      <Chapitre numero="03" titre="Mesurer" className="ax-chapitre-noir ax-chapitre-chiffres">
+        <DonneesCles pib={props.pib} population={props.population} variante="C" lisibles />
+      </Chapitre>
+      <Chapitre numero="04" titre="Comparer" className="ax-chapitre-classements">
+        <Classements classements={props.classements} annee={props.annee} />
+      </Chapitre>
+      <div className="ax-col">
         <ForumAccueil debats={props.debats} pause={pause} />
-        <Pourquoi dette={props.dette} donnees={props.donnees} annee={props.annee} />
+        <Pourquoi dette={props.dette} rang={props.rangDetteFrance} annee={props.annee} />
         {/* La presse ne s'affiche que lorsqu'au moins un vrai article y est cité. */}
         {PRESSE_MONDE.some((c) => !c.exemple) && <Rev className="ax-presse">
           <PresseCarousel

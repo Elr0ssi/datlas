@@ -377,6 +377,7 @@ export function ConflitsPage({ articles, debats, avantPied }: { articles: FicheA
             <div className="ge-corps cf-corps" ref={rectangle}>
               <div className="ge-colonne">
                 <GlobeCompact
+                  carte2D
                   ref={globe}
                   className="cf-scene"
                   geo={geo}

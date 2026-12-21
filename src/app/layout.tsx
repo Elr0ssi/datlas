@@ -2,17 +2,10 @@ import { SelectionApprentissage } from "@/components/apprentissage/SelectionAppr
 import { Progression } from "@/components/navigation/Progression";
 import { Mesure } from "@/components/mesure/Mesure";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import { jsonLdString } from "@/lib/schema";
+import "./inter.css";
 import "./globals.css";
 import "./mobile.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
-  variable: "--font-inter",
-});
 
 import { DESCRIPTION_SITE, TITRE_ACCUEIL, ID_ORGANISATION, ID_SITE, SITE_URL as siteUrl } from "@/lib/site";
 
@@ -90,8 +83,9 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="fr" suppressHydrationWarning className={inter.variable} data-concept="clair" data-scroll-behavior="smooth">
+    <html lang="fr" suppressHydrationWarning data-concept="clair" data-scroll-behavior="smooth">
       <head>
+        <link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <meta name="theme-color" content="#fdfdfe" />
         {/* Le thème des pages Datlas, posé avant le premier rendu. Le défaut
             est le clair ; seul un choix explicite de la nuit le remplace. Sans

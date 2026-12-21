@@ -368,6 +368,7 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
             <div className="ge-corps rs-corps" ref={rectangle}>
               <div className="ge-colonne">
                 <GlobeCompact
+                  carte2D
                   ref={globe}
                   className="rs-scene"
                   geo={geo && (modeEau || jeu) ? geo : null}

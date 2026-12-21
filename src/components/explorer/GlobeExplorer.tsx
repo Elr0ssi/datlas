@@ -1,9 +1,14 @@
 "use client";
 import type * as GeoJSON from "geojson";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import * as THREE from "three";
 import { COUCHE, type Repere, type Riviere } from "@/data/explorer/couches";
+import { cadrage, lirePays, paysEn, type PaysGeo } from "./geo-pays";
+export { cadrage, paysEn } from "./geo-pays";
+import { TEINTE_NUIT, OPACITE_DONNEE, bordGlobe, voileChoix } from "./matiere-globe";
+import { creerMorphCarte } from "./morph-carte";
+import { CENTRE_CARTE, borne, encadrerCarte, inverser, type CameraCarte } from "./projection-carte";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    LE GLOBE DE L'ONGLET EXPLORER
@@ -32,58 +37,6 @@ function versXYZ(lat: number, lon: number, r: number, out = new THREE.Vector3())
 }
 
 type Anneau = number[][];
-interface PaysGeo { nom: string; polys: Anneau[][]; boites: [number, number, number, number][] }
-
-function lirePays(geo: GeoJSON.FeatureCollection): PaysGeo[] {
-  return geo.features.map((f) => {
-    const g = f.geometry as GeoJSON.Polygon | GeoJSON.MultiPolygon;
-    const polys = (g.type === "MultiPolygon" ? g.coordinates : [g.coordinates]) as Anneau[][];
-    const boites = polys.map((p) => {
-      const xs = p[0].map((c) => c[0]);
-      const ys = p[0].map((c) => c[1]);
-      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] as [number, number, number, number];
-    });
-    return { nom: (f.properties as { name: string }).name, polys, boites };
-  });
-}
-
-function dansAnneau(x: number, y: number, ring: Anneau) {
-  let dedans = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i];
-    const [xj, yj] = ring[j];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi + 1e-12) + xi) dedans = !dedans;
-  }
-  return dedans;
-}
-
-export function paysEn(pays: PaysGeo[], lat: number, lon: number): string | null {
-  for (const p of pays)
-    for (let i = 0; i < p.polys.length; i++) {
-      const b = p.boites[i];
-      if (lon < b[0] || lon > b[2] || lat < b[1] || lat > b[3]) continue;
-      const poly = p.polys[i];
-      if (dansAnneau(lon, lat, poly[0]) && !poly.slice(1).some((t) => dansAnneau(lon, lat, t))) return p.nom;
-    }
-  return null;
-}
-
-/** Le centre et l'envergure d'un pays (en degrés), pour y amener la caméra. */
-export function cadrage(geo: GeoJSON.FeatureCollection, nom: string): { lat: number; lon: number; envergure: number; largeur: number; hauteur: number } | null {
-  const p = lirePays(geo).find((x) => x.nom === nom);
-  if (!p) return null;
-  let k = 0;
-  let max = -1;
-  p.boites.forEach((b, i) => {
-    const a = (b[2] - b[0]) * (b[3] - b[1]);
-    if (a > max) {
-      max = a;
-      k = i;
-    }
-  });
-  const b = p.boites[k];
-  return { lat: (b[1] + b[3]) / 2, lon: (b[0] + b[2]) / 2, envergure: Math.max(b[2] - b[0], (b[3] - b[1]) * 1.2), largeur: b[2] - b[0], hauteur: b[3] - b[1] };
-}
 
 /** Le pays choisi : un voile violet sur le globe. Les frontières sont des lignes vectorielles (toujours nettes), pas de la texture. */
 function peindreSelection(geo: GeoJSON.FeatureCollection, nuit: boolean, pays: string | null, toile: HTMLCanvasElement, force = 1, colorations: Coloration[] = []) {
@@ -110,7 +63,7 @@ function peindreSelection(geo: GeoJSON.FeatureCollection, nuit: boolean, pays: s
           });
           ctx.closePath();
         }
-      ctx.globalAlpha = c.opacite ?? 0.5;
+      ctx.globalAlpha = c.opacite ?? OPACITE_DONNEE;
       ctx.fillStyle = c.couleur;
       ctx.fill("evenodd");
     }
@@ -132,7 +85,8 @@ function peindreSelection(geo: GeoJSON.FeatureCollection, nuit: boolean, pays: s
         });
         ctx.closePath();
       }
-    ctx.fillStyle = nuit ? `rgba(140,110,255,${0.3 * force})` : `rgba(104,72,240,${0.14 * force})`;
+    const voile = voileChoix(nuit);
+    ctx.fillStyle = `rgba(${voile.rgb},${voile.opacite * force})`;
     ctx.fill("evenodd");
   }
 }
@@ -244,6 +198,8 @@ export interface VueGlobe {
 export interface GlobeExplorerHandle {
   zoomer: (facteur: number) => void;
   recentrer: () => void;
+  /** Le même maillage passe de l'orientation courante à la projection plane. */
+  animerProjection?: (plan: boolean, camera: CameraCarte | null, fin: () => void) => CameraCarte | null;
 }
 
 interface Props {
@@ -267,6 +223,9 @@ interface Props {
   onPaysSurvol: (info: { nom: string; x: number; y: number } | null) => void;
   /** Faux : le globe ne tourne jamais seul (il ne bouge que sous la main ou par un cadrage). Vrai par défaut. */
   rotation?: boolean;
+  /** En 2D le WebGL reste en mémoire pour retrouver exactement le globe sans refaire le chargement. */
+  suspendu?: boolean;
+  onIndisponible?: () => void;
   /** Mode compact (la page Conflits) : définition d'image plafonnée, sphère un peu moins détaillée. */
   compact?: boolean;
   /** Des pays peints d'une couleur, sous le contour du pays choisi. */
@@ -298,6 +257,7 @@ const egalTexte = (a?: string[], b?: string[]) => egalListe(a ?? [], b ?? [], (x
 export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function GlobeExplorer(props, ref) {
   const { geo, nuit, reperes, rivieres, rivieresVives, pays, survol, choisi, cartes, monde, arcs, arcsLL, compact, colorations, contours, vue } = props;
   const hote = useRef<HTMLDivElement>(null);
+  const [indisponible, setIndisponible] = useState(false);
   const cartesEls = useRef<Map<string, HTMLDivElement>>(new Map());
   /* Tout ce que la boucle de dessin lit, sans qu'un changement de props la relance. */
   const etat = useRef({ reperes, survol, choisi, cartes, props });
@@ -308,6 +268,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     cadrer: () => void;
     zoomer: (f: number) => void;
     recentrer: () => void;
+    animerProjection: NonNullable<GlobeExplorerHandle["animerProjection"]>;
     majReperes: () => void;
     majLignes: () => void;
     majArcs: () => void;
@@ -317,23 +278,41 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
   useImperativeHandle(ref, () => ({
     zoomer: (f) => scene.current?.zoomer(f),
     recentrer: () => scene.current?.recentrer(),
+    animerProjection: (plan, camera, fin) => scene.current?.animerProjection(plan, camera, fin) ?? null,
   }));
 
   /* ── La scène : montée une fois ─────────────────────────────────────────── */
   useEffect(() => {
     const el = hote.current;
     if (!el) return;
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      // Certains navigateurs ou ordinateurs professionnels désactivent WebGL.
+      // Le reste de la page doit rester accessible sans le globe.
+      setIndisponible(true);
+      etat.current.props.onIndisponible?.();
+      return;
+    }
+    setIndisponible(false);
     geoPays.current = lirePays(geo);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab";
     el.prepend(renderer.domElement);
+    let contextePerdu = false;
+    const contexteIndisponible = (ev: Event) => {
+      ev.preventDefault();
+      contextePerdu = true;
+      setIndisponible(true);
+      etat.current.props.onIndisponible?.();
+    };
+    renderer.domElement.addEventListener("webglcontextlost", contexteIndisponible);
     const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
     const sc = new THREE.Scene();
 
     /* Le globe : une image de relief déjà ombrée (peinte à partir de vraies altitudes, voir scripts/explorer/relief.js).
-       Trois définitions se succèdent sans qu'on le voie : le globe est net dès qu'elle arrivent, et ne recharge plus rien ensuite. */
+       Le globe mondial charge seulement le 4K. Les définitions supérieures suivent le zoom, si le GPU les accepte. */
     const maxTex = renderer.capabilities.maxTextureSize;
     const gros = !compact && maxTex >= 16384 && !window.matchMedia("(pointer: coarse)").matches && ((navigator as unknown as { deviceMemory?: number }).deviceMemory ?? 8) >= 8;
     const definitions = ["/explorer/relief-4k.jpg", ...(maxTex >= 8192 ? ["/explorer/relief-8k.jpg"] : []), ...(gros ? ["/explorer/relief-16k.jpg"] : [])];
@@ -351,7 +330,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     const relief = new THREE.TextureLoader().load("/explorer/relief-h.jpg");
     relief.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const matiere = new THREE.MeshStandardMaterial({ map: texture, displacementMap: relief, displacementScale: ELEV, roughness: 0.95, metalness: 0 });
-    matiere.color.set(nuit ? "#7a83b4" : "#ffffff");
+    matiere.color.set(nuit ? TEINTE_NUIT : "#ffffff");
     const globe = new THREE.Group();
     const geoBoule = new THREE.SphereGeometry(1, compact ? 384 : 512, compact ? 192 : 256);
     const boule = new THREE.Mesh(geoBoule, matiere);
@@ -359,26 +338,24 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     sc.add(globe);
     let actifs = true;
     let texturesPosees: THREE.Texture[] = [];
-    (async () => {
-      for (const url of definitions) {
-        if (!actifs) return;
-        try {
-          const tex = await new Promise<THREE.Texture>((ok, ko) => new THREE.TextureLoader().load(url, ok, undefined, ko));
-          if (!actifs) {
-            tex.dispose();
-            return;
-          }
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-          matiere.map = tex;
-          matiere.needsUpdate = true;
-          texturesPosees.forEach((t) => t.dispose());
-          texturesPosees = [tex];
-        } catch {
-          /* Une définition qui manque : on garde la précédente. */
-        }
-      }
-    })();
+    let definitionDemandee = -1;
+    let chargementDefinition = false;
+    const chargerDefinition = (niveau: number) => {
+      if (!actifs || chargementDefinition || definitionDemandee >= Math.min(niveau, definitions.length - 1)) return;
+      const url = definitions[++definitionDemandee];
+      chargementDefinition = true;
+      new THREE.TextureLoader().load(url, (tex) => {
+        chargementDefinition = false;
+        if (!actifs) { tex.dispose(); return; }
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        matiere.map = tex;
+        matiere.needsUpdate = true;
+        texturesPosees.forEach((t) => t.dispose());
+        texturesPosees = [tex];
+      }, undefined, () => { chargementDefinition = false; });
+    };
+    chargerDefinition(0);
 
     /* Le voile du pays choisi, posé sur le globe (même relief que lui, juste au-dessus). */
     const voileToile = document.createElement("canvas");
@@ -434,12 +411,12 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     };
 
     /* Les frontières et le contour du pays choisi : des lignes, donc nettes à tous les zooms. */
-    const bordsMat = drapee(new THREE.LineBasicMaterial({ color: nuit ? "#aab4ff" : "#5b4bb0", transparent: true, opacity: nuit ? 0.3 : 0.24 }), echelleRelief, 0.004);
+    const bordsMat = drapee(new THREE.LineBasicMaterial({ color: bordGlobe(nuit).couleur, transparent: true, opacity: bordGlobe(nuit).opacite }), echelleRelief, 0.004);
     const bords = new THREE.LineSegments(lignesPays(geo, null, BORD), bordsMat);
     bords.frustumCulled = false;
     bords.renderOrder = 2;
     globe.add(bords);
-    const contourMat = drapee(new THREE.LineBasicMaterial({ color: nuit ? "#b9a6ff" : "#5b3df0" }), echelleRelief, 0.0055);
+    const contourMat = drapee(new THREE.LineBasicMaterial({ color: bordGlobe(nuit).selection }), echelleRelief, 0.0055);
     let contour: THREE.LineSegments | null = null;
     const majContour = () => {
       if (contour) {
@@ -549,16 +526,63 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
       tout.try_ = a;
     };
 
+    let depliant: ReturnType<typeof creerMorphCarte> | null = null;
+    let ouverture = 0;
+    let transition: { de: number; vers: number; debut: number; fin: () => void; camera: CameraCarte } | null = null;
+    let carteCourante: CameraCarte | null = null;
+    const matriceMorph = new THREE.Matrix4();
+
+    function figerDepuisCarte(c: CameraCarte) {
+      // Ne change pas l'orientation si la carte n'a pas bougé entre les deux clics.
+      if (carteCourante && Math.abs(c.x - carteCourante.x) < .001 && Math.abs(c.y - carteCourante.y) < .001 && Math.abs(c.zoom - carteCourante.zoom) < .001) return;
+      const { lat, lon } = inverser(c.x, c.y);
+      poserCap(lat, borne(lon, -180, 180));
+      tout.rx = tout.trx;
+      tout.ry = tout.try_;
+      tout.d = tout.td = Math.min(5.2, Math.max(1.28, 1 + (distMonde() - 1) / c.zoom));
+      tout.vit = 0;
+      globe.rotation.set(tout.rx, tout.ry, 0);
+      cam.position.set(0, 0, tout.d);
+      cam.lookAt(0, 0, 1);
+    }
     const api = {
+      animerProjection: (plan: boolean, camera: CameraCarte | null, fin: () => void) => {
+        if (contextePerdu) return null;
+        const p = etat.current.props;
+        const c = transition?.camera ?? (plan ? CENTRE_CARTE : encadrerCarte(camera ?? carteCourante ?? CENTRE_CARTE, ecran()));
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          if (!plan) figerDepuisCarte(c);
+          if (plan) carteCourante = c;
+          transition = null;
+          ouverture = plan ? 1 : 0;
+          queueMicrotask(fin);
+          return c;
+        }
+        try {
+          if (!transition) {
+            if (!plan) figerDepuisCarte(c);
+            if (!depliant) depliant = creerMorphCarte(renderer, { map: matiere.map ?? texture, voile: voileTex });
+            depliant.preparer({ ...p, colorations: p.colorations ?? [], contours: p.contours ?? [], map: matiere.map ?? texture });
+          }
+          if (plan) carteCourante = c;
+          tout.try_ = tout.ry; tout.trx = tout.rx; tout.td = tout.d; tout.vit = 0;
+          transition = { de: ouverture, vers: plan ? 1 : 0, debut: performance.now(), fin, camera: c };
+          return c;
+        } catch {
+          transition = null;
+          ouverture = plan ? 1 : 0;
+          return null;
+        }
+      },
       maj: () => {},
       peindre: () => {
         const p = etat.current.props;
         peindreSelection(p.geo, p.nuit, p.pays, voileToile, 1, p.colorations);
         voileTex.needsUpdate = true;
-        matiere.color.set(p.nuit ? "#7a83b4" : "#ffffff");
-        bordsMat.color.set(p.nuit ? "#aab4ff" : "#5b4bb0");
-        bordsMat.opacity = p.nuit ? 0.3 : 0.24;
-        contourMat.color.set(p.nuit ? "#b9a6ff" : "#5b3df0");
+        matiere.color.set(p.nuit ? TEINTE_NUIT : "#ffffff");
+        bordsMat.color.set(bordGlobe(p.nuit).couleur);
+        bordsMat.opacity = bordGlobe(p.nuit).opacite;
+        contourMat.color.set(bordGlobe(p.nuit).selection);
         majContour();
         (halo.material as THREE.ShaderMaterial).uniforms.couleur.value.set(p.nuit ? "#6d7dff" : "#8f7dff");
         (halo.material as THREE.ShaderMaterial).uniforms.force.value = p.nuit ? 0.8 : 0.28;
@@ -759,8 +783,12 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
       etat.current.props.onSurvol(null);
     };
     const roue = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      const unite = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? ecran().h : 1;
+      const cible = Math.min(5.2, Math.max(1.28, tout.td * Math.exp(Math.max(-.48, Math.min(.48, e.deltaY * unite * .0012)))));
+      if (Math.abs(cible - tout.td) < .00001) return;
       e.preventDefault();
-      tout.td = Math.min(5.2, Math.max(1.28, tout.td * Math.exp(e.deltaY * 0.0012)));
+      tout.td = cible;
     };
 
     const rayon = new THREE.Raycaster();
@@ -855,7 +883,29 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     observateur.observe(el);
     const boucle = () => {
       brut = requestAnimationFrame(boucle);
-      if (!visible || document.hidden) { avant = performance.now(); return; }
+      if (contextePerdu || !visible || document.hidden) { avant = performance.now(); return; }
+      if (transition && depliant) {
+        const { de, vers, debut, fin, camera } = transition;
+        const temps = Math.min(1, (performance.now() - debut) / Math.max(140, 950 * Math.abs(vers - de)));
+        const t = temps * temps * (3 - 2 * temps);
+        ouverture = de + (vers - de) * t;
+        // Keep the 3D pose frozen during the opening; all vertices are still
+        // projected from its real camera, including the responsive view offset.
+        globe.updateMatrixWorld(true);
+        cam.updateMatrixWorld(true);
+        matriceMorph.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).multiply(globe.matrixWorld);
+        renderer.domElement.dataset.depliage = ouverture.toFixed(5);
+        depliant.dessiner(ouverture, matriceMorph, camera, ecran(), matiere.map ?? texture);
+        avant = performance.now();
+        if (temps < 1) return;
+        transition = null;
+        delete renderer.domElement.dataset.depliage;
+        fin();
+        if (vers === 1) return;
+      }
+      if (etat.current.props.suspendu) { avant = performance.now(); return; }
+      // La distance cible couvre le zoom manuel comme le cadrage d'un pays.
+      if (tout.td < 2.65) chargerDefinition(tout.td < 1.8 ? 2 : 1);
       /* Les mouvements suivent le temps, pas le nombre d'images : sur un appareil lent, le globe arrive au même moment. */
       const nowT = performance.now();
       const dt = Math.min(120, nowT - avant);
@@ -994,6 +1044,8 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
       renderer.domElement.removeEventListener("pointerleave", quitte);
       renderer.domElement.removeEventListener("wheel", roue);
       renderer.domElement.removeEventListener("keydown", touche);
+      renderer.domElement.removeEventListener("webglcontextlost", contexteIndisponible);
+      depliant?.detruire();
       renderer.dispose();
       /* Libère le contexte WebGL tout de suite : un navigateur n'en accepte qu'une quinzaine, et les pages qui montent et démontent des globes en épuisaient. */
       renderer.forceContextLoss();
@@ -1042,7 +1094,8 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
 
   const aCarte = reperes.filter((r) => cartes.includes(r.id));
   return (
-    <div ref={hote} className="xp-globe">
+    <div ref={hote} className="xp-globe" data-globe-indisponible={indisponible || undefined}>
+      {indisponible && <div className="xp-globe-repli" role="status">Le globe 3D n’est pas disponible dans ce navigateur.</div>}
       <div className="xp-cartes" aria-hidden="true">
         {aCarte.map((r) => {
           const c = { ...COUCHE[r.couche], couleur: r.couleur ?? COUCHE[r.couche].couleur, icone: r.icone ?? COUCHE[r.couche].icone };

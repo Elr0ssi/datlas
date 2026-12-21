@@ -1,7 +1,7 @@
 import "server-only";
 import menu from "./test-header.module.css";
 import { EnTete } from "@/components/concept/pieces";
-import { AnalysesPage } from "@/components/analyses/AnalysesPage";
+import { AnalysesPage, type ClassementsAccueil } from "@/components/analyses/AnalysesPage";
 import type { CarteUne } from "@/components/analyses/Une";
 import { detteDerniere, ratioDernier } from "@/articles/dette/france/donnees/detteFrancaise";
 import { DEFICIT_2025 } from "@/articles/dette/france/donnees/financesPubliques";
@@ -155,6 +155,19 @@ export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: 
   const pib = pibMonde();
   const c = compteurDemo();
   const une = cartesUne();
+  // L'accueil n'affiche que huit lignes par indicateur : ne pas sérialiser le socle complet.
+  const fiches = Object.values(pays);
+  const lignes = (id: keyof ClassementsAccueil) => fiches
+    .map((d) => ({ fr: d.fr, v: d[id] }))
+    .filter((d): d is { fr: string; v: number } => typeof d.v === "number" && Number.isFinite(d.v))
+    .sort((a, b) => b.v - a.v)
+    .slice(0, 8);
+  const classements: ClassementsAccueil = { pib: lignes("pib"), pibHab: lignes("pibHab"), dette: lignes("dette"), population: lignes("population") };
+  const endettement = Object.entries(pays)
+    .filter(([, d]) => typeof d.dette === "number")
+    .sort((a, b) => (b[1].dette as number) - (a[1].dette as number));
+  const indexFrance = endettement.findIndex(([nom]) => nom === "France");
+  const rangDetteFrance = indexFrance < 0 ? null : { rang: indexFrance + 1, n: endettement.length };
   return (
     <>
       {/* Le fond de carte du globe d'ouverture : demandé dès le HTML, il est là quand la scène en a besoin. */}
@@ -166,7 +179,8 @@ export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: 
         debats={debatsAccueil()}
         globes={globesAccueil(pays, annee, pib.total, c.population)}
         reperes={liste}
-        donnees={pays}
+        classements={classements}
+        rangDetteFrance={rangDetteFrance}
         annee={annee}
         pib={pib}
         population={{ total: c.population, parSeconde: c.naissancesParSeconde - c.decesParSeconde }}

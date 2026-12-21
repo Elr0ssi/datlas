@@ -210,16 +210,31 @@ function Lampe({ cs }: { cs: Compteur[] }) {
   );
 }
 
+/** Chiffres lisibles en permanence : la révélation est décorative, pas une condition d'accès. */
+function Cartes({ cs }: { cs: Compteur[] }) {
+  return (
+    <div className="cle-c">
+      {cs.map(c => <div key={c.id} className="cle-c-t">
+        <span className="cle-c-v"><Valeur c={c} /></span>
+        <span className="cle-nom">{c.nom}</span>
+        <Phrase c={c} className="cle-c-p" />
+      </div>)}
+    </div>
+  );
+}
+
 export function DonneesCles({
   pib,
   population,
   variante = "A",
+  lisibles = false,
   titre = "Le monde, en ce moment",
   id = "direct",
 }: {
   pib: { total: number };
   population: { total: number; parSeconde: number };
   variante?: Variante;
+  lisibles?: boolean;
   titre?: string;
   id?: string;
 }) {
@@ -234,7 +249,7 @@ export function DonneesCles({
           {titre}
         </h2>
       </div>
-      {variante === "A" ? <Revelees cs={cs} /> : variante === "B" ? <Registre cs={cs} /> : <Lampe cs={cs} />}
+      {variante === "A" ? <Revelees cs={cs} /> : variante === "B" ? <Registre cs={cs} /> : lisibles ? <Cartes cs={cs} /> : <Lampe cs={cs} />}
     </section>
   );
 }

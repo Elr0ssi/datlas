@@ -25,6 +25,8 @@
 
 .xp-scene { position: absolute; inset: 0; }
 .xp-globe { position: absolute; inset: 0; }
+.xp-globe-repli { position: absolute; inset: 0; display: grid; place-items: center; padding: 3rem 1rem; text-align: center; color: var(--encre-2, #475569); font-size: .9rem; }
+.gc-scene:has(> .xp-globe[data-globe-indisponible]) > .gc-zoom { display: none; }
 .xp-attente { position: absolute; inset: 0; display: grid; place-items: center; }
 .xp-attente span { width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid rgba(91, 61, 240, 0.5); border-top-color: transparent; animation: xp-tourne 1s linear infinite; }
 @keyframes xp-tourne { to { transform: rotate(360deg); } }

@@ -296,7 +296,6 @@ export function GlobeDemographie({
       <div className="ge-metriques" role="tablist" aria-label="Indicateur affiché">
         {FAMILLES.map((f) => {
           const active = f.id === famille.id;
-          const sous = active && metrique.id !== f.membres[0].id ? metrique.label : null;
           return (
             <button
               key={f.id}
@@ -307,7 +306,6 @@ export function GlobeDemographie({
               onClick={() => onMetrique(f.membres[0].id)}
             >
               {f.label}
-              {sous && <span className="ge-metrique-sous">{sous}</span>}
             </button>
           );
         })}
@@ -316,6 +314,7 @@ export function GlobeDemographie({
       <div className="ge-corps ge-corps-eq">
         <div className="ge-colonne" ref={colonne}>
           <GlobeCompact
+            carte2D
             ref={globe}
             geo={pretGlobe ? geo : null}
             nuit={theme === "nuit"}
