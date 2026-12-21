@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import type { FichePays } from "@/data/concept/conceptGeo";
 import "./pourquoi.css";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -21,21 +20,13 @@ const nf = (v: number, d = 0) => v.toLocaleString("fr-FR", { minimumFractionDigi
 
 export function Pourquoi({
   dette,
-  donnees,
+  rang,
   annee,
 }: {
   dette: { montant: number; ratio: number; deficit: number; periode: string };
-  donnees: Record<string, FichePays>;
+  rang: { rang: number; n: number } | null;
   annee: number;
 }) {
-  const rang = useMemo(() => {
-    const l = Object.entries(donnees)
-      .filter(([, d]) => typeof d.dette === "number")
-      .sort((a, b) => (b[1].dette as number) - (a[1].dette as number));
-    const i = l.findIndex(([n]) => n === "France");
-    return i >= 0 ? { rang: i + 1, n: l.length } : null;
-  }, [donnees]);
-
   const [p, setP] = useState(88);
   const cadre = useRef<HTMLDivElement>(null);
   const prise = useRef(false);

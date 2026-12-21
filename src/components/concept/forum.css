@@ -1,0 +1,24 @@
+/* Mise en page propre à /forum ; aucun changement aux pages voisines. */
+.cg-forum .cg-fo-outils { margin-bottom: 10px; }
+.cg-forum .cg-fo-themes { flex-basis: 100%; }
+.cg-forum .cg-fo-themes button { min-height: 36px; }
+.cg-forum .cg-fo-tri { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--encre-2); font-size: 13px; }
+.cg-forum .cg-fo-tri select { width: auto; min-height: 38px; }
+.cg-forum .cg-fo-resultats { margin: 0 0 10px; font-size: 13px; color: var(--encre-2); }
+.cg-forum .cg-fo-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr)); gap: 10px; padding: 0; margin: 0 0 20px; list-style: none; }
+.cg-forum .cg-fo-grille .cg-fo-carte { width: 100%; height: 100%; text-decoration: none; }
+.cg-forum .cg-fo-carte-titre { display: block; overflow: visible; }
+.cg-forum .cg-fo-carte-pied { margin-top: auto; }
+.cg-forum .cg-fo-carte:hover { transform: none; translate: none; }
+.cg-forum .cg-fo-retour { margin-bottom: 12px; }
+.cg-forum input[type="search"] { scroll-margin-top: 96px; }
+.cg-forum .cg-fo-vide { padding: 18px; border: 1px solid var(--bord-fin); border-radius: 12px; color: var(--encre-2); }
+.cg-forum .cg-fo-panneau { scroll-margin-top: 96px; }
+.cg-forum :is(input,textarea,select,button,a,.cg-fo-panneau):focus-visible { outline: 2px solid var(--froid); outline-offset: 3px; }
+.cg-forum .cg-fo-msg-texte { overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .cg-forum .cg-fo-grille .cg-fo-carte { min-height: 76px; gap: 5px; }
+  .cg-forum .cg-fo-msg-actions { flex-wrap: wrap; }
+  .cg-forum .cg-fo-msg-actions button { min-height: 36px; }
+  .cg-forum .cg-fo-repondre :is(input,textarea) { font-size: 16px; }
+}

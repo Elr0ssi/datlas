@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FILS, TAGS, type Fil } from "@/data/community/fils";
+import { FILS, type Fil } from "@/data/community/fils";
 import { ilYA, scoreFil, useForum, type Compte, type Message } from "@/components/community/store";
 import { Dessin, Jetons } from "./Jetons";
 import { EnTete, Pied, TitreSection } from "./pieces";
@@ -11,6 +11,7 @@ import { Loupe } from "./Loupe";
 import { Titre, usePret, useProgression, useVu } from "./ouverture";
 import "./concept.css";
 import "./v2eco.css";
+import "./forum.css";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    LE FORUM DU PROTOTYPE
@@ -43,7 +44,7 @@ function Votes({
         type="button"
         onClick={() => onVote(1)}
         className={`cg-fo-fleche${mien === 1 ? " cg-fo-fleche-on" : ""}`}
-        aria-label="D'accord"
+        aria-label="D’accord" aria-pressed={mien === 1}
       >
         <svg width="13" height="11" viewBox="0 0 13 11" aria-hidden="true">
           <path d="M6.5 0 L13 11 L0 11 Z" fill="currentColor" />
@@ -54,7 +55,7 @@ function Votes({
         type="button"
         onClick={() => onVote(-1)}
         className={`cg-fo-fleche cg-fo-fleche-bas${mien === -1 ? " cg-fo-fleche-on-bas" : ""}`}
-        aria-label="Pas d'accord"
+        aria-label="Pas d’accord" aria-pressed={mien === -1}
       >
         <svg width="13" height="11" viewBox="0 0 13 11" aria-hidden="true">
           <path d="M6.5 11 L0 0 L13 0 Z" fill="currentColor" />
@@ -127,6 +128,7 @@ function Repondre({
         value={texte}
         onChange={(e) => setTexte(e.target.value)}
         placeholder={placeholder}
+        aria-label={placeholder}
         rows={3}
         autoFocus={auto}
         maxLength={4000}
@@ -142,7 +144,7 @@ function Repondre({
         placeholder="Une source à l'appui (facultatif) : insee.fr, banque-france.fr…"
         aria-label="Une source à l'appui"
       />
-      {erreur && <p className="cg-fo-erreur">{erreur}</p>}
+      {erreur && <p className="cg-fo-erreur" role="alert">{erreur}</p>}
       <div className="cg-fo-repondre-pied">
         <span className="cg-fo-signe">
           Vous publiez en tant que <strong>{compte.pseudo}</strong>
@@ -210,7 +212,7 @@ function Signaler({
         maxLength={500}
         aria-label="Précision"
       />
-      {erreur && <span className="cg-fo-erreur">{erreur}</span>}
+      {erreur && <span className="cg-fo-erreur" role="alert">{erreur}</span>}
       <button type="submit" className="cg-fo-btn-plein" disabled={etat === "envoi"}>
         Envoyer
       </button>
@@ -263,7 +265,7 @@ function Fil1Message({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: EASE }}
       className="cg-fo-msg"
-      style={{ marginLeft: niveau ? 22 : 0 }}
+      style={{ marginLeft: niveau > 0 && niveau <= 2 ? 18 : 0 }}
     >
       <div className="cg-fo-msg-corps">
         <Votes score={m.votes} mien={votes[`msg:${m.id}`]} onVote={(s) => onVote(`msg:${m.id}`, s)} compact />
@@ -326,7 +328,7 @@ function Fil1Message({
           key={f.id}
           m={f}
           enfants={enfants}
-          niveau={Math.min(niveau + 1, 2)}
+          niveau={niveau + 1}
           votes={votes}
           onVote={onVote}
           onRepondre={onRepondre}
@@ -350,45 +352,38 @@ function Fil1Message({
 /* Les thématiques du forum, dans l'ordre où elles apparaissent parmi les
    fils, pas un thème choisi à la main, celui que chaque fil porte déjà. */
 const THEMES_FORUM = Array.from(new Set(FILS.map((f) => f.themeLabel)));
+const normaliser = (valeur: string) => valeur.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 export function ForumPage() {
   const { etat, pret, erreur, actif, compte, poster, supprimer, voter, signaler } = useForum();
   const [ouvert, setOuvert] = useState<string>(FILS[0].id);
-  /* Une adresse comme /forum#dette-france ouvre directement ce fil. */
-  useEffect(() => {
-    const h = window.location.hash.slice(1);
-    if (h && FILS.some((f) => f.id === h)) setOuvert(h);
-  }, []);
   const [theme, setThemeFiltre] = useState<string | null>(null);
   const [recherche, setRecherche] = useState("");
+  const [tri, setTri] = useState<"actifs" | "recents">("actifs");
   const [repondA, setRepondA] = useState<string | null>(null);
-  const rail = useRef<HTMLDivElement>(null);
-  /* Vrai le temps d'un geste qui a réellement déplacé le rang : sert à
-     avaler le clic qui suit un glissé, pour qu'on ne rouvre pas la carte
-     d'où le doigt est parti. */
-  const glisse = useRef(false);
-  const debutGlisse = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    const el = rail.current;
-    if (!el) return;
-    const x0 = e.clientX;
-    const g0 = el.scrollLeft;
-    glisse.current = false;
-    /* Des écouteurs posés sur la fenêtre, pas une capture de pointeur sur
-       le rang : la capture redirige jusqu'au clic lui-même vers le rang,
-       et les cartes à l'intérieur ne le reçoivent alors plus jamais, tout
-       le carrousel restait bloqué sur la première carte. Ici, le rang suit
-       le geste sans jamais s'interposer entre le pointeur et son bouton. */
-    const bouger = (ev: PointerEvent) => {
-      const dx = ev.clientX - x0;
-      if (Math.abs(dx) > 4) glisse.current = true;
-      el.scrollLeft = g0 - dx;
+  const discussion = useRef<HTMLDivElement>(null);
+  const champRecherche = useRef<HTMLInputElement>(null);
+
+  /* Les anciennes adresses du forum restent partageables. */
+  useEffect(() => {
+    const suivreAncre = () => {
+      const id = window.location.hash.slice(1);
+      if (id && !FILS.some((f) => f.id === id)) return;
+      setOuvert(id || FILS[0].id);
+      setRepondA(null);
+      if (id) {
+        setThemeFiltre(null);
+        setRecherche("");
+        requestAnimationFrame(() => discussion.current?.scrollIntoView({ block: "start" }));
+      }
     };
-    const lacher = () => {
-      window.removeEventListener("pointermove", bouger);
-      window.removeEventListener("pointerup", lacher);
+    suivreAncre();
+    window.addEventListener("hashchange", suivreAncre);
+    window.addEventListener("popstate", suivreAncre);
+    return () => {
+      window.removeEventListener("hashchange", suivreAncre);
+      window.removeEventListener("popstate", suivreAncre);
     };
-    window.addEventListener("pointermove", bouger);
-    window.addEventListener("pointerup", lacher);
   }, []);
 
   const haut = useVu(260);
@@ -402,19 +397,20 @@ export function ForumPage() {
   }, [etat.messages]);
 
   const liste = useMemo(() => {
-    const q = recherche.trim().toLowerCase();
+    const q = normaliser(recherche.trim()).split(/\s+/).filter(Boolean);
     const base = FILS.filter((f) => {
       if (theme && f.themeLabel !== theme) return false;
-      if (!q) return true;
-      return `${f.titre} ${f.tags.join(" ")} ${f.corps.join(" ")}`.toLowerCase().includes(q);
+      const texte = normaliser(`${f.titre} ${f.themeLabel} ${f.tags.join(" ")} ${f.corps.join(" ")}`);
+      return q.every((mot) => texte.includes(mot));
     });
     return [...base].sort((a, b) => {
       if (a.epingle !== b.epingle) return a.epingle ? -1 : 1;
+      if (tri === "recents") return new Date(b.ouvertLe).getTime() - new Date(a.ouvertLe).getTime();
       const da = (nbMessages.get(a.id) ?? 0) * 3 + scoreFil(etat, a.id);
       const db = (nbMessages.get(b.id) ?? 0) * 3 + scoreFil(etat, b.id);
       return db - da;
     });
-  }, [theme, recherche, nbMessages, etat]);
+  }, [theme, recherche, tri, nbMessages, etat]);
 
   const fil: Fil = FILS.find((f) => f.id === ouvert) ?? FILS[0];
   const messages = useMemo(() => etat.messages.filter((m) => m.fil === fil.id), [etat.messages, fil.id]);
@@ -433,7 +429,7 @@ export function ForumPage() {
   const racines = enfants.get(null) ?? [];
 
   return (
-    <div className="cg cg-eco cg-v2">
+    <div className="cg cg-eco cg-v2 cg-forum">
       <EnTete actif="Forum" />
       <Loupe />
 
@@ -499,6 +495,7 @@ export function ForumPage() {
 
           <div className="cg-fo-outils">
             <input
+              ref={champRecherche}
               type="search"
               className="cg-filtre cg-filtre-gros"
               placeholder="Chercher un fil…"
@@ -506,65 +503,65 @@ export function ForumPage() {
               onChange={(e) => setRecherche(e.target.value)}
               aria-label="Chercher un fil"
             />
-            <div className="cg-fo-themes" role="tablist" aria-label="Thématique">
-              <button type="button" className={`ge-metrique${theme === null ? " ge-metrique-on" : ""}`} onClick={() => setThemeFiltre(null)}>
-                Tout
-              </button>
-              {THEMES_FORUM.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  className={`ge-metrique${theme === t ? " ge-metrique-on" : ""}`}
-                  onClick={() => setThemeFiltre(theme === t ? null : t)}
-                >
-                  {t}
+            <label className="cg-fo-tri">
+              Trier par
+              <select className="cg-filtre" value={tri} onChange={(e) => setTri(e.target.value === "recents" ? "recents" : "actifs")}>
+                <option value="actifs">Les plus actifs</option>
+                <option value="recents">Les plus récents</option>
+              </select>
+            </label>
+            <div className="cg-fo-themes" role="group" aria-label="Filtrer par thème">
+              {[null, ...THEMES_FORUM].map((t) => (
+                <button key={t ?? "tout"} type="button" className={`ge-metrique${theme === t ? " ge-metrique-on" : ""}`} aria-pressed={theme === t} onClick={() => setThemeFiltre(t)}>
+                  {t ?? "Tout"}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Un rang de petites cartes qu'on fait glisser, pas une liste
-              qu'on parcourt : on voit tout de suite plusieurs sujets à la
-              fois, on choisit celui qui parle, on répond. */}
-          <div ref={rail} className="cg-fo-carrousel" onPointerDown={debutGlisse}>
-            {liste.length === 0 ? (
-              <p className="cg-frise-n">Aucun fil ne correspond à cette recherche.</p>
-            ) : (
-              liste.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => {
-                    if (glisse.current) return;
-                    setOuvert(f.id);
-                    setRepondA(null);
-                  }}
-                  className={`cg-fo-carte${f.id === ouvert ? " cg-fo-carte-on" : ""}`}
-                >
-                  <span className="cg-fo-carte-tete">
-                    <span>{f.themeLabel}</span>
-                    {f.epingle && <span className="cg-fo-carte-epingle">épinglé</span>}
-                  </span>
-                  <span className="cg-fo-carte-titre">{f.titre}</span>
-                  <span className="cg-fo-carte-pied">
-                    {nbMessages.get(f.id) ?? 0} message{(nbMessages.get(f.id) ?? 0) > 1 ? "s" : ""} · {f.ancre.valeur}
-                  </span>
-                </button>
-              ))
-            )}
-          </div>
+          <p className="cg-fo-resultats" role="status">{liste.length} fil{liste.length !== 1 ? "s" : ""}</p>
+          {liste.length === 0 ? (
+            <div className="cg-fo-vide">
+              <p>Aucun fil ne correspond à ces filtres.</p>
+              <button type="button" className="cg-fo-btn-fantome" onClick={() => { setThemeFiltre(null); setRecherche(""); }}>Réinitialiser la recherche</button>
+            </div>
+          ) : (
+            <ul className="cg-fo-grille" aria-label="Fils de discussion">
+              {liste.map((f) => (
+                <li key={f.id}>
+                  <a
+                    href={`#${f.id}`}
+                    aria-current={f.id === ouvert ? "location" : undefined}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                      event.preventDefault();
+                      if (window.location.hash !== `#${f.id}`) window.history.pushState(null, "", `#${f.id}`);
+                      setOuvert(f.id);
+                      setRepondA(null);
+                      requestAnimationFrame(() => {
+                        discussion.current?.focus({ preventScroll: true });
+                        discussion.current?.scrollIntoView({ block: "start" });
+                      });
+                    }}
+                    className={`cg-fo-carte${f.id === ouvert ? " cg-fo-carte-on" : ""}`}
+                  >
+                    <span className="cg-fo-carte-tete"><span>{f.themeLabel}</span>{f.epingle && <span className="cg-fo-carte-epingle">Épinglé</span>}</span>
+                    <span className="cg-fo-carte-titre">{f.titre}</span>
+                    <span className="cg-fo-carte-pied">{nbMessages.get(f.id) ?? 0} réponse{(nbMessages.get(f.id) ?? 0) !== 1 ? "s" : ""} · {f.ancre.valeur}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
 
-          <div className="cg-fo-panneau">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={fil.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25, ease: EASE }}
-                >
+          {liste.some((f) => f.id === ouvert) && <div ref={discussion} id={fil.id} tabIndex={-1} aria-label={`Discussion : ${fil.titre}`} role="region" className="cg-fo-panneau">
+                <div key={fil.id}>
+                  <button type="button" className="cg-fo-btn-fantome cg-fo-retour"
+                    onClick={() => champRecherche.current?.focus()}>
+                    <span aria-hidden="true">↑</span> Retour aux discussions
+                  </button>
                   <article className="cg-fo-ouverture">
-                    <div className="cg-fo-ouverture-tete">
+                  <div className="cg-fo-ouverture-tete">
                       <Votes score={scoreFil(etat, fil.id)} mien={etat.votes[`fil:${fil.id}`]} onVote={(s) => void voter(`fil:${fil.id}`, s)} />
                       <div style={{ minWidth: 0 }}>
                         <p className="cg-fo-meta">
@@ -607,9 +604,9 @@ export function ForumPage() {
                   />
 
                   <div className="cg-fo-messages">
-                    <p className="cg-fo-messages-t">
-                      {racines.length === 0 ? "Aucun message pour l'instant. Ouvrez le fil." : `${messages.length} message${messages.length > 1 ? "s" : ""}`}
-                    </p>
+                    <h3 className="cg-fo-messages-t">
+                      {racines.length === 0 ? "Pas encore de réponse" : `${messages.length} réponse${messages.length !== 1 ? "s" : ""}`}
+                    </h3>
                     {racines.map((m) => (
                       <Fil1Message
                         key={m.id}
@@ -635,9 +632,8 @@ export function ForumPage() {
                     et signaler ceux des autres. Les fils ne sont pas relus avant publication : ils le sont après, sur
                     signalement.
                   </p>
-                </motion.div>
-              </AnimatePresence>
-          </div>
+                </div>
+          </div>}
 
           <p className="cg-fo-total">
             {pret ? etat.messages.length : 0} message{(pret ? etat.messages.length : 0) > 1 ? "s" : ""} au total sur

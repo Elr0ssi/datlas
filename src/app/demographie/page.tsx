@@ -3,7 +3,6 @@ import { PlusLoin } from "@/components/seo/PlusLoin";
 import { DemographiePage } from "@/components/concept/DemographiePage";
 import {
   articlesDemo,
-  compteurDemo,
   debatsDemo,
   faqDemo,
   socleDemo,
@@ -56,7 +55,6 @@ export const metadata: Metadata = {
 
 export default function Page() {
   const socle = socleDemo();
-  const compteur = compteurDemo();
   const premiere = socle.annees[0];
   const derniere = socle.annees[socle.annees.length - 1];
 
@@ -111,7 +109,6 @@ export default function Page() {
       <DemographiePage
         socle={allegerSocle(socle, [derniere])}
         socleUrl="/demographie/socle.json"
-        compteur={compteur}
         articles={articlesDemo(9)}
         debats={debatsDemo()}
         faq={faqDemo()}

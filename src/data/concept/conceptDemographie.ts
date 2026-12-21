@@ -79,7 +79,7 @@ export function socleDemo(): SocleDemo {
   return { annees: DEMOGRAPHY_YEARS.map((y) => y.year), pays, cols, lignes };
 }
 
-/* ── Le bandeau en temps réel ────────────────────────────────────────────── */
+/* ── Repères pour l’accueil et les expériences éditoriales ──────────────── */
 
 export interface CompteurDemo {
   annee: number;
@@ -154,7 +154,7 @@ export function faqDemo(): { question: string; answer: string }[] {
     {
       question: "Combien de personnes vivent sur Terre, et comment ce chiffre avance-t-il ?",
       answer:
-        "Le socle donne un total par pays et par année, publié par les Nations Unies. Pour l'année en cours, ce total n'est pas mesuré en direct : il part du dernier chiffre publié et avance au rythme des naissances et des décès de l'année, comptés depuis le 1er janvier. C'est une projection à débit constant, pas une mesure seconde par seconde, la page le dit à côté du compteur.",
+        "Le bandeau utilise la projection mondiale des Nations Unies (World Population Prospects 2024). La population évolue entre les points de référence du 1er janvier et du 1er juillet. Les naissances et les décès projetés sont répartis sur leur année civile, en UTC. Ces chiffres ne sont pas des mesures en direct.",
     },
     {
       question: "Taux de natalité et nombre de naissances : pourquoi les deux ?",

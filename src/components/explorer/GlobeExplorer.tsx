@@ -333,7 +333,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     const sc = new THREE.Scene();
 
     /* Le globe : une image de relief déjà ombrée (peinte à partir de vraies altitudes, voir scripts/explorer/relief.js).
-       Trois définitions se succèdent sans qu'on le voie : le globe est net dès qu'elle arrivent, et ne recharge plus rien ensuite. */
+       Le globe mondial charge seulement le 4K. Les définitions supérieures suivent le zoom, si le GPU les accepte. */
     const maxTex = renderer.capabilities.maxTextureSize;
     const gros = !compact && maxTex >= 16384 && !window.matchMedia("(pointer: coarse)").matches && ((navigator as unknown as { deviceMemory?: number }).deviceMemory ?? 8) >= 8;
     const definitions = ["/explorer/relief-4k.jpg", ...(maxTex >= 8192 ? ["/explorer/relief-8k.jpg"] : []), ...(gros ? ["/explorer/relief-16k.jpg"] : [])];
@@ -359,26 +359,24 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     sc.add(globe);
     let actifs = true;
     let texturesPosees: THREE.Texture[] = [];
-    (async () => {
-      for (const url of definitions) {
-        if (!actifs) return;
-        try {
-          const tex = await new Promise<THREE.Texture>((ok, ko) => new THREE.TextureLoader().load(url, ok, undefined, ko));
-          if (!actifs) {
-            tex.dispose();
-            return;
-          }
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-          matiere.map = tex;
-          matiere.needsUpdate = true;
-          texturesPosees.forEach((t) => t.dispose());
-          texturesPosees = [tex];
-        } catch {
-          /* Une définition qui manque : on garde la précédente. */
-        }
-      }
-    })();
+    let definitionDemandee = -1;
+    let chargementDefinition = false;
+    const chargerDefinition = (niveau: number) => {
+      if (!actifs || chargementDefinition || definitionDemandee >= Math.min(niveau, definitions.length - 1)) return;
+      const url = definitions[++definitionDemandee];
+      chargementDefinition = true;
+      new THREE.TextureLoader().load(url, (tex) => {
+        chargementDefinition = false;
+        if (!actifs) { tex.dispose(); return; }
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        matiere.map = tex;
+        matiere.needsUpdate = true;
+        texturesPosees.forEach((t) => t.dispose());
+        texturesPosees = [tex];
+      }, undefined, () => { chargementDefinition = false; });
+    };
+    chargerDefinition(0);
 
     /* Le voile du pays choisi, posé sur le globe (même relief que lui, juste au-dessus). */
     const voileToile = document.createElement("canvas");
@@ -856,6 +854,8 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     const boucle = () => {
       brut = requestAnimationFrame(boucle);
       if (!visible || document.hidden) { avant = performance.now(); return; }
+      // La distance cible couvre le zoom manuel comme le cadrage d'un pays.
+      if (tout.td < 2.65) chargerDefinition(tout.td < 1.8 ? 2 : 1);
       /* Les mouvements suivent le temps, pas le nombre d'images : sur un appareil lent, le globe arrive au même moment. */
       const nowT = performance.now();
       const dt = Math.min(120, nowT - avant);

@@ -17,6 +17,7 @@ import { useRechercheTableau } from "./rechercheTableau";
 import { compteurPossibleDemo, familleDe, GlobeDemographie, TOUTES, type MetriqueDemo } from "./GlobeDemographie";
 import { Titre, usePret, useProgression, useSocleComplet, useVu } from "./ouverture";
 import { cle } from "@/data/concept/cle";
+import { projectionCompteurDemo, SOURCE_COMPTEUR_DEMO } from "@/data/demographie/compteurMonde";
 import "./concept.css";
 import "./v2eco.css";
 
@@ -34,20 +35,11 @@ import "./v2eco.css";
    mortalité annoncées pour la suite.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-export interface CompteurDemoProps {
-  annee: number;
-  population: number;
-  naissancesParSeconde: number;
-  decesParSeconde: number;
-  nPays: number;
-}
-
 export interface DemoProps {
   avantPied?: React.ReactNode;
   /** Le socle allégé à la dernière année ; le reste arrive par socleUrl. */
   socle: SocleDemo;
   socleUrl: string;
-  compteur: CompteurDemoProps;
   articles: FicheArticle[];
   debats: FicheDebat[];
   faq: { question: string; answer: string }[];
@@ -65,21 +57,38 @@ function val(v: number | null, unite: MetriqueDemo["unite"]): string {
   return Math.round(v).toLocaleString("fr-FR");
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   LE BANDEAU EN TEMPS RÉEL
-
-   La population mondiale part de son dernier total publié et grandit au
-   rythme des naissances et des décès de cette même année, comptés depuis le
-   1er janvier, la même règle que le produit intérieur brut sur la page
-   Économie : rien n'est mesuré à la seconde, une grandeur annuelle est
-   étalée sur l'année en cours. ═══════════════════════════════════════════ */
-function TempsReelDemo({ compteur }: { compteur: CompteurDemoProps }) {
+/* Projection animée de la série « Monde » de l'ONU, synchronisée en UTC.
+   Le stock de population et les flux de l'année ont des repères distincts. */
+function TempsReelDemo() {
   const vue = useVu(140);
-  const departAnnee = useMemo(() => {
-    const t = new Date(new Date().getFullYear(), 0, 1).getTime();
-    return performance.now() - (Date.now() - t);
+  const [lecture, setLecture] = useState<ReturnType<typeof projectionCompteurDemo> | null>(null);
+  useEffect(() => {
+    let minuterie: ReturnType<typeof setTimeout>;
+    function synchroniser() {
+      clearTimeout(minuterie);
+      const maintenant = Date.now();
+      const p = projectionCompteurDemo(maintenant);
+      setLecture(p);
+      const prochain = p.anime ? p.prochainRepere : Date.UTC(new Date(maintenant).getUTCFullYear(), 6, 1);
+      const delai = prochain > maintenant ? prochain - maintenant : 86_400_000;
+      minuterie = setTimeout(synchroniser, Math.min(86_400_000, delai));
+    }
+    synchroniser();
+    document.addEventListener("visibilitychange", synchroniser);
+    return () => {
+      clearTimeout(minuterie);
+      document.removeEventListener("visibilitychange", synchroniser);
+    };
   }, []);
-  const accroissement = compteur.naissancesParSeconde - compteur.decesParSeconde;
+
+  const projection = lecture?.anime ? lecture : null;
+  const depuisPopulation = projection ? projection.departPopulation - performance.timeOrigin : 0;
+  const depuisAnnee = projection ? projection.debut - performance.timeOrigin : 0;
+  const cartes = [
+    { titre: "Population mondiale", mot: "habitants", style: "pib", base: projection?.population ?? 0, debit: projection?.populationParSeconde ?? 0, depuis: depuisPopulation },
+    { titre: "Naissances dans le monde", mot: "naissances", style: "medicales", base: 0, debit: projection?.naissancesParSeconde ?? 0, depuis: depuisAnnee },
+    { titre: "Décès dans le monde", mot: "décès", style: "militaires", base: 0, debit: projection?.decesParSeconde ?? 0, depuis: depuisAnnee },
+  ] as const;
 
   return (
     <section
@@ -90,54 +99,35 @@ function TempsReelDemo({ compteur }: { compteur: CompteurDemoProps }) {
     >
       <div className="cg-wrap">
         <header className="v2-tete">
-          <h2 className="v2-h2">Données en temps réel</h2>
+          <h2 className="v2-h2">Projections démographiques</h2>
           <p className="v2-sous">
-            Depuis le 1<sup>er</sup> janvier {new Date().getFullYear()}
+            <a href={SOURCE_COMPTEUR_DEMO}>ONU · World Population Prospects 2024</a>
+            {projection ? ` · Naissances et décès depuis le 1er janvier ${projection.annee} (UTC)` : null}
           </p>
         </header>
         <div className="cg-cpt-l" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
-          <div className="cg-cpt v2-cpt v2-cpt-pib" style={{ "--i": 0 } as React.CSSProperties}>
-            <span className="cg-cpt-l2">Population mondiale</span>
-            <Odometre
-              className="cg-cpt-v"
-              valeur={compteur.population}
-              parSeconde={accroissement}
-              depuis={departAnnee}
-              dec={0}
-              unite=""
-            />
-            <Lettres className="cg-cpt-n" base={compteur.population} parSeconde={accroissement} depuis={departAnnee} mot="habitants" />
-          </div>
-          <div className="cg-cpt v2-cpt v2-cpt-medicales" style={{ "--i": 1 } as React.CSSProperties}>
-            <span className="cg-cpt-l2">Naissances dans le monde</span>
-            <Odometre
-              className="cg-cpt-v"
-              valeur={0}
-              parSeconde={compteur.naissancesParSeconde}
-              depuis={departAnnee}
-              dec={0}
-              unite=""
-            />
-            <Lettres className="cg-cpt-n" base={0} parSeconde={compteur.naissancesParSeconde} depuis={departAnnee} mot="naissances" />
-          </div>
-          <div className="cg-cpt v2-cpt v2-cpt-militaires" style={{ "--i": 2 } as React.CSSProperties}>
-            <span className="cg-cpt-l2">Décès dans le monde</span>
-            <Odometre
-              className="cg-cpt-v"
-              valeur={0}
-              parSeconde={compteur.decesParSeconde}
-              depuis={departAnnee}
-              dec={0}
-              unite=""
-            />
-            <Lettres className="cg-cpt-n" base={0} parSeconde={compteur.decesParSeconde} depuis={departAnnee} mot="décès" />
-          </div>
+          {cartes.map(({ titre, mot, style, base, debit, depuis }, i) => (
+            <div key={titre} className={`cg-cpt v2-cpt v2-cpt-${style}`} style={{ "--i": i } as React.CSSProperties}>
+              <span className="cg-cpt-l2">{titre}</span>
+              {projection ? (
+                <>
+                  <Odometre className="cg-cpt-v" valeur={base} parSeconde={debit} depuis={depuis} dec={0} unite="" />
+                  <Lettres className="cg-cpt-n" base={base} parSeconde={debit} depuis={depuis} mot={mot} />
+                </>
+              ) : (
+                <>
+                  <span className="cg-cpt-v">{i === 0 && lecture?.population != null ? lecture.population.toLocaleString("fr-FR") : "—"}</span>
+                  <span className="cg-cpt-n">
+                    {!lecture ? " " : i === 0 && lecture.annee !== null ? `Projection au 1er juillet ${lecture.annee}` : "Projection indisponible"}
+                  </span>
+                </>
+              )}
+            </div>
+          ))}
         </div>
         <p className="sr-only">
-          Population mondiale en temps réel, données récentes {compteur.annee} : {compteur.nPays} pays et
-          territoires, Nations Unies (World Population Prospects 2024). Naissances dans le monde en temps réel et
-          décès dans le monde en temps réel : deux compteurs à débit constant depuis le 1<sup>er</sup> janvier{" "}
-          {new Date().getFullYear()}, au rythme publié pour {compteur.annee}.
+          Ces projections ne sont pas des mesures en direct. La population est interpolée entre
+          les repères de l’ONU. Les naissances et décès annuels projetés sont répartis sur l’année.
         </p>
       </div>
     </section>
@@ -446,7 +436,6 @@ function TableauDemo({
 export function DemographiePage({
   socle: socleLeger,
   socleUrl,
-  compteur,
   articles,
   debats,
   faq,
@@ -648,7 +637,7 @@ export function DemographiePage({
         </div>
       </section>
 
-      <TempsReelDemo compteur={compteur} />
+      <TempsReelDemo />
 
       <div ref={haut.ref as React.RefObject<HTMLDivElement>} className="cg-temoin" aria-hidden="true" />
 

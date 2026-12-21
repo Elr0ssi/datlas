@@ -33,7 +33,7 @@ import { useGlisser } from "@/lib/useGlisser";
 import { PresseCarousel } from "@/components/presse/PresseCarousel";
 import { PRESSE_MONDE } from "@/data/concept/presse";
 import { ETAPES } from "@/data/concept/conceptData";
-import type { FichePays, Repere } from "@/data/concept/conceptGeo";
+import type { Repere } from "@/data/concept/conceptGeo";
 import "@/components/concept/concept.css";
 import "./analyses.css";
 
@@ -46,9 +46,12 @@ import "./analyses.css";
    défilement sont deux lectures de position, sans rendu à chaque image.
    ═══════════════════════════════════════════════════════════════════════════ */
 
+export type ClassementsAccueil = Record<"pib" | "pibHab" | "dette" | "population", { fr: string; v: number }[]>;
+
 export interface Props {
   reperes: Repere[];
-  donnees: Record<string, FichePays>;
+  classements: ClassementsAccueil;
+  rangDetteFrance: { rang: number; n: number } | null;
   annee: number;
   dette: { montant: number; ratio: number; deficit: number; periode: string };
   /** Le PIB mondial du dernier millésime, pour le compteur en direct. */
@@ -209,14 +212,8 @@ function Mots({ texte, depart = 0 }: { texte: string; depart?: number }) {
   );
 }
 
-function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
-  const top = useMemo(
-    () =>
-      Object.values(donnees)
-        .filter((d): d is FichePays & { pib: number } => typeof d.pib === "number")
-        .sort((a, b) => b.pib - a.pib),
-    [donnees],
-  );
+function Ouverture({ reperes, classements, annee, dette, variante }: Props) {
+  const top = classements.pib[0];
   const pibMonde = reperes.find((r) => r.nom === "PIB mondial");
   const pop = reperes.find((r) => r.nom === "Population");
 
@@ -249,7 +246,7 @@ function Ouverture({ reperes, donnees, annee, dette, variante }: Props) {
   const marqueurs = useMemo(
     () => [
       { id: "pib", lat: 42, lon: -96, icon: Landmark, texte: { chiffre: pibMonde?.valeur ?? "–", label: `PIB mondial ${annee}` } },
-      { id: "top", lat: 34, lon: 108, icon: Landmark, texte: { chiffre: top[0] ? fmtPib(top[0].pib) : "–", label: top[0]?.fr ?? "1re économie" } },
+      { id: "top", lat: 34, lon: 108, icon: Landmark, texte: { chiffre: top ? fmtPib(top.v) : "–", label: top?.fr ?? "1re économie" } },
       { id: "pop", lat: 8, lon: 22, icon: Users, texte: { chiffre: pop?.valeur ?? "–", label: "Population" } },
       { id: "fr", lat: 47, lon: 3, icon: Banknote, texte: { chiffre: `${nf(dette.ratio)} %`, label: "Dette France / PIB" } },
       { id: "pays", lat: -18, lon: -58, icon: Globe, texte: { chiffre: "200+", label: "pays suivis" } },
@@ -418,19 +415,8 @@ function Change({ texte }: { texte: string }) {
   );
 }
 
-function Classements({ donnees, annee }: { donnees: Record<string, FichePays>; annee: number }) {
-  const fiches = useMemo(
-    () =>
-      INDICS.map((ind) => {
-        const l = Object.values(donnees)
-          .map((d) => ({ fr: d.fr, v: d[ind.id] ?? null }))
-          .filter((o): o is { fr: string; v: number } => typeof o.v === "number" && Number.isFinite(o.v))
-          .sort((a, b) => b.v - a.v)
-          .slice(0, 8);
-        return { ...ind, lignes: l };
-      }),
-    [donnees],
-  );
+function Classements({ classements, annee }: { classements: ClassementsAccueil; annee: number }) {
+  const fiches = useMemo(() => INDICS.map((ind) => ({ ...ind, lignes: classements[ind.id] })), [classements]);
 
   const zone = useRef<HTMLDivElement>(null);
   const [n, setN] = useState(0);
@@ -708,9 +694,9 @@ export function AnalysesPage(props: Props) {
         <Phares cartes={props.une} />
         <GlobesCarrousel globes={props.globes} />
         <DonneesCles pib={props.pib} population={props.population} variante="C" />
-        <Classements donnees={props.donnees} annee={props.annee} />
+        <Classements classements={props.classements} annee={props.annee} />
         <ForumAccueil debats={props.debats} />
-        <Pourquoi dette={props.dette} donnees={props.donnees} annee={props.annee} />
+        <Pourquoi dette={props.dette} rang={props.rangDetteFrance} annee={props.annee} />
         {/* La presse ne s'affiche que lorsqu'au moins un vrai article y est cité. */}
         {PRESSE_MONDE.some((c) => !c.exemple) && <Rev className="ax-presse">
           <PresseCarousel
