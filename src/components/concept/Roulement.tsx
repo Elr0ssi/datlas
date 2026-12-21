@@ -278,6 +278,27 @@ export function Odometre({
     });
   }, [cases, cible, continu, couleur, dec, depuis, doux, duree, parSeconde, tours, unite, vide]);
 
+  // Réduire les animations ne doit pas revenir à afficher le zéro de départ.
+  // Une valeur stable par seconde suffit, sans aucun rouleau animé.
+  const nombreSansAnimation = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const noeud = nombreSansAnimation.current;
+    if (!doux || !continu || vide || !noeud || typeof parSeconde !== "number") return;
+    const rythme = parSeconde;
+    const format = new Intl.NumberFormat("fr-FR", {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec,
+    });
+    const suffixe = unite.replace(/&nbsp;/g, "\u00a0");
+    const rafraichir = () => {
+      const now = performance.now();
+      noeud.textContent = format.format(cible + rythme * ((now - (depuis ?? now)) / 1000)) + suffixe;
+    };
+    rafraichir();
+    const id = window.setInterval(rafraichir, 1000);
+    return () => window.clearInterval(id);
+  }, [cible, continu, dec, depuis, doux, parSeconde, unite, vide]);
+
   if (vide) return <span className={className}>n.d.</span>;
 
   if (doux) {
@@ -286,7 +307,7 @@ export function Odometre({
         minimumFractionDigits: dec,
         maximumFractionDigits: dec,
       }).format(cible) + unite.replace(/&nbsp;/g, "\u00a0");
-    return <span className={className}>{txt}</span>;
+    return <span className={className} ref={nombreSansAnimation}>{txt}</span>;
   }
 
   let i = -1;
