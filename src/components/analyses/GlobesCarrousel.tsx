@@ -8,6 +8,7 @@ import { GlobeCompact, type InfoBulle } from "@/components/explorer/GlobeCompact
 import type { Coloration } from "@/components/explorer/GlobeExplorer";
 import { usePretGlobe } from "@/components/concept/ouverture";
 import { useGlisser } from "@/lib/useGlisser";
+import { entreeEnPause, rubriqueEnPause } from "@/lib/rubriques-en-pause";
 import type { GlobeAccueil } from "@/data/concept/globesAccueil";
 import "./globes-carrousel.css";
 
@@ -31,7 +32,7 @@ const lisse = (a: number, b: number, x: number) => {
 };
 const RIEN = () => {};
 
-export function GlobesCarrousel({ globes }: { globes: GlobeAccueil[] }) {
+export function GlobesCarrousel({ globes, pause = false }: { globes: GlobeAccueil[]; pause?: boolean }) {
   const glisse = useGlisser<HTMLDivElement>();
   const piste = glisse.ref;
   const scene = useRef<HTMLDivElement>(null);
@@ -174,7 +175,9 @@ export function GlobesCarrousel({ globes }: { globes: GlobeAccueil[] }) {
 
       <div className="gc2-scene" ref={scene}>
         <div className="gc2-piste" {...glisse}>
-          {globes.map((x, i) => (
+          {globes.map((x, i) => {
+            const gele = pause && rubriqueEnPause(x.href);
+            return (
             <article
               key={x.id}
               className={`gc2-carte gc2-${x.id}${i === actif ? " gc2-on" : ""}`}
@@ -205,13 +208,14 @@ export function GlobesCarrousel({ globes }: { globes: GlobeAccueil[] }) {
                 {!sansGlobe && <p className="gc2-aide">
                   <MousePointer2 size={14} aria-hidden="true" /> Survolez un pays pour ses chiffres clés
                 </p>}
-                <a className="gc2-cta" href={x.href} tabIndex={i === actif ? undefined : -1} onPointerDown={(e) => e.stopPropagation()}>
-                  Ouvrir la page {x.titre} <ArrowUpRight size={16} aria-hidden="true" />
+                <a className="gc2-cta" href={gele ? undefined : x.href} {...(gele ? entreeEnPause : {})} tabIndex={!gele && i !== actif ? -1 : undefined} onPointerDown={gele ? undefined : (e) => e.stopPropagation()}>
+                  {gele ? "Conflits · En préparation" : <>Ouvrir la page {x.titre} <ArrowUpRight size={16} aria-hidden="true" /></>}
                 </a>
                 <p className="gc2-source">{x.source}</p>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* Le vrai globe, posé sur la place du rectangle actif et qui le suit pendant le glissement. */}

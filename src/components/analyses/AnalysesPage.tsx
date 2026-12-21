@@ -19,6 +19,7 @@ import {
   Users,
 } from "lucide-react";
 import { EnTete, Pied } from "@/components/concept/pieces";
+import { entreeEnPause, useRubriquesEnPause } from "@/lib/rubriques-en-pause";
 import { Phares, type CarteUne } from "./Une";
 import { GlobesCarrousel } from "./GlobesCarrousel";
 import { ForumAccueil, type DebatAccueil } from "./ForumAccueil";
@@ -129,6 +130,7 @@ function Rev({
   className = "",
   as: Tag = "div",
   href,
+  pause = false,
   tot = false,
 }: {
   children: React.ReactNode;
@@ -136,12 +138,13 @@ function Rev({
   className?: string;
   as?: "div" | "li" | "article" | "p" | "h2" | "a";
   href?: string;
+  pause?: boolean;
   /** Apparaît un peu avant d'entrer dans l'écran, et plus vite. */
   tot?: boolean;
 }) {
   const T = Tag as React.ElementType;
   return (
-    <T data-rev="" data-tot={tot ? "" : undefined} href={href} className={className} style={{ "--d": `${d}ms` } as React.CSSProperties}>
+    <T data-rev="" data-tot={tot ? "" : undefined} href={pause ? undefined : href} {...(pause ? entreeEnPause : {})} className={className} style={{ "--d": `${d}ms` } as React.CSSProperties}>
       {children}
     </T>
   );
@@ -328,7 +331,7 @@ const SOMMAIRE = [
   { href: "#forum", Icone: MessageCircle, titre: "Un forum pour débattre", ligne: "Un chiffre, plusieurs lectures : prenez position, sources à l’appui.", action: "Ouvrir les débats" },
 ] as const;
 
-function Presentation() {
+function Presentation({ pause }: { pause: boolean }) {
   return (
     <section className="ax-sec" id="presentation" aria-labelledby="ax-pr-t">
       <Rev as="h2" className="ax-h2">
@@ -349,17 +352,20 @@ function Presentation() {
         <a href="/sources">Sources des données</a>
       </p>
       <ol className="ax-som">
-        {SOMMAIRE.map(({ href, Icone, titre, ligne, action }, i) => (
+        {SOMMAIRE.map(({ href, Icone, titre, ligne, action }, i) => {
+          const gele = pause && (href === "#phares" || href === "#forum");
+          return (
           <li key={href}>
-            <Rev as="a" href={href} className="ax-som-e" d={i * 70}>
+            <Rev as="a" href={href} pause={gele} className="ax-som-e" d={i * 70}>
               <span className="ax-som-n">{String(i + 1).padStart(2, "0")}</span>
               <span className="ax-som-i"><Icone size={18} aria-hidden="true" /></span>
               <h3>{titre}</h3>
               <p>{ligne}</p>
-              <span className="ax-som-l">{action} <ArrowDown size={14} aria-hidden="true" /></span>
+              <span className="ax-som-l">{gele ? "En préparation" : <>{action} <ArrowDown size={14} aria-hidden="true" /></>}</span>
             </Rev>
           </li>
-        ))}
+          );
+        })}
       </ol>
     </section>
   );
@@ -691,6 +697,7 @@ function Fonctionnement() {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 export function AnalysesPage(props: Props) {
+  const pause = useRubriquesEnPause();
   const racine = useRef<HTMLDivElement>(null);
   useApparitions(racine);
 
@@ -701,15 +708,15 @@ export function AnalysesPage(props: Props) {
 
       {props.ouvertureTest ?? <Ouverture {...props} />}
       <div className="ax-col ax-col-haut">
-        <Presentation />
+        <Presentation pause={pause} />
       </div>
 
       <div className="ax-col">
-        <Phares cartes={props.une} />
-        <GlobesCarrousel globes={props.globes} />
+        <Phares cartes={props.une} pause={pause} />
+        <GlobesCarrousel globes={props.globes} pause={pause} />
         <DonneesCles pib={props.pib} population={props.population} variante="C" />
         <Classements donnees={props.donnees} annee={props.annee} />
-        <ForumAccueil debats={props.debats} />
+        <ForumAccueil debats={props.debats} pause={pause} />
         <Pourquoi dette={props.dette} donnees={props.donnees} annee={props.annee} />
         {/* La presse ne s'affiche que lorsqu'au moins un vrai article y est cité. */}
         {PRESSE_MONDE.some((c) => !c.exemple) && <Rev className="ax-presse">

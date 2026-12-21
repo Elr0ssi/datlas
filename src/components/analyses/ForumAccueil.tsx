@@ -1,4 +1,5 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
+import { entreeEnPause } from "@/lib/rubriques-en-pause";
 import "./forum-accueil.css";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -18,7 +19,7 @@ export interface DebatAccueil {
   epingle?: boolean;
 }
 
-export function ForumAccueil({ debats }: { debats: DebatAccueil[] }) {
+export function ForumAccueil({ debats, pause = false }: { debats: DebatAccueil[]; pause?: boolean }) {
   if (!debats.length) return null;
   return (
     <section className="ax-sec fa" id="forum" aria-labelledby="fa-t">
@@ -27,12 +28,12 @@ export function ForumAccueil({ debats }: { debats: DebatAccueil[] }) {
         <h2 id="fa-t" className="ax-h2">
           Un chiffre, plusieurs lectures
         </h2>
-        <p className="fa-intro">Chaque débat part d’un chiffre publié et de sa source. À vous de trancher, d’argumenter ou de contester.</p>
+        <p className="fa-intro">Chaque débat part d’un chiffre publié et de sa source. {pause ? "Le forum est en préparation." : "À vous de trancher, d’argumenter ou de contester."}</p>
       </div>
       <ul className="fa-g">
         {debats.map((d, i) => (
           <li key={d.id} className={`fa-c${i === 0 ? " fa-c-une" : ""}`} data-rev style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
-            <a href="/forum">
+            <a href={pause ? undefined : "/forum"} {...(pause ? entreeEnPause : {})}>
               <span className="fa-ancre">
                 <b>{d.ancre.valeur}</b>
                 <small>{d.ancre.libelle}</small>
@@ -47,15 +48,15 @@ export function ForumAccueil({ debats }: { debats: DebatAccueil[] }) {
               <span className="fa-pied">
                 <span className="fa-src">Source : {d.ancre.source}</span>
                 <span className="fa-go">
-                  Prendre position <ArrowRight size={15} aria-hidden="true" />
+                  {pause ? "En préparation" : <>Prendre position <ArrowRight size={15} aria-hidden="true" /></>}
                 </span>
               </span>
             </a>
           </li>
         ))}
       </ul>
-      <a className="fa-tous" href="/forum">
-        <MessageCircle size={16} aria-hidden="true" /> Tous les débats du forum
+      <a className="fa-tous" href={pause ? undefined : "/forum"} {...(pause ? entreeEnPause : {})}>
+        <MessageCircle size={16} aria-hidden="true" /> {pause ? "Forum en préparation" : "Tous les débats du forum"}
       </a>
     </section>
   );

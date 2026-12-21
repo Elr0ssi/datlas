@@ -266,7 +266,7 @@ body:has(.cg) { background: #05080c; }
   transition: opacity 0.6s ease calc(var(--i, 0) * 45ms + 160ms), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 45ms + 160ms), color 0.25s;
 }
 /* Au survol, le texte se soulève d'un souffle et prend toute son encre. */
-.cg-header-ouvert .cg-nav a:hover,
+.cg-header-ouvert .cg-nav a[href]:hover,
 .cg-header-ouvert .cg-nav a:focus-visible {
   color: var(--encre);
   transform: translateY(-1px);
@@ -4640,7 +4640,7 @@ body:has(.cg) { background: #05080c; }
   }
   @media (max-width: 370px) { .cg-bas a { font-size: 9.5px; } }
   .cg-bas a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cg-bas a:active { transform: scale(0.94); }
+  .cg-bas a[href]:active { transform: scale(0.94); }
   .cg-bas a.on { color: #fff; background: linear-gradient(135deg, #5b2de0, #8a5cff); box-shadow: 0 8px 18px -10px rgba(91, 45, 224, 0.9); }
   .cg-bas-cache { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom))); opacity: 0; }
   /* La page finit au-dessus de la barre, jamais dessous. */
@@ -4689,7 +4689,7 @@ body:has(.cg) { background: #05080c; }
 .cg-pied-col { display: flex; flex-direction: column; gap: 9px; }
 .cg-pied-col p { margin: 0 0 4px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--encre-3); }
 .cg-pied-col a { font-size: 14.5px; font-weight: 600; color: var(--encre-2); text-decoration: none; transition: color 0.25s; }
-.cg-pied-col a:hover { color: var(--encre); }
+.cg-pied-col a[href]:hover { color: var(--encre); }
 .cg-pied-grand .cg-pied-bas { grid-column: 1 / -1; }
 @media (min-width: 1000px) {
   .cg-pied-grand { grid-template-columns: minmax(240px, 0.8fr) 2.2fr; column-gap: 64px; }
@@ -4704,19 +4704,28 @@ body:has(.cg) { background: #05080c; }
 
 /* Garder la place pour Test et les réglages. */
 @media (min-width: 901px) and (max-width: 1190px) {
-  .cg-nav:has(a[href="/lab/datlas-home-v2"]) a { padding-inline: clamp(4px, 3.5vw - 28px, 14px); font-size: clamp(12px, 1.28vw, 13.5px); }
+  .cg-nav[data-avec-test] a { padding-inline: clamp(4px, 3.5vw - 28px, 14px); font-size: clamp(12px, 1.28vw, 13.5px); }
 }
 @media (min-width: 901px) and (max-width: 1080px) {
-  .cg-pill:has(a[href="/lab/datlas-home-v2"]) .cg-cnx .lc-court { display: inline; }
-  .cg-pill:has(a[href="/lab/datlas-home-v2"]) .cg-cnx .lc-long { display: none; }
+  .cg-pill:has(.cg-nav[data-avec-test]) .cg-cnx .lc-court { display: inline; }
+  .cg-pill:has(.cg-nav[data-avec-test]) .cg-cnx .lc-long { display: none; }
 }
 @media (max-width: 900px) {
-  .cg-bas:has(a[href="/lab/datlas-home-v2"]) {
+  .cg-bas[data-avec-test] {
     grid-template-columns: 1fr 1.37fr .85fr 1.18fr .84fr .74fr;
   }
-  .cg-header-ouvert .cg-pill-corps:has(a[href="/lab/datlas-home-v2"]) { max-height: calc(100dvh - 90px); overflow-y: auto; }
+  .cg-header-ouvert .cg-pill-corps:has(.cg-nav[data-avec-test]) { max-height: calc(100dvh - 90px); overflow-y: auto; }
 }
 @media (max-width: 380px) {
-  .cg-bas:has(a[href="/lab/datlas-home-v2"]) { left: 5px; right: 5px; gap: 0; }
-  .cg-bas:has(a[href="/lab/datlas-home-v2"]) a { padding-inline: 0; font-size: clamp(9px, 2.77vw, 10.5px); }
+  .cg-bas[data-avec-test] { left: 5px; right: 5px; gap: 0; }
+  .cg-bas[data-avec-test] a { padding-inline: 0; font-size: clamp(9px, 2.77vw, 10.5px); }
 }
+
+
+/* Les rubriques de travail restent visibles, sans lien ni réaction de survol. */
+:root [data-rubrique-pause] {
+  color: var(--encre-3, #6e6b79);
+  cursor: default;
+  filter: grayscale(1);
+}
+.cg-nav [data-rubrique-pause], .cg-bas [data-rubrique-pause] { color: var(--encre-3); }

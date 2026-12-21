@@ -5,6 +5,7 @@ import { aReviser, lireLocal, surChangement } from "@/lib/carnet";
 import { FlaskConical, Menu, X, Newspaper, Swords, TrendingUp, Users, Wheat } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { entreeEnPause, rubriqueEnPause, useRubriquesEnPause } from "@/lib/rubriques-en-pause";
 import { LienCompte } from "@/components/compte/LienCompte";
 import { BoutonTheme } from "./Theme";
 import { ChoixMonnaie } from "./Monnaie";
@@ -235,7 +236,7 @@ const NAV: Onglet[] = [
 ];
 
 /** Un onglet. Sans adresse, il se montre sans se laisser cliquer. */
-function Lien({ n, actif, rang }: { n: Onglet; actif?: string; rang: number }) {
+function Lien({ n, actif, rang, pause }: { n: Onglet; actif?: string; rang: number; pause: boolean }) {
   const style = { "--i": rang } as React.CSSProperties;
   if (!n.href) {
     return (
@@ -244,6 +245,9 @@ function Lien({ n, actif, rang }: { n: Onglet; actif?: string; rang: number }) {
         <em>bientôt</em>
       </span>
     );
+  }
+  if (pause && rubriqueEnPause(n.href)) {
+    return <a {...entreeEnPause} style={style}>{n.label}</a>;
   }
   /* Un lien Next : la page visée est préchargée, et la navigation se fait sans rechargement complet. */
   return (
@@ -261,6 +265,7 @@ function Lien({ n, actif, rang }: { n: Onglet; actif?: string; rang: number }) {
 
 export function EnTete({ actif, menuTest = false }: { actif?: string; menuTest?: boolean }) {
   const panneau = useId();
+  const pause = useRubriquesEnPause();
   /* Une pilule. Au repos, elle ne porte que le nom ; on s'en approche, ou on
      la touche, et elle s'ouvre sur les rubriques puis sur les réglages et le
      compte, séparés par un trait.
@@ -321,9 +326,12 @@ export function EnTete({ actif, menuTest = false }: { actif?: string; menuTest?:
   const nav = useRef<HTMLElement>(null);
   const [glisse, setGlisse] = useState<{ x: number; w: number; vu: boolean; anime: boolean }>({ x: 0, w: 0, vu: false, anime: false });
   const versLien = (cible: EventTarget | null) => {
-    const a = (cible as HTMLElement | null)?.closest?.("a");
+    const a = (cible as HTMLElement | null)?.closest?.<HTMLAnchorElement>("a[href]");
     const n = nav.current;
-    if (!a || !n || !n.contains(a)) return;
+    if (!a || !n || !n.contains(a)) {
+      setGlisse(g => g.vu ? { ...g, vu: false } : g);
+      return;
+    }
     const x = a.offsetLeft;
     const w = a.offsetWidth;
     setGlisse((g) => {
@@ -408,6 +416,7 @@ export function EnTete({ actif, menuTest = false }: { actif?: string; menuTest?:
           <nav
             ref={nav}
             className="cg-nav"
+            data-avec-test=""
             aria-label="Rubriques"
             onPointerOver={(e) => e.pointerType === "mouse" && versLien(e.target)}
             onFocus={(e) => versLien(e.target)}
@@ -420,7 +429,7 @@ export function EnTete({ actif, menuTest = false }: { actif?: string; menuTest?:
               aria-hidden="true"
             />
             {NAV.map((n, i) => (
-              <Lien key={n.label} n={n} actif={actif} rang={i} />
+              <Lien key={n.label} n={n} actif={actif} rang={i} pause={pause} />
             ))}
           </nav>
 
@@ -440,7 +449,7 @@ export function EnTete({ actif, menuTest = false }: { actif?: string; menuTest?:
         <LienCompte className="cg-cnx" />
       </div>
     </header>
-    <BarreBas actif={actif} cache={cache && !ouvert} />
+    <BarreBas actif={actif} cache={cache && !ouvert} pause={pause} />
     </>
   );
 }
@@ -455,13 +464,18 @@ const BAS = [
   { label: "Test", href: "/lab/datlas-home-v2", Icone: FlaskConical },
 ];
 
-function BarreBas({ actif, cache }: { actif?: string; cache: boolean }) {
+function BarreBas({ actif, cache, pause }: { actif?: string; cache: boolean; pause: boolean }) {
   const chemin = usePathname() ?? "";
   const estActif = (label: string, href: string) =>
     actif === label || chemin === href || chemin.startsWith(`${href}/`) || (href === "/articles" && chemin.startsWith("/dette-publique"));
   return (
-    <nav className={`cg-bas${cache ? " cg-bas-cache" : ""}`} aria-label="Rubriques principales">
-      {BAS.map(({ label, href, Icone }) => (
+    <nav className={`cg-bas${cache ? " cg-bas-cache" : ""}`} aria-label="Rubriques principales" data-avec-test="">
+      {BAS.map(({ label, href, Icone }) => pause && rubriqueEnPause(href) ? (
+        <a key={href} {...entreeEnPause}>
+          <Icone size={19} strokeWidth={1.9} aria-hidden="true" />
+          <span>{label}</span>
+        </a>
+      ) : (
         <Link key={href} href={href} prefetch={label === "Test" ? false : undefined} className={estActif(label, href) ? "on" : undefined} aria-current={estActif(label, href) ? "page" : undefined}>
           <Icone size={19} strokeWidth={1.9} aria-hidden="true" />
           <span>{label}</span>
@@ -481,6 +495,7 @@ const PIED: { titre: string; liens: [string, string][] }[] = [
 ];
 
 export function Pied() {
+  const pause = useRubriquesEnPause();
   return (
     <footer className="cg-pied">
       <div className="cg-wrap cg-pied-in cg-pied-grand">
@@ -495,7 +510,9 @@ export function Pied() {
           {PIED.map((c) => (
             <nav key={c.titre} className="cg-pied-col" aria-label={c.titre}>
               <p>{c.titre}</p>
-              {c.liens.map(([l, h]) => (
+              {c.liens.map(([l, h]) => pause && rubriqueEnPause(h) ? (
+                <a key={h} {...entreeEnPause}>{l}</a>
+              ) : (
                 <Link key={h} href={h} prefetch={false}>{l}</Link>
               ))}
             </nav>
