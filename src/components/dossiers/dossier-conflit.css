@@ -1,172 +1,150 @@
-.dconf-main { position: relative; z-index: 1; }
-.dconf {
-  --dconf-accent: #693ff0;
-  --dconf-accent-muted: #a68eff;
-  --dconf-paper: var(--v2-carte, var(--surface, #fff));
-  --dconf-ink: var(--encre, #17162a);
-  --dconf-muted: var(--v2-texte-2, var(--encre-douce, #514c68));
-  --dconf-border: var(--v2-ligne, var(--bord-fin, #ddd9e8));
-  --dconf-wash: var(--v2-fond, var(--surface-2, #f8f6fc));
-  color: var(--dconf-ink);
-  overflow-wrap: anywhere;
+/* Le cadre, le thème, le bento et les chapitres viennent de dossier.css.
+   Ici : uniquement les interactions et tableaux propres aux conflits. */
+.dconf .dos-h1-v { font-size: clamp(42px, 8.4vw, 124px); line-height: 1.01; }
+.dconf--ukraine .dos-h1-v { font-size: clamp(34px, 7vw, 104px); }
+.dconf .dos-h1-s { font-size: clamp(20px, 3.1vw, 40px); line-height: 1.14; color: var(--dos-encre); text-wrap: balance; }
+.dconf .dos-chapo { max-width: 62ch; }
+.dconf .dos-col { color: var(--dos-encre); }
+.dconf .dos-carte { min-width: 0; }
+.dconf .dos-carte-v { font-size: clamp(20px, 2.4vw, 36px); letter-spacing: -.035em; line-height: 1.03; white-space: normal; }
+.dconf .dos-c-a .dos-carte-v { font-size: clamp(34px, 4.9vw, 63px); }
+.dconf .dos-carte:not(.dos-carte-vif) .dos-carte-t { color: var(--dos-encre-2); }
+.dconf .dos-carte-vif .dconf-notes a { color: #fff; background: rgba(0, 0, 0, .23); }
+.dconf .dos-chap { scroll-margin-top: 114px; }
+.dconf .dos-chap-n { font-variant-numeric: tabular-nums; }
+.dconf .dos-perma { min-width: 20px; }
+
+.dconf-hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin-top: 1.5rem; }
+.dconf :is(a, button, summary, .dconf-track):focus-visible {
+  outline: 2px solid var(--dos-vif-2); outline-offset: 3px;
 }
-.dconf--wwii { --dconf-accent-muted: #ecb580; }
-.dconf-hero {
-  background: #141224;
-  color: #fffcff;
-  position: relative;
-  isolation: isolate;
+
+@media (max-width: 1379px) {
+  .dconf .dos-som { display: block; grid-column: 1 / -1; min-width: 0; }
+  .dconf .dos-som ol { display: flex; overflow: auto; padding: 3px 4px 8px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .dconf .dos-som li { flex: 0 0 auto; scroll-snap-align: start; }
+  .dconf .dos-grille { row-gap: 22px; }
 }
-.dconf--wwii .dconf-hero { background: #231b25; }
-.dconf-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse at 86% 38%, #6237a18a, transparent 56%);
-}
-.dconf--wwii .dconf-hero::before { background: radial-gradient(ellipse at 88% 40%, #a356336b, transparent 56%); }
-.dconf-hero-inner, .dconf-body { width: min(100% - 72px, 1230px); margin-inline: auto; }
-.dconf-topline {
-  padding: clamp(20px, 4vw, 46px) 0 16px;
-  border-bottom: 1px solid #fff3;
+
+/* Une fiche entièrement lisible + un aperçu de la suivante. Aucun événement
+   wheel ni déplacement automatique : balayage natif et sortie libre. */
+.dconf-carousel-bar {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: .7rem;
+  margin-bottom: .85rem;
 }
-.dconf-topline a, .dconf-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #f3edfc;
-  font-size: .86rem;
-  font-weight: 650;
-  text-decoration: none;
+.dconf-carousel--lecture .dconf-carousel-bar {
+  position: sticky; top: 96px; z-index: 3;
+  padding: .5rem .65rem; border: 1px solid var(--dos-ligne); border-radius: 15px;
+  background: var(--dos-surface);
 }
-.dconf-topline a:hover, .dconf-topline a:focus-visible { text-decoration: underline; }
-.dconf-cover {
-  padding: clamp(46px, 7vw, 94px) 0 clamp(56px, 8vw, 116px);
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(185px, 3fr);
-  align-items: center;
-  gap: clamp(12px, 4vw, 60px);
+.dconf-carousel-bar[hidden] { display: none; }
+.dconf-carousel-counter { font-size: .82rem; font-weight: 720; color: var(--dos-encre); }
+.dconf-carousel-hint { display: block; font-size: .75rem; color: var(--dos-encre-2); margin-top: .13rem; }
+.dconf-carousel-actions, .dconf-carousel-index { display: flex; align-items: center; flex-wrap: wrap; gap: .36rem; }
+.dconf-carousel-actions button, .dconf-carousel-index button {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  min-height: 44px; min-width: 44px; padding: .3rem .6rem; color: var(--dos-encre);
+  background: var(--dos-surface-2); border: 1px solid var(--dos-ligne); border-radius: 999px;
+  font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer;
 }
-.dconf-kicker { color: #eee5ff; font-size: .79rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 750; margin: 0 0 18px; }
-.dconf-kicker span { color: var(--dconf-accent-muted); padding-inline: .35em; }
-.dconf h1 {
-  font-size: clamp(2.4rem, 5.2vw, 5.35rem);
-  line-height: 1.01;
-  letter-spacing: -.055em;
-  font-weight: 840;
-  margin: 0;
-  max-width: 22ch;
-  text-wrap: balance;
-  color: inherit;
+.dconf-carousel-actions button:disabled { opacity: .48; cursor: default; }
+.dconf-carousel-actions .dconf-carousel-mode { padding-inline: .75rem; }
+.dconf-carousel-actions button:not(:disabled):hover, .dconf-carousel-index button:hover,
+.dconf-carousel-index button[aria-current] { color: var(--dos-encre); background: var(--dos-vif-doux); border-color: var(--dos-vif); }
+.dconf-carousel-index { margin-top: .75rem; }
+.dconf-carousel-index button { min-width: 44px; min-height: 44px; border-radius: 11px; }
+.dconf-track {
+  position: relative; display: flex; gap: .75rem; max-width: 100%; margin: 0;
+  padding: 0 0 .45rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--dos-vif) var(--dos-surface-2);
 }
-.dconf-deck { font-size: clamp(1.02rem, 1.6vw, 1.21rem); line-height: 1.7; max-width: 65ch; color: #eee6fa; margin: 25px 0 28px; }
-.dconf-go { padding: .67rem 1rem; border: 1px solid #fff6; border-radius: 999px; }
-.dconf-go:hover, .dconf-go:focus-visible { background: #fff2; }
-.dconf-coordinates {
-  min-height: clamp(175px, 22vw, 265px);
-  border: 1px solid #fff3;
-  border-radius: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(15px, 2vw, 24px);
-  background:
-    repeating-linear-gradient(90deg, transparent 0 29px, #fff1 29px 30px),
-    repeating-linear-gradient(0deg, transparent 0 29px, #fff1 29px 30px);
+.dconf-track--vertical { display: grid; overflow: visible; scroll-snap-type: none; padding: 0; }
+.dconf-slide {
+  flex: 0 0 calc(100% - 1.15rem); min-width: 0; scroll-snap-align: start;
+  padding: clamp(14px, 2.4vw, 26px); border: 1px solid var(--dos-ligne); border-radius: 22px;
+  background: var(--dos-surface-2); transition: border-color .2s, background-color .2s;
 }
-.dconf-coordinates span { display: flex; align-items: center; gap: .55rem; color: #eee5ff; font-size: .76rem; letter-spacing: .12em; font-weight: 730; }
-.dconf-coordinates i { display: inline-block; background: var(--dconf-accent-muted); border-radius: 50%; width: .44rem; height: .44rem; }
-.dconf-coordinates strong { color: #fffafd; font-size: clamp(1.25rem, 3vw, 2.45rem); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-.dconf-body {
-  display: grid;
-  grid-template-columns: minmax(155px, 220px) minmax(0, 850px);
-  justify-content: space-between;
-  gap: clamp(34px, 6vw, 100px);
-  padding: clamp(32px, 6vw, 84px) 0;
+.dconf-slide:last-child { flex-basis: 100%; }
+.dconf-slide[data-current] { border-color: color-mix(in srgb, var(--dos-vif) 62%, var(--dos-ligne)); }
+.dconf-slide-tag {
+  margin: 0 0 .65rem; display: flex; align-items: center; gap: .6rem;
+  font-size: .85rem; font-weight: 750; color: var(--dos-encre-2);
 }
-.dconf-sidebar nav { position: sticky; top: 108px; border-left: 1px solid var(--dconf-border); padding-left: 18px; }
-.dconf-sidebar p { display: flex; align-items: center; gap: 7px; font-size: .86rem; font-weight: 750; margin: 0 0 11px; }
-.dconf-sidebar ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.dconf-sidebar a { display: block; font-size: .86rem; padding: 6px 0; color: var(--dconf-muted); text-decoration: none; }
-.dconf-sidebar a:hover, .dconf-sidebar a:focus-visible { text-decoration: underline; }
-.dconf-story section, .dconf-sources li { scroll-margin-top: 114px; }
-.dconf-story section + section { margin-top: clamp(52px, 8vw, 100px); }
-.dconf h2, .dconf h3, .dconf h4 { color: inherit; margin: 0; }
-.dconf h2 { font-size: clamp(1.85rem, 4vw, 3.13rem); font-weight: 800; line-height: 1.13; letter-spacing: -.048em; text-wrap: balance; }
-.dconf h3 { font-size: clamp(1.03rem, 2vw, 1.3rem); font-weight: 750; line-height: 1.33; letter-spacing: -.023em; }
-.dconf-chapter { display: flex; align-items: center; gap: .7rem; font-variant-numeric: tabular-nums; font-size: .8rem; font-weight: 750; color: var(--dconf-muted); margin: 0 0 9px; }
-.dconf-chapter span { width: 38px; height: 2px; background: var(--dconf-accent-muted); }
-.dconf-intro { color: var(--dconf-muted); font-size: 1rem; line-height: 1.65; margin: .87rem 0 1.4rem; max-width: 68ch; }
-.dconf-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin: 24px 0 0; }
-.dconf-figure { padding: 1.25rem; border: 1px solid var(--dconf-border); border-top: 3px solid var(--dconf-accent-muted); border-radius: 15px; background: var(--dconf-paper); }
-.dconf-figure strong { display: block; line-height: 1.07; letter-spacing: -.045em; font-size: clamp(1.65rem, 3vw, 2.55rem); font-variant-numeric: tabular-nums; margin: 0 0 .45rem; }
-.dconf-figure h3 { font-size: .98rem; letter-spacing: -.013em; }
-.dconf-figure p, .dconf-actors p { margin: .45rem 0 0; color: var(--dconf-muted); font-size: .9rem; line-height: 1.62; }
-.dconf-notes { display: inline; padding-inline-start: .2em; }
-.dconf-notes:empty { display: none; }
-.dconf-notes a { display: inline-flex; min-width: 1.37rem; min-height: 1.37rem; vertical-align: 0.1em; justify-content: center; align-items: center; padding: 0 .17rem; margin-inline-start: .16rem; border: 1px solid var(--dconf-border); border-radius: .36rem; font-size: .66rem; font-variant-numeric: tabular-nums; font-weight: 750; color: var(--dconf-ink); background: var(--dconf-wash); text-decoration: none; }
-.dconf-notes a:hover, .dconf-notes a:focus-visible { outline: 1px solid var(--dconf-accent-muted); }
-.dconf-timeline { margin: 20px 0 0; padding: 0; list-style: none; }
-.dconf-timeline li { position: relative; display: grid; grid-template-columns: minmax(100px, 24%) minmax(0, 1fr); gap: 18px; padding: .3rem 0 1.45rem 1.35rem; border-left: 1px solid var(--dconf-border); }
-.dconf-timeline li::before { position: absolute; content: ""; left: -5px; top: .7rem; background: var(--dconf-accent-muted); width: 9px; height: 9px; border-radius: 50%; }
-.dconf-timeline li:last-child { padding-bottom: 0; }
-.dconf-timeline p { margin: .4rem 0 0; line-height: 1.65; }
-.dconf-timeline .dconf-milestone { margin: .1rem 0 0; font-size: .88rem; font-weight: 780; font-variant-numeric: tabular-nums; color: var(--dconf-muted); }
-.dconf-camp { margin-top: 1.6rem; }
-.dconf-camp > h3 { display: flex; align-items: baseline; gap: .55rem; margin-bottom: .65rem; }
-.dconf-camp > h3 svg { flex: 0 0 auto; align-self: center; }
-.dconf-actors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); padding: 0; gap: 8px; margin: 0; list-style: none; }
-.dconf-actors li { padding: .9rem 1rem; border: 1px solid var(--dconf-border); border-radius: .7rem; background: var(--dconf-paper); }
-.dconf-actors h4 { font-size: 1rem; font-weight: 750; display: flex; gap: .45rem; align-items: center; }
-.dconf-flag { font-size: 1.2rem; }
-.dconf-aside { color: var(--dconf-muted); font-size: .88rem; line-height: 1.6; margin: 1rem 0 0; padding: .75rem 1rem; border-left: 2px solid var(--dconf-accent-muted); background: var(--dconf-wash); }
-.dconf-aside a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
-.dconf-analyses { margin-top: 1.35rem; }
-.dconf-analyses > div { border-top: 1px solid var(--dconf-border); padding: 1.25rem 0; }
-.dconf-analyses p { line-height: 1.72; max-width: 73ch; margin: .55rem 0 0; }
-.dconf-analyses .dconf-smallnum { margin: 0 0 .25rem; color: var(--dconf-muted); font-size: .75rem; font-weight: 750; }
-.dconf-table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; border: 1px solid var(--dconf-border); border-radius: 12px; overflow: hidden; }
-.dconf-table :is(td, th) { padding: .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--dconf-border); line-height: 1.5; font-size: .9rem; }
-.dconf-table :is(td, th) + :is(td, th) { border-left: 1px solid var(--dconf-border); }
-.dconf-table thead th { background: var(--dconf-wash); font-weight: 750; }
-.dconf-table thead th:first-child { width: 26%; }
-.dconf-table tbody tr:last-child > * { border-bottom: 0; }
-.dconf-table tbody th { font-weight: 700; }
-.dconf-faq { margin-top: 1.15rem; border-top: 1px solid var(--dconf-border); }
-.dconf-faq details { border-bottom: 1px solid var(--dconf-border); padding: .85rem 0; }
-.dconf-faq summary { cursor: pointer; font-weight: 720; line-height: 1.55; }
-.dconf-faq p { margin: .5rem 0 .08rem; line-height: 1.72; max-width: 73ch; }
-.dconf-sources { list-style: none; padding: 0; margin: 1rem 0 0; }
-.dconf-sources li { display: flex; gap: .64rem; padding: .72rem 0; border-top: 1px solid var(--dconf-border); }
-.dconf-sources li:target { background: var(--dconf-wash); outline: 1px solid var(--dconf-accent-muted); border-radius: 6px; }
-.dconf-sources a { font-size: .95rem; font-weight: 720; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
-.dconf-sources a svg { display: inline; margin-inline-start: .26rem; }
-.dconf-sources p { margin: .2rem 0 0; color: var(--dconf-muted); font-size: .88rem; line-height: 1.55; }
-.dconf-ref { display: inline-grid; place-content: center; flex: 0 0 1.55rem; height: 1.55rem; border-radius: .3rem; background: var(--dconf-wash); font-variant-numeric: tabular-nums; font-size: .72rem; font-weight: 750; }
-.dconf-related { display: grid; gap: .55rem; margin: 2.5rem 0 0; padding: 1.2rem; background: var(--dconf-paper); border: 1px solid var(--dconf-border); border-radius: 12px; }
-.dconf-related span { color: var(--dconf-muted); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-.dconf-related a { color: inherit; font-size: 1rem; font-weight: 700; text-decoration: underline; text-underline-offset: .17em; }
-.dconf-related a svg { display: inline; margin-inline-start: .35rem; }
-@media (max-width: 800px) {
-  .dconf-hero-inner, .dconf-body { width: min(100% - 36px, 720px); }
-  .dconf-body { display: block; }
-  .dconf-sidebar { margin-bottom: 2rem; }
-  .dconf-sidebar nav { position: static; }
-  .dconf-sidebar ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
-  .dconf-cover { grid-template-columns: minmax(0, 1fr); }
-  .dconf-coordinates { display: none; }
+.dconf-slide-tag span, .dconf-ref {
+  flex: none; display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  font-size: .75rem; font-weight: 800; color: var(--dos-encre); background: var(--dos-vif-doux);
 }
-@media (max-width: 520px) {
-  .dconf-topline a { font-size: .78rem; }
-  .dconf-timeline li { grid-template-columns: minmax(0, 1fr); gap: .29rem; }
-  .dconf-table :is(td, th) { font-size: .79rem; padding: .55rem .36rem; }
-  .dconf-table thead th:first-child { width: 30%; }
-  .dconf-story section, .dconf-sources li { scroll-margin-top: 83px; }
+.dconf-slide[data-current] .dconf-slide-tag span { color: #fff; background: var(--dos-vif); }
+.dconf-slide h3 { margin: 0 0 .6rem; font-size: clamp(1.13rem, 2.7vw, 1.55rem); line-height: 1.23; letter-spacing: -.018em; text-wrap: balance; }
+.dconf-slide-contenu p, .dconf-analyses p { margin: 0; max-width: 64ch; color: var(--dos-encre-2); line-height: 1.65; }
+.dconf-check { margin-top: 1rem; padding: .75rem .85rem; border-radius: 12px; background: var(--dos-bg); border-left: 3px solid var(--dos-vif); }
+.dconf-check strong { color: var(--dos-encre); font-size: .81rem; }
+.dconf-check p { font-size: .92rem; }
+.dconf-reading-title.dos-h3 { margin-top: 0; }
+.dconf-analyses { display: grid; gap: 1rem; }
+.dconf-analyses > div { padding: .8rem 0; border-top: 1px solid var(--dos-ligne); }
+.dconf-analyses h4 { margin: 0 0 .45rem; font-size: 1.04rem; }
+.dconf-analyses p + p { margin-top: .7rem; }
+
+/* Les fiches d’acteurs restent lisibles ensemble et groupées par leur rôle. */
+.dconf-camp .dos-h3 { display: flex; align-items: center; gap: .6rem; }
+.dconf-camp:first-of-type .dos-h3 { margin-top: 0; }
+.dconf-camp svg { color: var(--dos-vif-2); flex: none; }
+.dconf-actors {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: .65rem; list-style: none; margin: 0; padding: 0;
 }
-@media (prefers-reduced-motion: reduce) { .dconf, .dconf * { scroll-behavior: auto !important; } }
+.dconf-actors li {
+  background: var(--dos-surface-2); border: 1px solid var(--dos-ligne); border-radius: 16px;
+  padding: clamp(12px, 1.8vw, 18px); min-width: 0;
+}
+.dconf-actors h4 { display: flex; align-items: center; gap: .55rem; margin: 0 0 .4rem; line-height: 1.3; }
+.dconf-flag { font-size: 1.1rem; flex: none; }
+.dconf-actors p { margin: 0; color: var(--dos-encre-2); font-size: .92rem; line-height: 1.52; }
+
+.dconf-table {
+  width: 100%; table-layout: fixed; border-spacing: 0; border: 1px solid var(--dos-ligne);
+  border-radius: 16px; overflow: hidden; font-size: .88rem; line-height: 1.46;
+}
+.dconf-table :is(th, td) { padding: .75rem .55rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.dconf-table thead th { background: var(--dos-vif-doux); color: var(--dos-encre); font-weight: 750; }
+.dconf-table tr > :first-child { width: 24%; }
+.dconf-table tbody :is(th, td) { border-top: 1px solid var(--dos-ligne); }
+.dconf-table tbody tr:nth-child(odd) { background: var(--dos-surface-2); }
+.dconf-table td { color: var(--dos-encre-2); }
+
+.dconf-notes { display: inline; }
+.dconf-notes a {
+  display: inline-grid; place-items: center; min-width: 1.35em; height: 1.35em; margin: 0 .18em;
+  padding-inline: .12em; border-radius: .24rem; font-size: .72em; line-height: 1; font-weight: 720;
+  vertical-align: .17em; background: var(--dos-vif-doux); color: var(--dos-encre); text-decoration: none;
+}
+.dconf-notes a:hover { text-decoration: underline; }
+.dconf-sources { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.dconf-sources li { display: flex; gap: .7rem; padding: .8rem .35rem; scroll-margin-top: 115px; border-top: 1px solid var(--dos-ligne); }
+.dconf-sources li:target { background: var(--dos-vif-doux); border-radius: 10px; }
+.dconf-sources a { color: var(--dos-encre); text-underline-offset: 3px; font-size: .96rem; font-weight: 700; overflow-wrap: anywhere; }
+.dconf-sources a svg { margin-left: .35rem; vertical-align: middle; }
+.dconf-sources p { margin: .25rem 0 0; font-size: .89rem; line-height: 1.5; color: var(--dos-encre-2); }
+
+@media (max-width: 560px) {
+  .dconf .dos-grille { padding-inline: 12px; }
+  .dconf .dos-chap { padding: 15px; border-radius: 22px; }
+  .dconf .dos-bento { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .dconf .dos-bento .dos-carte { grid-column: 1; grid-row: auto; }
+  .dconf .dos-carte-v { margin-top: .5rem; font-size: clamp(24px, 7vw, 36px); }
+  .dconf .dos-c-a .dos-carte-v { margin-top: .65rem; }
+  .dconf-actors { grid-template-columns: 1fr; }
+  .dconf-table { font-size: .81rem; }
+  .dconf-table :is(th, td) { padding: .55rem .28rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dconf .dconf-slide, .dconf .dos-som a, .dconf .dos-faq summary svg { transition: none; }
+}
+
+/* Les chiffres sont lisibles sans attendre le JavaScript ou le défilement. */
+.dconf .dos-carte.dos-leve { opacity: 1; transform: none; }

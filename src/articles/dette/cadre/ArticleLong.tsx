@@ -53,11 +53,17 @@ interface Props {
   /** La page « méthode » du bloc Sources. */
   methode?: string;
   children: React.ReactNode;
+  adaptation?: {
+    langue: "fr" | "en";
+    classe: string;
+    navigation: React.ReactNode;
+    sourceDetails?: React.ReactNode;
+  };
 }
 
 /* ── Sommaire à gauche, progression en haut ──────────────────────────────── */
 
-function Sommaire({ chapitres }: { chapitres: ChapitreDef[] }) {
+function Sommaire({ chapitres, libelles }: { chapitres: ChapitreDef[]; libelles: { chapitres: string; dossier: string } }) {
   const [part, setPart] = useState(0);
   const [actif, setActif] = useState<string>(chapitres[0]?.id ?? "");
 
@@ -88,12 +94,12 @@ function Sommaire({ chapitres }: { chapitres: ChapitreDef[] }) {
       <div className="dos-barre" aria-hidden="true">
         <span style={{ transform: `scaleX(${part})` }} />
       </div>
-      <nav className="dos-som" aria-label="Chapitres du dossier">
-        <p className="dos-som-t">Dans ce dossier</p>
+      <nav className="dos-som" aria-label={libelles.chapitres}>
+        <p className="dos-som-t">{libelles.dossier}</p>
         <ol>
           {chapitres.map((c, i) => (
             <li key={c.id}>
-              <a href={`#${c.id}`} className={actif === c.id ? "dos-som-on" : undefined}>
+              <a href={`#${c.id}`} className={actif === c.id ? "dos-som-on" : undefined} aria-current={actif === c.id ? "location" : undefined}>
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 {c.court}
               </a>
@@ -134,10 +140,13 @@ function Rail({
 
 /* ── Le squelette ────────────────────────────────────────────────────────── */
 
-export function ArticleLong({ fil, surtitre, chiffre, chapo, chapitres, suggestions, sujet, sources, actif = "Dette", methode = "/methodologie-donnees", children }: Props) {
+export function ArticleLong({ fil, surtitre, chiffre, chapo, chapitres, suggestions, sujet, sources, actif = "Dette", methode = "/methodologie-donnees", children, adaptation }: Props) {
+  const t = adaptation?.langue === "en"
+    ? { fil: "Breadcrumb", chapitres: "Dossier chapters", dossier: "In this dossier", suite: "Continue reading", related: "Related pages", read: "Also worth reading", sources: "Sources", method: "Our methodology (French) →" }
+    : { fil: "Fil d’Ariane", chapitres: "Chapitres du dossier", dossier: "Dans ce dossier", suite: "Continuer", related: "Autres pages", read: "À lire aussi", sources: "Sources", method: "Notre méthode →" };
   return (
     <ChapitresContext.Provider value={chapitres}>
-      <div className="dos">
+      <div className={adaptation ? `dos ${adaptation.classe}` : "dos"} lang={adaptation?.langue}>
         <div className="cg dp-menu">
           <EnTete actif={actif} />
         </div>
@@ -145,7 +154,7 @@ export function ArticleLong({ fil, surtitre, chiffre, chapo, chapitres, suggesti
 
         {/* ── Ouverture ───────────────────────────────────────────────────── */}
         <header className="dos-ouv">
-          <nav className="dos-fil" aria-label="Fil d'Ariane">
+          <nav className="dos-fil" aria-label={t.fil}>
             {fil.map((f, i) => (
               <span key={f.label} style={{ display: "contents" }}>
                 {i > 0 && <span aria-hidden="true">/</span>}
@@ -158,16 +167,17 @@ export function ArticleLong({ fil, surtitre, chiffre, chapo, chapitres, suggesti
             <span className="dos-h1-v">{chiffre}</span>
           </h1>
           <p className="dos-chapo">{chapo}</p>
+          {adaptation?.navigation}
         </header>
 
         <div className="dos-grille">
-          <Sommaire chapitres={chapitres} />
+          <Sommaire chapitres={chapitres} libelles={t} />
           <main className="dos-col">
             {children}
 
             {/* ── La suite ──────────────────────────────────────────────────── */}
             <section className="dos-suite" aria-labelledby="dos-suite-t">
-              <h2 id="dos-suite-t">Continuer</h2>
+              <h2 id="dos-suite-t">{t.suite}</h2>
               <div className="dos-suite-g">
                 {suggestions.map((s, i) => (
                   <a key={s.href} href={s.href} className={`dos-sug${i === 0 ? " dos-sug-vif" : ""}`}>
@@ -181,7 +191,7 @@ export function ArticleLong({ fil, surtitre, chiffre, chapo, chapitres, suggesti
           </main>
 
           {/* ── Colonne de droite ───────────────────────────────────────────── */}
-          <aside className="dos-rail" aria-label="Autres pages">
+          <aside className="dos-rail" aria-label={t.related}>
             {sujet && (
               <Rail titre="En voir plus sur le sujet" classe="dos-rail-explore">
                 <a href={sujet.globe.href}>
@@ -202,7 +212,7 @@ export function ArticleLong({ fil, surtitre, chiffre, chapo, chapitres, suggesti
               </Rail>
             )}
 
-            <Rail titre="À lire aussi">
+            <Rail titre={t.read}>
               <ul>
                 {suggestions.map((s) => (
                   <li key={s.href}>
@@ -215,9 +225,10 @@ export function ArticleLong({ fil, surtitre, chiffre, chapo, chapitres, suggesti
               </ul>
             </Rail>
 
-            <Rail titre="Sources" ouvert={false} classe="dos-rail-src">
+            <Rail titre={t.sources} ouvert={false} classe="dos-rail-src">
               <p>{sources}</p>
-              <a href={methode}>Notre méthode →</a>
+              {adaptation?.sourceDetails}
+              <a href={methode}>{t.method}</a>
             </Rail>
           </aside>
         </div>

@@ -18,10 +18,11 @@ import { Leve } from "./mouvement";
  *  pour un montant, utiliser `montant(...)` pour qu'il soit converti.
  */
 export interface CarteChiffre {
-  icone: LucideIcon;
+  icone?: LucideIcon;
+  iconeDessinee?: React.ReactNode;
   valeur: React.ReactNode;
   libelle: string;
-  texte: string;
+  texte: React.ReactNode;
   /** Vrai pour un solde négatif : la valeur passe en rouge. */
   negatif?: boolean;
 }
@@ -41,7 +42,7 @@ export function ChiffresCles({ cartes }: { cartes: CarteChiffre[] }) {
             className={`dos-carte${i === 0 ? " dos-carte-vif" : ""} dos-c-${PLACES[i]}`}
             delai={RETARDS[i]}
           >
-            <Icone size={20} className="dos-ico" aria-hidden="true" />
+            {c.iconeDessinee ?? (Icone && <Icone size={20} className="dos-ico" aria-hidden="true" />)}
             <p className={`dos-carte-v${c.negatif ? " dos-neg" : ""}`}>{c.valeur}</p>
             <p className="dos-carte-l">{c.libelle}</p>
             <p className="dos-carte-t">{c.texte}</p>

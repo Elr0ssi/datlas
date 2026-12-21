@@ -322,11 +322,12 @@ export const ukraine: Dossier = {
       {
         "title": "588 milliards de dollars : que faudrait-il reconstruire ?",
         "paragraphs": [
-          "L’évaluation conjointe RDNA5 sépare les dommages matériels déjà subis des besoins de relèvement futurs. À fin 2025, elle estime les premiers à plus de 195 milliards de dollars et les seconds à près de 588 milliards sur dix ans. Il ne faut pas additionner ces grandeurs : la remise en état des biens détruits entre déjà dans une partie du calcul des besoins.",
+          "L’évaluation conjointe RDNA5 distingue trois mesures. Les dommages directs (plus de 195 milliards de dollars à fin 2025) concernent les biens détruits ou dégradés. Les pertes décrivent l’activité économique perturbée. Les besoins (environ 588 milliards sur dix ans) évaluent ce qu’il faudrait financer pour rétablir les services et reconstruire. Additionner les trois mélangerait des biens, des flux économiques et un coût futur.",
           "Les besoins les plus importants concernent les transports (plus de 96 milliards de dollars), l’énergie (près de 91) et le logement (près de 90). Le logement illustre le lien entre ces postes : réparer un immeuble ne suffit pas si les services essentiels et les moyens de rejoindre un emploi ne suivent pas. Les montants ne sont ni un budget garanti ni une prévision de l’aide qui sera effectivement versée."
         ],
         "refs": [
-          "rdna"
+          "rdna",
+          "rdnamethod"
         ]
       },
       {
@@ -348,7 +349,7 @@ export const ukraine: Dossier = {
         "Ukraine (guerre depuis 2014)",
         "Bosnie-Herzégovine (1992–1995)"
       ],
-      "note": "Les chiffres ne sont pas strictement comparables : périodes, tailles de population, couverture et catégories diffèrent. On ne calcule ni ratio ni classement entre ces valeurs.",
+      "note": "Les nombres ne mesurent ni la même phase de la guerre ni la même population. Ce que l’on peut comparer, ce sont les obstacles au retour : être autorisé à revenir ne garantit ni un logement ni des services.",
       "rows": [
         {
           "label": "Périmètre du relevé",
@@ -369,13 +370,14 @@ export const ukraine: Dossier = {
           ]
         },
         {
-          "label": "Réponse et retour",
-          "a": "Protection temporaire dans l’UE ; les retours volontaires dépendent de la sécurité et du rétablissement des services.",
-          "b": "L’accord de Dayton met fin à la guerre et donne au HCR un rôle dans le retour des réfugiés et déplacés.",
+          "label": "Quel cadre pour le retour ?",
+          "a": "Le droit au séjour temporaire dans l’UE protège pendant l’exil. Le HCR examine séparément les conditions d’un retour volontaire et sûr.",
+          "b": "L’annexe 7 de Dayton reconnaît le droit de rentrer chez soi, de retrouver ses biens ou d’être indemnisé si la restitution est impossible.",
           "refs": [
             "unhcr",
             "protection",
-            "bosnie"
+            "bosnie",
+            "dayton"
           ]
         }
       ]
@@ -414,10 +416,11 @@ export const ukraine: Dossier = {
       },
       {
         "question": "Quelle est la différence entre un réfugié et un déplacé interne ?",
-        "answer": "Un déplacé interne a fui son lieu de vie mais reste dans son pays. Un réfugié se trouve hors de son pays. Une protection temporaire est un statut administratif dans un territoire donné ; elle ne se rajoute pas aux chiffres mondiaux sans vérifier le recoupement.",
+        "answer": "Un déplacé interne a fui son lieu de vie mais reste dans son pays. Un réfugié a franchi une frontière et a besoin d’une protection internationale. La protection temporaire est un statut administratif dans un territoire donné ; la statistique européenne peut recouper le décompte mondial du HCR.",
         "refs": [
           "unhcr",
-          "eurostat"
+          "eurostat",
+          "definition"
         ]
       },
       {
@@ -542,6 +545,84 @@ export const ukraine: Dossier = {
         "url": "https://www.unhcr.org/news/un-refugee-agency-help-bosnia-set-up-asylum-system",
         "label": "HCR · Bosnie-Herzégovine, bilan rétrospectif",
         "detail": "Bilan du déracinement à la fin de la guerre et rôle de l’agence après Dayton."
+      },
+      {
+        "id": "definition",
+        "url": "https://www.unhcr.org/refugee-statistics/methodology/definition",
+        "label": "HCR · Définitions statistiques",
+        "detail": "Catégories de protection et distinction entre réfugiés et déplacés internes."
+      },
+      {
+        "id": "rdnamethod",
+        "url": "https://documents1.worldbank.org/curated/en/099022026094036395/pdf/P51449922f93f3a-4278-42bc-b907-db9553d12069.pdf#page=6",
+        "label": "Évaluation RDNA5 · Définitions",
+        "detail": "Rapport, p. 6 : dommages, pertes économiques et besoins de relèvement."
+      },
+      {
+        "id": "securite",
+        "url": "https://main.un.org/securitycouncil/en/content/highlights-2022",
+        "label": "Conseil de sécurité de l’ONU · Bilan 2022",
+        "detail": "Veto au Conseil et convocation d’une session extraordinaire de l’Assemblée générale."
+      },
+      {
+        "id": "dayton",
+        "url": "https://www.ohr.int/dayton-peace-agreement/annex-7-2/",
+        "label": "Accords de Dayton · Annexe 7",
+        "detail": "Droit au retour, restitution du logement ou indemnisation quand elle est impossible."
+      }
+    ],
+    "reading": [
+      {
+        "note": "Lire une carte",
+        "title": "Une zone occupée n’est pas une frontière reconnue",
+        "explanation": "Une carte peut montrer qui administre de fait un territoire, qui le revendique ou à quel État il appartient selon les frontières reconnues. En Ukraine, ces trois informations ne se superposent pas.",
+        "check": "Regardez d’abord la légende et la date : la couleur désigne-t-elle un contrôle, une revendication ou une frontière ?",
+        "refs": [
+          "crimee",
+          "cedh",
+          "annexions"
+        ]
+      },
+      {
+        "note": "Lire un bilan",
+        "title": "18 342 civils tués recensés : un bilan minimum",
+        "explanation": "Le HCDH indique ce qu’il a pu documenter en Ukraine de février 2022 à fin novembre 2026. Quand l’accès à une zone est limité, la vérification l’est aussi. Les pertes militaires et les décès indirects ne figurent pas dans ce chiffre.",
+        "check": "Un chiffre daté et précis peut être un minimum, pas une mesure exhaustive.",
+        "refs": [
+          "ohchr"
+        ]
+      },
+      {
+        "note": "Suivre les déplacements",
+        "title": "Une personne peut figurer dans deux séries",
+        "explanation": "Le HCR estime le nombre de réfugiés à l’étranger ; Eurostat compte les personnes sous protection temporaire dans l’UE à une autre date. Une personne accueillie en France sous ce régime peut entrer dans les deux séries.",
+        "check": "N’additionnez pas les chiffres du HCR et d’Eurostat : ils ne comptent pas deux populations disjointes.",
+        "refs": [
+          "unhcr",
+          "eurostat",
+          "definition"
+        ]
+      },
+      {
+        "note": "Lire un coût",
+        "title": "Un même immeuble peut entrer dans trois calculs",
+        "explanation": "Si un immeuble est détruit, le bâtiment perdu relève des dommages ; les loyers qu’il ne produit plus illustrent une perte économique ; le budget pour remplacer les logements relève des besoins. L’évaluation RDNA5 mesure ces trois choses séparément.",
+        "check": "588 Md$ sur dix ans : une estimation des besoins à fin 2025, pas le total de trois colonnes ni une aide promise.",
+        "refs": [
+          "rdna",
+          "rdnamethod"
+        ]
+      },
+      {
+        "note": "Lire un vote",
+        "title": "141 voix à l’ONU ne valent pas une décision du Conseil de sécurité",
+        "explanation": "En février 2022, un veto russe bloque un projet au Conseil de sécurité. Le Conseil renvoie le débat à une session extraordinaire de l’Assemblée générale, qui condamne l’agression en mars. Le vote de l’Assemblée exprime une position collective ; il ne remplace pas une décision du Conseil.",
+        "check": "Pour savoir ce que change une résolution, identifiez l’organe qui la vote avant de regarder le nombre de voix.",
+        "refs": [
+          "securite",
+          "agression",
+          "votes"
+        ]
       }
     ]
   },
@@ -866,11 +947,12 @@ export const ukraine: Dossier = {
       {
         "title": "US$588 billion: what needs to be rebuilt?",
         "paragraphs": [
-          "The joint RDNA5 assessment separates physical damage already sustained from future recovery needs. At the end of 2025, it put the former at more than US$195 billion and the latter at nearly US$588 billion over ten years. These figures should not be added: repairing destroyed assets already accounts for part of the needs estimate.",
+          "The joint RDNA5 uses three measures. Direct damage (more than US$195 billion as of the end of 2025) concerns damaged or destroyed assets. Losses reflect disrupted economic activity. Needs (about US$588 billion over ten years) estimate what it would take to restore services and rebuild. Adding them would mix assets, economic flows and future spending.",
           "The largest needs are in transport (more than US$96 billion), energy (nearly US$91 billion) and housing (nearly US$90 billion). Housing shows how these categories interact: rebuilding an apartment block is not enough if essential services and access to jobs do not recover. These estimates are neither a guaranteed budget nor a forecast of the aid that will be paid."
         ],
         "refs": [
-          "rdna"
+          "rdna",
+          "rdnamethod"
         ]
       },
       {
@@ -892,7 +974,7 @@ export const ukraine: Dossier = {
         "Ukraine (war since 2014)",
         "Bosnia and Herzegovina (1992–1995)"
       ],
-      "note": "The figures are not directly comparable: time periods, population sizes, coverage and categories differ. They are not used to calculate a ratio or ranking.",
+      "note": "These counts cover different populations and stages of war. What we can compare are the barriers to return: permission to go back does not guarantee a home or access to services.",
       "rows": [
         {
           "label": "Reference period",
@@ -913,13 +995,14 @@ export const ukraine: Dossier = {
           ]
         },
         {
-          "label": "Response and return",
-          "a": "Temporary protection in the EU; voluntary returns depend on safety and the restoration of services.",
-          "b": "The Dayton agreement ends the war and gives UNHCR a role in the return of refugees and displaced people.",
+          "label": "What framework governs return?",
+          "a": "Temporary residence in the EU provides protection while displaced. UNHCR separately assesses the conditions for safe, voluntary return.",
+          "b": "Dayton’s Annex 7 recognises the right to return home, recover property or receive compensation if restitution is not possible.",
           "refs": [
             "unhcr",
             "protection",
-            "bosnie"
+            "bosnie",
+            "dayton"
           ]
         }
       ]
@@ -958,10 +1041,11 @@ export const ukraine: Dossier = {
       },
       {
         "question": "What is the difference between a refugee and an internally displaced person?",
-        "answer": "Internally displaced people have fled home but remain in their country. Refugees are outside their country. Temporary protection is an administrative status in a given area; it cannot be added to global refugee data without checking for overlap.",
+        "answer": "An internally displaced person has fled home but stays in their country. A refugee has crossed a border and needs international protection. Temporary protection is a legal status in a given area; the European count can overlap with UNHCR’s global estimate.",
         "refs": [
           "unhcr",
-          "eurostat"
+          "eurostat",
+          "definition"
         ]
       },
       {
@@ -1086,6 +1170,84 @@ export const ukraine: Dossier = {
         "url": "https://www.unhcr.org/news/un-refugee-agency-help-bosnia-set-up-asylum-system",
         "label": "UNHCR · Bosnia and Herzegovina retrospective",
         "detail": "Displacement at the end of the war and the agency’s role after Dayton."
+      },
+      {
+        "id": "definition",
+        "url": "https://www.unhcr.org/refugee-statistics/methodology/definition",
+        "label": "UNHCR · Statistical definitions",
+        "detail": "Protection categories and the distinction between refugees and internally displaced people."
+      },
+      {
+        "id": "rdnamethod",
+        "url": "https://documents1.worldbank.org/curated/en/099022026094036395/pdf/P51449922f93f3a-4278-42bc-b907-db9553d12069.pdf#page=6",
+        "label": "RDNA5 assessment · Definitions",
+        "detail": "Report, p. 6: damage, economic losses and recovery needs."
+      },
+      {
+        "id": "securite",
+        "url": "https://main.un.org/securitycouncil/en/content/highlights-2022",
+        "label": "UN Security Council · Highlights 2022",
+        "detail": "Security Council veto and referral to an emergency session of the General Assembly."
+      },
+      {
+        "id": "dayton",
+        "url": "https://www.ohr.int/dayton-peace-agreement/annex-7-2/",
+        "label": "Dayton Peace Agreement · Annex 7",
+        "detail": "Right to return, property restitution or compensation where restitution is not possible."
+      }
+    ],
+    "reading": [
+      {
+        "note": "Read the map",
+        "title": "Occupation does not redraw a recognised border",
+        "explanation": "A map can show who actually controls a territory, who claims it or which state it belongs to within recognised borders. In Ukraine, those three things do not coincide.",
+        "check": "Start with the legend and the date: does the colour show control, a claim or a border?",
+        "refs": [
+          "crimee",
+          "cedh",
+          "annexions"
+        ]
+      },
+      {
+        "note": "Read a casualty count",
+        "title": "18,342 verified civilian deaths is not the full toll",
+        "explanation": "OHCHR records what it could verify in Ukraine from February 2022 through November 2026. Where access is limited, so is verification. This figure excludes military casualties and indirect deaths.",
+        "check": "A precise, dated figure can still be a minimum rather than a complete count.",
+        "refs": [
+          "ohchr"
+        ]
+      },
+      {
+        "note": "Track displacement",
+        "title": "One person can appear in two datasets",
+        "explanation": "UNHCR estimates the number of refugees abroad; Eurostat counts people under temporary protection in the EU at a different date. Someone granted that status in France can appear in both datasets.",
+        "check": "Do not add UNHCR and Eurostat figures: they do not count two separate populations.",
+        "refs": [
+          "unhcr",
+          "eurostat",
+          "definition"
+        ]
+      },
+      {
+        "note": "Read a cost estimate",
+        "title": "The same building can enter three calculations",
+        "explanation": "If a building is destroyed, the asset lost is damage; rent it no longer generates illustrates an economic loss; the budget needed to replace the homes is a recovery need. RDNA5 measures all three separately.",
+        "check": "US$588 billion over ten years: estimated needs as of the end of 2025, not a sum of the three measures or a funding pledge.",
+        "refs": [
+          "rdna",
+          "rdnamethod"
+        ]
+      },
+      {
+        "note": "Read a vote",
+        "title": "141 UN votes are not a Security Council decision",
+        "explanation": "In February 2022, a Russian veto blocked a draft Security Council resolution. The Council called an emergency General Assembly session, which condemned the aggression in March. The Assembly expressed a collective position; it did not substitute for a Council decision.",
+        "check": "To understand what a resolution changes, identify the body that adopted it before counting the votes.",
+        "refs": [
+          "securite",
+          "agression",
+          "votes"
+        ]
       }
     ]
   }

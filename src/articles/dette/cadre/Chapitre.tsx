@@ -21,11 +21,13 @@ export function Chapitre({
   id,
   titre,
   reponse,
+  permalinkLabel,
   children,
 }: {
   id: string;
   titre: string;
   reponse?: React.ReactNode;
+  permalinkLabel?: string;
   children: React.ReactNode;
 }) {
   const chapitres = useContext(ChapitresContext);
@@ -36,7 +38,7 @@ export function Chapitre({
         <span className="dos-chap-n">{String(rang).padStart(2, "0")}</span>
         <h2 id={`${id}-t`}>
           {titre}
-          <a className="dos-perma" href={`#${id}`} aria-label={`Lien vers « ${titre} »`}>
+          <a className="dos-perma" href={`#${id}`} aria-label={permalinkLabel ?? `Lien vers « ${titre} »`}>
             #
           </a>
         </h2>

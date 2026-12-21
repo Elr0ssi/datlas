@@ -1,47 +1,58 @@
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowUpRight, Globe2, List, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CalendarDays, ChevronDown, CircleDollarSign, Globe2, HeartPulse, House, MapPin, Ship, Users, type LucideIcon } from "lucide-react";
 import { adresseDossier, DOSSIERS_CONFLITS, type EntreeDossier } from "@/data/dossiers/registre";
 import type { LangueDossier } from "@/data/dossiers/types";
-import { EnTete, Pied } from "@/components/concept/pieces";
+import { ArticleLong } from "@/articles/dette/cadre/ArticleLong";
+import { Chapitre } from "@/articles/dette/cadre/Chapitre";
+import { ChiffresCles } from "@/articles/dette/cadre/ChiffresCles";
 import { JsonLd } from "@/components/seo/Elements";
+import { CarrouselDossier } from "./CarrouselDossier";
 import { schemaDossier } from "./seo";
-import "@/components/concept/concept.css";
 import "./dossier-conflit.css";
 
 const textes = {
   fr: {
-    back: "Tous les articles", somm: "Dans ce dossier", key: "Chiffres clés", timeline: "Chronologie",
-    timelineText: "Les grandes étapes pour suivre le conflit dans son contexte.", actors: "Acteurs et camps",
-    actorsText: "Un belligérant, un pays qui apporte son soutien et une organisation internationale n’ont pas le même rôle. Cette sélection distingue les principaux acteurs et leur place dans le conflit.",
+    home: "Accueil", back: "Articles", somm: "Dans ce dossier", key: "Chiffres clés", timeline: "Chronologie",
+    timelineText: "Une fiche par moment charnière. Suivez les événements dans l’ordre et repérez ce que chacun change.", actors: "Acteurs et camps",
+    actorsText: "Combattre, soutenir et assurer une mission humanitaire sont des rôles différents. Les fiches les distinguent.",
     flags: "Les drapeaux servent de repères de lecture. Dans le dossier historique, ils peuvent être contemporains et ne désignent pas les emblèmes des régimes de l’époque.",
     analysis: "Comprendre le conflit", compare: "Comparer", faq: "Questions fréquentes",
-    sources: "Sources et méthode", sourcesText: "Les numéros dans le texte renvoient à cette liste. Chaque chiffre se lit avec sa date, son périmètre et la méthode de sa source.",
+    sources: "Sources et méthode", sourcesText: "Chaque chiffre se lit avec sa date, son périmètre et la méthode de sa source. Les références numérotées pointent vers les documents ci-dessous.",
     method: "La méthode Datlas", assist: "Synthèse Datlas rédigée avec l’aide de l’IA, à partir des sources ci-dessous.",
-    further: "À lire aussi", lang: "Read in English", langName: "English", source: "Source",
-    count: "sources", start: "Aller aux chiffres clés", about: "Dossier de référence",
+    source: "Source", readSource: "Voir toutes les sources", start: "Aller aux chiffres clés", about: "Dossier de référence", check: "Point de vigilance",
+    startReading: "Fiches de lecture", inDepth: "Pour approfondir", linkTo: "Lien vers",
+    scope: "Les valeurs ci-dessous ne décrivent pas toutes la même période ni la même population. Le détail et la source sont indiqués sous chaque chiffre.",
   },
   en: {
-    back: "All articles (French)", somm: "In this dossier", key: "Key figures", timeline: "Timeline",
-    timelineText: "Follow the milestones that put the conflict in context.", actors: "Actors and sides",
-    actorsText: "A party to the war, a country providing support and an international organisation do not play the same role. This selection distinguishes key actors and their part in the conflict.",
+    home: "Home", back: "Articles (French)", somm: "In this dossier", key: "Key figures", timeline: "Timeline",
+    timelineText: "One card for each turning point. Follow the events in order and see what each one changed.", actors: "Actors and sides",
+    actorsText: "Fighting, providing support and carrying out humanitarian work are different roles. The cards distinguish them.",
     flags: "Flags identify countries for the reader. In the historical dossier, they may be modern flags and do not stand for the symbols of wartime regimes.",
     analysis: "Understanding the conflict", compare: "Compare", faq: "Frequently asked questions",
-    sources: "Sources and methodology", sourcesText: "The numbers throughout the article refer to this list. Read each figure with its date, coverage and source methodology.",
+    sources: "Sources and methodology", sourcesText: "Read each figure with its date, coverage and source methodology. The numbered references point to the documents below.",
     method: "The Datlas methodology (French)", assist: "This Datlas analysis was prepared with AI assistance, drawing on the sources below.",
-    further: "Further reading", lang: "Lire en français", langName: "Français", source: "Source",
-    count: "sources", start: "Go to key figures", about: "Datlas dossier",
+    source: "Source", readSource: "See all sources", start: "Go to key figures", about: "Datlas dossier", check: "What to watch for",
+    startReading: "Reading cards", inDepth: "Go deeper", linkTo: "Link to",
+    scope: "The figures below do not all cover the same period or population. Details and sources are listed under each figure.",
   },
 } as const;
+
+const icones: Record<EntreeDossier["id"], LucideIcon[]> = {
+  ukraine: [Users, HeartPulse, House, Globe2, CircleDollarSign, Ship],
+  wwii: [CalendarDays, HeartPulse, Users, Globe2, Users, HeartPulse],
+};
 
 export function DossierConflit({ entree, langue }: { entree: EntreeDossier; langue: LangueDossier }) {
   const d = entree.versions[langue], t = textes[langue], autreLangue = langue === "fr" ? "en" : "fr";
   const urls = new Map(d.sources.map((s, i) => [s.id, { number: i + 1, title: s.label }]));
   const nav = [
-    ["chiffres-cles", t.key], ["chronologie", t.timeline], ["acteurs", t.actors], ["comprendre", t.analysis],
-    ["comparaison", t.compare], ["questions", t.faq], ["sources", t.sources],
+    { id: "chiffres-cles", court: t.key }, { id: "chronologie", court: t.timeline }, { id: "acteurs", court: t.actors },
+    { id: "comprendre", court: t.analysis }, { id: "comparaison", court: t.compare },
+    { id: "questions", court: t.faq }, { id: "sources", court: t.sources },
   ];
   const prochain = DOSSIERS_CONFLITS.find((x) => x.id !== entree.id);
-  const number = entree.id === "ukraine" ? "01" : "02";
+  const periode = entree.id === "ukraine" ? (langue === "fr" ? "Depuis 2014" : "Since 2014") : entree.periode;
+  const lienVers = (titre: string) => `${t.linkTo} « ${titre} »`;
 
   function Notes({ refs }: { refs: string[] }) {
     return <span className="dconf-notes">{[...new Set(refs)].map((id) => {
@@ -50,129 +61,101 @@ export function DossierConflit({ entree, langue }: { entree: EntreeDossier; lang
     })}</span>;
   }
 
-  return <div className="cg">
-    <EnTete />
+  return <>
     <JsonLd data={schemaDossier(entree, langue)} />
-    <main className="dconf-main">
-      <article className={`dconf dconf--${entree.id}`} lang={langue} aria-labelledby="titre-dossier">
-        <header className="dconf-hero">
-          <div className="dconf-hero-inner">
-            <div className="dconf-topline">
-              <Link href="/articles"><ArrowLeft size={16} aria-hidden="true" />{t.back}</Link>
-              <Link href={adresseDossier(entree, autreLangue)} lang={autreLangue} hrefLang={autreLangue}><Globe2 size={16} aria-hidden="true" />{t.lang}</Link>
-            </div>
-            <div className="dconf-cover">
-              <div>
-                <p className="dconf-kicker">{t.about} <span aria-hidden="true">/</span> {d.kicker}</p>
-                <h1 id="titre-dossier">{d.title}</h1>
-                <p className="dconf-deck">{d.summary}</p>
-                <a className="dconf-go" href="#chiffres-cles">{t.start}<ArrowDown size={16} aria-hidden="true" /></a>
-              </div>
-              <div className="dconf-coordinates" aria-hidden="true">
-                <span>DATLAS <i /> {number}</span>
-                <strong>{entree.periode}</strong>
-              </div>
-            </div>
-          </div>
-        </header>
+    <ArticleLong
+      fil={[{ label: t.home, href: "/" }, { label: t.back, href: "/articles" }, { label: d.kicker }]}
+      surtitre={d.title}
+      chiffre={<span aria-hidden="true">{periode}</span>}
+      chapo={d.summary}
+      chapitres={nav}
+      suggestions={prochain ? [{ href: adresseDossier(prochain, langue), titre: prochain.versions[langue].title, rubrique: t.about }] : []}
+      sources={entree.id === "ukraine" ? "OHCHR · UNHCR · World Bank · Eurostat" : "USHMM · IWM · UN · NARA"}
+      actif="Articles"
+      methode="/methodologie"
+      adaptation={{
+        langue,
+        classe: `dconf dconf--${entree.id}`,
+        sourceDetails: <p><a href="#sources">{t.readSource}</a></p>,
+        navigation: <div className="dconf-hero-links">
+          <a className="dos-pour" href="#chiffres-cles">{t.start}<ArrowDown size={16} aria-hidden="true" /></a>
+          <Link className="dos-pour" href={adresseDossier(entree, autreLangue)} lang={autreLangue} hrefLang={autreLangue}><Globe2 size={16} aria-hidden="true" />{autreLangue === "en" ? "Read in English" : "Lire en français"}</Link>
+        </div>,
+      }}
+    >
+      <Chapitre id="chiffres-cles" titre={t.key} reponse={t.scope} permalinkLabel={lienVers(t.key)}>
+        <ChiffresCles cartes={d.stats.map((s, i) => {
+          const Icone = icones[entree.id][i] ?? Users;
+          return { iconeDessinee: <Icone size={20} className="dos-ico" aria-hidden="true" />,
+          valeur: s.value,
+          libelle: s.label,
+          texte: <>{s.detail}<Notes refs={s.refs} /></>,
+          };
+        })} />
+      </Chapitre>
 
-        <div className="dconf-body">
-          <aside className="dconf-sidebar">
-            <nav aria-label={t.somm}>
-              <p><List size={17} aria-hidden="true" />{t.somm}</p>
-              <ol>{nav.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ol>
-            </nav>
-          </aside>
+      <Chapitre id="chronologie" titre={t.timeline} reponse={t.timelineText} permalinkLabel={lienVers(t.timeline)}>
+        <CarrouselDossier id="timeline-cartes" langue={langue} titre={t.timeline} classe="dconf-chronologie"
+          cartes={d.timeline.map((m, i) => ({
+            id: `jalon-${i + 1}`, tag: m.date, titre: m.title, contenu: <p>{m.text}<Notes refs={m.refs} /></p>,
+          }))} />
+      </Chapitre>
 
-          <div className="dconf-story">
-            <section id="chiffres-cles" aria-labelledby="dconf-title-key">
-              <p className="dconf-chapter">01 <span /></p>
-              <h2 id="dconf-title-key">{t.key}</h2>
-              <div className="dconf-stats">
-                {d.stats.map((s) => <div className="dconf-figure" key={s.label}>
-                  <strong>{s.value}</strong><h3>{s.label}</h3>
-                  <p>{s.detail}<Notes refs={s.refs} /></p>
-                </div>)}
-              </div>
-            </section>
+      <Chapitre id="acteurs" titre={t.actors} reponse={t.actorsText} permalinkLabel={lienVers(t.actors)}>
+        {d.groups.map((g) => <div className="dconf-camp" key={g.title}>
+          <h3 className="dos-h3"><MapPin size={16} aria-hidden="true" />{g.title}</h3>
+          <ul className="dconf-actors">
+            {g.actors.map((a) => <li key={a.name}>
+              <h4>{a.flag && <span className="dconf-flag" aria-hidden="true">{a.flag}</span>}{a.name}</h4>
+              <p>{a.role}<Notes refs={a.refs} /></p>
+            </li>)}
+          </ul>
+        </div>)}
+        <p className="dos-notule">{t.flags}</p>
+      </Chapitre>
 
-            <section id="chronologie" aria-labelledby="dconf-title-timeline">
-              <p className="dconf-chapter">02 <span /></p>
-              <h2 id="dconf-title-timeline">{t.timeline}</h2>
-              <p className="dconf-intro">{t.timelineText}</p>
-              <ol className="dconf-timeline">
-                {d.timeline.map((m) => <li key={m.title}>
-                  <p className="dconf-milestone">{m.date}</p>
-                  <div><h3>{m.title}</h3><p>{m.text}<Notes refs={m.refs} /></p></div>
-                </li>)}
-              </ol>
-            </section>
-
-            <section id="acteurs" aria-labelledby="dconf-title-actors">
-              <p className="dconf-chapter">03 <span /></p>
-              <h2 id="dconf-title-actors">{t.actors}</h2>
-              <p className="dconf-intro">{t.actorsText}</p>
-              {d.groups.map((g) => <div className="dconf-camp" key={g.title}>
-                <h3><MapPin size={16} aria-hidden="true" />{g.title}</h3>
-                <ul className="dconf-actors">
-                  {g.actors.map((a) => <li key={a.name}>
-                    <h4>{a.flag && <span className="dconf-flag" aria-hidden="true">{a.flag}</span>}{a.name}</h4>
-                    <p>{a.role}<Notes refs={a.refs} /></p>
-                  </li>)}
-                </ul>
-              </div>)}
-              <p className="dconf-aside">{t.flags}</p>
-            </section>
-
-            <section id="comprendre" aria-labelledby="dconf-title-understand">
-              <p className="dconf-chapter">04 <span /></p>
-              <h2 id="dconf-title-understand">{t.analysis}</h2>
-              <div className="dconf-analyses">
-                {d.sections.map((s, i) => <div key={s.title}>
-                  <p className="dconf-smallnum" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
-                  <h3>{s.title}</h3>
-                  {s.paragraphs.map((p, j) => <p key={j}>{p}{j === s.paragraphs.length - 1 && <Notes refs={s.refs} />}</p>)}
-                </div>)}
-              </div>
-            </section>
-
-            <section id="comparaison" aria-labelledby="dconf-title-comparison">
-              <p className="dconf-chapter">05 <span /></p>
-              <h2 id="dconf-title-comparison">{d.comparison.title}</h2>
-              <p className="dconf-intro">{d.comparison.intro}</p>
-              <table className="dconf-table" aria-labelledby="dconf-title-comparison" aria-describedby="dconf-compare-note">
-                <thead><tr>{d.comparison.columns.map((h) => <th scope="col" key={h}>{h}</th>)}</tr></thead>
-                <tbody>{d.comparison.rows.map((r) => <tr key={r.label}><th scope="row">{r.label}<Notes refs={r.refs} /></th><td>{r.a}</td><td>{r.b}</td></tr>)}</tbody>
-              </table>
-              <p className="dconf-aside" id="dconf-compare-note">{d.comparison.note}</p>
-            </section>
-
-            <section id="questions" aria-labelledby="dconf-title-faq">
-              <p className="dconf-chapter">06 <span /></p>
-              <h2 id="dconf-title-faq">{t.faq}</h2>
-              <div className="dconf-faq">
-                {d.faq.map((q) => <details key={q.question}><summary>{q.question}</summary><p>{q.answer}<Notes refs={q.refs} /></p></details>)}
-              </div>
-            </section>
-
-            <section id="sources" aria-labelledby="dconf-title-sources">
-              <p className="dconf-chapter">07 <span /></p>
-              <h2 id="dconf-title-sources">{t.sources}</h2>
-              <p className="dconf-intro">{t.sourcesText}</p>
-              <ol className="dconf-sources">
-                {d.sources.map((s, i) => <li id={`source-${s.id}`} key={s.id}>
-                  <span className="dconf-ref" aria-hidden="true">{i + 1}</span>
-                  <div><a href={s.url}>{s.label}<ArrowUpRight size={14} aria-hidden="true" /></a><p>{s.detail}</p></div>
-                </li>)}
-              </ol>
-              <p className="dconf-aside">{t.assist} <Link href="/methodologie">{t.method}</Link>.</p>
-            </section>
-
-            {prochain && <div className="dconf-related"><span>{t.further}</span><Link href={adresseDossier(prochain, langue)}>{prochain.versions[langue].title}<ArrowUpRight size={18} aria-hidden="true" /></Link></div>}
-          </div>
+      <Chapitre id="comprendre" titre={t.analysis} permalinkLabel={lienVers(t.analysis)}>
+        {d.reading.length > 0 && <>
+          <h3 className="dos-h3 dconf-reading-title">{t.startReading}</h3>
+          <CarrouselDossier id="fiches-lecture" verticale langue={langue} titre={t.startReading} cartes={d.reading.map((f, i) => ({
+            id: `fiche-${i + 1}`, tag: f.note, titre: f.title, contenu: <>
+              <p>{f.explanation}<Notes refs={f.refs} /></p>
+              <div className="dconf-check"><strong>{t.check}</strong><p>{f.check}</p></div>
+            </>,
+          }))} />
+        </>}
+        <h3 className="dos-h3">{t.inDepth}</h3>
+        <div className="dconf-analyses">
+          {d.sections.map((s) => <div key={s.title}>
+            <h4>{s.title}</h4>
+            {s.paragraphs.map((p, j) => <p key={j}>{p}{j === s.paragraphs.length - 1 && <Notes refs={s.refs} />}</p>)}
+          </div>)}
         </div>
-      </article>
-    </main>
-    <Pied />
-  </div>;
+      </Chapitre>
+
+      <Chapitre id="comparaison" titre={d.comparison.title} reponse={d.comparison.intro} permalinkLabel={lienVers(t.compare)}>
+        <table className="dconf-table" aria-labelledby="comparaison-t" aria-describedby="dconf-compare-note">
+          <thead><tr>{d.comparison.columns.map((h) => <th scope="col" key={h}>{h}</th>)}</tr></thead>
+          <tbody>{d.comparison.rows.map((r) => <tr key={r.label}><th scope="row">{r.label}<Notes refs={r.refs} /></th><td>{r.a}</td><td>{r.b}</td></tr>)}</tbody>
+        </table>
+        <p className="dos-notule" id="dconf-compare-note">{d.comparison.note}</p>
+      </Chapitre>
+
+      <Chapitre id="questions" titre={t.faq} permalinkLabel={lienVers(t.faq)}>
+        <div className="dos-faq">
+          {d.faq.map((q) => <details key={q.question}><summary><span>{q.question}</span><ChevronDown size={18} aria-hidden="true" /></summary><p>{q.answer}<Notes refs={q.refs} /></p></details>)}
+        </div>
+      </Chapitre>
+
+      <Chapitre id="sources" titre={t.sources} reponse={t.sourcesText} permalinkLabel={lienVers(t.sources)}>
+        <ol className="dconf-sources">
+          {d.sources.map((s, i) => <li id={`source-${s.id}`} key={s.id}>
+            <span className="dconf-ref" aria-hidden="true">{i + 1}</span>
+            <div><a href={s.url}>{s.label}<ArrowUpRight size={14} aria-hidden="true" /></a><p>{s.detail}</p></div>
+          </li>)}
+        </ol>
+        <p className="dos-notule">{t.assist} <Link href="/methodologie">{t.method}</Link>.</p>
+      </Chapitre>
+    </ArticleLong>
+  </>;
 }

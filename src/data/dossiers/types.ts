@@ -11,6 +11,7 @@ export interface VersionDossier {
   stats: ({ value: string; label: string; detail: string } & References)[];
   timeline: ({ date: string; title: string; text: string } & References)[];
   groups: { title: string; actors: ({ name: string; flag?: string; role: string } & References)[] }[];
+  reading: ({ note: string; title: string; explanation: string; check: string } & References)[];
   sections: ({ title: string; paragraphs: string[] } & References)[];
   comparison: {
     title: string;
