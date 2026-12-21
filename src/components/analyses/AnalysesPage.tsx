@@ -38,6 +38,7 @@ import type { Repere } from "@/data/concept/conceptGeo";
 import "@/components/concept/concept.css";
 import "./analyses.css";
 import "./accueil-immersif.css";
+import { SceneComparaison, SceneOuverture, ScenePIB, SceneRoutes, SceneSuez, type DonneesRecit } from "./ScenesAccueil";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ANALYSES, LA PAGE D'ACCUEIL DE DEMAIN, EN ESSAI
@@ -52,6 +53,7 @@ export type ClassementsAccueil = Record<"pib" | "pibHab" | "dette" | "population
 
 export interface Props {
   reperes: Repere[];
+  recit?: DonneesRecit;
   classements: ClassementsAccueil;
   rangDetteFrance: { rang: number; n: number } | null;
   annee: number;
@@ -709,6 +711,53 @@ export function AnalysesPage(props: Props) {
   const pause = useRubriquesEnPause();
   const racine = useRef<HTMLDivElement>(null);
   useApparitions(racine);
+  if (props.recit && props.variante !== "texte" && !props.ouvertureTest) {
+    const pib = props.reperes.find(r => r.nom === "PIB mondial");
+    const pop = props.reperes.find(r => r.nom === "Population");
+    return (
+      <div className="cg ax ax-ed ax-recits" ref={racine}>
+        <EnTete />
+        <main>
+          <SceneOuverture reperes={[
+            { libelle:"PIB couvert", valeur:pib?.valeur ?? "–", note:pib?.note ?? String(props.pib.annee) },
+            { libelle:"Population couverte", valeur:pop?.valeur ?? "–", note:pop?.note ?? String(props.annee) },
+          ]}/>
+          <SceneRoutes/>
+          <ScenePIB asie={props.recit.asie}/>
+          <div className="ax-scene ax-scene-direct">
+            <div className="ax-scene-interieur">
+              <DonneesCles pib={props.pib} population={props.population} variante="C" lisibles/>
+            </div>
+          </div>
+          <SceneSuez pause={pause}/>
+          <div className="ax-scene ax-scene-articles">
+            <div className="ax-scene-interieur">
+              <Phares cartes={props.une} pause={pause}/>
+            </div>
+          </div>
+          <SceneComparaison pays={props.recit.comparaison}/>
+          <div className="ax-scene ax-scene-classements">
+            <div className="ax-scene-interieur">
+              <Classements classements={props.classements} annee={props.annee}/>
+            </div>
+          </div>
+          <div className="ax-col ax-scenes-fin">
+            <GlobesCarrousel globes={props.globes} pause={pause}/>
+            <Presentation pause={pause}/>
+            <ForumAccueil debats={props.debats} pause={pause}/>
+            <Pourquoi dette={props.dette} rang={props.rangDetteFrance} annee={props.annee}/>
+            {PRESSE_MONDE.some(c=>!c.exemple) && <PresseCarousel
+              id="presse" titre="Ils en parlent"
+              intro="Les grands médias qui traitent de ces sujets : nos sources, et de quoi aller plus loin."
+              citations={PRESSE_MONDE}/>}
+            <Fonctionnement/>
+            <div className="sg ax-faq"><Faq titre="Questions fréquentes" questions={FAQ_ACCUEIL}/></div>
+          </div>
+        </main>
+        <Pied />
+      </div>
+    );
+  }
 
   return (
     <div className="cg ax ax-ed" ref={racine}>

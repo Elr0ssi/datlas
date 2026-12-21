@@ -1,4 +1,7 @@
 import "server-only";
+import { paysParNom } from "@/data/seo/pays";
+import { indicateurParSlug } from "@/data/seo/classements";
+import { comparables, type PaysCompare, type Relief } from "@/app/lab/datlas-home-v2/config";
 import menu from "./test-header.module.css";
 import { EnTete } from "@/components/concept/pieces";
 import { AnalysesPage, type ClassementsAccueil } from "@/components/analyses/AnalysesPage";
@@ -155,6 +158,17 @@ export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: 
   const pib = pibMonde();
   const c = compteurDemo();
   const une = cartesUne();
+  const indicateurPIB = indicateurParSlug("pib")!;
+  const reliefParNom = (nom: string): Relief[] => {
+    const pays = paysParNom(nom);
+    if (!pays?.pib || pays.pib.v <= 0) return [];
+    return [{ asie: true, nom, fr: pays.fr, valeur: pays.pib.v, texte: indicateurPIB.fmt(pays.pib.v),
+      annee: pays.pib.annee, href: "/pays/" + pays.slug }];
+  };
+  const comparaison = comparables
+    .filter(p=>p.nom==="France" || p.nom==="Brazil")
+    .flatMap(({ nom, geo, centre }): PaysCompare[] => reliefParNom(nom)
+      .map(({ asie: _asie, ...p })=>({...p,geo:geo??nom,centre})));
   // L'accueil n'affiche que huit lignes par indicateur : ne pas sérialiser le socle complet.
   const fiches = Object.values(pays);
   const lignes = (id: keyof ClassementsAccueil) => fiches
@@ -179,6 +193,7 @@ export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: 
         debats={debatsAccueil()}
         globes={globesAccueil(pays, annee, pib.total, c.population)}
         reperes={liste}
+        recit={{ asie: ["China", "Japan", "India"].flatMap(reliefParNom), comparaison }}
         classements={classements}
         rangDetteFrance={rangDetteFrance}
         annee={annee}

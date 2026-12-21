@@ -265,16 +265,18 @@ body:has(.cg) { background: #05080c; }
   transform: none;
   transition: opacity 0.6s ease calc(var(--i, 0) * 45ms + 160ms), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 45ms + 160ms), color 0.25s;
 }
-/* Au survol, le texte se soulève d'un souffle et prend toute son encre. */
+/* La pastille se déplace, mais le libellé garde sa taille, sa graisse et sa position. */
 .cg-header-ouvert .cg-nav a[href]:hover,
+.cg-header-ouvert .cg-nav a:focus-visible { color: var(--encre); }
 .cg-header-ouvert .cg-nav a:focus-visible {
-  color: var(--encre);
-  transform: translateY(-1px);
-  transition: opacity 0s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s;
-  outline: none;
+  outline: 2px solid var(--mn-vif-2);
+  outline-offset: -2px;
 }
-.cg-header .cg-nav a.cg-nav-on,
-.cg-header .cg-nav a.cg-nav-on:hover { color: #fff; background: linear-gradient(135deg, var(--mn-vif), var(--mn-vif-2)); box-shadow: 0 10px 22px -12px var(--mn-vif); }
+.cg-header .cg-nav a.cg-nav-on {
+  color: var(--encre);
+  background: color-mix(in srgb, var(--mn-vif) 14%, var(--fond));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mn-vif) 24%, transparent);
+}
 .cg-nav-bientot { color: var(--encre-3); cursor: default; }
 .cg-nav-bientot em {
   font-style: normal;
@@ -1630,8 +1632,6 @@ body:has(.cg) { background: #05080c; }
 /* ═══════════════════════════════════════════════════════════════════════════
    LA PAGE ÉCONOMIE
    ═══════════════════════════════════════════════════════════════════════════ */
-
-.cg-nav-on { color: #fff !important; }
 
 .cg-eco-haut { padding-top: clamp(120px, 15vh, 180px); padding-bottom: clamp(26px, 3.5vh, 48px); }
 .cg-eco-h1 { margin-top: 14px; max-width: none; font-size: clamp(34px, 4.6vw, 64px); text-wrap: balance; }
@@ -4628,8 +4628,11 @@ body:has(.cg) { background: #05080c; }
   }
   @media (max-width: 370px) { .cg-bas a { font-size: 9.5px; } }
   .cg-bas a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cg-bas a[href]:active { transform: scale(0.94); }
-  .cg-bas a.on { color: #fff; background: linear-gradient(135deg, #5b2de0, #8a5cff); box-shadow: 0 8px 18px -10px rgba(91, 45, 224, 0.9); }
+  .cg-bas a.on {
+    color: var(--encre);
+    background: color-mix(in srgb, #7c4dff 15%, var(--fond));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, #7c4dff 28%, transparent);
+  }
   .cg-bas-cache { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom))); opacity: 0; }
   /* La page finit au-dessus de la barre, jamais dessous. */
   .cg:has(.cg-bas) { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
