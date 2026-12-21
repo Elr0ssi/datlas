@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { adresseDossier, type EntreeDossier } from "@/data/dossiers/registre";
 import type { LangueDossier } from "@/data/dossiers/types";
+import { GRAPHIQUES_DOSSIERS } from "@/data/dossiers/graphiques";
 import { ID_ORGANISATION, urlAbs } from "@/lib/site";
 import { schemaFil } from "@/components/seo/Elements";
 
@@ -49,7 +50,10 @@ export function schemaDossier(entree: EntreeDossier, langue: LangueDossier) {
       author: { "@id": ID_ORGANISATION },
       publisher: { "@id": ID_ORGANISATION },
       image: [imageDossier(entree, langue)],
-      citation: article.sources.map((s) => s.url),
+      citation: [...new Set([
+        ...article.sources.map((s) => s.url),
+        ...GRAPHIQUES_DOSSIERS[entree.id].flatMap((g) => g.sources.map((s) => s.url)),
+      ])],
     },
     schemaFil([{ label: "Datlas", url: urlAbs("/") }, { label: "Articles", url: urlAbs("/articles") }, { label: article.title, url }]),
   ];

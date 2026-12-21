@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, CalendarDays, ChevronDown, CircleDollarSign, Globe2, HeartPulse, House, MapPin, Ship, Users, type LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CalendarDays, ChevronDown, CircleDollarSign, Globe2, HeartPulse, House, Ship, Users, type LucideIcon } from "lucide-react";
 import { adresseDossier, DOSSIERS_CONFLITS, type EntreeDossier } from "@/data/dossiers/registre";
 import type { LangueDossier } from "@/data/dossiers/types";
 import { ArticleLong } from "@/articles/dette/cadre/ArticleLong";
@@ -7,14 +7,17 @@ import { Chapitre } from "@/articles/dette/cadre/Chapitre";
 import { ChiffresCles } from "@/articles/dette/cadre/ChiffresCles";
 import { JsonLd } from "@/components/seo/Elements";
 import { CarrouselDossier } from "./CarrouselDossier";
+import { GraphiquesDossier } from "./GraphiquesDossier";
+import { FichesActeurs } from "./FichesActeurs";
+import { GRAPHIQUES_DOSSIERS } from "@/data/dossiers/graphiques";
 import { schemaDossier } from "./seo";
 import "./dossier-conflit.css";
 
 const textes = {
   fr: {
-    home: "Accueil", back: "Articles", somm: "Dans ce dossier", key: "Chiffres clés", timeline: "Chronologie",
+    home: "Accueil", back: "Articles", somm: "Dans ce dossier", key: "Chiffres clés", graph: "En graphiques", timeline: "Chronologie",
     timelineText: "Une fiche par moment charnière. Suivez les événements dans l’ordre et repérez ce que chacun change.", actors: "Acteurs et camps",
-    actorsText: "Combattre, soutenir et assurer une mission humanitaire sont des rôles différents. Les fiches les distinguent.",
+    actorsText: "Repérez le rôle de chaque acteur en un coup d’œil. Ouvrez une fiche pour lire le détail et sa source.",
     flags: "Les drapeaux servent de repères de lecture. Dans le dossier historique, ils peuvent être contemporains et ne désignent pas les emblèmes des régimes de l’époque.",
     analysis: "Comprendre le conflit", compare: "Comparer", faq: "Questions fréquentes",
     sources: "Sources et méthode", sourcesText: "Chaque chiffre se lit avec sa date, son périmètre et la méthode de sa source. Les références numérotées pointent vers les documents ci-dessous.",
@@ -24,9 +27,9 @@ const textes = {
     scope: "Les valeurs ci-dessous ne décrivent pas toutes la même période ni la même population. Le détail et la source sont indiqués sous chaque chiffre.",
   },
   en: {
-    home: "Home", back: "Articles (French)", somm: "In this dossier", key: "Key figures", timeline: "Timeline",
+    home: "Home", back: "Articles (French)", somm: "In this dossier", key: "Key figures", graph: "Charts", timeline: "Timeline",
     timelineText: "One card for each turning point. Follow the events in order and see what each one changed.", actors: "Actors and sides",
-    actorsText: "Fighting, providing support and carrying out humanitarian work are different roles. The cards distinguish them.",
+    actorsText: "Scan each actor’s role at a glance. Open a card for details and sources.",
     flags: "Flags identify countries for the reader. In the historical dossier, they may be modern flags and do not stand for the symbols of wartime regimes.",
     analysis: "Understanding the conflict", compare: "Compare", faq: "Frequently asked questions",
     sources: "Sources and methodology", sourcesText: "Read each figure with its date, coverage and source methodology. The numbered references point to the documents below.",
@@ -46,7 +49,7 @@ export function DossierConflit({ entree, langue }: { entree: EntreeDossier; lang
   const d = entree.versions[langue], t = textes[langue], autreLangue = langue === "fr" ? "en" : "fr";
   const urls = new Map(d.sources.map((s, i) => [s.id, { number: i + 1, title: s.label }]));
   const nav = [
-    { id: "chiffres-cles", court: t.key }, { id: "chronologie", court: t.timeline }, { id: "acteurs", court: t.actors },
+    { id: "chiffres-cles", court: t.key }, { id: "en-graphiques", court: t.graph }, { id: "chronologie", court: t.timeline }, { id: "acteurs", court: t.actors },
     { id: "comprendre", court: t.analysis }, { id: "comparaison", court: t.compare },
     { id: "questions", court: t.faq }, { id: "sources", court: t.sources },
   ];
@@ -94,6 +97,10 @@ export function DossierConflit({ entree, langue }: { entree: EntreeDossier; lang
         })} />
       </Chapitre>
 
+      <Chapitre id="en-graphiques" titre={t.graph} permalinkLabel={lienVers(t.graph)}>
+        <GraphiquesDossier graphiques={GRAPHIQUES_DOSSIERS[entree.id]} langue={langue} />
+      </Chapitre>
+
       <Chapitre id="chronologie" titre={t.timeline} reponse={t.timelineText} permalinkLabel={lienVers(t.timeline)}>
         <CarrouselDossier id="timeline-cartes" langue={langue} titre={t.timeline} classe="dconf-chronologie"
           cartes={d.timeline.map((m, i) => ({
@@ -102,16 +109,8 @@ export function DossierConflit({ entree, langue }: { entree: EntreeDossier; lang
       </Chapitre>
 
       <Chapitre id="acteurs" titre={t.actors} reponse={t.actorsText} permalinkLabel={lienVers(t.actors)}>
-        {d.groups.map((g) => <div className="dconf-camp" key={g.title}>
-          <h3 className="dos-h3"><MapPin size={16} aria-hidden="true" />{g.title}</h3>
-          <ul className="dconf-actors">
-            {g.actors.map((a) => <li key={a.name}>
-              <h4>{a.flag && <span className="dconf-flag" aria-hidden="true">{a.flag}</span>}{a.name}</h4>
-              <p>{a.role}<Notes refs={a.refs} /></p>
-            </li>)}
-          </ul>
-        </div>)}
-        <p className="dos-notule">{t.flags}</p>
+        <FichesActeurs groups={d.groups} langue={langue} historique={entree.id === "wwii"} notes={(refs) => <Notes refs={refs} />} />
+        {entree.id === "wwii" && <p className="dos-notule">{t.flags}</p>}
       </Chapitre>
 
       <Chapitre id="comprendre" titre={t.analysis} permalinkLabel={lienVers(t.analysis)}>

@@ -90,22 +90,6 @@
 .dconf-analyses h4 { margin: 0 0 .45rem; font-size: 1.04rem; }
 .dconf-analyses p + p { margin-top: .7rem; }
 
-/* Les fiches d’acteurs restent lisibles ensemble et groupées par leur rôle. */
-.dconf-camp .dos-h3 { display: flex; align-items: center; gap: .6rem; }
-.dconf-camp:first-of-type .dos-h3 { margin-top: 0; }
-.dconf-camp svg { color: var(--dos-vif-2); flex: none; }
-.dconf-actors {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: .65rem; list-style: none; margin: 0; padding: 0;
-}
-.dconf-actors li {
-  background: var(--dos-surface-2); border: 1px solid var(--dos-ligne); border-radius: 16px;
-  padding: clamp(12px, 1.8vw, 18px); min-width: 0;
-}
-.dconf-actors h4 { display: flex; align-items: center; gap: .55rem; margin: 0 0 .4rem; line-height: 1.3; }
-.dconf-flag { font-size: 1.1rem; flex: none; }
-.dconf-actors p { margin: 0; color: var(--dos-encre-2); font-size: .92rem; line-height: 1.52; }
-
 .dconf-table {
   width: 100%; table-layout: fixed; border-spacing: 0; border: 1px solid var(--dos-ligne);
   border-radius: 16px; overflow: hidden; font-size: .88rem; line-height: 1.46;
@@ -138,7 +122,6 @@
   .dconf .dos-bento .dos-carte { grid-column: 1; grid-row: auto; }
   .dconf .dos-carte-v { margin-top: .5rem; font-size: clamp(24px, 7vw, 36px); }
   .dconf .dos-c-a .dos-carte-v { margin-top: .65rem; }
-  .dconf-actors { grid-template-columns: 1fr; }
   .dconf-table { font-size: .81rem; }
   .dconf-table :is(th, td) { padding: .55rem .28rem; }
 }
