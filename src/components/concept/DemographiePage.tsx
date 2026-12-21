@@ -61,14 +61,18 @@ function val(v: number | null, unite: MetriqueDemo["unite"]): string {
    Le stock de population et les flux de l'année ont des repères distincts. */
 function TempsReelDemo() {
   const vue = useVu(140);
-  const [lecture, setLecture] = useState<ReturnType<typeof projectionCompteurDemo> | null>(null);
+  const [lecture, setLecture] = useState<{
+    projection: ReturnType<typeof projectionCompteurDemo>;
+    instant: number;
+    depart: number;
+  } | null>(null);
   useEffect(() => {
     let minuterie: ReturnType<typeof setTimeout>;
     function synchroniser() {
       clearTimeout(minuterie);
       const maintenant = Date.now();
       const p = projectionCompteurDemo(maintenant);
-      setLecture(p);
+      setLecture({ projection: p, instant: maintenant, depart: performance.now() });
       const prochain = p.anime ? p.prochainRepere : Date.UTC(new Date(maintenant).getUTCFullYear(), 6, 1);
       const delai = prochain > maintenant ? prochain - maintenant : 86_400_000;
       minuterie = setTimeout(synchroniser, Math.min(86_400_000, delai));
@@ -81,13 +85,17 @@ function TempsReelDemo() {
     };
   }, []);
 
-  const projection = lecture?.anime ? lecture : null;
-  const depuisPopulation = projection ? projection.departPopulation - performance.timeOrigin : 0;
-  const depuisAnnee = projection ? projection.debut - performance.timeOrigin : 0;
+  const donnees = lecture?.projection;
+  const projection = donnees?.anime ? donnees : null;
+  const depuis = lecture?.depart ?? 0;
+  // Le nombre affiché sans animation est la projection à l’ouverture,
+  // pas la valeur du dernier point de référence.
+  const secPopulation = projection && lecture ? (lecture.instant - projection.departPopulation) / 1000 : 0;
+  const secAnnee = projection && lecture ? (lecture.instant - projection.debut) / 1000 : 0;
   const cartes = [
-    { titre: "Population mondiale", mot: "habitants", style: "pib", base: projection?.population ?? 0, debit: projection?.populationParSeconde ?? 0, depuis: depuisPopulation },
-    { titre: "Naissances dans le monde", mot: "naissances", style: "medicales", base: 0, debit: projection?.naissancesParSeconde ?? 0, depuis: depuisAnnee },
-    { titre: "Décès dans le monde", mot: "décès", style: "militaires", base: 0, debit: projection?.decesParSeconde ?? 0, depuis: depuisAnnee },
+    { titre: "Population mondiale", mot: "habitants", style: "pib", base: projection ? projection.population + secPopulation * projection.populationParSeconde : 0, debit: projection?.populationParSeconde ?? 0 },
+    { titre: "Naissances dans le monde", mot: "naissances", style: "medicales", base: secAnnee * (projection?.naissancesParSeconde ?? 0), debit: projection?.naissancesParSeconde ?? 0 },
+    { titre: "Décès dans le monde", mot: "décès", style: "militaires", base: secAnnee * (projection?.decesParSeconde ?? 0), debit: projection?.decesParSeconde ?? 0 },
   ] as const;
 
   return (
@@ -106,7 +114,7 @@ function TempsReelDemo() {
           </p>
         </header>
         <div className="cg-cpt-l" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
-          {cartes.map(({ titre, mot, style, base, debit, depuis }, i) => (
+          {cartes.map(({ titre, mot, style, base, debit }, i) => (
             <div key={titre} className={`cg-cpt v2-cpt v2-cpt-${style}`} style={{ "--i": i } as React.CSSProperties}>
               <span className="cg-cpt-l2">{titre}</span>
               {projection ? (
@@ -116,9 +124,9 @@ function TempsReelDemo() {
                 </>
               ) : (
                 <>
-                  <span className="cg-cpt-v">{i === 0 && lecture?.population != null ? lecture.population.toLocaleString("fr-FR") : "—"}</span>
+                  <span className="cg-cpt-v">{i === 0 && donnees?.population != null ? donnees.population.toLocaleString("fr-FR") : "—"}</span>
                   <span className="cg-cpt-n">
-                    {!lecture ? " " : i === 0 && lecture.annee !== null ? `Projection au 1er juillet ${lecture.annee}` : "Projection indisponible"}
+                    {!lecture ? " " : i === 0 && donnees?.annee != null ? `Projection au 1er juillet ${donnees.annee}` : "Projection indisponible"}
                   </span>
                 </>
               )}
