@@ -336,10 +336,8 @@ export function GlobeEco({
       <div className="ge-metriques" role="tablist" aria-label="Indicateur affiché">
         {FAMILLES.map((f) => {
           const active = !industrieActif && !parlementActif && f.id === famille.id;
-          /* La tête de famille reste allumée quand on regarde l'un de ses
-             membres, et dit lequel : sinon, choisir « Inflation » dans la
-             fiche éteignait « Dette » et l'on ne savait plus où l'on était. */
-          const sous = active && metrique.id !== f.membres[0].id ? metrique.label : null;
+          /* Le filtre conserve le nom de sa famille. L'indicateur précis
+             reste dans la légende de la carte et la fiche pays. */
           return (
             <button
               key={f.id}
@@ -350,7 +348,6 @@ export function GlobeEco({
               onClick={() => { setIndustrieActif(false); setParlementActif(false); onMetrique(f.membres[0].id); }}
             >
               {f.label}
-              {sous && <span className="ge-metrique-sous">{sous}</span>}
             </button>
           );
         })}
@@ -358,13 +355,11 @@ export function GlobeEco({
           className={`ge-metrique${parlementActif ? " ge-metrique-on" : ""}`}
           onClick={() => { setIndustrieActif(false); setParlementActif(true); }}>
           Institutions
-          {parlementActif && <span className="ge-metrique-sous">Femmes au parlement</span>}
         </button>}
         {afficherParlement && anneesIndustrie.length > 0 && <button type="button" role="tab" aria-selected={industrieActif}
           className={`ge-metrique${industrieActif ? " ge-metrique-on" : ""}`}
           onClick={() => { setParlementActif(false); setIndustrieActif(true); }}>
           Industrie
-          {industrieActif && <span className="ge-metrique-sous">{industrieGlobale ? "Monde" : "Eurostat"}</span>}
         </button>}
       </div>
 

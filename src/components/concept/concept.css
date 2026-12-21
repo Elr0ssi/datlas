@@ -2300,7 +2300,7 @@ body:has(.cg) { background: #05080c; }
   padding: clamp(22px, 2.6vw, 32px) clamp(20px, 2.2vw, 28px);
   border: 1px solid var(--bord-fin);
   border-radius: 16px;
-  background: linear-gradient(160deg, rgba(158, 199, 216, 0.09), color-mix(in srgb, var(--voile) 2%, transparent));
+  background: var(--surface);
   min-width: 0;
   transition:
     border-color 0.3s ease,
@@ -2434,14 +2434,6 @@ body:has(.cg) { background: #05080c; }
    ouvrait un trou au milieu quand la famille n'a que deux membres. Ce qu'on
    voulait, c'est qu'elle ne coupe plus rien, pas qu'elle remplisse. */
 .ge-panneau { align-self: start; }
-.ge-metrique-sous {
-  display: block;
-  margin-top: 2px;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  color: var(--froid);
-}
-
 /* ── Le roulement des chiffres ───────────────────────────────────────────── */
 
 .rl {
@@ -4152,12 +4144,8 @@ body:has(.cg) { background: #05080c; }
   padding: 20px 24px;
   border: 1px solid var(--bord-fin);
   border-radius: 14px;
-  /* Le globe du hero finit sa sortie derrière ce bandeau. En sombre il n'est
-     qu'une ombre ; en clair c'est un disque gris qui passerait sous les
-     chiffres. D'où la couche de fond, assez légère pour le laisser deviner. */
-  background:
-    linear-gradient(160deg, rgba(158, 199, 216, 0.08), color-mix(in srgb, var(--voile) 2%, transparent)),
-    color-mix(in srgb, var(--fond) 74%, transparent);
+  /* Une couche uniforme laisse encore deviner le globe du héros. */
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
   backdrop-filter: blur(7px);
   text-align: left;
   white-space: nowrap;
@@ -4525,7 +4513,7 @@ body:has(.cg) { background: #05080c; }
 /* Le nom du pays, dans la fiche d'un globe : un lien vers sa page, dans un nouvel onglet. */
 .ge-nom-lien { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; }
 .ge-nom-lien svg { flex: none; opacity: 0.55; transition: opacity 0.2s, transform 0.25s; }
-.ge-nom-lien:hover, .ge-nom-lien:focus-visible { color: #8b5cff; }
+.ge-nom-lien:hover, .ge-nom-lien:focus-visible { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 .ge-nom-lien:hover svg, .ge-nom-lien:focus-visible svg { opacity: 1; transform: translate(2px, -2px); }
 
 /* ── L'évolution du panneau (EvolutionCourbe) : pixels réels, trait lissé, points posés sur la ligne ───────────── */

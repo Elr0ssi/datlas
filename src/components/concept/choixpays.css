@@ -14,5 +14,6 @@
 .chp-l { list-style: none; margin: 8px 0 0; padding: 0; max-height: 260px; overflow-y: auto; }
 .chp-l li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--encre-2); cursor: pointer; }
 .chp-l li.chp-vise { background: rgba(124, 77, 255, 0.16); color: var(--encre); }
-.chp-l li.chp-on { color: #fff; background: linear-gradient(135deg, #4a1fd0, #7c4dff); }
+.chp-l li.chp-on { color: var(--encre); font-weight: 750; background: color-mix(in srgb, #7c4dff 20%, var(--surface)); }
+.chp-l li.chp-on.chp-vise { background: color-mix(in srgb, #7c4dff 28%, var(--surface)); }
 .chp-vide { cursor: default; color: var(--encre-3); }
