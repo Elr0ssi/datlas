@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { adresseDossier, DOSSIERS_CONFLITS } from "@/data/dossiers/registre";
 import { ARTICLES } from "@/data/articles";
 import { CATALOGUE_DETTE, estRedige } from "@/articles/dette/catalogue";
 import { CATALOGUE_UNE, adresseUne } from "@/articles/une/catalogue";
@@ -100,6 +101,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...paysAvecRessources().map((s) => ({ url: `${siteUrl}/pays/${s}/ressources`, priority: 0.6, changeFrequency: "yearly" as const })),
   ];
 
+  const articlesConflits: MetadataRoute.Sitemap = DOSSIERS_CONFLITS.flatMap((article) => {
+    const fr = `${siteUrl}${adresseDossier(article, "fr")}`;
+    const en = `${siteUrl}${adresseDossier(article, "en")}`;
+    return [fr, en].map((url) => ({
+      url,
+      alternates: { languages: { fr, en } },
+      priority: 0.75,
+    }));
+  });
+
   return [
     ...precises,
     ...confiance,
@@ -107,6 +118,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...dettes,
     ...pays,
     ...paires,
+    ...articlesConflits,
     ...articlesUne,
     ...articlesDette,
     ...rubriques,

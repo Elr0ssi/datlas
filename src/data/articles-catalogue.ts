@@ -3,6 +3,7 @@ import { CATALOGUE_DETTE, adresseDette, estRedige } from "@/articles/dette/catal
 import { CATALOGUE_UNE, adresseUne } from "@/articles/une/catalogue";
 import { ANALYSES } from "@/data/dettes/analyses";
 import { tousLesDossiers } from "@/data/dettes/dossiers";
+import { DOSSIERS_CONFLITS, adresseDossier } from "@/data/dossiers/registre";
 import { ARTICLES } from "@/data/articles";
 import { paysParNom, tousLesPays } from "@/data/seo/pays";
 
@@ -141,7 +142,18 @@ export function tousLesArticles(): FicheCatalogue[] {
     };
   });
 
-  cache = [...une, ...longs, ...analyses, ...lectures, ...dossiersFiches];
+  const conflits: FicheCatalogue[] = DOSSIERS_CONFLITS.map((a) => ({
+    id: `conflit-${a.id}`,
+    titre: a.versions.fr.title,
+    chapo: a.versions.fr.description,
+    href: adresseDossier(a, "fr"),
+    rubrique: "Conflits",
+    type: "Article long",
+    pays: [...a.pays],
+    mots: norm(`${a.versions.fr.title} ${a.versions.fr.description}`),
+    vedette: true,
+  }));
+  cache = [...conflits, ...une, ...longs, ...analyses, ...lectures, ...dossiersFiches];
   return cache;
 }
 

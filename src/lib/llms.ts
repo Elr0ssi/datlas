@@ -1,4 +1,5 @@
 import "server-only";
+import { adresseDossier, DOSSIERS_CONFLITS } from "@/data/dossiers/registre";
 import { ANALYSES } from "@/data/dettes/analyses";
 import { CATALOGUE_DETTE } from "@/articles/dette/catalogue";
 import { classementDe, INDICATEURS } from "@/data/seo/classements";
@@ -17,14 +18,18 @@ export function llmsCourt(): string {
   const l: string[] = [];
   l.push("# Datlas", "");
   l.push(`> ${DESCRIPTION_SITE}`, "");
-  l.push("Les pages sont en français. Pour citer une valeur, vérifiez l’indicateur, sa définition, son unité, son année et sa source sur la page qui l’affiche.", "");
+  l.push("Le site est en français ; les dossiers sur les conflits existent aussi en anglais. Pour citer une valeur, vérifiez l’indicateur, sa définition, son unité, son année et sa source sur la page qui l’affiche.", "");
   l.push("## Rubriques");
   l.push(`- [Économie](${u("/economie")}): PIB, PIB par habitant, dette, inflation, chômage, balance commerciale. La couverture dépend de l’indicateur.`);
   l.push(`- [Démographie](${u("/demographie")}): population, natalité, mortalité, accroissement naturel et causes de décès par pays, Nations Unies WPP 2024.`);
   l.push(`- [Conflits](${u("/conflits")}): inventaire daté des conflits armés, violences armées et tensions géopolitiques, fiches sourcées.`);
   l.push(`- [Ressources](${u("/ressources")}): production, surface et rendement agricoles par pays de 1961 à 2024 (FAOSTAT).`);
-  l.push(`- [Articles](${u("/articles")}): dossiers et analyses de dette publique, lectures économiques.`, "");
-  l.push("## Classements par pays");
+  l.push(`- [Articles](${u("/articles")}): dette publique, économie, démographie et conflits.`, "");
+  l.push("## Dossiers : guerres et conflits");
+  for (const a of DOSSIERS_CONFLITS) {
+    l.push(`- [${a.versions.fr.title}](${u(adresseDossier(a, "fr"))}): ${a.versions.fr.description} [English](${u(adresseDossier(a, "en"))}).`);
+  }
+  l.push("", "## Classements par pays");
   for (const i of INDICATEURS) l.push(`- [${i.titre}](${u(`/classements/${i.slug}`)}): ${i.description}`);
   l.push(`- [Pays les plus endettés](${u("/dette-publique/analyses/pays-les-plus-endettes")}): dette publique en % du PIB.`, "");
   l.push("## Production mondiale par ressource");

@@ -9,6 +9,9 @@ import { ArticleBody } from "@/components/articles/ArticleBody";
 import { ARTICLES, getArticleBySlug, getArticlesByTheme } from "@/data/articles";
 import { jsonLdString } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/Elements";
+import { DOSSIERS_CONFLITS, lireDossier } from "@/data/dossiers/registre";
+import { DossierConflit } from "@/components/dossiers/DossierConflit";
+import { metaDossier } from "@/components/dossiers/seo";
 import { metaUne, pageUne, slugsUne } from "@/articles/une/registre";
 
 import { SITE_URL as siteUrl } from "@/lib/site";
@@ -18,11 +21,14 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return [...slugsUne(), ...ARTICLES.map((a) => a.slug)].map((slug) => ({ slug }));
+  const slugs = [...DOSSIERS_CONFLITS.map((a) => a.versions.fr.slug), ...slugsUne(), ...ARTICLES.map((a) => a.slug)];
+  return [...new Set(slugs)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const dossier = lireDossier(slug, "fr");
+  if (dossier) return metaDossier(dossier, "fr");
   const une = metaUne(slug);
   if (une) return une;
   const article = getArticleBySlug(slug);
@@ -68,6 +74,8 @@ const THEME_MAP: Record<string, { label: string; backHref: string; locale: strin
 
 export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
+  const dossier = lireDossier(slug, "fr");
+  if (dossier) return <DossierConflit entree={dossier} langue="fr" />;
   /* Les articles à la une passent avant les lectures plus anciennes. */
   const une = pageUne(slug);
   if (une) {
