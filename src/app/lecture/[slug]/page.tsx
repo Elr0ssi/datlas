@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ANCIENNE_DETTE_FRANCE } from "@/articles/dette/france/catalogue";
 import { PageLecture } from "@/components/legal/PageConfiance";
 import { LectureArticle } from "@/components/lecture/LectureArticle";
 import { ARTICLES, getArticleBySlug, getArticlesByTheme } from "@/data/articles";
@@ -12,7 +13,7 @@ interface Props {
 }
 
 export function generateStaticParams() {
-  return ARTICLES.map((a) => ({ slug: a.slug }));
+  return ARTICLES.filter((a) => a.slug !== ANCIENNE_DETTE_FRANCE).map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -44,7 +45,7 @@ export default async function LecturePage({ params }: Props) {
 
   const themeLabel = THEMES.find((t) => t.id === article.theme)?.label ?? article.theme;
   const suite = getArticlesByTheme(article.theme)
-    .filter((a) => a.slug !== slug)
+    .filter((a) => a.slug !== slug && a.slug !== ANCIENNE_DETTE_FRANCE)
     .slice(0, 3)
     .map((a) => ({ slug: a.slug, titre: a.title, minutes: a.readingTime }));
 

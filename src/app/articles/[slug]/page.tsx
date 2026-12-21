@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: article.excerpt,
     keywords: article.tags,
     openGraph: {
+      url: `${siteUrl}/articles/${slug}`,
       title: `${article.title} | Datlas`,
       description: article.excerpt,
       type: "article",

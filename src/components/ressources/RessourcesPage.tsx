@@ -13,7 +13,10 @@ import { SelecteurGroupes, type Groupe, type OptionGroupe } from "@/components/c
 import { Titre, usePret, useProgression, useVu } from "@/components/concept/ouverture";
 import { useTheme } from "@/components/concept/Theme";
 import { countryFr } from "@/data/countryNamesFr";
-import type { FicheArticle } from "@/data/concept/conceptGeo";
+import type { PageRessource } from "@/data/seo/ressources";
+import { faqRessource } from "@/data/ressources/faq";
+import { debatsRessource } from "@/data/ressources/debats";
+import { jsonLdString } from "@/lib/schema";
 import type { FicheDebat } from "@/data/concept/conceptEconomie";
 import type { Coloration, GlobeExplorerHandle, VueGlobe } from "@/components/explorer/GlobeExplorer";
 import { GlobeCompact, type InfoBulle } from "@/components/explorer/GlobeCompact";
@@ -34,6 +37,22 @@ import "@/components/concept/v2eco.css";
 import "@/components/explorer/explorer.css";
 import "./ressources.css";
 import eau from "./stressHydrique.json";
+
+const SOURCE_EAU = "https://data.worldbank.org/indicator/ER.H2O.FWST.ZS";
+const FAQ_EAU = [
+  {
+    question: "Que mesure le stress hydrique ?",
+    answer: "Il rapporte les prélèvements d’eau douce aux ressources renouvelables disponibles après prise en compte des besoins des écosystèmes. Il ne mesure pas l’accès à l’eau potable.",
+  },
+  {
+    question: "Comment le stress hydrique peut-il dépasser 100 % ?",
+    answer: "Une valeur supérieure à 100 % signifie que les prélèvements dépassent le volume renouvelable disponible selon la définition de l’indicateur. Ce pourcentage n’est donc pas plafonné à 100 %.",
+  },
+  {
+    question: "D’où viennent les valeurs de stress hydrique ?",
+    answer: "Cette carte reprend l’indicateur ODD 6.4.2 (ER.H2O.FWST.ZS), calculé par la FAO et diffusé par la Banque mondiale. Les valeurs non publiées restent indisponibles.",
+  },
+];
 
 const EAU_HISTORIQUE: Readonly<Record<number, Readonly<Record<string, number | undefined>>>> = eau.parAnnee;
 const EAU_ANNEES = Object.keys(EAU_HISTORIQUE).map(Number).sort((a, b) => b - a);
@@ -66,14 +85,14 @@ const nbsp = (u: string) => ` ${u}`;
 
 interface Props {
   avantPied?: React.ReactNode;
-  articles: FicheArticle[];
-  faq: { question: string; answer: string }[];
-  debats: FicheDebat[];
+  liste: PageRessource[];
+  initial: { id: string | null; eau: boolean; annee: number | null; faq: { question: string; answer: string }[]; debats: FicheDebat[] };
+  urlCanonique: string;
 }
 
 type Col = "production" | "surface" | "rendement" | "part";
 
-export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
+export function RessourcesPage({ liste, initial, urlCanonique, avantPied }: Props) {
   const [theme] = useTheme();
   const ouverture = useProgression();
   const pret = usePret();
@@ -96,12 +115,13 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
   );
 
   const [index, setIndex] = useState<EntreeIndex[] | null>(null);
-  const [resId, setResId] = useState<string | null>(null);
-  const [jeu, setJeu] = useState<JeuRessource | null>(null);
+  const [resId, setResId] = useState(initial.id);
+  const [jeuCharge, setJeu] = useState<JeuRessource | null>(null);
+  const jeu = jeuCharge?.ressource.id === resId ? jeuCharge : null;
   const [erreur, setErreur] = useState<string | null>(null);
   const [geo, setGeo] = useState<GeoJSON.FeatureCollection | null>(null);
 
-  const [modeEau, setModeEau] = useState(false);
+  const [modeEau, setModeEau] = useState(initial.eau);
   const [anneeEau, setAnneeEau] = useState(eau.anneeParDefaut);
   const valeursEau = EAU_HISTORIQUE[anneeEau];
   const [paysEau, setPaysEau] = useState<string | null>(null);
@@ -121,10 +141,7 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
       .then((l) => {
         if (!vivant) return;
         setIndex(l);
-        /* Une ressource peut être demandée par l'adresse (/ressources?produit=qcl-wheat), depuis sa page détaillée. */
-        const demande = new URLSearchParams(window.location.search).get("produit");
-        const actives = ressourcesActives(l);
-        setResId((c) => c ?? (demande && actives.some((r) => r.id === demande) ? demande : actives[0]?.id ?? null));
+        setResId((c) => c ?? ressourcesActives(l)[0]?.id ?? null);
       })
       .catch(() => vivant && setErreur("Impossible de charger la liste des ressources."));
     fetch("/geo/ne_50m_countries.simplified.geojson").then((r) => r.json()).then((g) => vivant && setGeo(g)).catch(() => {});
@@ -132,9 +149,8 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
   }, []);
 
   useEffect(() => {
-    if (!resId) return;
+    if (!resId || modeEau || jeuCharge?.ressource.id === resId) return;
     let vivant = true;
-    setJeu(null);
     setErreur(null);
     chargerJeu(resId)
       .then((j) => {
@@ -148,7 +164,42 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
       })
       .catch(() => vivant && setErreur("Impossible de charger les données de cette ressource."));
     return () => { vivant = false; };
-  }, [resId]);
+  }, [resId, modeEau, jeuCharge]);
+
+  const ressourceParDefaut = liste[0]?.id ?? null;
+  useEffect(() => {
+    const retablir = () => {
+      const params = new URLSearchParams(window.location.search);
+      const demande = params.get("produit");
+      setResId(liste.find((r) => r.id === demande)?.id ?? ressourceParDefaut);
+      setModeEau(params.get("mode") === "eau");
+      setPaysEau(null);
+      setQOuverte(0);
+    };
+    window.addEventListener("popstate", retablir);
+    return () => window.removeEventListener("popstate", retablir);
+  }, [liste, ressourceParDefaut]);
+
+  const majAdresse = (id: string | null, eauActive: boolean) => {
+    const url = new URL(window.location.href);
+    if (id && id !== ressourceParDefaut) url.searchParams.set("produit", id);
+    else url.searchParams.delete("produit");
+    if (eauActive) url.searchParams.set("mode", "eau");
+    else url.searchParams.delete("mode");
+    if (url.href !== window.location.href) window.history.pushState(null, "", url);
+  };
+  const choisirRessource = (id: string) => {
+    setResId(id);
+    setErreur(null);
+    setQOuverte(0);
+    majAdresse(id, false);
+  };
+  const choisirCouche = (eauActive: boolean) => {
+    setModeEau(eauActive);
+    setPaysEau(null);
+    setQOuverte(0);
+    majAdresse(resId, eauActive);
+  };
 
   const actives = useMemo(() => (index ? ressourcesActives(index) : []), [index]);
   const res: RessourceActive | undefined = actives.find((r) => r.id === resId);
@@ -156,7 +207,32 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
   const unite = jeu?.indicateurs[ind]?.unite ?? "";
   const uniteTxt = UNITES_LIBELLE[unite] ?? unite;
   const [a0, a1] = jeu?.annees ?? [1961, 2024];
-  const nomRes = res?.nomFr ?? "Ressource";
+  const nomRes = res?.nomFr ?? liste.find((r) => r.id === resId)?.nom ?? "Ressource";
+  const contenu = useMemo(() => {
+    if (modeEau) return { annee: null, faq: FAQ_EAU, debats: [] };
+    if (erreur) return { annee: null, faq: [], debats: [] };
+    if (jeu) return { annee: jeu.annees[1], faq: faqRessource(jeu, nomRes), debats: debatsRessource(jeu, nomRes) };
+    return resId === initial.id ? initial : { annee: null, faq: [], debats: [] };
+  }, [modeEau, erreur, jeu, nomRes, resId, initial]);
+  const { faq, debats } = contenu;
+  const ficheActive = liste.find((r) => r.id === resId);
+  const lectures = [ficheActive, ...liste.filter((r) => r.id !== resId)].filter((r) => r !== undefined).slice(0, 6);
+  const jeuStructure = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    url: urlCanonique,
+    inLanguage: "fr-FR",
+    creator: { "@type": "Organization", name: "Datlas" },
+    ...(modeEau ? {
+      name: "Stress hydrique par pays (ODD 6.4.2)",
+      description: "Prélèvements d’eau douce rapportés aux ressources renouvelables disponibles après prise en compte des besoins des écosystèmes.",
+      isBasedOn: { "@type": "Dataset", name: "FAO AQUASTAT via la Banque mondiale, ER.H2O.FWST.ZS", url: SOURCE_EAU },
+    } : {
+      name: "Production agricole, surface récoltée et rendement par pays (FAOSTAT)",
+      description: "Séries annuelles de production, de surface récoltée et de rendement par pays, avec le statut des valeurs dans les données sources.",
+      isBasedOn: { "@type": "Dataset", name: "FAOSTAT, Crops and livestock products (QCL)", url: "https://www.fao.org/faostat/en/#data/QCL" },
+    }),
+  };
 
   /* ── Les calculs, une fois par changement de filtre ───────────────────────── */
   const cl = useMemo(() => (jeu ? classement(jeu, ind, annee, "Monde", COMPARAISON) : []), [jeu, ind, annee]);
@@ -306,6 +382,7 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
 
   return (
     <div className="cg cg-eco cg-v2 cg-ressources">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jeuStructure) }} />
       <EnTete actif="Ressources" />
       <Loupe />
 
@@ -348,7 +425,7 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
           <div className="ge">
             <div className="rs-res rs-choix">
               <label className="rs-choix-l" htmlFor="rs-mode-globe">Couche du globe</label>
-              <select id="rs-mode-globe" value={modeEau ? "eau" : "agriculture"} onChange={(ev) => { setModeEau(ev.target.value === "eau"); setPaysEau(null); }}>
+              <select id="rs-mode-globe" value={modeEau ? "eau" : "agriculture"} onChange={(ev) => choisirCouche(ev.target.value === "eau")}>
                 <option value="agriculture">Agriculture</option>
                 <option value="eau">Stress hydrique</option>
               </select>
@@ -362,7 +439,7 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
             {/* Les ressources : un sélecteur à catégories, le même que celui des classements. */}
             {!modeEau && <div className="rs-res rs-choix">
               <span className="rs-choix-l">Ressource</span>
-              <SelecteurGroupes valeur={resId} groupes={groupes} onChange={setResId} label="Ressource affichée" />
+              <SelecteurGroupes valeur={resId} groupes={groupes} onChange={choisirRessource} label="Ressource affichée" />
             </div>}
 
             <div className="ge-corps rs-corps" ref={rectangle}>
@@ -401,7 +478,7 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
                   {paysEau ? <p><strong>{eauAffichee(valeursEau[paysEau])}</strong> · {anneeEau}</p> : <p>Sélectionnez un pays pour afficher sa valeur. {Object.keys(valeursEau).length} pays et territoires couverts en {anneeEau}.</p>}
                   <p>Prélèvements d’eau douce rapportés aux ressources renouvelables disponibles, après prise en compte des besoins des écosystèmes. Une valeur peut dépasser 100 %. Ce n’est pas une mesure de l’accès à l’eau potable.</p>
                   <ul>{EAU_CLASSES.map((label, i) => <li key={label}><span aria-hidden="true" style={{color: EAU_COULEURS[i]}}>■ </span>{label}</li>)}</ul>
-                  <p><a href="https://data.worldbank.org/indicator/ER.H2O.FWST.ZS">FAO AQUASTAT · Banque mondiale (ODD 6.4.2)</a> · CC BY 4.0</p>
+                  <p><a href={SOURCE_EAU}>FAO AQUASTAT · Banque mondiale (ODD 6.4.2)</a> · CC BY 4.0</p>
                 </div> : <div className="ge-fiche rs-vue" key={`${resId}|${m49 ?? "-"}`}>
                   {erreur ? (
                     <p className="rs-erreur">{erreur}</p>
@@ -427,7 +504,7 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
       </section>
 
       {/* ── Les graphiques ──────────────────────────────────────────────────── */}
-      {jeu && ix && (
+      {!modeEau && jeu && ix && (
         <section id="graphiques" className="cg-section rs-graph-section">
           <div className="cg-wrap">
             <TitreSection titre="Évolution et comparaisons" sous={`${nomRes} · ${NOMS_INDICATEUR[ind]} · ${a0}–${a1}`} />
@@ -485,7 +562,7 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
       )}
 
       {/* ── Le classement : la bande claire d'Économie, le même tableau ─────── */}
-      {jeu && ix && (
+      {!modeEau && jeu && ix && (
         <section ref={bande.ref as React.RefObject<HTMLElement>} className="cg-bande" data-vu={bande.vu ? "1" : "0"}>
           <div className="cg-bande-h">
             <h2 className="cg-bande-t">Le classement</h2>
@@ -511,31 +588,31 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
       )}
 
       {/* ── Les articles ────────────────────────────────────────────────────── */}
-      {articles.length > 0 && (
+      {!modeEau && lectures.length > 0 && (
         <section className="cg-section cg-lectures">
           <div className="cg-wrap">
             <div className="cg-arts-tete">
-              <h2 className="cg-arts-h">Articles</h2>
+              <h2 className="cg-arts-h">Dossiers de données</h2>
             </div>
             <div className="cg-arts-l">
-              <article className="cg-art cg-art-une" onClick={articles[0].href ? () => { window.location.href = articles[0].href!; } : undefined} style={articles[0].href ? { cursor: "pointer" } : undefined}>
-                <ImagePlaceholder nom="IMAGE_PNG_RES_01" ratio="16 / 10" />
-                <span className="cg-rubrique">{articles[0].rubrique} · {articles[0].duree}</span>
-                <h3 className="cg-art-t">{articles[0].titre}</h3>
-                <p className="cg-art-c">{articles[0].chapo}</p>
-                {articles[0].href && <a className="cg-art-lien" href={articles[0].href}>Lire le dossier <span aria-hidden="true">→</span></a>}
+              <article className="cg-art cg-art-une">
+                <ImagePlaceholder nom="FAOSTAT · Production" ratio="16 / 10" />
+                <span className="cg-rubrique">FAOSTAT · Données par pays</span>
+                <h3 className="cg-art-t">{lectures[0].nom}</h3>
+                <p className="cg-art-c">Retrouvez les chiffres de production, les principaux pays producteurs et les données de référence pour cette ressource.</p>
+                <a className="cg-art-lien" href={`/ressources/${lectures[0].slug}`}>Consulter la fiche <span aria-hidden="true">→</span></a>
               </article>
               {debats.length > 0 && (
                 <div className="cg-debats">
                   <div className="cg-debats-t">
-                    <span className="cg-debats-st">Nos plus gros débats</span>
-                    <span className="cg-debats-n">{debats.length} en cours</span>
+                    <span className="cg-debats-st">Pistes de discussion</span>
+                    <span className="cg-debats-n">{nomRes}</span>
                   </div>
                   <div
                     ref={railDebats}
                     className="cg-debats-l"
-                    onPointerDown={(e) => { delete e.currentTarget.dataset.mv; priseDebats.current = { x: e.clientX, g: e.currentTarget.scrollLeft }; e.currentTarget.setPointerCapture(e.pointerId); }}
-                    onPointerMove={(e) => { if (!priseDebats.current || !railDebats.current) return; if (Math.abs(e.clientX - priseDebats.current.x) > 5) railDebats.current.dataset.mv = "1"; railDebats.current.scrollLeft = priseDebats.current.g - (e.clientX - priseDebats.current.x); }}
+                    onPointerDown={(e) => { delete e.currentTarget.dataset.mv; priseDebats.current = { x: e.clientX, g: e.currentTarget.scrollLeft }; }}
+                    onPointerMove={(e) => { if (!priseDebats.current || !railDebats.current) return; if (Math.abs(e.clientX - priseDebats.current.x) > 5) { railDebats.current.dataset.mv = "1"; if (!e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId); } railDebats.current.scrollLeft = priseDebats.current.g - (e.clientX - priseDebats.current.x); }}
                     onPointerUp={() => { priseDebats.current = null; }}
                     onPointerCancel={() => { priseDebats.current = null; }}
                     onDragStart={(e) => e.preventDefault()}
@@ -552,28 +629,28 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
               )}
 
               <div className="cg-arts-c">
-                <h3 className="cg-arts-st">Nos articles</h3>
+                <h3 className="cg-arts-st">Autres ressources</h3>
                 <div
                   ref={railArts}
                   className="cg-arts"
-                  onPointerDown={(e) => { delete e.currentTarget.dataset.mv; priseArts.current = { x: e.clientX, g: e.currentTarget.scrollLeft }; e.currentTarget.setPointerCapture(e.pointerId); }}
-                  onPointerMove={(e) => { if (!priseArts.current || !railArts.current) return; if (Math.abs(e.clientX - priseArts.current.x) > 5) railArts.current.dataset.mv = "1"; railArts.current.scrollLeft = priseArts.current.g - (e.clientX - priseArts.current.x); }}
+                  onPointerDown={(e) => { delete e.currentTarget.dataset.mv; priseArts.current = { x: e.clientX, g: e.currentTarget.scrollLeft }; }}
+                  onPointerMove={(e) => { if (!priseArts.current || !railArts.current) return; if (Math.abs(e.clientX - priseArts.current.x) > 5) { railArts.current.dataset.mv = "1"; if (!e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId); } railArts.current.scrollLeft = priseArts.current.g - (e.clientX - priseArts.current.x); }}
                   onPointerUp={() => { priseArts.current = null; }}
                   onPointerCancel={() => { priseArts.current = null; }}
+                  onClickCapture={(e) => { if (railArts.current?.dataset.mv) { e.preventDefault(); e.stopPropagation(); } }}
                 >
-                  {articles.slice(1).map((a, k) => (
-                    <article key={a.slug} className="cg-art" onClick={a.href ? () => { if (!railArts.current?.dataset.mv) window.location.href = a.href!; } : undefined} style={a.href ? { cursor: "pointer" } : undefined}>
-                      <ImagePlaceholder nom={`IMAGE_PNG_RES_0${((k + 1) % 9) + 1}`} ratio="16 / 9" />
-                      <span className="cg-rubrique">{a.rubrique} · {a.duree}</span>
-                      <h4 className="cg-art-t">{a.titre}</h4>
-                      {a.href && <a className="cg-art-lien" href={a.href}>Lire le dossier <span aria-hidden="true">→</span></a>}
+                  {lectures.slice(1).map((a) => (
+                    <article key={a.slug} className="cg-art">
+                      <ImagePlaceholder nom="FAOSTAT · Production" ratio="16 / 9" />
+                      <span className="cg-rubrique">FAOSTAT · Données par pays</span>
+                      <h4 className="cg-art-t">{a.nom}</h4>
+                      <a className="cg-art-lien" href={`/ressources/${a.slug}`}>Consulter la fiche <span aria-hidden="true">→</span></a>
                     </article>
                   ))}
                 </div>
                 <div className="cg-arts-f" aria-hidden="true" />
               </div>
             </div>
-            <p className="rs-note rs-note-arts">Aucun article ne traite encore des ressources : ces lectures sont celles de nos dossiers économiques, en attendant les premiers dossiers sur le blé, l’énergie et les minerais.</p>
           </div>
         </section>
       )}
@@ -582,11 +659,11 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
       {faq.length > 0 && (
         <section className="cg-section cg-questions">
           <div className="cg-wrap">
-            <TitreSection titre={`Les questions sur ${nomRes === "Ressource" ? "les ressources" : `le ${nomRes.toLowerCase()}`}`} />
+            <TitreSection titre={`Questions fréquentes · ${modeEau ? "Stress hydrique" : nomRes}`} sous={contenu.annee ? `Chiffres de ${contenu.annee}, dernière année du jeu de données. Le choix sur la frise ne change pas ces réponses.` : undefined} />
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
+                __html: jsonLdString({
                   "@context": "https://schema.org",
                   "@type": "FAQPage",
                   mainEntity: faq.map((q) => ({ "@type": "Question", name: q.question, acceptedAnswer: { "@type": "Answer", text: q.answer } })),
@@ -618,7 +695,7 @@ export function RessourcesPage({ articles, faq, debats, avantPied }: Props) {
       )}
 
       {/* ── Méthodologie et sources ─────────────────────────────────────────── */}
-      {jeu && (
+      {!modeEau && jeu && (
         <section id="sources" className="cg-section rs-sources-section">
           <div className="cg-wrap">
             <TitreSection titre="Méthodologie et sources" sous="D’où viennent ces données" />

@@ -4,11 +4,9 @@ import { pagesRessources } from "@/data/seo/ressources";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { RessourcesPage } from "@/components/ressources/RessourcesPage";
-import { articlesDette } from "@/data/dettes/fiches";
-import { ressourcesActives } from "@/data/ressources/catalogue";
 import { faqRessource } from "@/data/ressources/faq";
 import { debatsRessource } from "@/data/ressources/debats";
-import type { EntreeIndex, JeuRessource } from "@/data/ressources/types";
+import type { JeuRessource } from "@/data/ressources/types";
 import { jsonLdString } from "@/lib/schema";
 
 import { SITE_URL as siteUrl } from "@/lib/site";
@@ -28,32 +26,35 @@ export const metadata: Metadata = {
   },
 };
 
-/** La FAQ et les sujets de forum sont CALCULÉS à partir du fichier importé de la première ressource : jamais un chiffre écrit à la main. */
-function contenuDuJeu() {
-  try {
-    const lire = (f: string) => JSON.parse(readFileSync(join(process.cwd(), "public/ressources", f), "utf8"));
-    const index = (lire("index.json") as { ressources: EntreeIndex[] }).ressources;
-    const r = ressourcesActives(index)[0];
-    if (!r) return { faq: [], debats: [] };
-    const jeu = lire(`${r.id}.json`) as JeuRessource;
-    return { faq: faqRessource(jeu, r.nomFr), debats: debatsRessource(jeu, r.nomFr) };
-  } catch {
-    return { faq: [], debats: [] };
+type ContenuRessource = { annee: number | null; faq: ReturnType<typeof faqRessource>; debats: ReturnType<typeof debatsRessource> };
+const cacheContenus = new Map<string, ContenuRessource>();
+
+function contenuDuJeu(ressource: ReturnType<typeof pagesRessources>[number] | undefined): ContenuRessource {
+  if (ressource) {
+    const cache = cacheContenus.get(ressource.id);
+    if (cache) return cache;
+    try {
+      const jeu = JSON.parse(readFileSync(join(process.cwd(), "public/ressources", `${ressource.id}.json`), "utf8")) as JeuRessource;
+      const contenu = { annee: jeu.annees[1], faq: faqRessource(jeu, ressource.nom), debats: debatsRessource(jeu, ressource.nom) };
+      cacheContenus.set(ressource.id, contenu);
+      return contenu;
+    } catch {
+      // Un jeu indisponible ne doit pas produire de FAQ ni de chiffres de substitution.
+    }
   }
+  return { annee: null, faq: [], debats: [] };
 }
 
-export default function Page() {
-  const { faq, debats } = contenuDuJeu();
-  const jeu = {
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    name: "Production, surface récoltée et rendement agricoles par pays (FAOSTAT)",
-    description: "Séries annuelles 1961-2024 de production (t), de surface récoltée (ha) et de rendement (kg/ha) par pays, avec le statut de chaque valeur (officielle, estimée, imputée, externe, manquante).",
-    url: `${siteUrl}${chemin}`,
-    inLanguage: "fr-FR",
-    creator: { "@type": "Organization", name: "Datlas", url: siteUrl },
-    isBasedOn: { "@type": "Dataset", name: "FAOSTAT, Crops and livestock products (QCL)", url: "https://www.fao.org/faostat/en/#data/QCL" },
-  };
+type RechercheRessources = { produit?: string | string[]; mode?: string | string[] };
+
+export default async function Page({ searchParams }: { searchParams: Promise<RechercheRessources> }) {
+  const params = await searchParams;
+  const liste = pagesRessources();
+  const ressourceParDefaut = liste[0];
+  const produit = Array.isArray(params.produit) ? params.produit[0] : params.produit;
+  const mode = Array.isArray(params.mode) ? params.mode[0] : params.mode;
+  const ressource = liste.find((r) => r.id === produit) ?? ressourceParDefaut;
+  const initial = contenuDuJeu(ressource);
   const fil = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -64,17 +65,17 @@ export default function Page() {
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jeu) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(fil) }} />
       <p className="sr-only">
         Cette page présente la production, la surface récoltée et le rendement des ressources agricoles par pays, de 1961 à 2024, d’après FAOSTAT. Les totaux mondiaux
         sont recalculés à partir des entités du fichier, les entités historiques ne sont pas rattachées aux frontières actuelles, et les valeurs estimées ou manquantes sont signalées.
+        Une couche distincte présente le stress hydrique d’après la FAO et la Banque mondiale.
       </p>
       <RessourcesPage
-        articles={articlesDette(6)}
-        faq={faq}
-        debats={debats}
-        avantPied={<PlusLoin groupes={[{ titre: "Production mondiale, ressource par ressource", liens: pagesRessources().map((r) => [r.nom, `/ressources/${r.slug}`] as [string, string]) }]} />}
+        liste={liste}
+        initial={{ ...initial, id: ressource?.id ?? null, eau: mode === "eau" }}
+        urlCanonique={`${siteUrl}${chemin}`}
+        avantPied={<PlusLoin groupes={[{ titre: "Production mondiale, ressource par ressource", liens: liste.map((r) => [r.nom, `/ressources/${r.slug}`] as [string, string]) }]} />}
       />
     </>
   );

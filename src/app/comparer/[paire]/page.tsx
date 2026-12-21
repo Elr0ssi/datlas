@@ -5,7 +5,8 @@ import { EnTete, Pied } from "@/components/concept/pieces";
 import { Faq, Fil, JsonLd, schemaFaq, schemaFil } from "@/components/seo/Elements";
 import { drapeau } from "@/lib/drapeau";
 import { paireParSlug, pairesVedettes, paysVedettes, slugPaire } from "@/data/seo/pays";
-import { descriptionDuel, faqDuel, fois, introDuel, LIGNES, titreDuel } from "@/data/seo/textes";
+import { descriptionDuel, faqDuel, fois, introDuel, LIGNES } from "@/data/seo/textes";
+import { lireComparaison } from "@/data/seo/comparaison";
 import { avec, cap, deNom, nf } from "@/data/seo/francais";
 import { ID_SITE, SITE_URL, urlAbs } from "@/lib/site";
 import "@/components/concept/concept.css";
@@ -25,12 +26,15 @@ export async function generateMetadata({ params }: { params: Promise<{ paire: st
   const p = paireParSlug(paire);
   if (!p) return {};
   const url = urlAbs(`/comparer/${p.canonique}`);
+  const comparaison = lireComparaison(p.a, p.b);
+  const title = comparaison.titre;
+  const description = descriptionDuel(comparaison.gauche, comparaison.droite);
   return {
-    title: { absolute: titreDuel(p.a, p.b) },
-    description: descriptionDuel(p.a, p.b),
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/comparer/${p.canonique}` },
-    openGraph: { type: "article", url, title: `${p.a.fr} ou ${p.b.fr} : la comparaison`, description: descriptionDuel(p.a, p.b), siteName: "Datlas", locale: "fr_FR" },
-    twitter: { card: "summary_large_image", title: `${p.a.fr} ou ${p.b.fr}`, description: descriptionDuel(p.a, p.b) },
+    openGraph: { type: "article", url, title, description, siteName: "Datlas", locale: "fr_FR" },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -42,11 +46,14 @@ export default async function Page({ params }: { params: Promise<{ paire: string
   if (p.canonique !== paire) permanentRedirect(`/comparer/${p.canonique}`);
   const { a, b } = p;
 
-  const faq = faqDuel(a, b);
+  const comparaison = lireComparaison(a, b);
+  const { gauche, droite, aDonneeCommune, titre } = comparaison;
+  const faq = faqDuel(a, b, comparaison);
   const url = urlAbs(`/comparer/${p.canonique}`);
   const lignes = LIGNES.flatMap((l) => {
-    const va = l.get(a);
-    const vb = l.get(b);
+    const compareHistorique = l.id === "population" || l.id === "pib";
+    const va = l.get(compareHistorique ? gauche : a);
+    const vb = l.get(compareHistorique ? droite : b);
     return va || vb ? [{ l, va, vb }] : [];
   });
   const autresA = paysVedettes(14).filter((x) => x.nom !== a.nom && x.nom !== b.nom).slice(0, 8);
@@ -61,8 +68,8 @@ export default async function Page({ params }: { params: Promise<{ paire: string
       "@type": "WebPage",
       "@id": url,
       url,
-      name: titreDuel(a, b),
-      description: descriptionDuel(a, b),
+      name: titre,
+      description: descriptionDuel(gauche, droite),
       inLanguage: "fr",
       isPartOf: { "@id": ID_SITE },
       about: [
@@ -79,7 +86,8 @@ export default async function Page({ params }: { params: Promise<{ paire: string
       <main className="sg-page">
         <Fil items={[{ label: "Accueil", href: "/" }, { label: "Comparer", href: "/comparer" }, { label: `${a.fr} ou ${b.fr}` }]} />
         <h1 className="sg-h1">{a.fr} <span>ou</span> {b.fr} : la comparaison</h1>
-        <p className="sg-intro">{introDuel(a, b)}</p>
+        <p className="sg-intro">{introDuel(gauche, droite) || "Les chiffres ci-dessous indiquent les données disponibles et leur année de référence."}</p>
+        {!aDonneeCommune && <p className="sg-note">Aucune année commune n’est disponible pour les indicateurs annuels des deux pays. Les dernières valeurs sont affichées séparément, sans écart calculé entre elles.</p>}
 
         <div className="sg-duel">
           {[a, b].map((f) => (
@@ -124,7 +132,7 @@ export default async function Page({ params }: { params: Promise<{ paire: string
               })}
             </tbody>
           </table>
-          <p className="sg-note">Les millésimes figurent sous les valeurs. Un écart n’est calculé que si l’indicateur s’y prête et si les périodes sont identiques. Pour comparer à une autre date, utilisez le comparateur.</p>
+          <p className="sg-note">Pour le PIB et la population, le tableau privilégie la dernière année disponible pour les deux pays. À défaut, il conserve la dernière observation de chaque pays, sans calculer d’écart entre années différentes. Les années figurent sous les chiffres.</p>
         </section>
 
         {(ca || cb) && (
@@ -160,7 +168,7 @@ export default async function Page({ params }: { params: Promise<{ paire: string
         </section>
 
         <p className="sg-note">
-          Sources : Banque mondiale (WDI), FMI, Nations Unies (World Population Prospects 2024). Chaque valeur est la dernière publiée, avec son année. Superficies approchées à partir du fond de carte du site.{" "}
+          Sources : Banque mondiale (WDI), FMI, Nations Unies (World Population Prospects 2024). Les valeurs sont datées ; les comparaisons chiffrées utilisent des périodes communes. Superficies approchées à partir du fond de carte du site.{" "}
           <Link href="/methodologie-donnees">Notre méthode</Link> · <Link href="/pays">Tous les pays</Link>
         </p>
       </main>

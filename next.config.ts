@@ -37,6 +37,7 @@ const nextConfig: NextConfig = {
       { source: "/france/economie/dette-publique", destination: "/pays/france/dette-publique", permanent: true },
       { source: "/france/economie/dette-publique-v2", destination: "/pays/france/dette-publique", permanent: true },
       { source: "/articles/dette-publique-france-2025-enjeux", destination: "/pays/france/dette-publique", permanent: true },
+      { source: "/lecture/dette-publique-france-2025-enjeux", destination: "/pays/france/dette-publique", permanent: true },
       { source: "/comparaison", destination: "/comparer", permanent: true },
       /* L'ancienne méthodologie (anglaise, datée) est remplacée par /methodologie. */
       { source: "/methodology", destination: "/methodologie", permanent: true },

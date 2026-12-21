@@ -33,11 +33,10 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Datlas",
     locale: "fr_FR",
-    url: siteUrl,
-    title: TITRE_ACCUEIL,
-    description: DESCRIPTION_SITE,
+    // Résolu par Next sur l’adresse de chaque page, pas sur l’accueil.
+    url: "./",
   },
-  twitter: { card: "summary_large_image", title: TITRE_ACCUEIL, description: DESCRIPTION_SITE },
+  twitter: { card: "summary_large_image" },
   /* La vérification de propriété des outils pour webmasters, si elle passe par une balise (la vérification DNS du domaine n'en a pas besoin).
      Les valeurs viennent des variables d'environnement : aucun identifiant n'est écrit dans le code. */
   verification: {

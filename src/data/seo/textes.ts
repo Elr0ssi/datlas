@@ -136,10 +136,6 @@ export const fois = (a: number, b: number) => {
   return `${nf(r, r >= 10 ? 0 : 1)} fois`;
 };
 
-export function titreDuel(a: FichePays, b: FichePays): string {
-  return `${a.fr} ou ${b.fr} : comparaison PIB et population | Datlas`;
-}
-
 export function descriptionDuel(a: FichePays, b: FichePays): string {
   const l = LIGNES.filter((x) => ["population", "pib", "pibHab"].includes(x.id)).flatMap((x) => {
     const va = x.get(a);
@@ -168,15 +164,16 @@ export function introDuel(a: FichePays, b: FichePays): string {
   return p.join(" ");
 }
 
-export function faqDuel(a: FichePays, b: FichePays): QR[] {
+export function faqDuel(a: FichePays, b: FichePays, alignement: { gauche: FichePays; droite: FichePays }): QR[] {
   const q: QR[] = [];
   const A = avec(a.fr);
   const B = avec(b.fr);
   const duel = (id: string, question: string, phrase: (g: FichePays, pt: FichePays, vg: Mesure, vp: Mesure, l: (typeof LIGNES)[number]) => string) => {
     const l = LIGNES.find((x) => x.id === id);
     if (!l) return;
-    const va = l.get(a);
-    const vb = l.get(b);
+    const compareHistorique = id === "pib" || id === "population";
+    const va = l.get(compareHistorique ? alignement.gauche : a);
+    const vb = l.get(compareHistorique ? alignement.droite : b);
     if (!va || !vb || va.v === vb.v || va.annee !== vb.annee) return;
     const [g, pt, vg, vp] = va.v > vb.v ? [a, b, va, vb] : [b, a, vb, va];
     q.push({ q: question, r: phrase(g, pt, vg, vp, l), ...(id === "population" ? { sources: [{ label: SRC_DEMO, href: URL_WPP }] } : {}) });

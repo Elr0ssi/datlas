@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { ANCIENNE_DETTE_FRANCE, entreeFrance } from "@/articles/dette/france/catalogue";
 import { BookMarked, Eye, EyeOff, Languages, NotebookPen, RefreshCw, Repeat2, Trash2 } from "lucide-react";
 import { aReviser, fusionner, lireLocal, majLocal, retirerLocal, reviser, surChangement, INTERVALLES, type ElementCarnet } from "@/lib/carnet";
 import { envoyerAuCarnet, retirerDuCarnet } from "@/app/compte/carnet-actions";
@@ -92,8 +93,10 @@ export function Carnet({ compte = [], articles, connecte, ongletInitial = "tradu
               <ul className="ca-passages">
                 {articles.map((a) => (
                   <li key={a.slug} className="ca-passage">
-                    <Link href={`/lecture/${a.slug}`} className="ca-carte-t">{a.titre}</Link>
-                    <span className="ca-note">{a.extrait}</span>
+                    <Link href={a.slug === ANCIENNE_DETTE_FRANCE ? entreeFrance.url : `/lecture/${a.slug}`} className="ca-carte-t">
+                      {a.slug === ANCIENNE_DETTE_FRANCE ? entreeFrance.titre : a.titre}
+                    </Link>
+                    <span className="ca-note">{a.slug === ANCIENNE_DETTE_FRANCE ? entreeFrance.accroche : a.extrait}</span>
                     <span className="ca-note">Enregistré le {date(a.cree_le)}</span>
                   </li>
                 ))}

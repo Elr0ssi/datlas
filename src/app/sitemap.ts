@@ -5,6 +5,7 @@ import { CATALOGUE_UNE, adresseUne } from "@/articles/une/catalogue";
 import { ANALYSES } from "@/data/dettes/analyses";
 import { tousLesDossiers } from "@/data/dettes/dossiers";
 import { pairesVedettes, paysVedettes, slugPaire, tousLesPays } from "@/data/seo/pays";
+import { lireComparaison } from "@/data/seo/comparaison";
 import { SITE_URL as siteUrl } from "@/lib/site";
 import { INDICATEURS } from "@/data/seo/classements";
 import { pagesRessources } from "@/data/seo/ressources";
@@ -63,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const s = slugPaire(a, b);
     if (vus.has(s)) return;
     vus.add(s);
+    if (!lireComparaison(a, b).aDonneeCommune) return;
     paires.push({ url: `${siteUrl}/comparer/${s}`, changeFrequency: "monthly", priority: 0.6 });
   };
   for (const [a, b] of pairesVedettes(36)) ajoute(a, b);

@@ -25,6 +25,22 @@ function canon(html, p) {
 canon(home, "/");
 canon(about, "/a-propos");
 canon(ranking, "/classements/pib");
+function metaValue(html, field, key) {
+  const match = metaElements(html, "meta").find(x => x.includes(`${field}="${key}"`));
+  return match && /content="([^"]*)"/.exec(match)?.[1];
+}
+for (const p of ["/classements", "/methodologie", "/sources", "/pays/france/ressources"]) {
+  const html = await body(p);
+  canon(html, p);
+  assert.equal(metaValue(html, "property", "og:url"), publicUrl(p), p);
+  assert.notEqual(metaValue(html, "property", "og:title"), metaValue(home, "property", "og:title"), p);
+  assert.notEqual(metaValue(html, "name", "twitter:title"), metaValue(home, "name", "twitter:title"), p);
+}
+for (const prefix of ["lecture", "articles"]) {
+  const response = await fetch(new URL(`/${prefix}/dette-publique-france-2025-enjeux`, base), { redirect: "manual", signal: AbortSignal.timeout(30_000) });
+  assert.equal(response.status, 308);
+  assert.equal(new URL(response.headers.get("location"), base).pathname, "/pays/france/dette-publique");
+}
 for (const path of ["/a-propos", "/methodologie", "/sources"]) assert.ok(home.includes(`href="${path}"`), path);
 assert.match(home, /<title>Datlas : atlas des données mondiales et comparateur de pays<\/title>/);
 assert.match(home, /atlas des données publiques pour comprendre le monde et comparer les pays/);
@@ -71,7 +87,7 @@ for (const slug of ["ble", "avocats"]) {
 }
 const duel = await body("/comparer/bresil-vs-france");
 canon(duel, "/comparer/bresil-vs-france");
-assert.match(duel, /les périodes sont identiques/);
+assert.match(duel, /la dernière année disponible pour les deux pays/);
 const conflits = await body("/conflits");
 canon(conflits, "/conflits");
 const old = await fetch(new URL("/conflits-2", base), { redirect: "manual", signal: AbortSignal.timeout(30_000) });

@@ -46,8 +46,8 @@ export function faqRessource(J: JeuRessource, nomFr: string): { question: string
     answer: `De FAOSTAT, la base statistique de l’Organisation des Nations unies pour l’alimentation et l’agriculture (domaine « ${J.ressource.domaine_nom} », produit « ${J.ressource.nom_fao} »), de ${J.annees[0]} à ${an}. Chaque valeur garde son statut d’origine : officielle, estimée, imputée ou venue d’une organisation externe.`,
   });
   out.push({
-    question: `Pourquoi n’y a-t-il pas de données pour 2025 ou 2026 ?`,
-    answer: `Parce que le fichier importé s’arrête à ${an}, dernière année publiée par FAOSTAT pour ce produit. La date d’export du fichier n’est pas l’année des observations, et Datlas n’invente aucune valeur pour les années absentes.`,
+    question: `Pourquoi les données affichées s’arrêtent-elles en ${an} ?`,
+    answer: `Parce que le fichier importé s’arrête à ${an}, dernière année présente dans cet export FAOSTAT pour ce produit. La date d’export du fichier n’est pas l’année des observations, et Datlas n’invente aucune valeur pour les années absentes.`,
   });
   const hist = J.zones.filter((z) => z.type === "historique");
   if (hist.length) {
