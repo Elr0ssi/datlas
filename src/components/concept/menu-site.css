@@ -1,0 +1,44 @@
+/* La signature de Test, avec le même encombrement sur téléphone. */
+.cg-logo .cg-logo-m-d, .cg-pied .cg-logo-m-d {
+  color: var(--mn-vif-2, #7c4dff);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+:root .cg-header .cg-logo::before,
+:root .cg-header .cg-logo::after { content: none; }
+
+/* Sur ordinateur, la pilule s’amarre en haut à sa largeur naturelle. */
+@media (min-width: 901px) {
+  :root .cg-header.cg-header { top: 0; padding: 0 8px; }
+  :root .cg-header > .cg-pill {
+    width: max-content;
+    min-height: 56px;
+    transform: translateY(10px);
+    transition: min-height 380ms cubic-bezier(.22, 1, .36, 1),
+      border-radius 380ms ease, transform 450ms cubic-bezier(.22, 1, .36, 1),
+      background 300ms ease;
+  }
+  :root .cg-header.cg-header-ouvert > .cg-pill {
+    min-height: 78px;
+    transform: none;
+    border-top-color: transparent;
+    border-radius: 0 0 24px 24px;
+    background: color-mix(in srgb, var(--fond) 93%, transparent);
+    box-shadow: 0 14px 36px -24px var(--ombre-portee);
+  }
+  :root .cg-header .cg-nav a[aria-current='page'],
+  :root .cg-header .cg-nav a[aria-current='page']:hover {
+    color: var(--encre);
+    background: color-mix(in srgb, var(--mn-vif) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mn-vif) 42%, transparent);
+  }
+  .cg-header :is(a, button):focus-visible {
+    outline: 2px solid var(--mn-vif-2);
+    outline-offset: -2px;
+  }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  :root .cg-header > .cg-pill { transition: none; }
+}

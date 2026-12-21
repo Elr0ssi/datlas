@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 
 const GEO_URL = "/geojson/world-110m.json";
@@ -66,9 +66,51 @@ interface ArticleWorldMapProps {
   legend?: { color: string; label: string }[];
 }
 
+/* Vague 2 (agent 6) : jointure de secours par nom. Le TopoJSON `world-110m.json` ne porte ni `ADM0_A3` ni code alpha-3
+   (seulement un `id` ISO numérique et `properties.name`) : la jointure par alpha-3 ci-dessus ne trouvait aucun pays et
+   toutes les cartes restaient grises. Elle reste le premier choix ; à défaut, on rapproche la clé de l'article
+   (nom anglais ou code ISO2) du nom Natural Earth du fond. Table ISO2 → nom tirée de socle-economie.json (pays[nom].iso2). */
+const ALIAS_NOM: Record<string, string> = {
+  "United States": "United States of America", "Democratic Republic of Congo": "Dem. Rep. Congo",
+  "DR Congo": "Dem. Rep. Congo", "Czech Republic": "Czechia", "Eswatini": "eSwatini",
+  "Bosnia and Herzegovina": "Bosnia and Herz.", "Bosnia": "Bosnia and Herz.",
+};
+const ISO2_NOM: Record<string, string> = {
+  AE: "United Arab Emirates", AF: "Afghanistan", AL: "Albania", AM: "Armenia", AO: "Angola", AR: "Argentina",
+  AT: "Austria", AU: "Australia", AZ: "Azerbaijan", BA: "Bosnia and Herz.", BD: "Bangladesh", BE: "Belgium",
+  BF: "Burkina Faso", BG: "Bulgaria", BI: "Burundi", BJ: "Benin", BN: "Brunei", BO: "Bolivia", BR: "Brazil",
+  BS: "Bahamas", BT: "Bhutan", BW: "Botswana", BY: "Belarus", BZ: "Belize", CA: "Canada",
+  CD: "Dem. Rep. Congo", CF: "Central African Rep.", CG: "Congo", CH: "Switzerland", CI: "Côte d'Ivoire",
+  CL: "Chile", CM: "Cameroon", CN: "China", CO: "Colombia", CR: "Costa Rica", CU: "Cuba", CY: "Cyprus",
+  CZ: "Czechia", DE: "Germany", DJ: "Djibouti", DK: "Denmark", DO: "Dominican Rep.", DZ: "Algeria",
+  EC: "Ecuador", EE: "Estonia", EG: "Egypt", EL: "Greece", ER: "Eritrea", ES: "Spain", ET: "Ethiopia",
+  FI: "Finland", FJ: "Fiji", FR: "France", GA: "Gabon", GB: "United Kingdom", GE: "Georgia", GH: "Ghana",
+  GL: "Greenland", GM: "Gambia", GN: "Guinea", GQ: "Eq. Guinea", GR: "Greece", GT: "Guatemala",
+  GW: "Guinea-Bissau", GY: "Guyana", HN: "Honduras", HR: "Croatia", HT: "Haiti", HU: "Hungary",
+  ID: "Indonesia", IE: "Ireland", IL: "Israel", IN: "India", IQ: "Iraq", IR: "Iran", IS: "Iceland",
+  IT: "Italy", JM: "Jamaica", JO: "Jordan", JP: "Japan", KE: "Kenya", KG: "Kyrgyzstan", KH: "Cambodia",
+  KP: "North Korea", KR: "South Korea", KW: "Kuwait", KZ: "Kazakhstan", LA: "Laos", LB: "Lebanon",
+  LK: "Sri Lanka", LR: "Liberia", LS: "Lesotho", LT: "Lithuania", LU: "Luxembourg", LV: "Latvia", LY: "Libya",
+  MA: "Morocco", MD: "Moldova", ME: "Montenegro", MG: "Madagascar", ML: "Mali", MM: "Myanmar", MN: "Mongolia",
+  MR: "Mauritania", MW: "Malawi", MX: "Mexico", MY: "Malaysia", MZ: "Mozambique", NA: "Namibia",
+  NC: "New Caledonia", NE: "Niger", NG: "Nigeria", NI: "Nicaragua", NL: "Netherlands", NO: "Norway",
+  NP: "Nepal", NZ: "New Zealand", OM: "Oman", PA: "Panama", PE: "Peru", PG: "Papua New Guinea",
+  PH: "Philippines", PK: "Pakistan", PL: "Poland", PR: "Puerto Rico", PS: "Palestine", PT: "Portugal",
+  PY: "Paraguay", QA: "Qatar", RO: "Romania", RS: "Serbia", RU: "Russia", RW: "Rwanda", SA: "Saudi Arabia",
+  SB: "Solomon Is.", SD: "Sudan", SE: "Sweden", SI: "Slovenia", SK: "Slovakia", SL: "Sierra Leone",
+  SN: "Senegal", SO: "Somalia", SR: "Suriname", SS: "S. Sudan", SV: "El Salvador", SY: "Syria", SZ: "eSwatini",
+  TD: "Chad", TG: "Togo", TH: "Thailand", TJ: "Tajikistan", TL: "Timor-Leste", TM: "Turkmenistan",
+  TN: "Tunisia", TR: "Turkey", TT: "Trinidad and Tobago", TW: "Taiwan", TZ: "Tanzania", UA: "Ukraine",
+  UG: "Uganda", UK: "United Kingdom", US: "United States of America", UY: "Uruguay", UZ: "Uzbekistan",
+  VE: "Venezuela", VN: "Vietnam", VU: "Vanuatu", XK: "Kosovo", YE: "Yemen", ZA: "South Africa", ZM: "Zambia",
+  ZW: "Zimbabwe",
+};
+function nomDuFond(cle: string): string {
+  return ALIAS_NOM[cle] ?? (cle.length === 2 ? ISO2_NOM[cle.toUpperCase()] : undefined) ?? cle;
+}
+
 export function ArticleWorldMap({ title, subtitle, countries, legend }: ArticleWorldMapProps) {
   const [tooltip, setTooltip] = useState<{ name: string; label?: string } | null>(null);
-  const [loaded, setLoaded] = useState(false);
 
   // Build a2→color lookup
   const a3ToConfig: Record<string, { color: string; label?: string }> = {};
@@ -76,6 +118,8 @@ export function ArticleWorldMap({ title, subtitle, countries, legend }: ArticleW
     const a3 = NAME_TO_A3[name];
     if (a3) a3ToConfig[a3] = { ...cfg };
   }
+  const parNom: Record<string, { cle: string; cfg: { color: string; label?: string } }> = {};
+  for (const [name, cfg] of Object.entries(countries)) parNom[nomDuFond(name)] ??= { cle: name, cfg };
 
   return (
     <div
@@ -99,6 +143,8 @@ export function ArticleWorldMap({ title, subtitle, countries, legend }: ArticleW
       {/* Map */}
       <div style={{ height: "260px", position: "relative" }}>
         <ComposableMap
+          role="img"
+          aria-label={title}
           projectionConfig={{ scale: 118, center: [10, 10] }}
           style={{ width: "100%", height: "100%" }}
         >
@@ -107,7 +153,8 @@ export function ArticleWorldMap({ title, subtitle, countries, legend }: ArticleW
               geographies.map((geo) => {
                 const props = geo.properties as Record<string, string> | null;
                 const a3 = props?.ADM0_A3 ?? (geo as { id?: string }).id ?? "";
-                const cfg = a3ToConfig[a3];
+                const secours = a3ToConfig[a3] ? undefined : parNom[props?.name ?? ""];
+                const cfg = a3ToConfig[a3] ?? secours?.cfg;
                 return (
                   <Geography
                     key={geo.rsmKey}
@@ -120,7 +167,8 @@ export function ArticleWorldMap({ title, subtitle, countries, legend }: ArticleW
                       hover: { outline: "none", opacity: cfg ? 0.85 : 0.6 },
                       pressed: { outline: "none" },
                     }}
-                    onMouseEnter={() => cfg && setTooltip({ name: Object.entries(countries).find(([n]) => NAME_TO_A3[n] === a3)?.[0] ?? a3, label: cfg.label })}
+                    tabIndex={-1}
+                    onMouseEnter={() => cfg && setTooltip({ name: secours?.cle ?? Object.entries(countries).find(([n]) => NAME_TO_A3[n] === a3)?.[0] ?? a3, label: cfg.label })}
                     onMouseLeave={() => setTooltip(null)}
                   />
                 );
@@ -129,6 +177,12 @@ export function ArticleWorldMap({ title, subtitle, countries, legend }: ArticleW
           </Geographies>
         </ComposableMap>
       </div>
+      {/* L'équivalent textuel de la carte, pour les lecteurs d'écran. */}
+      <ul className="sr-only">
+        {Object.entries(countries).map(([n, c]) => (
+          <li key={n}>{n}{c.label ? ` : ${c.label}` : ""}</li>
+        ))}
+      </ul>
 
       {/* Legend */}
       {legend && legend.length > 0 && (

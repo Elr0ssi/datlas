@@ -27,7 +27,7 @@ export function getValueIntensity(
   const data = countries[countryName];
   if (!data) return null;
   const v = getMetricValue(data, metric);
-  if (v === undefined) return null;
+  if (v === undefined || !Number.isFinite(v)) return null;
   // signed metric (deficits are valid data, not "missing"), min-max linear scale
   if (metric === "trade_balance") {
     const values = Object.values(countries)
@@ -38,7 +38,8 @@ export function getValueIntensity(
     if (max === min) return 0.5;
     return (v - min) / (max - min);
   }
-  if (v === 0) return null;
+  // Zero is a published value at the low end of the colour scale, not missing data.
+  if (v === 0) return 0;
   // log scale for GDP/companies/debt amount (huge range), linear for ratios/percentages
   if (metric === "gdp" || metric === "companies" || metric === "debt_amount") {
     return Math.log10(v + 1) / Math.log10(maxValue + 1);
