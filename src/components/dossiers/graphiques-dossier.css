@@ -34,12 +34,10 @@
 .dch-axis span { right:100%; margin-right:.28rem; transform:translateY(-50%) }
 .dch-years { position:absolute; inset:100% 0 auto; margin-top:.28rem }
 .dch-years span { transform:translateX(-50%) }
-.dch-years span:first-child { transform:none }
-.dch-years span:last-child { transform:translateX(-100%) }
 .dch-note { margin:1rem 0 .5rem; color:var(--dos-encre-2); font-size:.8rem; line-height:1.48 }
 .dch-sources { display:flex; flex-wrap:wrap; column-gap:.9rem; row-gap:.25rem }
-.dch-sources a { display:inline; color:var(--dos-encre); font-size:.79rem; font-weight:650; text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere }
-.dch-sources svg { display:inline; margin-left:.25rem; vertical-align:middle }
+.dch-sources a { display:inline-flex; align-items:center; gap:.3rem; max-width:100%; color:var(--dos-encre); font-size:.79rem; font-weight:650; text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere }
+.dch-sources svg { flex:none }
 .dch-table { margin-top:.4rem; border-top:1px solid var(--dos-ligne) }
 .dch-table summary { display:flex; justify-content:space-between; align-items:center; min-height:44px; list-style:none; font-size:.82rem; font-weight:700; cursor:pointer }
 .dch-table summary::-webkit-details-marker { display:none }
