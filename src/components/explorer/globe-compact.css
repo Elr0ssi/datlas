@@ -49,12 +49,12 @@
 .gc-scene[data-morph] > .gc-couche-globe { pointer-events: none; }
 .gc-scene[data-morph] .xp-cartes { visibility: hidden; }
 .gc-scene {
-  --gc-plan-mer: #e9e5f3; --gc-plan-terre: #c9c3d6; --gc-plan-bord: #a9a0bb;
-  --gc-plan-grille: #ded7ec; --gc-plan-choix: #5b3df0; --gc-plan-survol: #7c6cf0;
+  --gc-plan-mer: #e3ebf8;
+  --gc-plan-grille: #5b4bb01e; --gc-plan-choix: #5b3df0; --gc-plan-survol: #7c6cf0;
 }
 .gc-scene[data-nuit] {
-  --gc-plan-mer: #211b38; --gc-plan-terre: #47415e; --gc-plan-bord: #656080;
-  --gc-plan-grille: #38304f; --gc-plan-choix: #c5afff; --gc-plan-survol: #c9bfff;
+  --gc-plan-mer: #202744;
+  --gc-plan-grille: #aab4ff1e; --gc-plan-choix: #b9a6ff; --gc-plan-survol: #c9bfff;
 }
 .gc-couche-plan { background: var(--gc-plan-mer); }
 .gc-scene:fullscreen, html body .gc-scene[data-plein-simule] {
@@ -81,9 +81,9 @@
 .gc-plan-perimetre { fill: none; stroke: var(--gc-plan-grille); stroke-width: .65; vector-effect: non-scaling-stroke; pointer-events: none; }
 .gc-plan-grille { fill: none; stroke: var(--gc-plan-grille); stroke-width: .4; pointer-events: none; }
 .gc-plan-pays { fill-rule: evenodd; pointer-events: none; outline: none; }
-.gc-plan-terre { fill: var(--gc-plan-terre); }
-.gc-plan-frontiere { fill: none; stroke: var(--gc-plan-bord); stroke-width: .55; vector-effect: non-scaling-stroke; pointer-events: none; }
-.gc-plan-pays:focus-visible .gc-plan-frontiere, .gc-plan-selection { stroke: var(--gc-plan-choix); stroke-width: 1.6; }
+.gc-plan-relief { pointer-events: none; }
+.gc-plan-frontiere { fill: none; stroke-width: .70; vector-effect: non-scaling-stroke; pointer-events: none; }
+.gc-plan-pays:focus-visible .gc-plan-frontiere, .gc-plan-selection { stroke-opacity: 1; stroke: var(--gc-plan-choix); stroke-width: 1.6; }
 .gc-plan-survol { stroke: var(--gc-plan-survol); stroke-width: 1.3; }
 .gc-plan-contours { fill: none; pointer-events: none; }
 .gc-plan-contours use { vector-effect: non-scaling-stroke; }

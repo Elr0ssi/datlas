@@ -195,7 +195,7 @@ export const GlobeCompact = forwardRef<GlobeExplorerHandle, Props>(function Glob
       {p.carte2D ? <div className="gc-couche-globe" aria-hidden={plan || morph || undefined} inert={plan || morph || undefined}>{sceneGlobe}</div> : sceneGlobe}
       {p.carte2D && p.geo && <>
         <div className="gc-couche-plan" aria-hidden={!plan || undefined} inert={!plan || undefined}>
-          {planCharge && <CartePlane ref={planRef} geo={p.geo} cameraInitiale={cameraPlan} colorations={p.colorations} contours={p.contours}
+          {planCharge && <CartePlane ref={planRef} geo={p.geo} cameraInitiale={cameraPlan} nuit={p.nuit} colorations={p.colorations} contours={p.contours}
             reperes={p.reperes} arcsLL={p.arcsLL} survol={p.survol} choisi={p.choisi} cartes={p.cartes}
             onPays={p.onPays} onPaysSurvol={setInfo} onSurvol={p.onSurvol} onChoix={p.onChoix} />}
         </div>

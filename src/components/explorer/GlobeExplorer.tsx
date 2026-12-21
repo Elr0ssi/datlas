@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { COUCHE, type Repere, type Riviere } from "@/data/explorer/couches";
 import { cadrage, lirePays, paysEn, type PaysGeo } from "./geo-pays";
 export { cadrage, paysEn } from "./geo-pays";
+import { TEINTE_NUIT, OPACITE_DONNEE, bordGlobe, voileChoix } from "./matiere-globe";
 import { creerMorphCarte } from "./morph-carte";
 import { CENTRE_CARTE, borne, encadrerCarte, inverser, type CameraCarte } from "./projection-carte";
 
@@ -62,7 +63,7 @@ function peindreSelection(geo: GeoJSON.FeatureCollection, nuit: boolean, pays: s
           });
           ctx.closePath();
         }
-      ctx.globalAlpha = c.opacite ?? 0.5;
+      ctx.globalAlpha = c.opacite ?? OPACITE_DONNEE;
       ctx.fillStyle = c.couleur;
       ctx.fill("evenodd");
     }
@@ -84,7 +85,8 @@ function peindreSelection(geo: GeoJSON.FeatureCollection, nuit: boolean, pays: s
         });
         ctx.closePath();
       }
-    ctx.fillStyle = nuit ? `rgba(140,110,255,${0.3 * force})` : `rgba(104,72,240,${0.14 * force})`;
+    const voile = voileChoix(nuit);
+    ctx.fillStyle = `rgba(${voile.rgb},${voile.opacite * force})`;
     ctx.fill("evenodd");
   }
 }
@@ -328,7 +330,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     const relief = new THREE.TextureLoader().load("/explorer/relief-h.jpg");
     relief.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const matiere = new THREE.MeshStandardMaterial({ map: texture, displacementMap: relief, displacementScale: ELEV, roughness: 0.95, metalness: 0 });
-    matiere.color.set(nuit ? "#7a83b4" : "#ffffff");
+    matiere.color.set(nuit ? TEINTE_NUIT : "#ffffff");
     const globe = new THREE.Group();
     const geoBoule = new THREE.SphereGeometry(1, compact ? 384 : 512, compact ? 192 : 256);
     const boule = new THREE.Mesh(geoBoule, matiere);
@@ -409,12 +411,12 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     };
 
     /* Les frontières et le contour du pays choisi : des lignes, donc nettes à tous les zooms. */
-    const bordsMat = drapee(new THREE.LineBasicMaterial({ color: nuit ? "#aab4ff" : "#5b4bb0", transparent: true, opacity: nuit ? 0.3 : 0.24 }), echelleRelief, 0.004);
+    const bordsMat = drapee(new THREE.LineBasicMaterial({ color: bordGlobe(nuit).couleur, transparent: true, opacity: bordGlobe(nuit).opacite }), echelleRelief, 0.004);
     const bords = new THREE.LineSegments(lignesPays(geo, null, BORD), bordsMat);
     bords.frustumCulled = false;
     bords.renderOrder = 2;
     globe.add(bords);
-    const contourMat = drapee(new THREE.LineBasicMaterial({ color: nuit ? "#b9a6ff" : "#5b3df0" }), echelleRelief, 0.0055);
+    const contourMat = drapee(new THREE.LineBasicMaterial({ color: bordGlobe(nuit).selection }), echelleRelief, 0.0055);
     let contour: THREE.LineSegments | null = null;
     const majContour = () => {
       if (contour) {
@@ -577,10 +579,10 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
         const p = etat.current.props;
         peindreSelection(p.geo, p.nuit, p.pays, voileToile, 1, p.colorations);
         voileTex.needsUpdate = true;
-        matiere.color.set(p.nuit ? "#7a83b4" : "#ffffff");
-        bordsMat.color.set(p.nuit ? "#aab4ff" : "#5b4bb0");
-        bordsMat.opacity = p.nuit ? 0.3 : 0.24;
-        contourMat.color.set(p.nuit ? "#b9a6ff" : "#5b3df0");
+        matiere.color.set(p.nuit ? TEINTE_NUIT : "#ffffff");
+        bordsMat.color.set(bordGlobe(p.nuit).couleur);
+        bordsMat.opacity = bordGlobe(p.nuit).opacite;
+        contourMat.color.set(bordGlobe(p.nuit).selection);
         majContour();
         (halo.material as THREE.ShaderMaterial).uniforms.couleur.value.set(p.nuit ? "#6d7dff" : "#8f7dff");
         (halo.material as THREE.ShaderMaterial).uniforms.force.value = p.nuit ? 0.8 : 0.28;

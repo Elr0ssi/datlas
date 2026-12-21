@@ -2,7 +2,9 @@ import * as THREE from "three";
 import type * as GeoJSON from "geojson";
 import type { Coloration } from "./GlobeExplorer";
 import { COUCHE, type Repere } from "@/data/explorer/couches";
-import { LARGEUR_CARTE, HAUTEUR_CARTE, K_EGAL, ECHELLE_EGAL, POLY_EGAL, LIGNES_GRILLE, cadreCarte, paletteCarte, projeterAnneau, segmentsLien, type CameraCarte, type TailleCarte } from "./projection-carte";
+import { LARGEUR_CARTE, HAUTEUR_CARTE, K_EGAL, ECHELLE_EGAL, POLY_EGAL, LIGNES_GRILLE, cadreCarte, projeterAnneau, segmentsLien, type CameraCarte, type TailleCarte } from "./projection-carte";
+
+import { TEINTE_NUIT, OPACITE_DONNEE, bordGlobe, voileChoix } from "./matiere-globe";
 
 const [a, b, c, d] = POLY_EGAL;
 const projectionGLSL = `
@@ -81,14 +83,19 @@ void main() {
   #elif defined(LIENS)
     gl_FragColor = vec4(.32,.16,.80,1.);
   #else
-    vec2 uv = vec2(fract(vMonde.x), vMonde.y);
+    vec2 uv = clamp(vMonde, 0., 1.);
     vec3 relief = texture2D(uRelief, uv).rgb * uNuit;
     vec4 pays = texture2D(uPays, uv);
     vec3 courant = mix(relief, pays.rgb, pays.a);
-    // Material (not layer visibility) shifts to the editorial flat palette.
+    // Le relief reste le même à chaque sommet. Seuls ses traits/voiles
+    // deviennent ceux de la carte SVG à l'arrivée, composés comme en 2D.
     vec2 p = planGeographique((vMonde-.5)*vec2(6.28318530718,3.14159265359));
     vec2 uvPlan = vec2(p.x/${LARGEUR_CARTE}., 1.-p.y/${HAUTEUR_CARTE.toFixed(12)});
-    gl_FragColor = vec4(mix(courant, texture2D(uPlan, uvPlan).rgb, smoothstep(.2,1.,uOuverture)), 1.);
+    vec4 calque = texture2D(uPlan, uvPlan);
+    vec3 reliefSRGB = sRGBTransferOETF(vec4(relief,1.)).rgb;
+    vec3 calqueSRGB = sRGBTransferOETF(vec4(calque.rgb,1.)).rgb;
+    vec3 plat = sRGBTransferEOTF(vec4(mix(reliefSRGB,calqueSRGB,calque.a),1.)).rgb;
+    gl_FragColor = vec4(mix(courant, plat, smoothstep(.50,1.,uOuverture)), 1.);
   #endif
   #include <colorspace_fragment>
 }`;
@@ -99,21 +106,22 @@ function depliantSurface() {
   return new THREE.PlaneGeometry(1, 1, 144, 72);
 }
 
-function dessinerFond(toile: HTMLCanvasElement, geo: GeoJSON.FeatureCollection, couleur: Coloration[], selection: string[], nuit: boolean) {
+function dessinerCalque(toile: HTMLCanvasElement, geo: GeoJSON.FeatureCollection, couleur: Coloration[], selection: string[], nuit: boolean) {
   const c = toile.getContext("2d");
   if (!c) return;
-  const pal = paletteCarte(nuit);
+  const bord = bordGlobe(nuit), voile = voileChoix(nuit);
   const W = toile.width, H = toile.height;
   const parNom = new Map(couleur.map(x => [x.nom, x]));
   const contours = new Set(selection);
-  c.fillStyle = pal.mer;
-  c.fillRect(0, 0, W, H);
-  c.strokeStyle = pal.grille;
+  c.clearRect(0, 0, W, H);
+  c.strokeStyle = bord.couleur;
+  c.globalAlpha = .12;
   c.lineWidth = 1;
   c.beginPath();
   for (const ligne of LIGNES_GRILLE) ligne.forEach(([x,y],i) =>
     i ? c.lineTo(x/LARGEUR_CARTE*W,y/HAUTEUR_CARTE*H) : c.moveTo(x/LARGEUR_CARTE*W,y/HAUTEUR_CARTE*H));
   c.stroke();
+  c.globalAlpha = 1;
   for (const f of geo.features) {
     if (!f.geometry) continue;
     const g = f.geometry;
@@ -130,17 +138,20 @@ function dessinerFond(toile: HTMLCanvasElement, geo: GeoJSON.FeatureCollection, 
       });
       c.closePath();
     }
-    c.fillStyle = pal.terre;
-    c.fill("evenodd");
     if (col) {
-      c.globalAlpha = col.opacite ?? .9;
+      c.globalAlpha = col.opacite ?? OPACITE_DONNEE;
       c.fillStyle = col.couleur;
       c.fill("evenodd");
       c.globalAlpha = 1;
+    } else if (!couleur.length && contours.has(nom)) {
+      c.fillStyle = `rgba(${voile.rgb},${voile.opacite})`;
+      c.fill("evenodd");
     }
     c.lineWidth = contours.has(nom) ? 2.1 : 0.8;
-    c.strokeStyle = contours.has(nom) ? pal.choix : pal.frontiere;
+    c.strokeStyle = contours.has(nom) ? bord.selection : bord.couleur;
+    c.globalAlpha = contours.has(nom) ? 1 : bord.opacite;
     c.stroke();
+    c.globalAlpha = 1;
   }
 }
 
@@ -178,8 +189,8 @@ export function creerMorphCarte(renderer: THREE.WebGLRenderer, source: { map: TH
   scene.add(dots);
   function preparer(d: { geo: GeoJSON.FeatureCollection; colorations: Coloration[]; contours: string[]; reperes: Repere[]; choisi?: string | null; arcsLL?: [number, number, number, number][]; nuit: boolean; map: THREE.Texture }) {
     uniforms.uRelief.value = d.map;
-    uniforms.uNuit.value.set(d.nuit ? "#a3a9dc" : "#ffffff");
-    dessinerFond(toile, d.geo, d.colorations, d.contours, d.nuit);
+    uniforms.uNuit.value.set(d.nuit ? TEINTE_NUIT : "#ffffff");
+    dessinerCalque(toile, d.geo, d.colorations, d.contours, d.nuit);
     texture.needsUpdate = true;
     const zero = new Float32Array(d.reperes.length * 3);
     const uv = new Float32Array(d.reperes.length * 2);

@@ -84,10 +84,6 @@ export const LIGNES_GRILLE = [
 ];
 export const PERIMETRE_CARTE = projeterAnneau([[-180,-90],[180,-90],[180,90],[-180,90],[-180,-90]]);
 
-export const paletteCarte = (nuit: boolean) => nuit
-  ? { mer: "#211b38", terre: "#47415e", frontiere: "#656080", grille: "#38304f", choix: "#c5afff" }
-  : { mer: "#e9e5f3", terre: "#c9c3d6", frontiere: "#a9a0bb", grille: "#ded7ec", choix: "#5b3df0" };
-
 /** Liens éditoriaux symboliques (pas des itinéraires). Scinde précisément
  * à ±180° pour préserver la continuité sur la sphère et éviter un trait
  * transcontinental sur la carte statique. */

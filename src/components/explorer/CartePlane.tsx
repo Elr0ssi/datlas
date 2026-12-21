@@ -4,8 +4,9 @@ import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useLayo
 import { countryFr } from "@/data/countryNamesFr";
 import { COUCHE, type Repere } from "@/data/explorer/couches";
 import type { Coloration, GlobeExplorerHandle } from "./GlobeExplorer";
+import { RELIEF_PLAN, TEINTE_NUIT, OPACITE_DONNEE, bordGlobe, voileChoix } from "./matiere-globe";
 import { lirePays, paysEn } from "./geo-pays";
-import { CENTRE_CARTE, HAUTEUR_CARTE as H, LIGNES_GRILLE, PERIMETRE_CARTE, borne, cadreCarte, encadrerCarte, inverser, projeter, projeterAnneau, segmentsLien, zoomCarte, type CameraCarte } from "./projection-carte";
+import { CENTRE_CARTE, HAUTEUR_CARTE as H, LARGEUR_CARTE as W, LIGNES_GRILLE, PERIMETRE_CARTE, borne, cadreCarte, encadrerCarte, inverser, projeter, projeterAnneau, segmentsLien, zoomCarte, type CameraCarte } from "./projection-carte";
 
 const arrondi = (n: number) => Number(n.toFixed(2));
 
@@ -14,11 +15,13 @@ const tracer = (points: [number,number][]) => points.map(([x, y], i) =>
 ).join("");
 const chemin = (anneau: Position[]) => tracer(projeterAnneau(anneau)) + "Z";
 const aucune: Repere[] = [];
+const perimetre = tracer(PERIMETRE_CARTE) + "Z";
 
 
 type Props = {
   geo: FeatureCollection;
   cameraInitiale: CameraCarte | null;
+  nuit: boolean;
   colorations: Coloration[];
   contours: string[];
   reperes?: Repere[];
@@ -144,6 +147,7 @@ export const CartePlane = forwardRef<CartePlaneHandle, Props>(function CartePlan
   }, [changer]);
 
   const { w, h } = cadreCarte(taille, camera.zoom);
+  const bord = bordGlobe(p.nuit), voile = voileChoix(p.nuit);
   const estRepere = (target: EventTarget | null) => target instanceof Element && !!target.closest(".gc-plan-repere");
   function paysAuPoint(cx: number, cy: number) {
     const el = svg.current, transform = el?.getScreenCTM();
@@ -208,8 +212,19 @@ export const CartePlane = forwardRef<CartePlaneHandle, Props>(function CartePlan
     onClick={(e) => { if (!estRepere(e.target) && e.detail) p.onPays(paysAuPoint(e.clientX,e.clientY)); }}
     onClickCapture={(e) => { if (ignoreClic.current && e.detail) { ignoreClic.current = false; e.stopPropagation(); } }}
   >
-    <defs>{chemins.map(({ nom, detail }, i) => <path key={nom+i} id={`${pref}p${i}`} d={detail} vectorEffect="non-scaling-stroke" />)}</defs>
-    <path d={tracer(PERIMETRE_CARTE) + "Z"} className="gc-plan-perimetre" aria-hidden="true" />
+    <defs>
+      <clipPath id={`${pref}mer`}><path d={perimetre} /></clipPath>
+      {p.nuit && <filter id={`${pref}nuit`} colorInterpolationFilters="linearRGB">
+        <feFlood floodColor={TEINTE_NUIT} result="teinte" />
+        <feComposite in="SourceGraphic" in2="teinte" operator="arithmetic" k1="1" />
+      </filter>}
+      {chemins.map(({ nom, detail }, i) => <path key={nom+i} id={`${pref}p${i}`} d={detail} vectorEffect="non-scaling-stroke" />)}
+    </defs>
+    <g clipPath={`url(#${pref}mer)`} className="gc-plan-relief" aria-hidden="true">
+      <image href={RELIEF_PLAN} x={0} y={0} width={W} height={H} preserveAspectRatio="none"
+        filter={p.nuit ? `url(#${pref}nuit)` : undefined} />
+    </g>
+    <path d={perimetre} className="gc-plan-perimetre" aria-hidden="true" />
     <g>
       <g className="gc-plan-grille" aria-hidden="true">
         {LIGNES_GRILLE.map((points,i) => <path key={i} d={tracer(points)} />)}
@@ -234,9 +249,10 @@ export const CartePlane = forwardRef<CartePlaneHandle, Props>(function CartePlan
               svg.current?.querySelector<SVGElement>(`[data-pays-2d="${(i + pas + chemins.length) % chemins.length}"]`)?.focus();
             }
           }}>
-          <use href={`#${pref}p${i}`} className="gc-plan-terre" />
-          {c && <use href={`#${pref}p${i}`} fill={c.couleur} fillOpacity={c.opacite ?? .9} className="gc-plan-couleur" />}
-          <use href={`#${pref}p${i}`} className="gc-plan-frontiere" />
+          {c && <use href={`#${pref}p${i}`} fill={c.couleur} fillOpacity={c.opacite ?? OPACITE_DONNEE} className="gc-plan-couleur" />}
+          {!p.colorations.length && selections.has(nom) &&
+            <use href={`#${pref}p${i}`} fill={`rgb(${voile.rgb})`} fillOpacity={voile.opacite} />}
+          <use href={`#${pref}p${i}`} className="gc-plan-frontiere" stroke={bord.couleur} strokeOpacity={bord.opacite} />
         </g>;
       })}
       <g className="gc-plan-contours" aria-hidden="true">
