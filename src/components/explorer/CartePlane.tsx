@@ -3,24 +3,24 @@ import type { FeatureCollection, Position } from "geojson";
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { countryFr } from "@/data/countryNamesFr";
 import { COUCHE, type Repere } from "@/data/explorer/couches";
-import type { Coloration, GlobeExplorerHandle, VueGlobe } from "./GlobeExplorer";
+import type { Coloration, GlobeExplorerHandle } from "./GlobeExplorer";
 import { lirePays, paysEn } from "./geo-pays";
-import { CENTRE_CARTE, HAUTEUR_CARTE as H, LARGEUR_CARTE as W, LATITUDES_GRILLE, borne, cadreCarte, deltaHorizontal, encadrerCarte, latVersY, lonVersX, modulo, projeterAnneau, xVersLon, yVersLat, zoomCarte, type CameraCarte } from "./projection-carte";
+import { CENTRE_CARTE, HAUTEUR_CARTE as H, LIGNES_GRILLE, PERIMETRE_CARTE, borne, cadreCarte, encadrerCarte, inverser, projeter, projeterAnneau, segmentsLien, zoomCarte, type CameraCarte } from "./projection-carte";
 
 const arrondi = (n: number) => Number(n.toFixed(2));
-const projeter = (lon: number, lat: number) => [lonVersX(lon), latVersY(lat)] as const;
-const chemin = (anneau: Position[]) => projeterAnneau(anneau).map(([x, y], i) =>
+
+const tracer = (points: [number,number][]) => points.map(([x, y], i) =>
   `${i ? "L" : "M"}${arrondi(x)},${arrondi(y)}`
-).join("") + "Z";
+).join("");
+const chemin = (anneau: Position[]) => tracer(projeterAnneau(anneau)) + "Z";
 const aucune: Repere[] = [];
-const TUILES = [-W, 0, W];
+
 
 type Props = {
   geo: FeatureCollection;
   cameraInitiale: CameraCarte | null;
   colorations: Coloration[];
   contours: string[];
-  vue: VueGlobe | null;
   reperes?: Repere[];
   arcsLL?: [number, number, number, number][];
   survol?: string | null;
@@ -69,7 +69,7 @@ export const CartePlane = forwardRef<CartePlaneHandle, Props>(function CartePlan
   const chemins = useMemo(() => paysGeo.map(({ nom, polys, boites }) => {
     const principal = boites.reduce((a,b) => (b[2]-b[0])*(b[3]-b[1])>(a[2]-a[0])*(a[3]-a[1]) ? b : a);
     return { nom, detail: polys.flatMap(poly => poly.map(chemin)).join(""),
-      x: lonVersX((principal[0]+principal[2])/2), y: latVersY((principal[1]+principal[3])/2),
+      point: projeter((principal[0]+principal[2])/2,(principal[1]+principal[3])/2),
     };
   }), [paysGeo]);
   const couleurs = useMemo(() => new Map(p.colorations.map((c) => [c.nom, c])), [p.colorations]);
@@ -78,26 +78,14 @@ export const CartePlane = forwardRef<CartePlaneHandle, Props>(function CartePlan
   const pinch = useRef<{ distance: number; x: number; y: number; debut: CameraCarte } | null>(null);
   const ignoreClic = useRef(false);
 
-  const monde = () => ({ ...CENTRE_CARTE, zoom: cadreCarte(dimensions.current, 1).zoomMin });
+
   useImperativeHandle(ref, () => ({
     zoomer: (facteur) => changer(zoomCarte(cameraCourante.current, dimensions.current, facteur)),
-    recentrer: () => changer(monde()),
+    recentrer: () => changer(CENTRE_CARTE),
     lireCamera: () => cameraCourante.current,
   }), [changer]);
 
   useLayoutEffect(() => { if (p.cameraInitiale) changer(p.cameraInitiale); }, [p.cameraInitiale, changer]);
-  const { lat, lon, largeur, hauteur } = p.vue ?? {};
-  const prem = useRef(true);
-  useEffect(() => {
-    const skip = prem.current && !!courants.current.cameraInitiale;
-    prem.current = false;
-    if (skip || lat === undefined || lon === undefined) return;
-    const [x, y] = projeter(lon, lat);
-    const { w, h } = cadreCarte(dimensions.current, 1);
-    const encadrementLat = latVersY(lat - (hauteur ?? 1)) - latVersY(lat + (hauteur ?? 1));
-    const zoom = borne(Math.min(w / Math.max(12, (largeur ?? 1) * 4), h / Math.max(12, encadrementLat)), 1.15, 4.5);
-    changer({ x, y, zoom });
-  }, [lat, lon, largeur, hauteur, changer]);
 
   useEffect(() => {
     const el = svg.current;
@@ -166,7 +154,8 @@ export const CartePlane = forwardRef<CartePlaneHandle, Props>(function CartePlan
     const plan = point.matrixTransform(transform.inverse());
     // Hors de la bande terrestre (vue mondiale zoomée au plus large) : océan.
     if (plan.y < 0 || plan.y > H) return null;
-    return paysEn(paysGeo, yVersLat(plan.y), xVersLon(modulo(plan.x,W)));
+    const { lon, lat } = inverser(plan.x, plan.y);
+    return Math.abs(lon) <= 180 ? paysEn(paysGeo, lat, lon) : null;
   }
   function viderSurvol() {
     setSurvole(null);
@@ -187,12 +176,12 @@ export const CartePlane = forwardRef<CartePlaneHandle, Props>(function CartePlan
   return <svg ref={svg} className="gc-plan-svg" role="group"
     aria-label="Carte du monde à surfaces proportionnelles. Molette ou plus et moins pour zoomer, flèches entre pays, Échap pour la vue mondiale."
     viewBox={`${camera.x - w / 2} ${camera.y - h / 2} ${w} ${h}`}
-    data-zoome={h < H - .1 || undefined} data-zoom={camera.zoom.toFixed(5)}
+    data-zoome={camera.zoom > 1.001 || undefined} data-zoom={camera.zoom.toFixed(5)}
     onKeyDown={(e) => {
       if (e.key === "+" || e.key === "=" || e.key === "-") {
         e.preventDefault();
         changer(zoomCarte(cameraCourante.current, dimensions.current, e.key === "-" ? 1.28 : .78));
-      } else if (e.key === "Escape") { e.preventDefault(); changer(monde()); }
+      } else if (e.key === "Escape") { e.preventDefault(); changer(CENTRE_CARTE); }
     }}
     onPointerDown={(e) => {
       if (e.button !== 0 || !e.isPrimary || pinch.current) return;
@@ -220,32 +209,31 @@ export const CartePlane = forwardRef<CartePlaneHandle, Props>(function CartePlan
     onClickCapture={(e) => { if (ignoreClic.current && e.detail) { ignoreClic.current = false; e.stopPropagation(); } }}
   >
     <defs>{chemins.map(({ nom, detail }, i) => <path key={nom+i} id={`${pref}p${i}`} d={detail} vectorEffect="non-scaling-stroke" />)}</defs>
-    {TUILES.map(offset => <g key={offset} transform={`translate(${offset} 0)`} aria-hidden={offset !== 0 || undefined}>
+    <path d={tracer(PERIMETRE_CARTE) + "Z"} className="gc-plan-perimetre" aria-hidden="true" />
+    <g>
       <g className="gc-plan-grille" aria-hidden="true">
-        {Array.from({ length: 11 }, (_, i) => <path key={i} d={`M${(i + 1) * W / 12},0V${H}`} />)}
-        {LATITUDES_GRILLE.map(lat => <path key={lat} d={`M0,${latVersY(lat)}H${W}`} />)}
+        {LIGNES_GRILLE.map((points,i) => <path key={i} d={tracer(points)} />)}
       </g>
-      {chemins.map(({ nom, x, y }, i) => {
+      {chemins.map(({ nom, point: [x,y] }, i) => {
         const c = couleurs.get(nom);
-        const clavier = offset === 0;
         return <g key={nom+i} data-selection={selections.has(nom) || undefined} className="gc-plan-pays"
-          role={clavier ? "button" : undefined} aria-label={clavier ? countryFr(nom) : undefined}
-          tabIndex={clavier && i === focus ? 0 : -1} data-pays-2d={clavier ? i : undefined}
-          onFocus={clavier ? e => {
+          role="button" aria-label={countryFr(nom)}
+          tabIndex={i === focus ? 0 : -1} data-pays-2d={i}
+          onFocus={e => {
             setFocus(i);
             if (!e.currentTarget.matches(":focus-visible")) return;
             const c = cameraCourante.current, v = cadreCarte(dimensions.current, c.zoom);
-            if (Math.abs(deltaHorizontal(x, c.x)) > v.w * .43 || Math.abs(y - c.y) > v.h * .43) changer({ ...c, x, y });
-          } : undefined}
-          onClick={clavier ? e => { if (!e.detail) p.onPays(nom); } : undefined}
-          onKeyDown={clavier ? e => {
+            if (Math.abs(x - c.x) > v.w * .43 || Math.abs(y - c.y) > v.h * .43) changer({ ...c, x, y });
+          }}
+          onClick={e => { if (!e.detail) p.onPays(nom); }}
+          onKeyDown={e => {
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); p.onPays(nom); }
             if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) {
               e.preventDefault();
               const pas = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
               svg.current?.querySelector<SVGElement>(`[data-pays-2d="${(i + pas + chemins.length) % chemins.length}"]`)?.focus();
             }
-          } : undefined}>
+          }}>
           <use href={`#${pref}p${i}`} className="gc-plan-terre" />
           {c && <use href={`#${pref}p${i}`} fill={c.couleur} fillOpacity={c.opacite ?? .9} className="gc-plan-couleur" />}
           <use href={`#${pref}p${i}`} className="gc-plan-frontiere" />
@@ -258,28 +246,24 @@ export const CartePlane = forwardRef<CartePlaneHandle, Props>(function CartePlan
       </g>
       <g aria-hidden="true" className="gc-plan-arcs">
         {p.arcsLL?.flatMap(([latA, lonA, latB, lonB], i) => {
-          const [a, y] = projeter(lonA, latA), [b, z] = projeter(lonB, latB);
-          const delta = Math.abs(b - a) > W / 2 ? (b > a ? -W : W) : 0;
-          return (delta ? [0, -delta] : [0]).map((shift) => {
-            const x1 = a + shift, x2 = b + delta + shift;
-            return <path key={`${i}-${shift}`} d={`M${x1},${y}Q${(x1+x2)/2},${(y+z)/2 - Math.min(20, Math.abs(x2-x1)*.14)} ${x2},${z}`} />;
-          });
+          const morceaux = segmentsLien(latA, lonA, latB, lonB);
+          return morceaux.map((troncon,j) => <path key={`${i}-${j}`} d={tracer(troncon.map(([lon,lat]) => projeter(lon,lat)))} />);
         })}
       </g>
       {(p.reperes ?? aucune).map(rep => {
         const [x, y] = projeter(rep.lon, rep.lat);
         const ratio = w / taille.w;
-        return <circle key={rep.id} className="gc-plan-repere" role={offset === 0 ? "button" : undefined} tabIndex={offset === 0 ? 0 : -1} aria-label={rep.nom}
+        return <circle key={rep.id} className="gc-plan-repere" role="button" tabIndex={0} aria-label={rep.nom}
           cx={x} cy={y} r={((rep.id === p.choisi || rep.id === p.survol) ? 6 : 4) * ratio}
           fill={rep.couleur ?? COUCHE[rep.couche].couleur} onPointerEnter={() => { viderSurvol(); p.onSurvol?.(rep.id); }}
           onPointerLeave={() => p.onSurvol?.(null)} onClick={() => p.onChoix?.(rep.id)} onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); p.onChoix?.(rep.id); }
           }}><title>{rep.nom} · {rep.detail}</title></circle>;
       })}
-    </g>)}
+    </g>
     {(p.reperes ?? aucune).filter(rep => p.cartes?.includes(rep.id)).map(rep => {
       const [x, y] = projeter(rep.lon, rep.lat);
-      const dx=deltaHorizontal(x,camera.x);
+      const dx=x-camera.x;
       if(Math.abs(dx)>w*.45 || Math.abs(y-camera.y)>h*.43) return null;
       const ratio=w/taille.w;
       return <foreignObject className="gc-plan-etiquette" key={rep.id} x={camera.x+dx-75*ratio} y={y-54*ratio} width={150*ratio} height={44*ratio}>

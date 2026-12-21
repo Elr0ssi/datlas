@@ -7,7 +7,7 @@ import { COUCHE, type Repere, type Riviere } from "@/data/explorer/couches";
 import { cadrage, lirePays, paysEn, type PaysGeo } from "./geo-pays";
 export { cadrage, paysEn } from "./geo-pays";
 import { creerMorphCarte } from "./morph-carte";
-import { encadrerCarte, latVersY, lonVersX, xVersLon, yVersLat, type CameraCarte } from "./projection-carte";
+import { CENTRE_CARTE, borne, encadrerCarte, inverser, type CameraCarte } from "./projection-carte";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    LE GLOBE DE L'ONGLET EXPLORER
@@ -533,9 +533,8 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     function figerDepuisCarte(c: CameraCarte) {
       // Ne change pas l'orientation si la carte n'a pas bougé entre les deux clics.
       if (carteCourante && Math.abs(c.x - carteCourante.x) < .001 && Math.abs(c.y - carteCourante.y) < .001 && Math.abs(c.zoom - carteCourante.zoom) < .001) return;
-      const lat = yVersLat(c.y);
-      const lon = xVersLon(c.x);
-      poserCap(lat, lon);
+      const { lat, lon } = inverser(c.x, c.y);
+      poserCap(lat, borne(lon, -180, 180));
       tout.rx = tout.trx;
       tout.ry = tout.try_;
       tout.d = tout.td = Math.min(5.2, Math.max(1.28, 1 + (distMonde() - 1) / c.zoom));
@@ -544,18 +543,11 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
       cam.position.set(0, 0, tout.d);
       cam.lookAt(0, 0, 1);
     }
-    function cameraDepuisGlobe() {
-      return encadrerCarte({
-        x: lonVersX((-Math.PI / 2 - tout.ry) / DEG),
-        y: latVersY(tout.rx / DEG),
-        zoom: Math.min(6, Math.max(1, (distMonde() - 1) / Math.max(.28, tout.d - 1))),
-      }, ecran());
-    }
     const api = {
       animerProjection: (plan: boolean, camera: CameraCarte | null, fin: () => void) => {
         if (contextePerdu) return null;
         const p = etat.current.props;
-        const c = transition?.camera ?? (plan ? cameraDepuisGlobe() : encadrerCarte(camera ?? carteCourante ?? cameraDepuisGlobe(), ecran()));
+        const c = transition?.camera ?? (plan ? CENTRE_CARTE : encadrerCarte(camera ?? carteCourante ?? CENTRE_CARTE, ecran()));
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           if (!plan) figerDepuisCarte(c);
           if (plan) carteCourante = c;
@@ -568,7 +560,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
           if (!transition) {
             if (!plan) figerDepuisCarte(c);
             if (!depliant) depliant = creerMorphCarte(renderer, { map: matiere.map ?? texture, voile: voileTex });
-            depliant.preparer({ ...p, colorations: p.colorations ?? [], contours: p.contours ?? [], centre: c, map: matiere.map ?? texture });
+            depliant.preparer({ ...p, colorations: p.colorations ?? [], contours: p.contours ?? [], map: matiere.map ?? texture });
           }
           if (plan) carteCourante = c;
           tout.try_ = tout.ry; tout.trx = tout.rx; tout.td = tout.d; tout.vit = 0;

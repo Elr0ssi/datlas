@@ -1118,14 +1118,14 @@ a.ax-dos:hover { border-color: var(--ax-ligne); }
   border-radius: 22px; border: 1px solid var(--ax-ligne); background: var(--ax-carte); color: var(--encre); text-decoration: none;
   transition: transform 0.4s var(--ax-ease), border-color 0.4s, background 0.4s;
 }
-.ax-som-e:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--encre) 28%, transparent); }
+.ax-som-e[href]:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--encre) 28%, transparent); }
 .ax-som-n { position: absolute; top: 18px; right: 18px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--encre-3); }
 .ax-som-i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: var(--encre); background: color-mix(in srgb, var(--encre) 8%, transparent); }
 .ax-som-e h3 { margin: 18px 0 0; font-size: clamp(17px, 1.35vw, 20px); font-weight: 760; letter-spacing: -0.03em; line-height: 1.15; }
 .ax-som-e p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--encre-2); }
 .ax-som-l { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 16px; font-size: 13px; font-weight: 700; }
 .ax-som-l svg { transition: transform 0.3s var(--ax-ease); }
-.ax-som-e:hover .ax-som-l svg { transform: translateY(3px); }
+.ax-som-e[href]:hover .ax-som-l svg { transform: translateY(3px); }
 @media (max-width: 1100px) { .ax-som { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
   .ax-som { grid-template-columns: 1fr; gap: 8px; }

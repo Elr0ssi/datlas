@@ -196,7 +196,7 @@ export const GlobeCompact = forwardRef<GlobeExplorerHandle, Props>(function Glob
       {p.carte2D && p.geo && <>
         <div className="gc-couche-plan" aria-hidden={!plan || undefined} inert={!plan || undefined}>
           {planCharge && <CartePlane ref={planRef} geo={p.geo} cameraInitiale={cameraPlan} colorations={p.colorations} contours={p.contours}
-            vue={p.vue} reperes={p.reperes} arcsLL={p.arcsLL} survol={p.survol} choisi={p.choisi} cartes={p.cartes}
+            reperes={p.reperes} arcsLL={p.arcsLL} survol={p.survol} choisi={p.choisi} cartes={p.cartes}
             onPays={p.onPays} onPaysSurvol={setInfo} onSurvol={p.onSurvol} onChoix={p.onChoix} />}
         </div>
         <div className="gc-projection" role="group" aria-label="Vue de la carte">

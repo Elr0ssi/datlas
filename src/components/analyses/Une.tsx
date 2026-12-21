@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { entreeEnPause, rubriqueEnPause } from "@/lib/rubriques-en-pause";
 import "./une.css";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -119,7 +120,7 @@ function Visuel({ v }: { v: Visuel }) {
   );
 }
 
-export function Phares({ cartes }: { cartes: CarteUne[] }) {
+export function Phares({ cartes, pause = false }: { cartes: CarteUne[]; pause?: boolean }) {
   const zone = useRef<HTMLElement>(null);
   const [vu, setVu] = useState(false);
   useEffect(() => {
@@ -145,14 +146,16 @@ export function Phares({ cartes }: { cartes: CarteUne[] }) {
         <h2 id="ar-t" className="ax-h2">
           Les articles phares
         </h2>
-        <a className="ar-tous" href="/articles">
-          Tous les articles <ArrowRight size={15} aria-hidden="true" />
+        <a className="ar-tous" href={pause ? undefined : "/articles"} {...(pause ? entreeEnPause : {})}>
+          {pause ? "Articles en préparation" : <>Tous les articles <ArrowRight size={15} aria-hidden="true" /></>}
         </a>
       </div>
       <ul className="ar-g">
-        {cartes.map((c, i) => (
+        {cartes.map((c, i) => {
+          const gele = pause && rubriqueEnPause(c.href);
+          return (
           <li key={c.href} className={`ar-c ar-c${i} ar-${c.teinte}`} style={{ "--i": i } as React.CSSProperties}>
-            <a href={c.href}>
+            <a href={gele ? undefined : c.href} {...(gele ? entreeEnPause : {})}>
               <span className="ar-r">{c.rubrique}</span>
               <span className="ar-n">{c.chiffre}</span>
               <span className="ar-l">{c.legende}</span>
@@ -164,11 +167,12 @@ export function Phares({ cartes }: { cartes: CarteUne[] }) {
                 </span>
               ) : null}
               <span className="ar-lire">
-                Lire <ArrowRight size={15} aria-hidden="true" />
+                {gele ? "En préparation" : <>Lire <ArrowRight size={15} aria-hidden="true" /></>}
               </span>
             </a>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );

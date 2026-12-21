@@ -75,7 +75,7 @@
   border-radius: 999px; background: var(--gc2-c); color: #fff; font-weight: 750; font-size: 15px; text-decoration: none;
   transition: transform 0.3s var(--ax-ease);
 }
-.gc2-cta:hover { transform: translateY(-2px); }
+.gc2-cta[href]:hover { transform: translateY(-2px); }
 .gc2-source { margin: 0; font-size: 11.5px; color: var(--encre-3); }
 
 .gc2-points { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }

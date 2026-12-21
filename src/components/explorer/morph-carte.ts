@@ -2,12 +2,25 @@ import * as THREE from "three";
 import type * as GeoJSON from "geojson";
 import type { Coloration } from "./GlobeExplorer";
 import { COUCHE, type Repere } from "@/data/explorer/couches";
-import { LARGEUR_CARTE, HAUTEUR_CARTE, LATITUDES_GRILLE, cadreCarte, deltaHorizontal, latVersY, lonVersX, paletteCarte, projeterAnneau, yVersLat, type CameraCarte, type TailleCarte } from "./projection-carte";
+import { LARGEUR_CARTE, HAUTEUR_CARTE, K_EGAL, ECHELLE_EGAL, POLY_EGAL, LIGNES_GRILLE, cadreCarte, paletteCarte, projeterAnneau, segmentsLien, type CameraCarte, type TailleCarte } from "./projection-carte";
+
+const [a, b, c, d] = POLY_EGAL;
+const projectionGLSL = `
+vec2 planGeographique(vec2 ll) {
+  float t = asin(${K_EGAL.toFixed(12)} * sin(ll.y));
+  float t2 = t*t, t6 = t2*t2*t2;
+  float y = t * (${a} + (${b})*t2 + t6*(${c}+${d}*t2));
+  float deriv = ${a} + (3.*(${b}))*t2 + t6*(7.*${c}+9.*${d}*t2);
+  return vec2(${LARGEUR_CARTE / 2}. + ${ECHELLE_EGAL.toFixed(12)} * ll.x * cos(t) / (${K_EGAL.toFixed(12)} * deriv),
+              ${(HAUTEUR_CARTE / 2).toFixed(12)} - ${ECHELLE_EGAL.toFixed(12)} * y);
+}
+`;
 
 const VS = `
+${projectionGLSL}
 uniform mat4 uPhoto;
-uniform vec3 uCadre;
-uniform float uCentre, uOuverture, uDpi;
+uniform vec4 uCadre;
+uniform float uOuverture, uDpi;
 varying vec2 vMonde;
 #ifdef LIENS
 attribute float altitude;
@@ -20,8 +33,8 @@ varying vec3 vTeinte;
 
 void main() {
   // A vertex remains attached to a geographic coordinate during the whole animation.
-  // The cut follows the antimeridian of the current view, not a hard-coded Greenwich cut.
-  vec2 monde = vec2(uv.x + uCentre - .5, uv.y);
+  // The cut is the same antimeridian as in the final world map.
+  vec2 monde = uv;
   vMonde = monde;
   float lon = (monde.x - .5) * 6.28318530718;
   float lat = (monde.y - .5) * 3.14159265359;
@@ -40,9 +53,8 @@ void main() {
   // is carried by the vertices and depth, never by opacity or layer scaling.
   float bord = abs(uv.x * 2. - 1.);
   float t = clamp(uOuverture - .16 * bord * sin(3.14159265 * uOuverture), 0., 1.);
-  float yCarte = (1. - sin(lat)) * ${(HAUTEUR_CARTE / 2).toFixed(12)};
-  vec2 plan = vec2((uv.x-.5) * ${(2 * LARGEUR_CARTE).toFixed(1)} / uCadre.x,
-                   (uCadre.z - yCarte) * 2. / uCadre.y);
+  vec2 carte = planGeographique(vec2(lon,lat));
+  vec2 plan = vec2((carte.x-uCadre.z)*2./uCadre.x,(uCadre.w-carte.y)*2./uCadre.y);
   vec3 plat = vec3(plan, .20);
   #if defined(REPERES) || defined(LIENS)
     plat.z = .18;
@@ -52,6 +64,7 @@ void main() {
   gl_Position = vec4(ndc * perspect, perspect);
 }`;
 const FS = `
+${projectionGLSL}
 uniform sampler2D uRelief, uPays, uPlan;
 uniform float uOuverture;
 uniform vec3 uNuit;
@@ -73,8 +86,9 @@ void main() {
     vec4 pays = texture2D(uPays, uv);
     vec3 courant = mix(relief, pays.rgb, pays.a);
     // Material (not layer visibility) shifts to the editorial flat palette.
-    float yPlan = (1. + sin((uv.y - .5) * 3.14159265359)) * .5;
-    gl_FragColor = vec4(mix(courant, texture2D(uPlan, vec2(uv.x, yPlan)).rgb, smoothstep(.2,1.,uOuverture)), 1.);
+    vec2 p = planGeographique((vMonde-.5)*vec2(6.28318530718,3.14159265359));
+    vec2 uvPlan = vec2(p.x/${LARGEUR_CARTE}., 1.-p.y/${HAUTEUR_CARTE.toFixed(12)});
+    gl_FragColor = vec4(mix(courant, texture2D(uPlan, uvPlan).rgb, smoothstep(.2,1.,uOuverture)), 1.);
   #endif
   #include <colorspace_fragment>
 }`;
@@ -97,8 +111,8 @@ function dessinerFond(toile: HTMLCanvasElement, geo: GeoJSON.FeatureCollection, 
   c.strokeStyle = pal.grille;
   c.lineWidth = 1;
   c.beginPath();
-  for (let k = 1; k < 12; k++) { c.moveTo(k * W / 12, 0); c.lineTo(k * W / 12, H); }
-  for (const lat of LATITUDES_GRILLE) { const y = latVersY(lat) / HAUTEUR_CARTE * H; c.moveTo(0, y); c.lineTo(W, y); }
+  for (const ligne of LIGNES_GRILLE) ligne.forEach(([x,y],i) =>
+    i ? c.lineTo(x/LARGEUR_CARTE*W,y/HAUTEUR_CARTE*H) : c.moveTo(x/LARGEUR_CARTE*W,y/HAUTEUR_CARTE*H));
   c.stroke();
   for (const f of geo.features) {
     if (!f.geometry) continue;
@@ -140,8 +154,7 @@ export function creerMorphCarte(renderer: THREE.WebGLRenderer, source: { map: TH
   texture.colorSpace = THREE.SRGBColorSpace;
   const uniforms = {
     uPhoto: { value: new THREE.Matrix4() },
-    uCadre: { value: new THREE.Vector3() },
-    uCentre: { value: .5 },
+    uCadre: { value: new THREE.Vector4() },
     uOuverture: { value: 0 },
     uDpi: { value: renderer.getPixelRatio() },
     uNuit: { value: new THREE.Color() },
@@ -163,7 +176,7 @@ export function creerMorphCarte(renderer: THREE.WebGLRenderer, source: { map: TH
   dots.frustumCulled = false;
   dots.renderOrder = 2;
   scene.add(dots);
-  function preparer(d: { geo: GeoJSON.FeatureCollection; colorations: Coloration[]; contours: string[]; reperes: Repere[]; choisi?: string | null; arcsLL?: [number, number, number, number][]; nuit: boolean; centre: CameraCarte; map: THREE.Texture }) {
+  function preparer(d: { geo: GeoJSON.FeatureCollection; colorations: Coloration[]; contours: string[]; reperes: Repere[]; choisi?: string | null; arcsLL?: [number, number, number, number][]; nuit: boolean; map: THREE.Texture }) {
     uniforms.uRelief.value = d.map;
     uniforms.uNuit.value.set(d.nuit ? "#a3a9dc" : "#ffffff");
     dessinerFond(toile, d.geo, d.colorations, d.contours, d.nuit);
@@ -174,7 +187,7 @@ export function creerMorphCarte(renderer: THREE.WebGLRenderer, source: { map: TH
     const tailles = new Float32Array(d.reperes.length);
     const c = new THREE.Color();
     d.reperes.forEach((r, i) => {
-      uv.set([.5 + deltaHorizontal(lonVersX(r.lon), d.centre.x) / LARGEUR_CARTE, (r.lat + 90) / 180], i * 2);
+      uv.set([(r.lon + 180) / 360, (r.lat + 90) / 180], i * 2);
       c.set(r.couleur ?? COUCHE[r.couche].couleur);
       couleurs.set(c.toArray(), i * 3);
       tailles[i] = r.id === d.choisi ? 15 : 8;
@@ -188,20 +201,13 @@ export function creerMorphCarte(renderer: THREE.WebGLRenderer, source: { map: TH
     const ll: number[] = [];
     const hh: number[] = [];
     for (const [latA, lonA, latB, lonB] of d.arcsLL ?? []) {
-      const xA = lonVersX(lonA), yA = latVersY(latA);
-      const dx = deltaHorizontal(lonVersX(lonB), xA), yB = latVersY(latB);
-      const courbe = Math.min(20, Math.abs(dx) * .14);
-      let precedent: [number, number, number] | null = null;
-      for (let i=0; i <= 42; ++i) {
-        const t = i / 42;
-        const x = deltaHorizontal(xA + dx * t, d.centre.x) / LARGEUR_CARTE + .5;
-        const y = (yVersLat(yA + (yB - yA) * t - 2 * t * (1 - t) * courbe) + 90) / 180;
-        const z = .012 + .13 * Math.sin(Math.PI * t);
-        if (precedent && Math.abs(precedent[0] - x) < .5) {
-          ll.push(precedent[0], precedent[1], x, y);
-          hh.push(precedent[2], z);
+      for (const troncon of segmentsLien(latA, lonA, latB, lonB)) {
+        for (let i=1; i<troncon.length; ++i) {
+          for (const [lon,lat,z] of [troncon[i-1],troncon[i]]) {
+            ll.push((lon+180)/360,(lat+90)/180);
+            hh.push(z);
+          }
         }
-        precedent = [x, y, z];
       }
     }
     traits.geometry.dispose();
@@ -214,11 +220,10 @@ export function creerMorphCarte(renderer: THREE.WebGLRenderer, source: { map: TH
     preparer,
     dessiner(p: number, photo: THREE.Matrix4, centre: CameraCarte, taille: TailleCarte, carte: THREE.Texture) {
       const cadre = cadreCarte(taille, centre.zoom);
-      uniforms.uCentre.value = centre.x / LARGEUR_CARTE;
       uniforms.uOuverture.value = p;
       uniforms.uPhoto.value.copy(photo);
       uniforms.uRelief.value = carte;
-      uniforms.uCadre.value.set(cadre.w, cadre.h, centre.y);
+      uniforms.uCadre.value.set(cadre.w, cadre.h, centre.x, centre.y);
       renderer.render(scene, vue);
     },
     detruire() {

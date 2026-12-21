@@ -78,6 +78,7 @@
 .gc-plan-svg { display: block; width: 100%; height: 100%; touch-action: pan-y; overflow: hidden; cursor: grab; }
 .gc-plan-svg[data-zoome] { touch-action: none; }
 .gc-plan-svg:active { cursor: grabbing; }
+.gc-plan-perimetre { fill: none; stroke: var(--gc-plan-grille); stroke-width: .65; vector-effect: non-scaling-stroke; pointer-events: none; }
 .gc-plan-grille { fill: none; stroke: var(--gc-plan-grille); stroke-width: .4; pointer-events: none; }
 .gc-plan-pays { fill-rule: evenodd; pointer-events: none; outline: none; }
 .gc-plan-terre { fill: var(--gc-plan-terre); }
