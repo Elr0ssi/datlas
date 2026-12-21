@@ -44,7 +44,7 @@ export function DossierConflit({ entree, langue }: { entree: EntreeDossier; lang
   const number = entree.id === "ukraine" ? "01" : "02";
 
   function Notes({ refs }: { refs: string[] }) {
-    return <span className="dc-notes">{[...new Set(refs)].map((id) => {
+    return <span className="dconf-notes">{[...new Set(refs)].map((id) => {
       const o = urls.get(id);
       return o ? <a key={id} href={`#source-${id}`} aria-label={`${t.source} ${o.number}: ${o.title}`} title={o.title}>{o.number}</a> : null;
     })}</span>;
@@ -53,22 +53,22 @@ export function DossierConflit({ entree, langue }: { entree: EntreeDossier; lang
   return <div className="cg">
     <EnTete />
     <JsonLd data={schemaDossier(entree, langue)} />
-    <main>
-      <article className={`dc dc--${entree.id}`} lang={langue} aria-labelledby="titre-dossier">
-        <header className="dc-hero">
-          <div className="dc-hero-inner">
-            <div className="dc-topline">
+    <main className="dconf-main">
+      <article className={`dconf dconf--${entree.id}`} lang={langue} aria-labelledby="titre-dossier">
+        <header className="dconf-hero">
+          <div className="dconf-hero-inner">
+            <div className="dconf-topline">
               <Link href="/articles"><ArrowLeft size={16} aria-hidden="true" />{t.back}</Link>
               <Link href={adresseDossier(entree, autreLangue)} lang={autreLangue} hrefLang={autreLangue}><Globe2 size={16} aria-hidden="true" />{t.lang}</Link>
             </div>
-            <div className="dc-cover">
+            <div className="dconf-cover">
               <div>
-                <p className="dc-kicker">{t.about} <span aria-hidden="true">/</span> {d.kicker}</p>
+                <p className="dconf-kicker">{t.about} <span aria-hidden="true">/</span> {d.kicker}</p>
                 <h1 id="titre-dossier">{d.title}</h1>
-                <p className="dc-deck">{d.summary}</p>
-                <a className="dc-go" href="#chiffres-cles">{t.start}<ArrowDown size={16} aria-hidden="true" /></a>
+                <p className="dconf-deck">{d.summary}</p>
+                <a className="dconf-go" href="#chiffres-cles">{t.start}<ArrowDown size={16} aria-hidden="true" /></a>
               </div>
-              <div className="dc-coordinates" aria-hidden="true">
+              <div className="dconf-coordinates" aria-hidden="true">
                 <span>DATLAS <i /> {number}</span>
                 <strong>{entree.periode}</strong>
               </div>
@@ -76,99 +76,99 @@ export function DossierConflit({ entree, langue }: { entree: EntreeDossier; lang
           </div>
         </header>
 
-        <div className="dc-body">
-          <aside className="dc-sidebar">
+        <div className="dconf-body">
+          <aside className="dconf-sidebar">
             <nav aria-label={t.somm}>
               <p><List size={17} aria-hidden="true" />{t.somm}</p>
               <ol>{nav.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ol>
             </nav>
           </aside>
 
-          <div className="dc-story">
-            <section id="chiffres-cles" aria-labelledby="dc-title-key">
-              <p className="dc-chapter">01 <span /></p>
-              <h2 id="dc-title-key">{t.key}</h2>
-              <div className="dc-stats">
-                {d.stats.map((s) => <div className="dc-figure" key={s.label}>
+          <div className="dconf-story">
+            <section id="chiffres-cles" aria-labelledby="dconf-title-key">
+              <p className="dconf-chapter">01 <span /></p>
+              <h2 id="dconf-title-key">{t.key}</h2>
+              <div className="dconf-stats">
+                {d.stats.map((s) => <div className="dconf-figure" key={s.label}>
                   <strong>{s.value}</strong><h3>{s.label}</h3>
                   <p>{s.detail}<Notes refs={s.refs} /></p>
                 </div>)}
               </div>
             </section>
 
-            <section id="chronologie" aria-labelledby="dc-title-timeline">
-              <p className="dc-chapter">02 <span /></p>
-              <h2 id="dc-title-timeline">{t.timeline}</h2>
-              <p className="dc-intro">{t.timelineText}</p>
-              <ol className="dc-timeline">
+            <section id="chronologie" aria-labelledby="dconf-title-timeline">
+              <p className="dconf-chapter">02 <span /></p>
+              <h2 id="dconf-title-timeline">{t.timeline}</h2>
+              <p className="dconf-intro">{t.timelineText}</p>
+              <ol className="dconf-timeline">
                 {d.timeline.map((m) => <li key={m.title}>
-                  <p className="dc-milestone">{m.date}</p>
+                  <p className="dconf-milestone">{m.date}</p>
                   <div><h3>{m.title}</h3><p>{m.text}<Notes refs={m.refs} /></p></div>
                 </li>)}
               </ol>
             </section>
 
-            <section id="acteurs" aria-labelledby="dc-title-actors">
-              <p className="dc-chapter">03 <span /></p>
-              <h2 id="dc-title-actors">{t.actors}</h2>
-              <p className="dc-intro">{t.actorsText}</p>
-              {d.groups.map((g) => <div className="dc-camp" key={g.title}>
+            <section id="acteurs" aria-labelledby="dconf-title-actors">
+              <p className="dconf-chapter">03 <span /></p>
+              <h2 id="dconf-title-actors">{t.actors}</h2>
+              <p className="dconf-intro">{t.actorsText}</p>
+              {d.groups.map((g) => <div className="dconf-camp" key={g.title}>
                 <h3><MapPin size={16} aria-hidden="true" />{g.title}</h3>
-                <ul className="dc-actors">
+                <ul className="dconf-actors">
                   {g.actors.map((a) => <li key={a.name}>
-                    <h4>{a.flag && <span className="dc-flag" aria-hidden="true">{a.flag}</span>}{a.name}</h4>
+                    <h4>{a.flag && <span className="dconf-flag" aria-hidden="true">{a.flag}</span>}{a.name}</h4>
                     <p>{a.role}<Notes refs={a.refs} /></p>
                   </li>)}
                 </ul>
               </div>)}
-              <p className="dc-aside">{t.flags}</p>
+              <p className="dconf-aside">{t.flags}</p>
             </section>
 
-            <section id="comprendre" aria-labelledby="dc-title-understand">
-              <p className="dc-chapter">04 <span /></p>
-              <h2 id="dc-title-understand">{t.analysis}</h2>
-              <div className="dc-analyses">
+            <section id="comprendre" aria-labelledby="dconf-title-understand">
+              <p className="dconf-chapter">04 <span /></p>
+              <h2 id="dconf-title-understand">{t.analysis}</h2>
+              <div className="dconf-analyses">
                 {d.sections.map((s, i) => <div key={s.title}>
-                  <p className="dc-smallnum" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="dconf-smallnum" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
                   <h3>{s.title}</h3>
                   {s.paragraphs.map((p, j) => <p key={j}>{p}{j === s.paragraphs.length - 1 && <Notes refs={s.refs} />}</p>)}
                 </div>)}
               </div>
             </section>
 
-            <section id="comparaison" aria-labelledby="dc-title-comparison">
-              <p className="dc-chapter">05 <span /></p>
-              <h2 id="dc-title-comparison">{d.comparison.title}</h2>
-              <p className="dc-intro">{d.comparison.intro}</p>
-              <table className="dc-table" aria-labelledby="dc-title-comparison" aria-describedby="dc-compare-note">
+            <section id="comparaison" aria-labelledby="dconf-title-comparison">
+              <p className="dconf-chapter">05 <span /></p>
+              <h2 id="dconf-title-comparison">{d.comparison.title}</h2>
+              <p className="dconf-intro">{d.comparison.intro}</p>
+              <table className="dconf-table" aria-labelledby="dconf-title-comparison" aria-describedby="dconf-compare-note">
                 <thead><tr>{d.comparison.columns.map((h) => <th scope="col" key={h}>{h}</th>)}</tr></thead>
                 <tbody>{d.comparison.rows.map((r) => <tr key={r.label}><th scope="row">{r.label}<Notes refs={r.refs} /></th><td>{r.a}</td><td>{r.b}</td></tr>)}</tbody>
               </table>
-              <p className="dc-aside" id="dc-compare-note">{d.comparison.note}</p>
+              <p className="dconf-aside" id="dconf-compare-note">{d.comparison.note}</p>
             </section>
 
-            <section id="questions" aria-labelledby="dc-title-faq">
-              <p className="dc-chapter">06 <span /></p>
-              <h2 id="dc-title-faq">{t.faq}</h2>
-              <div className="dc-faq">
+            <section id="questions" aria-labelledby="dconf-title-faq">
+              <p className="dconf-chapter">06 <span /></p>
+              <h2 id="dconf-title-faq">{t.faq}</h2>
+              <div className="dconf-faq">
                 {d.faq.map((q) => <details key={q.question}><summary>{q.question}</summary><p>{q.answer}<Notes refs={q.refs} /></p></details>)}
               </div>
             </section>
 
-            <section id="sources" aria-labelledby="dc-title-sources">
-              <p className="dc-chapter">07 <span /></p>
-              <h2 id="dc-title-sources">{t.sources}</h2>
-              <p className="dc-intro">{t.sourcesText}</p>
-              <ol className="dc-sources">
+            <section id="sources" aria-labelledby="dconf-title-sources">
+              <p className="dconf-chapter">07 <span /></p>
+              <h2 id="dconf-title-sources">{t.sources}</h2>
+              <p className="dconf-intro">{t.sourcesText}</p>
+              <ol className="dconf-sources">
                 {d.sources.map((s, i) => <li id={`source-${s.id}`} key={s.id}>
-                  <span className="dc-ref" aria-hidden="true">{i + 1}</span>
+                  <span className="dconf-ref" aria-hidden="true">{i + 1}</span>
                   <div><a href={s.url}>{s.label}<ArrowUpRight size={14} aria-hidden="true" /></a><p>{s.detail}</p></div>
                 </li>)}
               </ol>
-              <p className="dc-aside">{t.assist} <Link href="/methodologie">{t.method}</Link>.</p>
+              <p className="dconf-aside">{t.assist} <Link href="/methodologie">{t.method}</Link>.</p>
             </section>
 
-            {prochain && <div className="dc-related"><span>{t.further}</span><Link href={adresseDossier(prochain, langue)}>{prochain.versions[langue].title}<ArrowUpRight size={18} aria-hidden="true" /></Link></div>}
+            {prochain && <div className="dconf-related"><span>{t.further}</span><Link href={adresseDossier(prochain, langue)}>{prochain.versions[langue].title}<ArrowUpRight size={18} aria-hidden="true" /></Link></div>}
           </div>
         </div>
       </article>
