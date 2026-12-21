@@ -41,32 +41,59 @@
 .gc-ech-nd i { width: 9px; height: 7px; border-radius: 2px; background: #8b8fa3; opacity: 0.4; }
 @media (max-width: 700px) { .gc-ech { left: 10px; bottom: 10px; width: 150px; } }
 
-/* Le globe ne change pas d'apparence. La carte se déploie dans son cadre. */
-.gc-couche-globe, .gc-couche-plan { position: absolute; inset: 0; transform-origin: center; }
-.gc-couche-globe { opacity: 1; visibility: visible; transition: transform 480ms cubic-bezier(.22, 1, .36, 1), opacity 380ms ease, visibility 0s; }
-.gc-couche-plan { opacity: 0; visibility: hidden; pointer-events: none; clip-path: inset(14% 33% round 50%); transform: perspective(900px) scale(.66, .90) rotateY(-12deg); transition: transform 540ms cubic-bezier(.22, 1, .36, 1), clip-path 540ms cubic-bezier(.22, 1, .36, 1), opacity 420ms ease, visibility 0s 540ms; }
-.gc-scene[data-plan] > .gc-couche-globe { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(1.13, .92); transition-delay: 0s, 0s, 480ms; }
-.gc-scene[data-plan] > .gc-couche-plan { opacity: 1; visibility: visible; pointer-events: auto; clip-path: inset(0 round 0); transform: perspective(900px) scale(1) rotateY(0); transition-delay: 0s; }
+/* Pendant le mouvement, seul le canvas est visible : ses sommets changent de projection. */
+.gc-couche-globe, .gc-couche-plan { position: absolute; inset: 0; }
+.gc-couche-plan { visibility: hidden; pointer-events: none; }
+.gc-scene[data-plan] > .gc-couche-globe { visibility: hidden; pointer-events: none; }
+.gc-scene[data-plan] > .gc-couche-plan { visibility: visible; pointer-events: auto; }
+.gc-scene[data-morph] > .gc-couche-globe { pointer-events: none; }
+.gc-scene[data-morph] .xp-cartes { visibility: hidden; }
+.gc-scene {
+  --gc-plan-mer: #e9e5f3; --gc-plan-terre: #c9c3d6; --gc-plan-bord: #a9a0bb;
+  --gc-plan-grille: #ded7ec; --gc-plan-choix: #5b3df0;
+}
+.gc-scene[data-nuit] {
+  --gc-plan-mer: #211b38; --gc-plan-terre: #47415e; --gc-plan-bord: #656080;
+  --gc-plan-grille: #38304f; --gc-plan-choix: #c5afff;
+}
+.gc-couche-plan { background: var(--gc-plan-mer); }
+.gc-scene:fullscreen, html body .gc-scene[data-plein-simule] {
+  position: fixed !important; inset: 0 !important; margin: 0 !important;
+  width: 100vw !important; height: 100dvh !important; min-height: 0 !important;
+  max-width: none !important; max-height: none !important; border: 0 !important;
+  border-radius: 0 !important; z-index: 9999; background: var(--gc-plan-mer);
+}
+.gc-monde {
+  position: absolute; left: 14px; top: 100px; z-index: 5; display: grid; place-items: center;
+  width: 37px; height: 36px; border-radius: 12px; cursor: pointer; color: var(--encre);
+  background: color-mix(in srgb, var(--v2-carte, var(--surface)) 90%, transparent);
+  border: 1px solid var(--v2-ligne, var(--bord-fin));
+}
+.gc-monde:focus-visible { outline: 2px solid var(--v2-vif, #7c4dff); }
 .gc-projection { position: absolute; top: 14px; right: 14px; z-index: 5; display: flex; padding: 3px; gap: 2px; border-radius: 12px; background: color-mix(in srgb, var(--v2-carte, var(--surface)) 90%, transparent); border: 1px solid var(--v2-ligne, var(--bord-fin)); backdrop-filter: blur(8px); }
 .gc-projection button { display: flex; align-items: center; gap: 5px; border: 0; border-radius: 8px; padding: 0 9px; min-height: 34px; color: var(--encre-2); background: transparent; font-size: 11px; font-weight: 650; cursor: pointer; white-space: nowrap; }
 .gc-projection button[aria-pressed="true"] { color: var(--encre); background: color-mix(in srgb, var(--v2-vif, #7c4dff) 16%, transparent); }
 .gc-projection button:disabled { opacity: .48; cursor: default; }
 .gc-projection button:focus-visible { outline: 2px solid var(--v2-vif, #7c4dff); }
-.gc-plan-svg { display: block; width: 100%; height: 100%; touch-action: pan-y; overflow: hidden; }
-.gc-plan-svg[data-zoome] { touch-action: none; cursor: grab; }
-.gc-plan-svg[data-zoome]:active { cursor: grabbing; }
-.gc-plan-mer { fill: color-mix(in srgb, var(--v2-vif, #7c4dff) 6%, transparent); }
-.gc-plan-grille { fill: none; stroke: color-mix(in srgb, var(--encre) 14%, transparent); stroke-width: .4; pointer-events: none; }
-.gc-plan-pays { fill: color-mix(in srgb, var(--v2-carte, var(--surface)) 72%, var(--encre) 28%); stroke: var(--v2-ligne, var(--bord-fin)); stroke-width: .55; vector-effect: non-scaling-stroke; fill-rule: evenodd; cursor: pointer; }
-.gc-plan-pays:is(:hover, :focus-visible, [data-selection]) { stroke: var(--encre); stroke-width: 1.45; outline: none; }
+.gc-plan-svg { display: block; width: 100%; height: 100%; touch-action: pan-y; overflow: hidden; cursor: grab; }
+.gc-plan-svg[data-zoome] { touch-action: none; }
+.gc-plan-svg:active { cursor: grabbing; }
+.gc-plan-grille { fill: none; stroke: var(--gc-plan-grille); stroke-width: .4; pointer-events: none; }
+.gc-plan-pays { fill-rule: evenodd; cursor: pointer; }
+.gc-plan-terre { fill: var(--gc-plan-terre); }
+.gc-plan-frontiere { fill: none; stroke: var(--gc-plan-bord); stroke-width: .55; vector-effect: non-scaling-stroke; pointer-events: none; }
+.gc-plan-pays:is(:hover, :focus-visible, [data-selection]) .gc-plan-frontiere { stroke: var(--gc-plan-choix); stroke-width: 1.45; }
+.gc-plan-pays:focus-visible { outline: none; }
 .gc-plan-arcs { fill: none; stroke: var(--v2-vif, #7c4dff); stroke-width: 1.1; stroke-dasharray: 3 2; pointer-events: none; }
 .gc-plan-arcs path, .gc-plan-repere { vector-effect: non-scaling-stroke; }
 .gc-plan-repere { stroke: var(--v2-carte, var(--surface)); stroke-width: 1.25; cursor: pointer; }
 .gc-plan-repere:focus-visible { stroke: var(--encre); stroke-width: 2; outline: none; }
+.gc-plan-etiquette { pointer-events: none; overflow: visible; }
+.gc-plan-etiquette div { display: grid; place-content: center; padding: 3%; height: 100%;
+  border-radius: 7%; background: var(--v2-carte, var(--surface)); color: var(--encre); text-align: center; line-height: 1.1; }
+.gc-plan-etiquette :is(b,span) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gc-projection .gc-plein { border-left: 1px solid var(--v2-ligne, var(--bord-fin)); }
 @media (max-width: 700px) {
   .gc-projection { right: 9px; top: 9px; }
   .gc-projection button { min-height: 38px; padding-inline: 8px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gc-scene :is(.gc-couche-globe, .gc-couche-plan) { transition: none !important; }
 }

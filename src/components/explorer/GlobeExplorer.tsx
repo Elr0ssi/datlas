@@ -4,6 +4,8 @@ import type * as GeoJSON from "geojson";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import * as THREE from "three";
 import { COUCHE, type Repere, type Riviere } from "@/data/explorer/couches";
+import { creerMorphCarte } from "./morph-carte";
+import { encadrerCarte, latVersY, lonVersX, xVersLon, yVersLat, type CameraCarte } from "./projection-carte";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    LE GLOBE DE L'ONGLET EXPLORER
@@ -244,6 +246,8 @@ export interface VueGlobe {
 export interface GlobeExplorerHandle {
   zoomer: (facteur: number) => void;
   recentrer: () => void;
+  /** Le même maillage passe de l'orientation courante à la projection plane. */
+  animerProjection?: (plan: boolean, camera: CameraCarte | null, fin: () => void) => CameraCarte | null;
 }
 
 interface Props {
@@ -312,6 +316,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     cadrer: () => void;
     zoomer: (f: number) => void;
     recentrer: () => void;
+    animerProjection: NonNullable<GlobeExplorerHandle["animerProjection"]>;
     majReperes: () => void;
     majLignes: () => void;
     majArcs: () => void;
@@ -321,6 +326,7 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
   useImperativeHandle(ref, () => ({
     zoomer: (f) => scene.current?.zoomer(f),
     recentrer: () => scene.current?.recentrer(),
+    animerProjection: (plan, camera, fin) => scene.current?.animerProjection(plan, camera, fin) ?? null,
   }));
 
   /* ── La scène : montée une fois ─────────────────────────────────────────── */
@@ -342,6 +348,14 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab";
     el.prepend(renderer.domElement);
+    let contextePerdu = false;
+    const contexteIndisponible = (ev: Event) => {
+      ev.preventDefault();
+      contextePerdu = true;
+      setIndisponible(true);
+      etat.current.props.onIndisponible?.();
+    };
+    renderer.domElement.addEventListener("webglcontextlost", contexteIndisponible);
     const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
     const sc = new THREE.Scene();
 
@@ -560,7 +574,62 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
       tout.try_ = a;
     };
 
+    let depliant: ReturnType<typeof creerMorphCarte> | null = null;
+    let ouverture = 0;
+    let transition: { de: number; vers: number; debut: number; fin: () => void; camera: CameraCarte } | null = null;
+    let carteCourante: CameraCarte | null = null;
+    const matriceMorph = new THREE.Matrix4();
+
+    function figerDepuisCarte(c: CameraCarte) {
+      // Ne change pas l'orientation si la carte n'a pas bougé entre les deux clics.
+      if (carteCourante && Math.abs(c.x - carteCourante.x) < .001 && Math.abs(c.y - carteCourante.y) < .001 && Math.abs(c.zoom - carteCourante.zoom) < .001) return;
+      const lat = yVersLat(c.y);
+      const lon = xVersLon(c.x);
+      poserCap(lat, lon);
+      tout.rx = tout.trx;
+      tout.ry = tout.try_;
+      tout.d = tout.td = Math.min(5.2, Math.max(1.28, 1 + (distMonde() - 1) / c.zoom));
+      tout.vit = 0;
+      globe.rotation.set(tout.rx, tout.ry, 0);
+      cam.position.set(0, 0, tout.d);
+      cam.lookAt(0, 0, 1);
+    }
+    function cameraDepuisGlobe() {
+      return encadrerCarte({
+        x: lonVersX((-Math.PI / 2 - tout.ry) / DEG),
+        y: latVersY(tout.rx / DEG),
+        zoom: Math.min(6, Math.max(1, (distMonde() - 1) / Math.max(.28, tout.d - 1))),
+      }, ecran());
+    }
     const api = {
+      animerProjection: (plan: boolean, camera: CameraCarte | null, fin: () => void) => {
+        if (contextePerdu) return null;
+        const p = etat.current.props;
+        const c = transition?.camera ?? (plan ? cameraDepuisGlobe() : encadrerCarte(camera ?? carteCourante ?? cameraDepuisGlobe(), ecran()));
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          if (!plan) figerDepuisCarte(c);
+          if (plan) carteCourante = c;
+          transition = null;
+          ouverture = plan ? 1 : 0;
+          queueMicrotask(fin);
+          return c;
+        }
+        try {
+          if (!transition) {
+            if (!plan) figerDepuisCarte(c);
+            if (!depliant) depliant = creerMorphCarte(renderer, { map: matiere.map ?? texture, voile: voileTex });
+            depliant.preparer({ ...p, colorations: p.colorations ?? [], contours: p.contours ?? [], centre: c, map: matiere.map ?? texture });
+          }
+          if (plan) carteCourante = c;
+          tout.try_ = tout.ry; tout.trx = tout.rx; tout.td = tout.d; tout.vit = 0;
+          transition = { de: ouverture, vers: plan ? 1 : 0, debut: performance.now(), fin, camera: c };
+          return c;
+        } catch {
+          transition = null;
+          ouverture = plan ? 1 : 0;
+          return null;
+        }
+      },
       maj: () => {},
       peindre: () => {
         const p = etat.current.props;
@@ -770,8 +839,12 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
       etat.current.props.onSurvol(null);
     };
     const roue = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      const unite = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? ecran().h : 1;
+      const cible = Math.min(5.2, Math.max(1.28, tout.td * Math.exp(Math.max(-.48, Math.min(.48, e.deltaY * unite * .0012)))));
+      if (Math.abs(cible - tout.td) < .00001) return;
       e.preventDefault();
-      tout.td = Math.min(5.2, Math.max(1.28, tout.td * Math.exp(e.deltaY * 0.0012)));
+      tout.td = cible;
     };
 
     const rayon = new THREE.Raycaster();
@@ -866,7 +939,27 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
     observateur.observe(el);
     const boucle = () => {
       brut = requestAnimationFrame(boucle);
-      if (!visible || document.hidden || etat.current.props.suspendu) { avant = performance.now(); return; }
+      if (contextePerdu || !visible || document.hidden) { avant = performance.now(); return; }
+      if (transition && depliant) {
+        const { de, vers, debut, fin, camera } = transition;
+        const temps = Math.min(1, (performance.now() - debut) / Math.max(140, 950 * Math.abs(vers - de)));
+        const t = temps * temps * (3 - 2 * temps);
+        ouverture = de + (vers - de) * t;
+        // Keep the 3D pose frozen during the opening; all vertices are still
+        // projected from its real camera, including the responsive view offset.
+        globe.updateMatrixWorld(true);
+        cam.updateMatrixWorld(true);
+        matriceMorph.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).multiply(globe.matrixWorld);
+        renderer.domElement.dataset.depliage = ouverture.toFixed(5);
+        depliant.dessiner(ouverture, matriceMorph, camera, ecran(), matiere.map ?? texture);
+        avant = performance.now();
+        if (temps < 1) return;
+        transition = null;
+        delete renderer.domElement.dataset.depliage;
+        fin();
+        if (vers === 1) return;
+      }
+      if (etat.current.props.suspendu) { avant = performance.now(); return; }
       // La distance cible couvre le zoom manuel comme le cadrage d'un pays.
       if (tout.td < 2.65) chargerDefinition(tout.td < 1.8 ? 2 : 1);
       /* Les mouvements suivent le temps, pas le nombre d'images : sur un appareil lent, le globe arrive au même moment. */
@@ -1007,6 +1100,8 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
       renderer.domElement.removeEventListener("pointerleave", quitte);
       renderer.domElement.removeEventListener("wheel", roue);
       renderer.domElement.removeEventListener("keydown", touche);
+      renderer.domElement.removeEventListener("webglcontextlost", contexteIndisponible);
+      depliant?.detruire();
       renderer.dispose();
       /* Libère le contexte WebGL tout de suite : un navigateur n'en accepte qu'une quinzaine, et les pages qui montent et démontent des globes en épuisaient. */
       renderer.forceContextLoss();
