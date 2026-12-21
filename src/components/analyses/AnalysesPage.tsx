@@ -432,6 +432,34 @@ function Change({ texte }: { texte: string }) {
   );
 }
 
+/** Sur l’accueil, chaque classement reste à sa place dans le document. */
+function ClassementsDansLeFil({ classements, annee }: { classements: ClassementsAccueil; annee: number }) {
+  return (
+    <section className="ax-recit-palmares" id="classements" aria-labelledby="ax-palmares-titre">
+      <h2 className="ax-h2" id="ax-palmares-titre">Nos classements</h2>
+      <p className="ax-recit-palmares-note">Banque mondiale (WDI), FMI · {annee}</p>
+      <div className="ax-recit-palmares-grille">
+        {INDICS.map((ind) => {
+          const lignes = classements[ind.id];
+          return (
+            <article key={ind.id} className="ax-recit-palmares-carte">
+              <h3>{ind.titre}</h3>
+              <ol>
+                {lignes.map((ligne, i) => <li key={ligne.fr}>
+                  <span className="ax-recit-palmares-rang" aria-hidden="true">{i + 1}</span>
+                  <span>{ligne.fr}</span><strong>{fmt(ligne.v, ind.unite)}</strong>
+                  <i aria-hidden="true" style={{ width: `${100*Math.max(0, Math.min(1, ligne.v / Math.max(1, lignes[0]?.v ?? 1)))}%` }} />
+                </li>)}
+              </ol>
+              <a className="ax-voir ax-voir-l" href={ind.href}>En voir plus <ArrowUpRight size={14} aria-hidden="true" /></a>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function Classements({ classements, annee }: { classements: ClassementsAccueil; annee: number }) {
   const fiches = useMemo(() => INDICS.map((ind) => ({ ...ind, lignes: classements[ind.id] })), [classements]);
 
@@ -738,7 +766,7 @@ export function AnalysesPage(props: Props) {
           <SceneComparaison pays={props.recit.comparaison}/>
           <div className="ax-recit-scene ax-recit-scene-classements">
             <div className="ax-recit-scene-interieur">
-              <Classements classements={props.classements} annee={props.annee}/>
+              <ClassementsDansLeFil classements={props.classements} annee={props.annee}/>
             </div>
           </div>
           <div className="ax-col ax-recit-scenes-fin">

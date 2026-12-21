@@ -93,3 +93,22 @@ html:not([data-concept="clair"]) .ax-recit-scene:not(.ax-recit-scene-sombre) { -
   .ax-recits .ax-recit-scene-direct .cle-c { grid-template-columns: minmax(0,1fr); }
   .ax-recits .ax-recit-scene-direct .cle-c-t { min-height: 145px; padding: 20px; }
 }
+
+/* Les classements restent visibles côte à côte : le scroll ne change pas les données affichées. */
+.ax-recit-palmares { scroll-margin-top: 85px; }
+.ax-recit-palmares-note { margin: .4rem 0 1.65rem; color: var(--encre-2); font-size: .9rem; }
+.ax-recit-palmares-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.8vw, 36px); }
+.ax-recit-palmares-carte { min-width: 0; padding: clamp(16px, 3vw, 37px); border: 1px solid var(--ax-ligne); border-radius: 24px; background: var(--ax-carte); }
+.ax-recit-palmares-carte h3 { margin: 0 0 .9rem; font-size: clamp(1.05rem, 2vw, 1.43rem); font-weight: 640; }
+.ax-recit-palmares-carte ol { display: grid; gap: .45rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+.ax-recit-palmares-carte li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) max-content; column-gap: .45rem; align-items: baseline; padding: .36rem .45rem; min-width: 0; font-size: clamp(.76rem, 1.1vw, .98rem); }
+.ax-recit-palmares-carte li:first-child { border-radius: 8px; background: var(--ax-carte-2); }
+.ax-recit-palmares-carte li strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ax-recit-palmares-rang { color: var(--encre-2); font-size: .78rem; }
+.ax-recit-palmares-carte li i { grid-column: 2 / -1; height: 2px; margin-top: .3rem; background: var(--ax-vif); border-radius: 999px; transform-origin: left; }
+@supports(animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference) {
+    .ax-recit-palmares-carte li i { animation: ax-recit-scene-barre 1s ease-out both; animation-timeline: view(block); animation-range: entry 0% cover 28%; }
+  }
+}
+@media (max-width: 730px) { .ax-recit-palmares-grille { grid-template-columns: minmax(0, 1fr); } }
