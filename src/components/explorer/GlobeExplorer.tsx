@@ -1,7 +1,7 @@
 "use client";
 import type * as GeoJSON from "geojson";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import * as THREE from "three";
 import { COUCHE, type Repere, type Riviere } from "@/data/explorer/couches";
 
@@ -298,6 +298,7 @@ const egalTexte = (a?: string[], b?: string[]) => egalListe(a ?? [], b ?? [], (x
 export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function GlobeExplorer(props, ref) {
   const { geo, nuit, reperes, rivieres, rivieresVives, pays, survol, choisi, cartes, monde, arcs, arcsLL, compact, colorations, contours, vue } = props;
   const hote = useRef<HTMLDivElement>(null);
+  const [indisponible, setIndisponible] = useState(false);
   const cartesEls = useRef<Map<string, HTMLDivElement>>(new Map());
   /* Tout ce que la boucle de dessin lit, sans qu'un changement de props la relance. */
   const etat = useRef({ reperes, survol, choisi, cartes, props });
@@ -323,9 +324,17 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
   useEffect(() => {
     const el = hote.current;
     if (!el) return;
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      // Certains navigateurs ou ordinateurs professionnels désactivent WebGL.
+      // Le reste de la page doit rester accessible sans le globe.
+      setIndisponible(true);
+      return;
+    }
+    setIndisponible(false);
     geoPays.current = lirePays(geo);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab";
     el.prepend(renderer.domElement);
@@ -1042,7 +1051,8 @@ export const GlobeExplorer = forwardRef<GlobeExplorerHandle, Props>(function Glo
 
   const aCarte = reperes.filter((r) => cartes.includes(r.id));
   return (
-    <div ref={hote} className="xp-globe">
+    <div ref={hote} className="xp-globe" data-globe-indisponible={indisponible || undefined}>
+      {indisponible && <div className="xp-globe-repli" role="status">Le globe 3D n’est pas disponible dans ce navigateur.</div>}
       <div className="xp-cartes" aria-hidden="true">
         {aCarte.map((r) => {
           const c = { ...COUCHE[r.couche], couleur: r.couleur ?? COUCHE[r.couche].couleur, icone: r.icone ?? COUCHE[r.couche].icone };
