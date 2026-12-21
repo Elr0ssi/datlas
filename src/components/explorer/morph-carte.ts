@@ -2,7 +2,7 @@ import * as THREE from "three";
 import type * as GeoJSON from "geojson";
 import type { Coloration } from "./GlobeExplorer";
 import { COUCHE, type Repere } from "@/data/explorer/couches";
-import { LARGEUR_CARTE, HAUTEUR_CARTE, cadreCarte, deltaHorizontal, latVersY, lonVersX, paletteCarte, type CameraCarte, type TailleCarte } from "./projection-carte";
+import { LARGEUR_CARTE, HAUTEUR_CARTE, LATITUDES_GRILLE, cadreCarte, deltaHorizontal, latVersY, lonVersX, paletteCarte, projeterAnneau, yVersLat, type CameraCarte, type TailleCarte } from "./projection-carte";
 
 const VS = `
 uniform mat4 uPhoto;
@@ -40,8 +40,9 @@ void main() {
   // is carried by the vertices and depth, never by opacity or layer scaling.
   float bord = abs(uv.x * 2. - 1.);
   float t = clamp(uOuverture - .16 * bord * sin(3.14159265 * uOuverture), 0., 1.);
-  vec2 plan = vec2((uv.x-.5) * 1440. / uCadre.x,
-                   (uCadre.z - (1.-uv.y)*360.) * 2. / uCadre.y);
+  float yCarte = (1. - sin(lat)) * ${(HAUTEUR_CARTE / 2).toFixed(12)};
+  vec2 plan = vec2((uv.x-.5) * ${(2 * LARGEUR_CARTE).toFixed(1)} / uCadre.x,
+                   (uCadre.z - yCarte) * 2. / uCadre.y);
   vec3 plat = vec3(plan, .20);
   #if defined(REPERES) || defined(LIENS)
     plat.z = .18;
@@ -72,7 +73,8 @@ void main() {
     vec4 pays = texture2D(uPays, uv);
     vec3 courant = mix(relief, pays.rgb, pays.a);
     // Material (not layer visibility) shifts to the editorial flat palette.
-    gl_FragColor = vec4(mix(courant, texture2D(uPlan, uv).rgb, smoothstep(.2,1.,uOuverture)), 1.);
+    float yPlan = (1. + sin((uv.y - .5) * 3.14159265359)) * .5;
+    gl_FragColor = vec4(mix(courant, texture2D(uPlan, vec2(uv.x, yPlan)).rgb, smoothstep(.2,1.,uOuverture)), 1.);
   #endif
   #include <colorspace_fragment>
 }`;
@@ -96,7 +98,7 @@ function dessinerFond(toile: HTMLCanvasElement, geo: GeoJSON.FeatureCollection, 
   c.lineWidth = 1;
   c.beginPath();
   for (let k = 1; k < 12; k++) { c.moveTo(k * W / 12, 0); c.lineTo(k * W / 12, H); }
-  for (let k = 1; k < 6; k++) { c.moveTo(0, k * H / 6); c.lineTo(W, k * H / 6); }
+  for (const lat of LATITUDES_GRILLE) { const y = latVersY(lat) / HAUTEUR_CARTE * H; c.moveTo(0, y); c.lineTo(W, y); }
   c.stroke();
   for (const f of geo.features) {
     if (!f.geometry) continue;
@@ -107,9 +109,9 @@ function dessinerFond(toile: HTMLCanvasElement, geo: GeoJSON.FeatureCollection, 
     const col = parNom.get(nom);
     c.beginPath();
     for (const poly of polys) for (const ring of poly) {
-      ring.forEach(([lon, lat], index) => {
-        const x = lonVersX(lon) / LARGEUR_CARTE * W;
-        const y = latVersY(lat) / HAUTEUR_CARTE * H;
+      projeterAnneau(ring).forEach(([px, py], index) => {
+        const x = px / LARGEUR_CARTE * W;
+        const y = py / HAUTEUR_CARTE * H;
         if (!index) c.moveTo(x, y); else c.lineTo(x, y);
       });
       c.closePath();
@@ -172,7 +174,7 @@ export function creerMorphCarte(renderer: THREE.WebGLRenderer, source: { map: TH
     const tailles = new Float32Array(d.reperes.length);
     const c = new THREE.Color();
     d.reperes.forEach((r, i) => {
-      uv.set([.5 + deltaHorizontal(lonVersX(r.lon), d.centre.x) / LARGEUR_CARTE, 1 - latVersY(r.lat) / HAUTEUR_CARTE], i * 2);
+      uv.set([.5 + deltaHorizontal(lonVersX(r.lon), d.centre.x) / LARGEUR_CARTE, (r.lat + 90) / 180], i * 2);
       c.set(r.couleur ?? COUCHE[r.couche].couleur);
       couleurs.set(c.toArray(), i * 3);
       tailles[i] = r.id === d.choisi ? 15 : 8;
@@ -193,7 +195,7 @@ export function creerMorphCarte(renderer: THREE.WebGLRenderer, source: { map: TH
       for (let i=0; i <= 42; ++i) {
         const t = i / 42;
         const x = deltaHorizontal(xA + dx * t, d.centre.x) / LARGEUR_CARTE + .5;
-        const y = 1 - (yA + (yB - yA) * t - 2 * t * (1 - t) * courbe) / HAUTEUR_CARTE;
+        const y = (yVersLat(yA + (yB - yA) * t - 2 * t * (1 - t) * courbe) + 90) / 180;
         const z = .012 + .13 * Math.sin(Math.PI * t);
         if (precedent && Math.abs(precedent[0] - x) < .5) {
           ll.push(precedent[0], precedent[1], x, y);

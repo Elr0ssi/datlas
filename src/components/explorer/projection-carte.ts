@@ -1,7 +1,11 @@
-/** Projection équirectangulaire commune au maillage, au SVG et aux gestes. */
+/** Lambert cylindrique équivalente, parallèles standards à ±30°.
+ * Une même surface sur Terre occupe la même surface sur la carte, sans
+ * démesure aux hautes latitudes. Le cylindre permet le panoramique
+ * horizontal continu. Le maillage et la carte partagent cette projection.
+ */
 export const LARGEUR_CARTE = 720;
-export const HAUTEUR_CARTE = 360;
-export const CENTRE_CARTE = { x: 360, y: 180, zoom: 1 };
+export const HAUTEUR_CARTE = LARGEUR_CARTE / (Math.PI * .75);
+export const CENTRE_CARTE = { x: LARGEUR_CARTE / 2, y: HAUTEUR_CARTE / 2, zoom: 1 };
 
 export interface CameraCarte { x: number; y: number; zoom: number }
 export interface TailleCarte { w: number; h: number }
@@ -9,9 +13,9 @@ export interface TailleCarte { w: number; h: number }
 export const borne = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 export const modulo = (v: number, m: number) => ((v % m) + m) % m;
 export const lonVersX = (lon: number) => (lon + 180) * 2;
-export const latVersY = (lat: number) => (90 - lat) * 2;
+export const latVersY = (lat: number) => (1 - Math.sin(borne(lat, -90, 90) * Math.PI / 180)) * HAUTEUR_CARTE / 2;
 export const xVersLon = (x: number) => x / 2 - 180;
-export const yVersLat = (y: number) => 90 - y / 2;
+export const yVersLat = (y: number) => Math.asin(borne(1 - 2 * y / HAUTEUR_CARTE, -1, 1)) * 180 / Math.PI;
 export const deltaHorizontal = (x: number, centre: number) => modulo(x - centre + LARGEUR_CARTE / 2, LARGEUR_CARTE) - LARGEUR_CARTE / 2;
 
 export function cadreCarte({ w, h }: TailleCarte, zoom: number) {
@@ -39,6 +43,24 @@ export function zoomCarte(camera: CameraCarte, taille: TailleCarte, facteur: num
     zoom: cible.zoom,
   }, taille);
 }
+
+/** Suit la même arête lon/lat que le hit-test, y compris les diagonales
+ * que la projection non linéaire en latitude déforme légèrement. */
+export function projeterAnneau(anneau: readonly number[][]): [number, number][] {
+  const points: [number, number][] = [];
+  for (let i=0; i<anneau.length; ++i) {
+    const [lon,lat] = anneau[i];
+    if (i > 0) {
+      const [x0,y0] = anneau[i-1];
+      const n = Math.ceil(Math.abs(lat-y0) / 2);
+      for (let j=1; j<n; ++j) points.push([lonVersX(x0+(lon-x0)*j/n),latVersY(y0+(lat-y0)*j/n)]);
+    }
+    points.push([lonVersX(lon),latVersY(lat)]);
+  }
+  return points;
+}
+
+export const LATITUDES_GRILLE = [-60, -30, 0, 30, 60] as const;
 
 export const paletteCarte = (nuit: boolean) => nuit
   ? { mer: "#211b38", terre: "#47415e", frontiere: "#656080", grille: "#38304f", choix: "#c5afff" }
