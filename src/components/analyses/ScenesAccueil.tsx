@@ -3,6 +3,7 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { GlobeRecit, type VueGlobe, type InfosGlobe } from "./GlobeRecit";
+import { HorizonRotation } from "./HorizonRotation";
 import { entreeEnPause } from "@/lib/rubriques-en-pause";
 import type { PaysCompare, Relief } from "@/app/lab/datlas-home-v2/config";
 import "./scenes-accueil.css";
@@ -52,6 +53,7 @@ export function SceneOuverture() {
       <div className="ax-recit-hero-terre">
         <div className="ax-recit-hero-terre-jour"/>
         <div className="ax-recit-hero-terre-nuit"/>
+        <HorizonRotation />
       </div>
     </div>
     <div className="ax-recit-scene-interieur ax-recit-hero-minimal">
