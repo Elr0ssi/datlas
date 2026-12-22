@@ -23,6 +23,7 @@ import { entreeEnPause, useRubriquesEnPause } from "@/lib/rubriques-en-pause";
 import { Phares, type CarteUne } from "./Une";
 import { Roue } from "./Roue";
 import { TempsReel } from "./TempsReel";
+import { Promesse } from "./Promesse";
 import { GlobesCarrousel } from "./GlobesCarrousel";
 import { ForumAccueil, type DebatAccueil } from "./ForumAccueil";
 import { TexteVivant } from "./TexteVivant";
@@ -763,7 +764,7 @@ export function AnalysesPage(props: Props) {
             </div>
           </div>
           <div className="ax-col ax-recit-scenes-fin">
-            <div className="sg ax-faq"><Faq titre="Questions fréquentes" questions={FAQ_ACCUEIL}/></div>
+            <Promesse />
           </div>
         </main>
         <Pied />

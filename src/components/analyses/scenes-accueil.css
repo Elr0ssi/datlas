@@ -525,3 +525,14 @@ html:not([data-concept="clair"]) .ax-recits .ax-recit-stack > .ax-recit-scene-so
   background:#fbf9ff radial-gradient(ellipse at 76% 40%,#ebe2ff 0%,transparent 66%);
   border-color:#e1d7f5;
 }
+
+/* Palmarès d'accueil : la colonne de droite s'élargit, les chiffres grossissent. */
+@media(min-width:950px) {
+  .ax-recits .ax-recit-rank-zone .ax-cl2-g{grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr)}
+  .ax-recits .ax-recit-rank-zone .ax-cl2-carte{max-width:780px}
+  .ax-recits .ax-recit-rank-zone .ax-cl2-t{font-size:16.5px}
+  .ax-recits .ax-recit-rank-zone .ax-pod2-n{font-size:17px}
+  .ax-recits .ax-recit-rank-zone .ax-pod2-v{font-size:clamp(24px,2.5vw,36px)}
+  .ax-recits .ax-recit-rank-zone .ax-suite li{font-size:16.5px}
+  .ax-recits .ax-recit-rank-zone .ax-suite-r{font-size:12.5px}
+}

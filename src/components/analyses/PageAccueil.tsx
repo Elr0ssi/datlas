@@ -12,8 +12,6 @@ import { detteDerniere, ratioDernier } from "@/articles/dette/france/donnees/det
 import { DEFICIT_2025 } from "@/articles/dette/france/donnees/financesPubliques";
 import { donneesPays, reperes } from "@/data/concept/conceptGeo";
 import { globesAccueil } from "@/data/concept/globesAccueil";
-import { FAQ_ACCUEIL } from "@/data/seo/faqAccueil";
-import { JsonLd, schemaFaq } from "@/components/seo/Elements";
 import { pibMonde } from "@/data/concept/conceptEconomie";
 import { compteurDemo } from "@/data/concept/conceptDemographie";
 import { ficheRessource, ressourceParSlug } from "@/data/seo/ressources";
@@ -201,7 +199,6 @@ export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: 
     <>
       {/* Le fond de carte du globe d'ouverture : demandé dès le HTML, il est là quand la scène en a besoin. */}
       <link rel="preload" href="/geo/ne_110m_admin_0_countries.geojson" as="fetch" crossOrigin="anonymous" />
-      <JsonLd data={[schemaFaq(FAQ_ACCUEIL)]} />
       <AnalysesPage
         variante={variante}
         une={une}

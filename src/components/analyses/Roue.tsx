@@ -201,10 +201,16 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
       }
     };
 
+    /* Un article ne s'ouvre que sur une roue immobile, d'un clic sans glissé. */
+    let departX = 0;
+    let finGlisse = 0;
+    let roulait = false;
     const bas = (e: PointerEvent) => {
       if (e.button !== 0) return;
+      roulait = Math.abs(vitesse) > 2 || (cible !== null && Math.abs(cible - angle) > 0.5);
       tient = true;
       bouge = 0;
+      departX = e.clientX;
       vitesse = 0;
       cible = null;
       dernierX = e.clientX;
@@ -224,20 +230,27 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
       dernierT = now;
       ecrire();
     };
-    const haut = () => {
+    const haut = (e: PointerEvent) => {
       if (!tient) return;
+      bouge = Math.max(bouge, Math.abs(e.clientX - departX));
+      if (bouge > 6) finGlisse = performance.now();
       tient = false;
       delete sc.dataset.tient;
       if (Math.abs(vitesse) <= 2) caler();
     };
     /* Un glissé n'est pas un clic : il n'ouvre pas l'article. */
     const clic = (e: MouseEvent) => {
-      if (bouge > 6) {
+      if (bouge > 6 || roulait || performance.now() - finGlisse < 400) {
         e.preventDefault();
         e.stopPropagation();
       }
     };
-    const entre = () => (survol = true);
+    /* Au survol, la roue s'arrête et se cale : l'affiche visée ne fuit plus. */
+    const entre = () => {
+      survol = true;
+      if (!tient && Math.abs(vitesse) <= 2 && cible === null) caler();
+    };
+    const pasDeGlisserDeposer = (e: DragEvent) => e.preventDefault();
     const sort = () => {
       survol = false;
       repos = performance.now();
@@ -253,6 +266,7 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
     sc.addEventListener("pointerup", haut);
     sc.addEventListener("pointercancel", haut);
     sc.addEventListener("click", clic, true);
+    sc.addEventListener("dragstart", pasDeGlisserDeposer);
     sc.addEventListener("pointerenter", entre);
     sc.addEventListener("pointerleave", sort);
     ecrire();
@@ -266,6 +280,7 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
       sc.removeEventListener("pointerup", haut);
       sc.removeEventListener("pointercancel", haut);
       sc.removeEventListener("click", clic, true);
+      sc.removeEventListener("dragstart", pasDeGlisserDeposer);
       sc.removeEventListener("pointerenter", entre);
       sc.removeEventListener("pointerleave", sort);
     };
