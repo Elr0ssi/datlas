@@ -26,6 +26,15 @@
 .ax-recit-hero-terre-nuit {background-image:url('/accueil/horizon-nuit.webp');opacity:1;}
 html[data-concept="clair"] .ax-recit-hero-terre-jour {opacity:1;}
 html[data-concept="clair"] .ax-recit-hero-terre-nuit {opacity:0;}
+/* The two stills remain the no-motion/failed-load fallback. The canvas is
+   the same spherical cap with a continuously moving longitude. */
+.ax-recit-hero-rotation{position:absolute;inset:0 auto auto 0;width:100%;height:auto;opacity:0;transition:opacity .55s ease;pointer-events:none}
+.ax-recit-hero-terre[data-rotation="active"] .ax-recit-hero-rotation{opacity:1}
+.ax-recit-hero-terre[data-rotation="active"] :is(.ax-recit-hero-terre-jour,.ax-recit-hero-terre-nuit){opacity:0}
+@media(prefers-reduced-motion:reduce){.ax-recit-hero-rotation{display:none}}
+.ax-recits main > .ax-recit-stack{margin-top:clamp(56px,8svh,96px)}
+@media(max-width:600px){.ax-recits main > .ax-recit-stack{margin-top:48px}}
+
 @media(max-width:600px){
  .ax-recit-hero-terre{width:152vw;top:58%;}
 }
@@ -39,7 +48,7 @@ html[data-concept="clair"] .ax-recit-hero-terre-nuit {opacity:0;}
 }
 .ax-recit-hero-identite { display:grid; justify-items:center; gap:clamp(16px,2.1vw,28px); }
 .ax-recit-hero-nom {
-  color:var(--encre); font-size:clamp(84px,13vw,184px); line-height:.9;
+  color:var(--encre); font-size:clamp(76px,10.8vw,156px); line-height:.9;
   letter-spacing:-.075em; font-weight:690; margin:0;
 }
 .ax-recit-hero-accroche {
@@ -61,7 +70,7 @@ html[data-concept="clair"] .ax-recit-hero-terre-nuit {opacity:0;}
 @keyframes ax-recit-hero-entree { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
 @keyframes ax-recit-hero-fleche { 0%,100%{transform:translateY(-2px)} 50%{transform:translateY(3px)} }
 @media(max-width:600px){
- .ax-recit-hero-nom { font-size:clamp(70px,22vw,115px); }
+ .ax-recit-hero-nom { font-size:clamp(62px,19vw,100px); }
  .ax-recit-hero-accroche { font-size:clamp(17px,4.5vw,22px); max-width:27ch; }
  .ax-recit-hero-descendre { bottom:max(90px,calc(env(safe-area-inset-bottom) + 76px)); width:48px;height:48px; }
 }
