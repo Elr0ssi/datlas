@@ -26,12 +26,6 @@
 .ax-recit-hero-terre-nuit {background-image:url('/accueil/horizon-nuit.webp');opacity:1;}
 html[data-concept="clair"] .ax-recit-hero-terre-jour {opacity:1;}
 html[data-concept="clair"] .ax-recit-hero-terre-nuit {opacity:0;}
-/* The two stills remain the no-motion/failed-load fallback. The canvas is
-   the same spherical cap with a continuously moving longitude. */
-.ax-recit-hero-rotation{position:absolute;inset:0 auto auto 0;width:100%;height:auto;opacity:0;transition:opacity .55s ease;pointer-events:none}
-.ax-recit-hero-terre[data-rotation="active"] .ax-recit-hero-rotation{opacity:1}
-.ax-recit-hero-terre[data-rotation="active"] :is(.ax-recit-hero-terre-jour,.ax-recit-hero-terre-nuit){opacity:0}
-@media(prefers-reduced-motion:reduce){.ax-recit-hero-rotation{display:none}}
 .ax-recits main > .ax-recit-stack{margin-top:clamp(56px,8svh,96px)}
 @media(max-width:600px){.ax-recits main > .ax-recit-stack{margin-top:48px}}
 
