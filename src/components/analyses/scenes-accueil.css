@@ -503,3 +503,25 @@ html:not([data-concept="clair"]) .ax-recit-scene:not(.ax-recit-scene-sombre) { -
   .ax-recits .ax-recit-rank-zone .ax-cl2-carte .ax-suite{margin-top:10px;gap:5px}
   .ax-recits .ax-recit-rank-zone .ax-suite li{min-height:30px}
 }
+
+/* Le palmarès de droite prend de la hauteur : un podium plus marqué, des barres plus épaisses. */
+@media(min-width:950px) and (min-height:780px) {
+  .ax-recits .ax-recit-rank-zone .ax-pod2-c{min-height:clamp(104px,15.5svh,150px);gap:8px}
+  .ax-recits .ax-recit-rank-zone .ax-pod2-2{min-height:clamp(124px,19svh,184px)}
+  .ax-recits .ax-recit-rank-zone .ax-pod2-1{min-height:clamp(150px,23svh,220px)}
+  .ax-recits .ax-recit-rank-zone .ax-cl2-carte .ax-suite{margin-top:16px;gap:9px}
+  .ax-recits .ax-recit-rank-zone .ax-suite li{padding-block:12px;min-height:clamp(38px,5.3svh,52px);border-radius:14px}
+}
+
+/* De nuit, les scènes sombres du jour s'éclairent : l'alternance du récit est conservée, inversée. */
+html:not([data-concept="clair"]) .ax-recit-scene-sombre {
+  --encre:#15112a; --encre-2:#3d3756; --encre-3:#5f587a;
+  --ax-carte:#ffffff; --ax-carte-2:#f6f2fd; --ax-ligne:rgba(30,20,80,.12); --ax-vif:#5b2de0;
+  --scene-accent:#6a3ee6; --scene-trait:#8061ca40;
+  color:var(--encre);
+  background:#fbf9ff radial-gradient(ellipse at 76% 40%,#ebe2ff 0%,transparent 66%);
+}
+html:not([data-concept="clair"]) .ax-recits .ax-recit-stack > .ax-recit-scene-sombre {
+  background:#fbf9ff radial-gradient(ellipse at 76% 40%,#ebe2ff 0%,transparent 66%);
+  border-color:#e1d7f5;
+}

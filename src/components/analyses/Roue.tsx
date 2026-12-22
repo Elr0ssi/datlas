@@ -8,12 +8,13 @@ import "./roue.css";
 /* ═══════════════════════════════════════════════════════════════════════════
    LA ROUE DES ARTICLES (accueil)
 
-   Des affiches d'articles posées en anneau, en 3D. On la fait tourner en
-   glissant (souris ou doigt), avec de l'élan ; elle se cale ensuite sur
-   l'affiche la plus proche. Au repos, elle tourne très lentement. Les
-   flèches et le clavier font de même. Chaque affiche a son illustration
-   vectorielle, qui s'anime au survol. Tout est piloté hors de React : un
-   seul angle, écrit dans une variable CSS à chaque image.
+   Des affiches d'articles posées sur une grande roue dont on ne voit que le
+   sommet : trois affiches, la suivante qui pointe, et l'arc qui plonge vers
+   le bas. On la fait tourner en glissant (souris ou doigt), avec de l'élan ;
+   elle se cale ensuite sur l'affiche la plus proche. Au repos, elle tourne
+   très lentement. Les flèches et le clavier font de même. Chaque affiche a
+   son illustration vectorielle, qui s'anime au survol. Tout est piloté hors
+   de React : un seul angle, d'où chaque affiche tire sa place.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 function Illustration({ t }: { t: Teinte }) {
@@ -137,15 +138,29 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
     let repos = 0;
     const cartesEl = Array.from(an.children) as HTMLElement[];
 
+    /* Une grande roue vue de face : son centre est loin sous la scène. La
+       carte du milieu est droite ; ses voisines descendent et s'inclinent le
+       long de l'arc, et la suivante dépasse à peine du cadre. */
+    const PAS_ARC = 11;
+    let largeur = an.offsetWidth;
+    const ro = new ResizeObserver(() => {
+      largeur = an.offsetWidth;
+      ecrire();
+    });
     const ecrire = () => {
-      an.style.setProperty("--a", `${angle}deg`);
-      /* La carte de face est la plus claire ; celles de dos s'effacent. */
+      const rayon = (largeur * 1.1) / Math.sin((PAS_ARC * Math.PI) / 180);
       const face = (((-Math.round(angle / pas)) % n) + n) % n;
       cartesEl.forEach((el, i) => {
         const d = ((((i * pas + angle) % 360) + 540) % 360) - 180;
-        const c = Math.cos((d * Math.PI) / 180);
-        el.style.opacity = String(Math.max(0.08, 0.15 + 0.85 * Math.max(0, c)));
-        el.style.pointerEvents = c > 0.3 ? "auto" : "none";
+        const u = d / pas;
+        const a = Math.abs(u);
+        const th = (u * PAS_ARC * Math.PI) / 180;
+        const x = rayon * Math.sin(th);
+        const y = rayon * (1 - Math.cos(th));
+        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(u * PAS_ARC).toFixed(2)}deg) scale(${(1 - Math.min(a, 3) * 0.05).toFixed(3)})`;
+        el.style.opacity = String(a < 1.6 ? 1 : Math.max(0, 1 - (a - 1.6) * 1.1));
+        el.style.zIndex = String(10 - Math.round(a));
+        el.style.pointerEvents = a < 1.5 ? "auto" : "none";
         el.tabIndex = -1;
         el.toggleAttribute("data-face", i === face);
       });
@@ -201,7 +216,7 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
       if (!tient) return;
       const dx = e.clientX - dernierX;
       const now = performance.now();
-      const deg = (dx / sc.clientWidth) * 150;
+      const deg = (dx / (largeur * 1.1)) * pas;
       angle += deg;
       bouge += Math.abs(dx);
       vitesse = (deg / Math.max(8, now - dernierT)) * 1000;
@@ -232,6 +247,7 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
       avant = performance.now();
     });
     io.observe(sc);
+    ro.observe(an);
     sc.addEventListener("pointerdown", bas);
     sc.addEventListener("pointermove", glisse);
     sc.addEventListener("pointerup", haut);
@@ -244,6 +260,7 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      ro.disconnect();
       sc.removeEventListener("pointerdown", bas);
       sc.removeEventListener("pointermove", glisse);
       sc.removeEventListener("pointerup", haut);

@@ -24,7 +24,7 @@ const EPOQUE_DEPENSES = Date.UTC(2026, 0, 1);
 
 export type Variante = "A" | "B" | "C" | "D";
 
-interface Compteur {
+export interface Compteur {
   id: string;
   nom: string;
   note: string;
@@ -33,13 +33,13 @@ interface Compteur {
   depuis: number;
   dec: number;
   unite: string;
-  mot: "dollars" | "habitants";
+  mot: "dollars" | "habitants" | "personnes";
   lettresParSeconde: number;
   /** La phrase en toutes lettres, autour du montant (« Il y a … dans le monde »). */
   phrase: (montant: string) => string;
 }
 
-function useCompteurs(pib: { total: number }, population: { total: number; parSeconde: number }): Compteur[] {
+export function useCompteurs(pib: { total: number }, population: { total: number; parSeconde: number }): Compteur[] {
   const departAnnee = useMemo(() => {
     const t = new Date(new Date().getFullYear(), 0, 1).getTime();
     return typeof performance === "undefined" ? 0 : performance.now() - (Date.now() - t);
@@ -85,7 +85,7 @@ function enMots(v: number, mot: string): string {
 }
 
 /** La phrase suit le compteur à son rythme : une fois par seconde, sans repasser par React. */
-function Phrase({ c, className }: { c: Compteur; className: string }) {
+export function Phrase({ c, className }: { c: Compteur; className: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -102,7 +102,7 @@ function Phrase({ c, className }: { c: Compteur; className: string }) {
   return <span className={className} ref={ref} />;
 }
 
-function Valeur({ c }: { c: Compteur }) {
+export function Valeur({ c }: { c: Compteur }) {
   return <Odometre valeur={c.base} parSeconde={c.parSeconde} depuis={c.depuis} dec={c.dec} unite={c.unite} />;
 }
 
@@ -230,7 +230,7 @@ function Cartes({ cs }: { cs: Compteur[] }) {
 
 const fr0 = (v: number) => Math.round(v).toLocaleString("fr-FR");
 
-function Annee() {
+export function Annee() {
   const [t, setT] = useState<{ jour: number; part: number; an: number } | null>(null);
   useEffect(() => {
     const calc = () => {

@@ -1,5 +1,5 @@
 /* La signature de Test, avec le même encombrement sur téléphone. */
-.cg-logo .cg-logo-m-d, .cg-pied .cg-logo-m-d {
+.cg-logo .cg-logo-m-d, .cg-pied .cg-logo-m.cg-logo-m-d {
   color: var(--mn-vif-2, #7c4dff);
   background: none;
   border: 0;

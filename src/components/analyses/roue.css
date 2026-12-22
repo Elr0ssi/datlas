@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   LA ROUE DES ARTICLES : des affiches en anneau 3D, dans un grand cadre
+   LA ROUE DES ARTICLES : le sommet d'une grande roue d'affiches, dans un grand cadre
    ═══════════════════════════════════════════════════════════════════════════ */
 .ro-cadre {
   position: relative;
@@ -20,34 +20,30 @@
 .ro-nav button:hover { background: var(--encre); color: var(--ax-carte); transform: scale(1.06); }
 
 .ro-scene {
-  --w: clamp(210px, 19vw, 262px);
+  --w: clamp(210px, 19vw, 258px);
   --h: calc(var(--w) * 1.36);
   position: relative;
-  height: calc(var(--h) + 120px);
-  margin: 10px -48px 0;
-  perspective: 1500px;
-  perspective-origin: 50% 30%;
+  height: calc(var(--h) + 96px);
+  margin: 6px -48px 0;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   outline: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
 .ro-scene[data-tient] { cursor: grabbing; }
 .ro-scene:focus-visible { outline: 2px solid var(--ax-vif); outline-offset: -6px; border-radius: 24px; }
 .ro-anneau {
-  --r: calc(var(--w) / (2 * tan(180deg / var(--n))) * 1.12);
   position: absolute;
   left: 50%;
-  top: 46px;
+  top: 24px;
   width: var(--w);
   height: var(--h);
   margin-left: calc(var(--w) / -2);
-  transform-style: preserve-3d;
-  transform: translateZ(calc(var(--r) * -1)) rotateX(-4deg) rotateY(var(--a, 0deg));
 }
 .ro-c {
-  --z: 0px;
   position: absolute;
   inset: 0;
   display: flex;
@@ -58,14 +54,12 @@
   color: #fff;
   text-decoration: none;
   overflow: hidden;
-  backface-visibility: hidden;
-  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(calc(var(--r) + var(--z)));
-  transition: box-shadow 0.4s, --z 0.4s;
+  transform-origin: 50% 50%;
+  transition: translate 0.4s var(--ax-ease), box-shadow 0.4s;
   box-shadow: 0 18px 40px -22px rgba(30, 14, 80, 0.55);
   -webkit-user-drag: none;
 }
-@property --z { syntax: "<length>"; inherits: false; initial-value: 0px; }
-.ro-c:hover, .ro-c:focus-visible { --z: 34px; box-shadow: 0 30px 60px -24px rgba(30, 14, 80, 0.7); }
+.ro-c:hover, .ro-c:focus-visible { translate: 0 -14px; box-shadow: 0 30px 60px -24px rgba(30, 14, 80, 0.7); }
 .ro-c[data-face] { box-shadow: 0 30px 70px -26px rgba(30, 14, 80, 0.75); }
 .ro-ukraine { background: linear-gradient(145deg, #2271f5, #1236ad); }
 .ro-alliances { background: linear-gradient(135deg, #8152ff, #4b20bc); }
@@ -108,11 +102,12 @@
 .ro-aide::before { content: "↔"; margin-right: 8px; }
 
 @media (max-width: 700px) {
-  .ro-scene { --w: clamp(176px, 50vw, 220px); margin-inline: -20px; perspective: 1100px; }
-  .ro-anneau { --r: calc(var(--w) / (2 * tan(180deg / var(--n))) * 1.02); }
+  .ro-scene { --w: clamp(176px, 56vw, 230px); margin-inline: -20px; }
   .ro-nav button { width: 40px; height: 40px; }
-  .ro-pied { flex-direction: column-reverse; align-items: center; margin-top: -30px; }
+  .ro-pied { flex-direction: column-reverse; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ro-c, .ro-c * { animation: none !important; transition: none !important; }
 }
+
+.ro-pied { position: relative; z-index: 20; margin-top: 4px; }

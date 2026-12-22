@@ -327,7 +327,8 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
       const t = termine || reduit.matches ? 1 : Math.min(1, (temps - depart) / 2650);
       const tR=reduit.matches?1:Math.min(1,tRegion/2300);
 
-      const nuit = hote.closest(".ax-recit-scene-sombre") !== null || document.documentElement.dataset.concept !== "clair";
+      /* Les scènes sombres de jour s'éclairent la nuit : le globe suit l'inverse du thème. */
+      const nuit = (hote.closest(".ax-recit-scene-sombre") !== null) !== (document.documentElement.dataset.concept !== "clair");
       const r = Math.min(w,h) * taille;
       const v: View = { cx:w/2, cy:h*.54, r, lon:longitude*rad, lat:latitude*rad };
       vue=v;

@@ -22,7 +22,7 @@ import { EnTete, Pied } from "@/components/concept/pieces";
 import { entreeEnPause, useRubriquesEnPause } from "@/lib/rubriques-en-pause";
 import { Phares, type CarteUne } from "./Une";
 import { Roue } from "./Roue";
-import { Horizon } from "./Horizon";
+import { TempsReel } from "./TempsReel";
 import { GlobesCarrousel } from "./GlobesCarrousel";
 import { ForumAccueil, type DebatAccueil } from "./ForumAccueil";
 import { TexteVivant } from "./TexteVivant";
@@ -755,7 +755,7 @@ export function AnalysesPage(props: Props) {
             <SceneSuez pause={pause} infos={props.recit.infos}/>
           </div>
           <div className="ax-recit-editorial">
-            <DonneesCles pib={props.pib} population={props.population} variante="D" id="temps-reel-accueil" />
+            <TempsReel pib={props.pib} population={props.population} />
             <Roue cartes={props.une} />
             <div className="ax-recit-rank-zone" id="classements">
               <div className="ax-recit-rank-scroll"><Classements classements={props.classements} annee={props.annee} dansPile/></div>
@@ -763,11 +763,9 @@ export function AnalysesPage(props: Props) {
             </div>
           </div>
           <div className="ax-col ax-recit-scenes-fin">
-            <Pourquoi dette={props.dette} rang={props.rangDetteFrance} annee={props.annee} />
             <div className="sg ax-faq"><Faq titre="Questions fréquentes" questions={FAQ_ACCUEIL}/></div>
           </div>
         </main>
-        <Horizon />
         <Pied />
       </div>
     );
@@ -827,8 +825,14 @@ export function AnalysesPage(props: Props) {
         </Rev>
       </div>
 
-      {/* Un horizon pour finir : la moitié du globe de l'ouverture, floue, et ses orbites. */}
-      <Horizon />
+      {/* Un horizon pour finir : la moitié d'une planète qui se lève. */}
+      <div className="ax-horizon" aria-hidden="true">
+        <span className="ax-hz-etoiles" />
+        <span className="ax-hz-aurore" />
+        <span className="ax-hz-orbite ax-hz-orbite-1"><em /></span>
+        <span className="ax-hz-orbite ax-hz-orbite-2"><em /></span>
+        <span className="ax-hz-astre"><i /><b /><u /></span>
+      </div>
 
       <Pied />
     </div>
