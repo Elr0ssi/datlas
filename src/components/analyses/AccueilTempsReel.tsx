@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowUpRight, Globe2, ChartNoAxesCombined, Baby, HeartPulse } from "lucide-react";
 import { projectionCompteurDemo, SOURCE_COMPTEUR_DEMO } from "@/data/demographie/compteurMonde";
 import { SceneAccueil } from "./ScenesAccueil";
 import "./accueil-temps-reel.css";
@@ -17,57 +17,22 @@ function nombre(n: number | null) {
 
 type Repere = { nom: string; valeur: string; note: string };
 
-const unités = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize"];
-const dizaines = ["", "", "vingt", "trente", "quarante", "cinquante", "soixante"];
-function sousCent(n: number, final = true): string {
-  if (n <= 16) return unités[n];
-  if (n < 20) return "dix-" + unités[n - 10];
-  if (n < 70) {
-    const reste = n % 10, d = dizaines[Math.floor(n / 10)];
-    return d + (reste === 0 ? "" : reste === 1 ? " et un" : "-" + unités[reste]);
-  }
-  if (n < 80) return "soixante" + (n === 71 ? " et onze" : "-" + sousCent(n - 60, final));
-  if (n === 80) return final ? "quatre-vingts" : "quatre-vingt";
-  return "quatre-vingt-" + sousCent(n - 80, final);
-}
-function sousMille(n: number, final = true): string {
-  if (n < 100) return sousCent(n, final);
-  const c = Math.floor(n / 100), r = n % 100;
-  const cent = c === 1 ? "cent" : unités[c] + " cent" + (r === 0 && final ? "s" : "");
-  return cent + (r ? " " + sousCent(r, final) : "");
-}
-function sousMillion(n: number, final = true): string {
-  if (n < 1000) return sousMille(n, final);
-  const m = Math.floor(n / 1000), r = n % 1000;
-  return (m === 1 ? "mille" : sousMille(m, false) + " mille") + (r ? " " + sousMille(r, final) : "");
-}
-function entierEnLettres(n: number): string {
-  if (n === 0) return "zéro";
-  const parts: string[] = [];
-  for (const [seuil, échelle] of [[1e9, "milliard"], [1e6, "million"]] as const) {
-    const q = Math.floor(n / seuil);
-    if (!q) continue;
-    parts.push(sousMillion(q) + " " + échelle + (q > 1 ? "s" : ""));
-    n %= seuil;
-  }
-  if (n) parts.push(sousMillion(n));
-  return parts.join(" ");
-}
-/** Trois chiffres significatifs au maximum : il s’agit d'une lecture
- *  arrondie, pas d'une précision nouvelle ajoutée à la projection. */
+const formatArrondi = new Intl.NumberFormat("fr-FR", { maximumSignificantDigits: 3 });
+
+/** La lecture abrégée ne donne pas une précision supplémentaire à la projection. */
 function lecture(n: number | null, mot: string) {
   if (n === null) return "—";
-  const entier = Math.floor(n);
-  const pas = Math.max(1, Math.pow(10, Math.floor(Math.log10(Math.max(1, entier))) - 2));
-  const arrondi = Math.round(entier / pas) * pas;
-  const texte = entierEnLettres(arrondi);
-  const de = /(?:milliards?|millions?)$/.test(texte) ? (/^h/i.test(mot) ? " d’" : " de ") : " ";
-  const pre = arrondi !== entier ? "Environ " : "";
-  return pre + (pre ? texte : texte.charAt(0).toUpperCase() + texte.slice(1)) + de + mot;
+  const seuil = n >= 1e9 ? 1e9 : n >= 1e6 ? 1e6 : n >= 1e3 ? 1e3 : 1;
+  const valeur = formatArrondi.format(n / seuil);
+  const echelle = seuil === 1e9 ? (valeur === "1" ? "milliard" : "milliards") : seuil === 1e6 ? (valeur === "1" ? "million" : "millions") : seuil === 1e3 ? (valeur === "1" ? "millier" : "milliers") : "";
+  return `≈ ${valeur}${echelle ? ` ${echelle} ${mot.startsWith("h") ? "d’" : "de "}` : " "}${mot}`;
 }
 
 export function SceneTempsReel({ pib, reperes = [], annee }: { pib?: { total: number; n: number; annee: number }; reperes?: Repere[]; annee?: number }) {
   const contenu = useRef<HTMLDivElement>(null);
+  const piste = useRef<HTMLDivElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  const [actif, setActif] = useState(0);
   const [temps, setTemps] = useState<number | null>(null);
 
   useEffect(() => {
@@ -120,6 +85,49 @@ export function SceneTempsReel({ pib, reperes = [], annee }: { pib?: { total: nu
   const repereBalance = reperes.find(r => r.nom === "Balances excédentaires");
   const reperePIB = reperes.find(r => r.nom === "PIB mondial");
 
+  const metriques = [
+    { id: "population", satellite: population === null ? "—" : `≈ ${formatArrondi.format(population / 1e9)} Md`, titre: "Population mondiale", chiffre: nombre(population), unite: "", lecture: lecture(population, "habitants"), note: anime ? "Estimation à cet instant" : projection?.annee ? `Projection au 1er juillet ${projection.annee}` : "Estimation ONU", Icon: Globe2 },
+    ...(pibValide && pib ? [{ id: "pib", satellite: pibCumule === null ? "—" : `≈ ${formatArrondi.format(pibCumule / 1e3)} T$`, titre: "PIB cumulé · simulation", chiffre: pibCumule === null ? "—" : (Math.floor(pibCumule * 1e3) / 1e3).toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 }), unite: "Md $", lecture: lecture(pibCumule === null ? null : pibCumule * 1e9, "dollars"), note: anneeCourante === null ? "Depuis le 1er janvier (UTC)" : `Depuis le 1er janvier ${anneeCourante} (UTC)`, detail: `Rythme nominal ${pib.annee} · ${pib.n} pays couverts`, Icon: ChartNoAxesCombined }] : []),
+    { id: "naissances", satellite: naissances === null ? "—" : `≈ ${formatArrondi.format(naissances / 1e6)} M`, titre: "Naissances", chiffre: nombre(naissances), unite: "", lecture: lecture(naissances, "naissances"), note: depuis, Icon: Baby },
+    { id: "deces", satellite: deces === null ? "—" : `≈ ${formatArrondi.format(deces / 1e6)} M`, titre: "Décès", chiffre: nombre(deces), unite: "", lecture: lecture(deces, "décès"), note: depuis, Icon: HeartPulse },
+  ];
+  const total = metriques.length;
+  const focus = metriques[Math.min(actif, total - 1)];
+
+  // Le défilement natif entraîne l'orbite, sans capter ni bloquer la molette.
+  useEffect(() => {
+    let image = 0;
+    const actualiser = () => {
+      image = 0;
+      const rail = piste.current, panneau = scene.current;
+      if (!rail || !panneau || getComputedStyle(panneau).position !== "sticky") return;
+      const top = parseFloat(getComputedStyle(panneau).top) || 0;
+      const course = rail.offsetHeight - panneau.offsetHeight;
+      if (course <= 0) return;
+      const progression = Math.min(1, Math.max(0, (top - rail.getBoundingClientRect().top) / course));
+      panneau.style.setProperty("--phase", String(progression));
+      setActif(Math.round(progression * (total - 1)));
+    };
+    const planifier = () => { if (!image) image = requestAnimationFrame(actualiser); };
+    actualiser();
+    window.addEventListener("scroll", planifier, { passive: true });
+    window.addEventListener("resize", planifier);
+    return () => {
+      cancelAnimationFrame(image);
+      window.removeEventListener("scroll", planifier);
+      window.removeEventListener("resize", planifier);
+    };
+  }, [total]);
+
+  function choisir(index: number) {
+    setActif(index);
+    const rail = piste.current, panneau = scene.current;
+    if (!rail || !panneau || getComputedStyle(panneau).position !== "sticky") return;
+    const top = parseFloat(getComputedStyle(panneau).top) || 0;
+    const course = rail.offsetHeight - panneau.offsetHeight;
+    window.scrollTo({ top: window.scrollY + rail.getBoundingClientRect().top - top + course * index / (total - 1), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
+
   return <SceneAccueil id="temps-reel-accueil" classe="ax-live-scene">
     <div className="ax-live-inner" ref={contenu} id="direct">
       <div className="ax-live-heading">
@@ -130,33 +138,44 @@ export function SceneTempsReel({ pib, reperes = [], annee }: { pib?: { total: nu
         </div>
         <span className="ax-live-status"><i aria-hidden="true"/>{anime ? "Projection en cours" : "Projection ONU"}</span>
       </div>
-      <dl className={`ax-live-grid${pibValide ? " ax-live-grid-quatre" : ""}`}>
-        <div className="ax-live-tile ax-live-population">
-          <dt>Population mondiale</dt>
-          <dd>{nombre(population)}</dd>
-          <span className="ax-live-lettres">{lecture(population, "habitants")}</span>
-          <small>{anime ? "Estimation à cet instant" : projection?.annee ? `Projection au 1er juillet ${projection.annee}` : "Estimation ONU"}</small>
+      <div className="ax-live-rail" ref={piste} style={{ "--nombre": total } as CSSProperties}>
+        <div className="ax-live-orbite" ref={scene}>
+          <div className="ax-live-systeme">
+            <div className="ax-live-trajectoires" aria-hidden="true"><i/><i/><i/></div>
+            <div className="ax-live-focus">
+              <dl className="ax-live-figure" key={focus.id}>
+                <dt>{focus.titre}</dt>
+                <dd>{focus.chiffre}{focus.unite && <span> {focus.unite}</span>}</dd>
+                <dd className="ax-live-arrondi">{focus.lecture}</dd>
+                <dd className="ax-live-periode">{focus.note}{"detail" in focus && <><br/>{focus.detail}</>}</dd>
+              </dl>
+            </div>
+            <div className="ax-live-satellites">
+              {metriques.map(({ id, titre, lecture: courte, satellite, note, Icon }, i) => <button
+                key={id} type="button" className="ax-live-satellite"
+                aria-pressed={i === actif} aria-label={`${titre}, ${courte}, ${note}`}
+                onClick={() => choisir(i)}
+                style={{ "--angle": `${i * 360 / total - 40}deg` } as CSSProperties}
+              >
+                <Icon size={20} aria-hidden="true"/><span><span>{titre}</span><strong>{satellite}</strong></span>
+              </button>)}
+            </div>
+          </div>
+          <div className="ax-live-progress" aria-hidden="true">
+            <span>{String(actif + 1).padStart(2, "0")}</span>
+            <span className="ax-live-progress-trait"><i style={{width: `${(actif + 1) * 100 / total}%`}}/></span>
+            <span>{String(total).padStart(2, "0")}</span>
+          </div>
         </div>
-        {pibValide && pib && <div className="ax-live-tile ax-live-pib">
-          <dt>PIB cumulé · simulation</dt>
-          <dd>{pibCumule === null ? "—" : (Math.floor(pibCumule * 1e3) / 1e3).toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} <span>Md $</span></dd>
-          <span className="ax-live-lettres">{lecture(pibCumule === null ? null : pibCumule*1e9, "dollars")}</span>
-          <small>{anneeCourante === null ? "Depuis le 1er janvier (UTC)" : `Depuis le 1er janvier ${anneeCourante} (UTC)`}</small>
-          <small>Rythme nominal {pib.annee} · {pib.n} pays couverts</small>
-        </div>}
-        <div className="ax-live-tile">
-          <dt>Naissances</dt>
-          <dd>{nombre(naissances)}</dd>
-          <span className="ax-live-lettres">{lecture(naissances, "naissances")}</span>
-          <small>{depuis}</small>
-        </div>
-        <div className="ax-live-tile">
-          <dt>Décès</dt>
-          <dd>{nombre(deces)}</dd>
-          <span className="ax-live-lettres">{lecture(deces, "décès")}</span>
-          <small>{depuis}</small>
-        </div>
-      </dl>
+      </div>
+      <div className="ax-live-reduit">
+        {metriques.map(m => <dl key={m.id} className="ax-live-figure">
+          <dt>{m.titre}</dt>
+          <dd>{m.chiffre}{m.unite && <span> {m.unite}</span>}</dd>
+          <dd className="ax-live-arrondi">{m.lecture}</dd>
+          <dd className="ax-live-periode">{m.note}{"detail" in m && <><br/>{m.detail}</>}</dd>
+        </dl>)}
+      </div>
       {(reperePIB || repereInflation || repereBalance) && <div className="ax-live-reperes">
         {reperePIB && <a href="/classements/pib"><span>PIB annuel couvert <small>{reperePIB.note} · {annee}</small></span><strong>{reperePIB.valeur}</strong><ArrowUpRight size={13} aria-hidden="true"/></a>}
         {repereInflation && <a href="/classements/inflation"><span>Inflation médiane <small>{repereInflation.note} · {annee}</small></span><strong>{repereInflation.valeur}</strong><ArrowUpRight size={13} aria-hidden="true"/></a>}
