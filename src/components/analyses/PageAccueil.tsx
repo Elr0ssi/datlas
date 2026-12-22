@@ -1,4 +1,6 @@
 import "server-only";
+import M49 from "@/data/ressources/geo-m49.json";
+import { zonePIB } from "./recit-regions";
 import { paysParNom } from "@/data/seo/pays";
 import { indicateurParSlug } from "@/data/seo/classements";
 import { comparables, type PaysCompare, type Relief } from "@/app/lab/datlas-home-v2/config";
@@ -154,6 +156,7 @@ export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: 
     </div>
   );
   const { annee, pays } = donneesPays();
+  const continents=new Map(Object.values(M49).flatMap(v=>v.ne&&v.continent?[[v.ne,v.continent] as const]:[]));
   const { liste } = reperes();
   const pib = pibMonde();
   const c = compteurDemo();
@@ -165,6 +168,13 @@ export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: 
     return [{ asie: true, nom, fr: pays.fr, valeur: pays.pib.v, texte: indicateurPIB.fmt(pays.pib.v),
       annee: pays.pib.annee, href: "/pays/" + pays.slug }];
   };
+  // Le premier tableau du récit (SSR) reflète exactement le même millésime et la
+  // même zone que les reliefs calculés après le chargement du globe.
+  const asie = Object.entries(pays).flatMap(([nom,d]):Relief[]=>{
+    const fiche=paysParNom(nom);
+    if(zonePIB(nom,continents.get(nom))!==0 || d.pib==null || d.pib<=0 || !fiche) return [];
+    return [{asie:true,nom,fr:d.fr,valeur:d.pib,texte:md(d.pib),annee,href:"/pays/"+fiche.slug}];
+  }).sort((a,b)=>b.valeur-a.valeur).slice(0,3);
   const comparaison = comparables
     .filter(p=>p.nom==="France" || p.nom==="Brazil")
     .flatMap(({ nom, geo, centre }): PaysCompare[] => reliefParNom(nom)
@@ -194,8 +204,8 @@ export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: 
         globes={variante==="texte" ? globesAccueil(pays, annee, pib.total, c.population) : []}
         reperes={liste}
         recit={{ infos: Object.fromEntries(Object.entries(pays).map(([nom,d])=>[nom,{
-          annee, pib:d.pib==null?undefined:md(d.pib), pop:d.population==null?undefined:`${nf(d.population,1)} M`
-        }])), asie: ["China", "Japan", "India"].flatMap(reliefParNom), comparaison }}
+          annee, zone:zonePIB(nom,continents.get(nom)), valeur:d.pib==null?undefined:d.pib, href:paysParNom(nom)?.slug?"/pays/"+paysParNom(nom)!.slug:undefined, pib:d.pib==null?undefined:md(d.pib), pop:d.population==null?undefined:`${nf(d.population,1)} M`
+        }])), asie, comparaison }}
         classements={classements}
         rangDetteFrance={rangDetteFrance}
         annee={annee}
