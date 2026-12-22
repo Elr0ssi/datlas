@@ -5,7 +5,34 @@ export const SOURCE_PASSAGES="https://www.eia.gov/international/analysis/special
 export type Liaison={nom:string; chemin:Point[]};
 export type RepereMaritime={nom:string;coord:Point;detail:string};
 export type VueMaritime={titre:string;lon:number;lat:number;intro:string;routes:Liaison[];points:RepereMaritime[]};
-const rep=(nom:string,coord:Point,detail="Port repère"):RepereMaritime=>({nom,coord,detail});
+const PORTS:Record<string,string>={
+ "New York":"États-Unis · façade atlantique",
+ "Rotterdam":"Pays-Bas · mer du Nord",
+ "Santos":"Brésil · façade atlantique",
+ "Lagos":"Nigeria · golfe de Guinée",
+ "Le Havre":"France · Manche",
+ "Dakar":"Sénégal · Atlantique",
+ "Tanger Med":"Maroc · détroit de Gibraltar",
+ "Port-Saïd":"Égypte · entrée nord de Suez",
+ "Marseille":"France · Méditerranée",
+ "Pirée":"Grèce · mer Égée",
+ "Jebel Ali":"Émirats arabes unis · golfe Persique",
+ "Mumbai":"Inde · mer d’Arabie",
+ "Mombasa":"Kenya · océan Indien",
+ "Colombo":"Sri Lanka · océan Indien",
+ "Singapour":"Singapour · détroit de Singapour",
+ "Shanghai":"Chine · delta du Yangtsé",
+ "Yokohama":"Japon · baie de Tokyo",
+ "Sydney":"Australie · mer de Tasman",
+ "Los Angeles":"États-Unis · Pacifique",
+ "Busan":"Corée du Sud · détroit de Corée",
+ "Vancouver":"Canada · façade pacifique",
+ "Balboa":"Panama · entrée pacifique du canal",
+ "Colón":"Panama · entrée atlantique du canal",
+ "New Orleans":"États-Unis · Mississippi",
+ "Callao":"Pérou · littoral pacifique",
+};
+const rep=(nom:string,coord:Point,detail=PORTS[nom]??"Port repère"):RepereMaritime=>({nom,coord,detail});
 const route=(nom:string,...chemin:Point[]):Liaison=>({nom,chemin});
 export const ROUTES:VueMaritime[]=[
  {titre:"Routes atlantiques.",lon:-34,lat:18,intro:"Des façades européennes aux Amériques, les liaisons transatlantiques relient des grands ports de commerce.",routes:[
