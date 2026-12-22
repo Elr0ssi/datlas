@@ -22,7 +22,7 @@ import "./donnees-cles.css";
 const AN_SECONDES = 365.2425 * 24 * 3600;
 const EPOQUE_DEPENSES = Date.UTC(2026, 0, 1);
 
-export type Variante = "A" | "B" | "C";
+export type Variante = "A" | "B" | "C" | "D";
 
 interface Compteur {
   id: string;
@@ -223,6 +223,72 @@ function Cartes({ cs }: { cs: Compteur[] }) {
   );
 }
 
+/* ── D · Cadran ─────────────────────────────────────────────────────────────
+   Un panneau nuit : à gauche, le cadran de l'année qui s'écoule (calculé sur
+   la date du lecteur) ; à droite, les compteurs, leur rythme par seconde et
+   leur montant en toutes lettres. */
+
+const fr0 = (v: number) => Math.round(v).toLocaleString("fr-FR");
+
+function Annee() {
+  const [t, setT] = useState<{ jour: number; part: number; an: number } | null>(null);
+  useEffect(() => {
+    const calc = () => {
+      const n = new Date();
+      const d = new Date(n.getFullYear(), 0, 1).getTime();
+      const f = new Date(n.getFullYear() + 1, 0, 1).getTime();
+      setT({ jour: Math.floor((n.getTime() - d) / 864e5) + 1, part: (n.getTime() - d) / (f - d), an: n.getFullYear() });
+    };
+    calc();
+    const i = window.setInterval(calc, 60_000);
+    return () => window.clearInterval(i);
+  }, []);
+  const r = 46;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="cle-d-cadran">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r={r} className="cle-d-piste" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <line key={i} x1="60" y1="8" x2="60" y2="12" transform={`rotate(${i * 30} 60 60)`} className="cle-d-mois" />
+        ))}
+        <circle cx="60" cy="60" r={r} className="cle-d-arc" style={{ strokeDasharray: c, strokeDashoffset: t ? c * (1 - t.part) : c }} />
+      </svg>
+      <div className="cle-d-centre">
+        <b>{t ? `Jour ${t.jour}` : "\u00a0"}</b>
+        <span>{t ? `${(t.part * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} % de l'année ${t.an} écoulée` : "\u00a0"}</span>
+      </div>
+    </div>
+  );
+}
+
+function Cadran({ cs }: { cs: Compteur[] }) {
+  return (
+    <div className="cle-d">
+      <div className="cle-d-g">
+        <p className="cle-d-intro">Chaque compteur avance au rythme mesuré pour l&apos;année, depuis le 1er janvier à minuit.</p>
+        <Annee />
+      </div>
+      <ul className="cle-d-l">
+        {cs.map((c, i) => (
+          <li key={c.id} className="cle-d-t" style={{ "--i": i } as React.CSSProperties}>
+            <div className="cle-d-h">
+              <span className="cle-nom">{c.nom}</span>
+              <span className="cle-d-rythme">
+                <i aria-hidden="true" /> +{c.mot === "habitants" ? fr0(c.parSeconde) : fr0(c.lettresParSeconde)} {c.mot === "habitants" ? "hab." : "$"} / s
+              </span>
+            </div>
+            <span className="cle-d-v">
+              <Valeur c={c} />
+            </span>
+            <Phrase c={c} className="cle-d-p" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function DonneesCles({
   pib,
   population,
@@ -239,8 +305,21 @@ export function DonneesCles({
   id?: string;
 }) {
   const cs = useCompteurs(pib, population);
+  const sec = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = sec.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        el.setAttribute("data-vu", "1");
+        io.disconnect();
+      }
+    }, { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <section className={`ax-sec cle cle-${variante}`} id={id} aria-labelledby={`${id}-t`}>
+    <section ref={sec} className={`ax-sec cle cle-${variante}`} id={id} aria-labelledby={`${id}-t`}>
       <div className="cle-tete">
         <p className="cle-sur">
           <i className="cle-pt" aria-hidden="true" /> En temps réel
@@ -249,7 +328,7 @@ export function DonneesCles({
           {titre}
         </h2>
       </div>
-      {variante === "A" ? <Revelees cs={cs} /> : variante === "B" ? <Registre cs={cs} /> : lisibles ? <Cartes cs={cs} /> : <Lampe cs={cs} />}
+      {variante === "A" ? <Revelees cs={cs} /> : variante === "B" ? <Registre cs={cs} /> : variante === "D" ? <Cadran cs={cs} /> : lisibles ? <Cartes cs={cs} /> : <Lampe cs={cs} />}
     </section>
   );
 }
