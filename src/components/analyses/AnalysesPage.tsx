@@ -38,7 +38,7 @@ import type { Repere } from "@/data/concept/conceptGeo";
 import "@/components/concept/concept.css";
 import "./analyses.css";
 import "./accueil-immersif.css";
-import { SceneComparaison, SceneOuverture, ScenePIB, SceneRoutes, SceneSuez, type DonneesRecit } from "./ScenesAccueil";
+import { SceneComparaison, SceneOuverture, ScenePIB, SceneRoutes, SceneSuez, SceneChiffres, PourquoiAccueil, type DonneesRecit } from "./ScenesAccueil";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ANALYSES, LA PAGE D'ACCUEIL DE DEMAIN, EN ESSAI
@@ -435,7 +435,7 @@ function Change({ texte }: { texte: string }) {
 /** Sur l’accueil, chaque classement reste à sa place dans le document. */
 function ClassementsDansLeFil({ classements, annee }: { classements: ClassementsAccueil; annee: number }) {
   return (
-    <section className="ax-recit-palmares" id="classements" aria-labelledby="ax-palmares-titre">
+    <section className="ax-recit-palmares" aria-labelledby="ax-palmares-titre">
       <h2 className="ax-h2" id="ax-palmares-titre">Nos classements</h2>
       <p className="ax-recit-palmares-note">Banque mondiale (WDI), FMI · {annee}</p>
       <div className="ax-recit-palmares-grille">
@@ -460,7 +460,7 @@ function ClassementsDansLeFil({ classements, annee }: { classements: Classements
   );
 }
 
-function Classements({ classements, annee }: { classements: ClassementsAccueil; annee: number }) {
+function Classements({ classements, annee, dansPile=false }: { classements: ClassementsAccueil; annee: number; dansPile?: boolean }) {
   const fiches = useMemo(() => INDICS.map((ind) => ({ ...ind, lignes: classements[ind.id] })), [classements]);
 
   const zone = useRef<HTMLDivElement>(null);
@@ -473,8 +473,10 @@ function Classements({ classements, annee }: { classements: ClassementsAccueil; 
       const z = zone.current;
       if (!z) return;
       const b = z.getBoundingClientRect();
-      const course = b.height - window.innerHeight;
-      const u = course > 0 ? Math.min(1, Math.max(0, -b.top / course)) : 0;
+      const sticky = z.querySelector<HTMLElement>(".ax-cl2-colle");
+      const top = dansPile && sticky ? parseFloat(getComputedStyle(sticky).top)||0 : 0;
+      const course = b.height - (dansPile && sticky ? sticky.offsetHeight : window.innerHeight);
+      const u = course > 0 ? Math.min(1, Math.max(0, (top-b.top) / course)) : 0;
       setP(u);
       setN(Math.min(fiches.length - 1, Math.floor(u * fiches.length)));
     };
@@ -491,7 +493,7 @@ function Classements({ classements, annee }: { classements: ClassementsAccueil; 
       window.removeEventListener("scroll", plan);
       window.removeEventListener("resize", plan);
     };
-  }, [fiches.length]);
+  }, [fiches.length,dansPile]);
 
   const rail = useCentre(n);
   const f = fiches[n];
@@ -504,7 +506,7 @@ function Classements({ classements, annee }: { classements: ClassementsAccueil; 
     <section
       ref={zone}
       className="ax-cl2"
-      id="classements"
+      id={dansPile ? undefined : "classements"}
       style={{ height: `${fiches.length * 50 + 40}vh` }}
       aria-labelledby="ax-cl-t"
     >
@@ -746,39 +748,28 @@ export function AnalysesPage(props: Props) {
       <div className="cg ax ax-ed ax-recits" ref={racine}>
         <EnTete />
         <main>
-          <SceneOuverture reperes={[
+          <SceneOuverture infos={props.recit.infos} reperes={[
             { libelle:"PIB couvert", valeur:pib?.valeur ?? "–", note:pib?.note ?? String(props.pib.annee) },
             { libelle:"Population couverte", valeur:pop?.valeur ?? "–", note:pop?.note ?? String(props.annee) },
           ]}/>
-          <SceneRoutes/>
-          <ScenePIB asie={props.recit.asie}/>
-          <div className="ax-recit-scene ax-recit-scene-direct">
-            <div className="ax-recit-scene-interieur">
-              <DonneesCles pib={props.pib} population={props.population} variante="C" lisibles/>
+          <div className="ax-recit-stack">
+            <SceneRoutes infos={props.recit.infos}/>
+            <ScenePIB asie={props.recit.asie} infos={props.recit.infos}/>
+            <SceneSuez pause={pause} infos={props.recit.infos}/>
+            <SceneChiffres reperes={props.reperes} annee={props.annee}/>
+            <div className="ax-recit-scene ax-recit-scene-articles">
+              <div className="ax-recit-scene-interieur">
+                <Phares cartes={props.une} pause={pause}/>
+              </div>
             </div>
-          </div>
-          <SceneSuez pause={pause}/>
-          <div className="ax-recit-scene ax-recit-scene-articles">
-            <div className="ax-recit-scene-interieur">
-              <Phares cartes={props.une} pause={pause}/>
-            </div>
-          </div>
-          <SceneComparaison pays={props.recit.comparaison}/>
-          <div className="ax-recit-scene ax-recit-scene-classements">
-            <div className="ax-recit-scene-interieur">
-              <ClassementsDansLeFil classements={props.classements} annee={props.annee}/>
+            <SceneComparaison pays={props.recit.comparaison} infos={props.recit.infos}/>
+            <div className="ax-recit-rank-zone" id="classements">
+              <div className="ax-recit-rank-scroll"><Classements classements={props.classements} annee={props.annee} dansPile/></div>
+              <div className="ax-recit-rank-simple ax-recit-scene"><div className="ax-recit-scene-interieur"><ClassementsDansLeFil classements={props.classements} annee={props.annee}/></div></div>
             </div>
           </div>
           <div className="ax-col ax-recit-scenes-fin">
-            <GlobesCarrousel globes={props.globes} pause={pause}/>
-            <Presentation pause={pause}/>
-            <ForumAccueil debats={props.debats} pause={pause}/>
-            <Pourquoi dette={props.dette} rang={props.rangDetteFrance} annee={props.annee}/>
-            {PRESSE_MONDE.some(c=>!c.exemple) && <PresseCarousel
-              id="presse" titre="Ils en parlent"
-              intro="Les grands médias qui traitent de ces sujets : nos sources, et de quoi aller plus loin."
-              citations={PRESSE_MONDE}/>}
-            <Fonctionnement/>
+            <PourquoiAccueil dette={props.dette} rang={props.rangDetteFrance} annee={props.annee}/>
             <div className="sg ax-faq"><Faq titre="Questions fréquentes" questions={FAQ_ACCUEIL}/></div>
           </div>
         </main>

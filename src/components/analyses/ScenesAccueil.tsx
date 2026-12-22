@@ -2,12 +2,12 @@
 
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
-import { GlobeRecit } from "./GlobeRecit";
+import { GlobeRecit, type InfosGlobe } from "./GlobeRecit";
 import { entreeEnPause } from "@/lib/rubriques-en-pause";
 import type { PaysCompare, Relief } from "@/app/lab/datlas-home-v2/config";
 import "./scenes-accueil.css";
 
-export type DonneesRecit = { asie: Relief[]; comparaison: PaysCompare[] };
+export type DonneesRecit = { asie: Relief[]; comparaison: PaysCompare[]; infos: InfosGlobe };
 
 type Repere = { libelle: string; valeur: string; note: string };
 
@@ -23,7 +23,7 @@ function Action({ href, enfants, gele = false }: { href: string; enfants: ReactN
   </a>;
 }
 
-export function SceneOuverture({ reperes }: { reperes: Repere[] }) {
+export function SceneOuverture({ reperes, infos }: { reperes: Repere[]; infos: InfosGlobe }) {
   return <header className="ax-recit-scene ax-recit-scene-ouverture" aria-labelledby="titre-accueil">
     <div className="ax-recit-scene-interieur ax-recit-scene-duo">
       <div className="ax-recit-scene-texte">
@@ -34,12 +34,12 @@ export function SceneOuverture({ reperes }: { reperes: Repere[] }) {
           {reperes.map(r=><div key={r.libelle}><dt>{r.libelle}</dt><dd>{r.valeur}<small>{r.note}</small></dd></div>)}
         </dl>
       </div>
-      <GlobeRecit scene="monde"/>
+      <GlobeRecit infos={infos} scene="monde"/>
     </div>
   </header>;
 }
 
-export function SceneRoutes() {
+export function SceneRoutes({ infos }: { infos: InfosGlobe }) {
   return <SceneAccueil id="routes-atlantiques" classe="ax-recit-scene-sombre">
     <div className="ax-recit-scene-duo">
       <div className="ax-recit-scene-texte">
@@ -48,7 +48,7 @@ export function SceneRoutes() {
         <Action href="/classements/balance-commerciale" enfants="Explorer les balances commerciales"/>
         <small className="ax-recit-scene-note">Liaisons schématiques, pas des flux mesurés.</small>
       </div>
-      <GlobeRecit scene="atlantique"/>
+      <GlobeRecit infos={infos} scene="atlantique"/>
     </div>
   </SceneAccueil>;
 }
@@ -62,7 +62,7 @@ function Barres({ pays }: { pays: (Relief | PaysCompare)[] }) {
   </ol>;
 }
 
-export function ScenePIB({ asie }: { asie: Relief[] }) {
+export function ScenePIB({ asie, infos }: { asie: Relief[]; infos: InfosGlobe }) {
   return <SceneAccueil id="pib-par-pays" classe="ax-recit-scene-violet">
     <div className="ax-recit-scene-duo">
       <div className="ax-recit-scene-texte">
@@ -71,12 +71,12 @@ export function ScenePIB({ asie }: { asie: Relief[] }) {
         <Barres pays={asie}/>
         <Action href="/economie#globe" enfants="Ouvrir le globe économie"/>
       </div>
-      <GlobeRecit scene="asie" asie={asie}/>
+      <GlobeRecit infos={infos} scene="asie" asie={asie}/>
     </div>
   </SceneAccueil>;
 }
 
-export function SceneSuez({ pause }: { pause: boolean }) {
+export function SceneSuez({ pause, infos }: { pause: boolean; infos: InfosGlobe }) {
   return <SceneAccueil id="suez" classe="ax-recit-scene-sombre">
     <div className="ax-recit-scene-duo">
       <div className="ax-recit-scene-texte">
@@ -85,12 +85,12 @@ export function SceneSuez({ pause }: { pause: boolean }) {
         <small className="ax-recit-scene-note">Tracé schématique, sans suivi du trafic.</small>
         <Action href="/conflits" enfants={pause ? "Conflits · en préparation" : "Explorer les conflits"} gele={pause}/>
       </div>
-      <GlobeRecit scene="suez"/>
+      <GlobeRecit infos={infos} scene="suez"/>
     </div>
   </SceneAccueil>;
 }
 
-export function SceneComparaison({ pays }: { pays: PaysCompare[] }) {
+export function SceneComparaison({ pays, infos }: { pays: PaysCompare[]; infos: InfosGlobe }) {
   return <SceneAccueil id="comparer-les-pib" classe="ax-recit-scene-violet">
     <div className="ax-recit-scene-duo">
       <div className="ax-recit-scene-texte">
@@ -99,7 +99,41 @@ export function SceneComparaison({ pays }: { pays: PaysCompare[] }) {
         <Barres pays={pays}/>
         <Action href="/comparer" enfants="Comparer des pays"/>
       </div>
-      <GlobeRecit scene="comparaison" comparaison={pays}/>
+      <GlobeRecit infos={infos} scene="comparaison" comparaison={pays}/>
     </div>
   </SceneAccueil>;
+}
+
+/** On présente les millésimes disponibles, pas un compteur qui feint une mesure à la seconde. */
+export function SceneChiffres({ reperes, annee }: {reperes: {nom:string;valeur:string;note:string}[]; annee:number}) {
+  const pib=reperes.find(r=>r.nom==="PIB mondial");
+  const inflation=reperes.find(r=>r.nom==="Inflation médiane");
+  const balance=reperes.find(r=>r.nom==="Balances excédentaires");
+  const items=[
+    {nom:"Population mondiale",valeur:"8,30 Md",note:"Projection ONU · au 1er juillet 2026",href:"https://population.un.org/wpp/"},
+    ...(pib?[{nom:"PIB des pays couverts",valeur:pib.valeur,note:`${pib.note} · ${annee}`,href:"/classements/pib"}]:[]),
+    ...(inflation?[{nom:"Inflation médiane des pays",valeur:inflation.valeur,note:`${inflation.note} · ${annee}`,href:"/classements/inflation"}]:[]),
+    ...(balance?[{nom:"Balances commerciales excédentaires",valeur:balance.valeur,note:`Pays du socle · ${annee}`,href:"/classements/balance-commerciale"}]:[]),
+  ];
+  return <SceneAccueil id="direct" classe="ax-recit-scene-chiffres">
+    <div className="ax-recit-chiffres-tete"><h2 id="direct-titre" className="ax-h2">Le monde, en ce moment.</h2><p>Les derniers repères disponibles, avec leur périmètre et leur date.</p></div>
+    <dl className="ax-recit-chiffres-grid">{items.map(d=><div key={d.nom}><dt>{d.nom}</dt><dd><strong>{d.valeur}</strong><a href={d.href}>{d.note}<ArrowUpRight size={13} aria-hidden="true"/></a></dd></div>)}</dl>
+    <p className="ax-recit-source">Sources : ONU, World Population Prospects 2024 ; Banque mondiale et FMI, socle Datlas.</p>
+  </SceneAccueil>;
+}
+
+export function PourquoiAccueil({dette,rang,annee}:{dette:{montant:number;ratio:number;deficit:number;periode:string};rang:{rang:number;n:number}|null;annee:number}){
+  const n=(v:number,d=0)=>v.toLocaleString("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:d});
+  return <section className="ax-recit-pourquoi" id="position" aria-labelledby="ax-pourquoi-titre">
+    <div className="ax-recit-pourquoi-tete"><h2 id="ax-pourquoi-titre" className="ax-h2">Pourquoi Datlas ?</h2><p>Un atlas de données pour comprendre les mécanismes derrière l’actualité. Pas seulement lire un chiffre : savoir ce qu’il mesure, le replacer dans le temps et le comparer sans perdre son contexte.</p></div>
+    <div className="ax-recit-pourquoi-exemple">
+      <div><small>Un chiffre isolé</small><p>La dette publique de la France atteint</p><strong>{n(dette.montant)} Md€.</strong><p>Que représente ce montant ? À quelle période ? Est-ce comparable à un autre pays ?</p></div>
+      <div><small>Le même chiffre, sur Datlas</small><strong>{n(dette.ratio,1)} % <em>du PIB</em></strong><p>Dette publique française · {dette.periode}</p><ul><li>{n(dette.deficit,1)} Md€ de déficit public en 2025</li>{rang&&<li>{rang.rang}e sur {rang.n} pays pour la dette rapportée au PIB ({annee})</li>}<li>Sources distinctes : INSEE pour la dette, FMI pour le classement.</li></ul><a href="/pays/france/dette-publique">Comprendre la dette française <ArrowUpRight size={15}/></a></div>
+    </div>
+    <div className="ax-recit-pourquoi-principes">
+      <div><h3>01. Des données traçables</h3><p>Les indicateurs sont datés et rattachés à des sources identifiables. Une valeur absente reste absente ; une estimation est distinguée d’une observation.</p><a href="/sources">Consulter les sources</a></div>
+      <div><h3>02. Des comparaisons utiles</h3><p>Un même indicateur, une unité et une période explicites. Les cartes et classements révèlent les écarts entre pays, sans confondre PIB total et PIB par habitant.</p><a href="/pays">Explorer les fiches pays</a></div>
+      <div><h3>03. Une lecture pédagogique</h3><p>Comprendre vite, comprendre vraiment, penser par soi-même. Datlas replace les données dans leur contexte et explique ce que les chiffres permettent ou non de conclure.</p><a href="/methodologie">Lire la méthodologie</a> · <a href="/a-propos">À propos</a></div>
+    </div>
+  </section>;
 }
