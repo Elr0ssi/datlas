@@ -41,6 +41,7 @@ import "./accueil-immersif.css";
 import { SceneOuverture, ScenePIB, SceneRoutes, SceneSuez, type DonneesRecit } from "./ScenesAccueil";
 import { GlobeRecit } from "./GlobeRecit";
 import { SceneChiffresCompact, TableauArticles, PourquoiAtlas } from "./AccueilDashboard";
+import { SceneTempsReel } from "./AccueilTempsReel";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ANALYSES, LA PAGE D'ACCUEIL DE DEMAIN, EN ESSAI
@@ -759,6 +760,7 @@ export function AnalysesPage(props: Props) {
             <ScenePIB asie={props.recit.asie} infos={props.recit.infos}/>
             <SceneSuez pause={pause} infos={props.recit.infos}/>
             <SceneChiffresCompact reperes={props.reperes} annee={props.annee}/>
+            <SceneTempsReel pib={props.pib}/>
             <TableauArticles cartes={props.une} pause={pause}/>
             <div className="ax-recit-rank-zone" id="classements">
               <div className="ax-recit-rank-scroll"><Classements classements={props.classements} annee={props.annee} dansPile/></div>

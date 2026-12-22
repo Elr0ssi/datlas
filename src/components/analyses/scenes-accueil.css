@@ -273,11 +273,11 @@ html:not([data-concept="clair"]) .ax-recit-scene:not(.ax-recit-scene-sombre) { -
 
 /* Le classement conserve exactement son podium et ses catégories historiques.
    La carte de droite reste immobile ; chaque quart du scroll change de série. */
-.ax-recits .ax-recit-rank-zone{z-index:6}
+.ax-recits .ax-recit-rank-zone{z-index:7}
 @media(min-width:820px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
  .ax-recits .ax-recit-rank-scroll{display:block}
  .ax-recits .ax-recit-rank-simple{display:none}
- .ax-recits .ax-recit-rank-scroll .ax-cl2-colle{top:128px;height:calc(100svh - 154px);min-height:0;padding:24px clamp(24px,4vw,56px)}
+ .ax-recits .ax-recit-rank-scroll .ax-cl2-colle{top:138px;height:calc(100svh - 164px);min-height:0;padding:24px clamp(24px,4vw,56px)}
  .ax-recits .ax-recit-rank-scroll .ax-cl2-g{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(18px,4vw,60px)}
  .ax-recits .ax-recit-rank-scroll .ax-cl2-carte{padding:18px;box-shadow:none}
  .ax-recits .ax-recit-rank-scroll .ax-cl2-gauche .ax-h2{font-size:clamp(32px,4.6vw,60px);line-height:1.04}
@@ -305,7 +305,7 @@ html:not([data-concept="clair"]) .ax-recit-scene:not(.ax-recit-scene-sombre) { -
 @media(max-width:819px) and (min-height:740px) and (prefers-reduced-motion:no-preference){
  .ax-recits .ax-recit-rank-scroll{display:block}
  .ax-recits .ax-recit-rank-simple{display:none}
- .ax-recits .ax-recit-rank-scroll .ax-cl2-colle{top:96px;height:calc(100svh - 120px);min-height:0;align-items:center;padding:18px 14px;border-radius:23px}
+ .ax-recits .ax-recit-rank-scroll .ax-cl2-colle{top:101px;height:calc(100svh - 125px);min-height:0;align-items:center;padding:18px 14px;border-radius:23px}
  .ax-recits .ax-recit-rank-scroll .ax-cl2-g{grid-template-columns:1fr;gap:12px}
  .ax-recits .ax-recit-rank-scroll .ax-cl2-gauche{padding:0}
  .ax-recits .ax-recit-rank-scroll .ax-cl2-gauche .ax-h2{font-size:clamp(26px,7vw,34px);line-height:1.05;margin-bottom:12px}
@@ -336,3 +336,7 @@ html:not([data-concept="clair"]) .ax-recit-scene:not(.ax-recit-scene-sombre) { -
 .ax-recits .ax-recit-finale .ax-recit-globe-aide {display:none}
 .ax-recits .ax-recit-finale canvas{pointer-events:none}
 @media(max-width:600px){.ax-recits .ax-recit-finale{height:clamp(230px,66vw,390px)}.ax-recits .ax-recit-finale .ax-recit-globe{width:145vw;top:-42px}}
+
+/* Noms de régions longs : préserver la lecture pendant le dévoilement. */
+.ax-recits .ax-recit-stack .ax-recit-scene-rotation .ax-recit-titre-rotation{font-size:clamp(32px,4.3vw,62px);overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:800px){.ax-recits .ax-recit-stack .ax-recit-scene-rotation .ax-recit-titre-rotation{font-size:clamp(29px,7.7vw,42px)}}

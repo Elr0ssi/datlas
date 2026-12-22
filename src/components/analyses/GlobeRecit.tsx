@@ -11,7 +11,7 @@ import { carteRelief } from "@/app/lab/datlas-home-v2/relief";
 type Scene = "monde" | "atlantique" | "asie" | "suez" | "comparaison";
 const CAMERAS: Record<Scene, [number, number, number]> = {
   monde: [11, 18, .37], atlantique: [-34, 24, .38], asie: [108, 24, .40],
-  suez: [42, 24, .40], comparaison: [-25, 16, .37],
+  suez: [24, 28, .40], comparaison: [-25, 16, .37],
 };
 const VIDE = new Set<string>();
 const AUCUN: Relief[] = [];
@@ -97,11 +97,12 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
     const reliefCache=new Map<number,ReturnType<typeof carteRelief>>();
     let candidats:PaysCompare[]=[];
     let dessus=true;
+    let tFlux=0, pinActif="", pinSuivant=0, pinIndex=0;
     function voirRegion(force=false){
       if(!vues)return;
       const prochain=indexVue(vues,longitude,latitude);
       if(!force && prochain===indice)return;
-      indice=prochain;tRegion=0;
+      indice=prochain;tRegion=0;pinActif="";pinSuivant=0;pinIndex=0;
       pointage=scene==="atlantique"?ROUTES[indice]:scene==="suez"?PASSAGES[indice]:null;
       points=pointage?.points??[];chemins=pointage?.routes??[];
       if(scene==="asie"&&carte){
@@ -232,6 +233,7 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
       }
       hote.dataset.orientation=longitude.toFixed(2)+","+latitude.toFixed(2);
       tRegion+=dt;
+      if(!reduit.matches)tFlux+=dt;
       const w = hote.clientWidth, h = hote.clientHeight;
       if (!w || !h) return;
       const ratio = Math.min(window.devicePixelRatio || 1, decorative ? 1 : 1.6);
@@ -280,27 +282,79 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
         ctx.stroke();
       }
       if (chemins.length) {
-        ctx.strokeStyle=scene==="suez"?(nuit?"#ffa9cd":"#a31167"):(nuit?"#decfff":"#652fde");
-        ctx.lineWidth=scene==="suez"?2.6:1.75;
+        const couleur=scene==="suez"?(nuit?"#ffa9cd":"#a31167"):(nuit?"#decfff":"#652fde");
+        const phase=reduit.matches?0:tFlux*.042;
+        // La trame reste discrète ; des segments lumineux parcourent le trait
+        // continuellement même après le dessin initial. Animation illustrative,
+        // sans fréquence, direction nette ou volume de trafic mesurés.
         chemins.forEach((ligne,i)=>{
           const fraction=ease(Math.max(0,Math.min(1,tR*1.5-i*.14)));
           const total=(ligne.chemin.length-1)*18;
-          let avant=project(ligne.chemin[0],v);
+          let avant=project(ligne.chemin[0],v), raccord=false;
           ctx.beginPath();
           for(let j=1;j<=Math.ceil(total*fraction);j++){
             const pos=Math.min(j,total*fraction)/18, k=Math.min(ligne.chemin.length-2,Math.floor(pos));
             const point=project(interpoler(ligne.chemin[k],ligne.chemin[k+1],pos-k),v);
-            if(point.visible&&avant.visible){ctx.moveTo(avant.x,avant.y);ctx.lineTo(point.x,point.y)} avant=point;
+            if(point.visible&&avant.visible){
+              if(!raccord)ctx.moveTo(avant.x,avant.y);
+              ctx.lineTo(point.x,point.y);raccord=true;
+            }else raccord=false;
+            avant=point;
           }
-          ctx.stroke();
+          ctx.setLineDash([]);ctx.lineDashOffset=0;
+          ctx.strokeStyle=couleur;ctx.globalAlpha=reduit.matches ? .94 : .48;
+          ctx.lineWidth=scene==="suez"?2:1.55;ctx.stroke();
+          if(!reduit.matches){
+            ctx.globalAlpha=.98;ctx.strokeStyle=nuit?"#ffffff":"#8358e9";
+            ctx.lineWidth=scene==="suez"?2.9:2.4;
+            ctx.setLineDash([12,17]);ctx.lineDashOffset=-(phase+i*9)%29;
+            ctx.stroke();
+          }
         });
+        ctx.setLineDash([]);ctx.lineDashOffset=0;ctx.globalAlpha=1;
+        hote.dataset.flux=String(Math.round(phase)%29);
       }
       ctx.restore();
-      // Repères clairs sur la surface, y compris au terme de l'animation.
-      ctx.fillStyle=nuit?"#f1e7ff":"#6033df";
-      for(const {coord} of points){
-        const p=project(coord,v);
-        if(p.visible){ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();}
+      // Les ports et passages sont des points blancs ancrés à leur géographie.
+      // Une seule annotation est mise en lumière à la fois, puis remplacée
+      // quand le globe change de cadrage ou qu'un repère approche du limbe.
+      if(points.length){
+        const visibles=points.map(point=>({...point,p:project(point.coord,v)})).filter(({p})=>p.visible);
+        ctx.save();
+        ctx.fillStyle="#fff";ctx.strokeStyle=nuit?"#251f3d":"#6033df";ctx.lineWidth=1;
+        for(const {p} of visibles){ctx.beginPath();ctx.arc(p.x,p.y,2.8,0,Math.PI*2);ctx.fill();ctx.stroke()}
+        const candidates=visibles.filter(({p})=>p.depth>.40);
+        const choices=candidates.length?candidates:visibles;
+        const ancien=choices.find(p=>p.nom===pinActif);
+        if(!reduit.matches&&(!ancien||tFlux>=pinSuivant)){
+          const suivant=choices[pinIndex++%Math.max(1,choices.length)];
+          pinActif=suivant?.nom??"";pinSuivant=tFlux+1950;
+        }else if(!ancien) pinActif=choices[0]?.nom??"";
+        const selected=choices.find(p=>p.nom===pinActif);
+        if(selected){
+          const {p,nom,detail}=selected;
+          hote.dataset.epingle=nom;
+          // Anneau léger + trait de rappel : le texte reste lisible sur la
+          // carte sans gros rectangle, même lorsque le pin est proche du bord.
+          ctx.beginPath();ctx.strokeStyle="#ffffffaa";ctx.lineWidth=1;ctx.arc(p.x,p.y,6.6,0,Math.PI*2);ctx.stroke();
+          ctx.beginPath();ctx.fillStyle="#fff";ctx.arc(p.x,p.y,3.8,0,Math.PI*2);ctx.fill();
+          if(!contexte||contexte.hidden){
+            const petit=w<350, fs=petit?12:14, ds=petit?10:11;
+            ctx.font=`600 ${fs}px Inter,Arial,sans-serif`;const tw=ctx.measureText(nom).width;
+            ctx.font=`400 ${ds}px Inter,Arial,sans-serif`;const dw=ctx.measureText(detail).width;
+            const largeur=Math.min(w-18,Math.max(tw,dw));
+            const gauche=p.x>v.cx;
+            const tx=Math.max(9,Math.min(w-largeur-9,gauche?p.x-largeur-23:p.x+23));
+            const ty=Math.max(18,Math.min(h-43,p.y-22));
+            ctx.strokeStyle=nuit?"#ffffff99":"#6033df99";ctx.lineWidth=1;
+            ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(gauche?tx+largeur+4:tx-4,ty+3);ctx.stroke();
+            ctx.textBaseline="alphabetic";ctx.textAlign="left";ctx.lineJoin="round";
+            ctx.strokeStyle=nuit?"#191329":"#f6f3ff";ctx.lineWidth=4;
+            ctx.font=`600 ${fs}px Inter,Arial,sans-serif`;ctx.strokeText(nom,tx,ty,largeur);ctx.fillStyle=nuit?"#fff":"#211632";ctx.fillText(nom,tx,ty,largeur);
+            ctx.font=`400 ${ds}px Inter,Arial,sans-serif`;ctx.strokeText(detail,tx,ty+15,largeur);ctx.fillStyle=nuit?"#e2d9f9":"#4f3d7c";ctx.fillText(detail,tx,ty+15,largeur);
+          }
+        }else delete hote.dataset.epingle;
+        ctx.restore();
       }
       hote.dataset.peint = "oui";
       if(t>=1)termine=true;
