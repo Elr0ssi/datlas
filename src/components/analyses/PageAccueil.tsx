@@ -190,10 +190,12 @@ export function PageAccueil({ variante = "globe", ouvertureTest }: { variante?: 
       <AnalysesPage
         variante={variante}
         une={une}
-        debats={debatsAccueil()}
-        globes={globesAccueil(pays, annee, pib.total, c.population)}
+        debats={variante==="texte" ? debatsAccueil() : []}
+        globes={variante==="texte" ? globesAccueil(pays, annee, pib.total, c.population) : []}
         reperes={liste}
-        recit={{ asie: ["China", "Japan", "India"].flatMap(reliefParNom), comparaison }}
+        recit={{ infos: Object.fromEntries(Object.entries(pays).map(([nom,d])=>[nom,{
+          annee, pib:d.pib==null?undefined:md(d.pib), pop:d.population==null?undefined:`${nf(d.population,1)} M`
+        }])), asie: ["China", "Japan", "India"].flatMap(reliefParNom), comparaison }}
         classements={classements}
         rangDetteFrance={rangDetteFrance}
         annee={annee}

@@ -112,3 +112,148 @@ html:not([data-concept="clair"]) .ax-recit-scene:not(.ax-recit-scene-sombre) { -
   }
 }
 @media (max-width: 730px) { .ax-recit-palmares-grille { grid-template-columns: minmax(0, 1fr); } }
+
+/* Accueil uniquement : une pile de véritables cartes dans le flux natif.
+   Les décalages laissent les bordures précédentes visibles au-dessus. */
+.ax-recits .ax-recit-stack { width:min(1250px,calc(100% - 72px)); margin:0 auto; position:relative; isolation:isolate; display:flow-root; padding-bottom:36px; }
+.ax-recits .ax-recit-stack > .ax-recit-scene,
+.ax-recits .ax-recit-rank-simple,
+.ax-recits .ax-recit-rank-scroll .ax-cl2-colle {
+  background:var(--ax-carte); border:1px solid var(--ax-ligne); border-radius:30px;
+  box-shadow:0 12px 38px -22px #180c3c6b; box-sizing:border-box;
+}
+.ax-recits .ax-recit-stack > .ax-recit-scene-sombre { background:#141020 radial-gradient(ellipse at 76% 40%,#322150 0%,transparent 66%); border-color:#4b3b66; }
+.ax-recits .ax-recit-stack > .ax-recit-scene-violet { background:var(--ax-carte-2); }
+.ax-recits .ax-recit-stack > .ax-recit-scene { margin-bottom:22px; scroll-margin-top:155px; }
+.ax-recits .ax-recit-stack > .ax-recit-scene:nth-child(1){--niveau:0;z-index:1}
+.ax-recits .ax-recit-stack > .ax-recit-scene:nth-child(2){--niveau:1;z-index:2}
+.ax-recits .ax-recit-stack > .ax-recit-scene:nth-child(3){--niveau:2;z-index:3}
+.ax-recits .ax-recit-stack > .ax-recit-scene:nth-child(4){--niveau:3;z-index:4}
+.ax-recits .ax-recit-stack > .ax-recit-scene:nth-child(5){--niveau:4;z-index:5}
+.ax-recits .ax-recit-stack > .ax-recit-scene:nth-child(6){--niveau:5;z-index:6}
+.ax-recits .ax-recit-stack .ax-recit-scene-interieur { padding:clamp(30px,4vw,58px); width:100%; }
+.ax-recits .ax-recit-stack .ax-recit-scene-duo { gap:clamp(20px,3vw,48px); min-height:clamp(420px,64svh,620px); grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); }
+.ax-recits .ax-recit-stack .ax-recit-scene-titre { font-size:clamp(38px,5.5vw,82px); letter-spacing:-.07em; }
+.ax-recits .ax-recit-stack .ax-recit-scene-texte>p {font-size:clamp(15px,1.4vw,19px)}
+.ax-recits .ax-recit-stack .ax-recit-globe { width:min(100%,52svh,540px); justify-self:center; margin:0 auto; }
+@media(min-width:950px) and (min-height:780px) and (prefers-reduced-motion:no-preference) {
+  .ax-recits .ax-recit-stack > .ax-recit-scene {position:sticky;top:calc(84px + var(--niveau)*10px);}
+  .ax-recits .ax-recit-stack .ax-recit-scene-duo {min-height:min(65svh,600px);}
+  .ax-recits .ax-recit-stack .ax-recit-scene-duo {padding-block:26px;}
+}
+.ax-recits .ax-recit-scene-ouverture .ax-recit-scene-texte { animation:ax-recit-scene-entree 1.65s cubic-bezier(.16,1,.3,1) both; }
+@keyframes ax-recit-scene-entree {from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+@supports(animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference) {
+    .ax-recits .ax-recit-stack .ax-recit-scene-texte,
+    .ax-recits .ax-recit-stack .ax-recit-globe,
+    .ax-recits .ax-recit-stack .ax-recit-chiffres-tete,
+    .ax-recits .ax-recit-stack .ax-recit-chiffres-grid,
+    .ax-recits .ax-recit-pourquoi-tete {
+      animation:ax-recit-scene-entree 1.8s cubic-bezier(.16,1,.3,1) both;animation-timeline:view(block);animation-range:entry 0% cover 35%;
+    }
+  }
+}
+
+/* Globe: aucune capture du scroll de page. Les gestes latéraux sur téléphone restent possibles. */
+.ax-recits .ax-recit-globe canvas {cursor:grab;touch-action:pan-y;outline-offset:3px;border-radius:20px;}
+.ax-recits .ax-recit-globe canvas:focus-visible {outline:2px solid var(--scene-accent)}
+.ax-recits .ax-recit-globe[data-prise="oui"] canvas {cursor:grabbing}
+.ax-recits .ax-recit-globe-info {position:absolute;z-index:3;pointer-events:none;max-width:min(240px,calc(100% - 16px));padding:10px 13px;border:1px solid #c9abff44;border-radius:12px;background:#1f1834;color:#fff;box-shadow:0 8px 26px #10092055;font-size:12px;line-height:1.4;}
+.ax-recits .ax-recit-globe-info strong,.ax-recits .ax-recit-globe-info span {display:block}
+.ax-recits .ax-recit-globe-info strong {font-size:14px;font-weight:650;margin-bottom:3px}
+.ax-recits .ax-recit-globe-info span{color:#e0d5f7}
+.ax-recits .ax-recit-globe-aide {position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none;font-size:11px;color:var(--encre-2);}
+.ax-recits .ax-recit-globe-aide button{pointer-events:auto;background:var(--ax-carte);border:1px solid var(--scene-trait);border-radius:50%;width:32px;height:32px;color:var(--encre);font-size:19px;cursor:pointer}
+.ax-recits .ax-recit-globe-aide button:focus-visible{outline:2px solid var(--scene-accent)}
+
+/* Les chiffres clés ne sont plus un panneau de compteurs plein écran. */
+.ax-recits .ax-recit-chiffres-tete h2{margin:0 0 .45rem;font-size:clamp(30px,4vw,52px);font-weight:550;letter-spacing:-.045em}
+.ax-recits .ax-recit-chiffres-tete p,.ax-recits .ax-recit-source{margin:0;color:var(--encre-2);font-size:14px}
+.ax-recits .ax-recit-chiffres-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 18px}
+.ax-recits .ax-recit-chiffres-grid>div{background:var(--ax-carte-2);border:1px solid var(--ax-ligne);border-radius:17px;padding:17px 18px;min-width:0}
+.ax-recits .ax-recit-chiffres-grid dt{font-size:13px;font-weight:550;color:var(--encre-2)}
+.ax-recits .ax-recit-chiffres-grid dd{margin:14px 0 0;display:grid;gap:9px}
+.ax-recits .ax-recit-chiffres-grid strong{font-size:clamp(25px,3.1vw,43px);font-weight:520;letter-spacing:-.05em;line-height:1.1;overflow-wrap:anywhere}
+.ax-recits .ax-recit-chiffres-grid a {display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--encre-2)}
+.ax-recits .ax-recit-source{font-size:12px}
+
+/* Une sélection de six couvertures compactes, sans grande carte disproportionnée. */
+.ax-recits .ax-recit-scene-articles .ar-g {grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:12px;margin-top:18px}
+.ax-recits .ax-recit-scene-articles .ar-c {grid-column:auto;grid-row:auto;min-width:0}
+.ax-recits .ax-recit-scene-articles .ar-c>a {padding:16px 18px;min-height:152px;border-radius:17px;gap:5px}
+.ax-recits .ax-recit-scene-articles .ar-r{font-size:10px;letter-spacing:.045em;padding:3px 7px}
+.ax-recits .ax-recit-scene-articles .ar-n{font-size:clamp(26px,3vw,42px);margin-top:5px;font-weight:600;line-height:1}
+.ax-recits .ax-recit-scene-articles .ar-l{font-size:11.5px}
+.ax-recits .ax-recit-scene-articles .ar-t{font-size:clamp(15px,1.5vw,20px);line-height:1.2;max-width:none;margin-top:5px;font-weight:600}
+.ax-recits .ax-recit-scene-articles :is(.ar-a,.ar-v){display:none}
+.ax-recits .ax-recit-scene-articles .ar-lire{font-size:12px;margin-top:auto;padding-top:6px}
+.ax-recits .ax-recit-scene-articles .ar-c>a[href]:hover{transform:translateY(-3px);rotate:none}
+.ax-recits .ax-recit-scene-articles .ax-h2{font-size:clamp(30px,4vw,50px);margin:0}
+
+/* Le classement de droite est fixé pendant la course de son propre rectangle. */
+.ax-recits .ax-recit-rank-zone{position:relative;z-index:7;scroll-margin-top:155px}
+.ax-recits .ax-recit-rank-scroll{display:none}
+.ax-recits .ax-recit-rank-simple{display:block}
+@media(min-width:950px) and (min-height:780px) and (prefers-reduced-motion:no-preference){
+ .ax-recits .ax-recit-rank-scroll{display:block}
+ .ax-recits .ax-recit-rank-simple{display:none}
+ .ax-recits .ax-recit-rank-scroll .ax-cl2-colle{top:144px;height:calc(100svh - 172px);min-height:570px;padding:26px clamp(36px,4vw,58px)}
+ .ax-recits .ax-recit-rank-scroll .ax-cl2-g{gap:clamp(24px,4vw,64px)}
+ .ax-recits .ax-recit-rank-scroll .ax-cl2-carte{padding:20px;box-shadow:none}
+ .ax-recits .ax-recit-rank-scroll .ax-pod2-c{padding:12px;min-height:96px}
+ .ax-recits .ax-recit-rank-scroll .ax-pod2-1{min-height:138px}
+ .ax-recits .ax-recit-rank-scroll .ax-pod2-2{min-height:116px}
+ .ax-recits .ax-recit-rank-scroll .ax-suite{margin-top:10px;gap:5px}
+ .ax-recits .ax-recit-rank-scroll .ax-suite li{padding:9px 12px;min-height:34px}
+ .ax-recits .ax-recit-rank-scroll .ax-cl2-pied{margin-top:12px}
+}
+
+/* Une comparaison éditoriale lisible sans manipuler un curseur. */
+.ax-recits .ax-recit-scenes-fin{padding-top:40px}
+.ax-recits .ax-recit-pourquoi{margin:0 0 60px;scroll-margin-top:100px}
+.ax-recits .ax-recit-pourquoi-tete{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:24px}
+.ax-recits .ax-recit-pourquoi-tete h2{font-size:clamp(32px,5.1vw,68px);margin:0;font-weight:600;letter-spacing:-.06em}
+.ax-recits .ax-recit-pourquoi-tete p,.ax-recits .ax-recit-pourquoi-principes p{color:var(--encre-2);font-size:15px;line-height:1.6;margin:0}
+.ax-recits .ax-recit-pourquoi-exemple{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ax-ligne);border-radius:24px;overflow:hidden}
+.ax-recits .ax-recit-pourquoi-exemple>div{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,4vw,50px);background:var(--ax-carte-2);gap:10px}
+.ax-recits .ax-recit-pourquoi-exemple>div+div{background:var(--ax-carte);border-left:1px solid var(--ax-ligne)}
+.ax-recits .ax-recit-pourquoi-exemple small{font-size:13px;color:var(--encre-2);font-weight:600;letter-spacing:.035em}
+.ax-recits .ax-recit-pourquoi-exemple strong{font-size:clamp(36px,6vw,75px);letter-spacing:-.06em;line-height:1;font-weight:620}
+.ax-recits .ax-recit-pourquoi-exemple strong em{font-size:.4em;font-style:normal;letter-spacing:-.025em}
+.ax-recits .ax-recit-pourquoi-exemple p{margin:0;color:var(--encre-2);line-height:1.5}
+.ax-recits .ax-recit-pourquoi-exemple ul{margin:4px 0 8px;padding-left:17px;color:var(--encre-2);font-size:14px;line-height:1.55}
+.ax-recits .ax-recit-pourquoi-exemple a,.ax-recits .ax-recit-pourquoi-principes a{color:var(--encre);font-size:14px;font-weight:550;text-underline-offset:3px}
+.ax-recits .ax-recit-pourquoi-exemple a{display:inline-flex;gap:8px;align-items:center}
+.ax-recits .ax-recit-pourquoi-principes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}
+.ax-recits .ax-recit-pourquoi-principes>div{border-top:1px solid var(--ax-ligne);padding-top:18px}
+.ax-recits .ax-recit-pourquoi-principes h3{margin:0 0 10px;font-size:18px;font-weight:600}
+.ax-recits .ax-recit-pourquoi-principes p{margin-bottom:12px}
+@media(max-width:949px), (max-height:779px), (prefers-reduced-motion:reduce){
+ .ax-recits .ax-recit-stack > .ax-recit-scene{position:relative}
+}
+@media(max-width:800px){
+ .ax-recits .ax-recit-stack{width:calc(100% - 26px)}
+ .ax-recits .ax-recit-stack>.ax-recit-scene,.ax-recits .ax-recit-rank-simple{border-radius:23px;margin-bottom:14px}
+ .ax-recits .ax-recit-stack .ax-recit-scene-interieur{padding:24px 20px}
+ .ax-recits .ax-recit-stack .ax-recit-scene-duo{min-height:0;grid-template-columns:1fr;gap:5px}
+ .ax-recits .ax-recit-stack .ax-recit-globe{width:min(100%,450px)}
+ .ax-recits .ax-recit-chiffres-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ax-recits .ax-recit-chiffres-grid>div{padding:13px}
+ .ax-recits .ax-recit-chiffres-grid dt{font-size:12px}
+ .ax-recits .ax-recit-scene-articles .ar-g{grid-template-columns:repeat(6,minmax(210px,72vw));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+ .ax-recits .ax-recit-scene-articles .ar-c{scroll-snap-align:start}
+ .ax-recits .ax-recit-scene-articles .ar-c>a{min-height:190px}
+ .ax-recits .ax-recit-scene-articles .ar-tete{grid-template-columns:1fr}
+ .ax-recits .ax-recit-pourquoi-tete,.ax-recits .ax-recit-pourquoi-exemple,.ax-recits .ax-recit-pourquoi-principes{grid-template-columns:1fr;gap:14px}
+ .ax-recits .ax-recit-pourquoi-exemple{gap:0}
+ .ax-recits .ax-recit-pourquoi-exemple>div+div{border-left:0;border-top:1px solid var(--ax-ligne)}
+ .ax-recits .ax-recit-globe-aide span{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.ax-recits .ax-recit-scene-ouverture .ax-recit-scene-texte{animation:none}}
+/* Une légère superposition sur les téléphones hauts seulement : sur écran
+   court le contenu reste entièrement visible dans le flux normal. */
+@media(max-width:800px) and (min-height:820px) and (prefers-reduced-motion:no-preference) {
+ .ax-recits .ax-recit-stack>.ax-recit-scene {position:sticky;top:calc(70px + var(--niveau)*5px)}
+ .ax-recits .ax-recit-stack .ax-recit-globe{width:min(100%,36svh,360px)}
+}
