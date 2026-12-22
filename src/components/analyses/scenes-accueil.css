@@ -36,7 +36,7 @@
 @media(max-width:600px){
  .ax-recit-hero-nom { font-size:clamp(70px,22vw,115px); }
  .ax-recit-hero-accroche { font-size:clamp(17px,4.5vw,22px); max-width:27ch; }
- .ax-recit-hero-descendre { bottom:max(30px,env(safe-area-inset-bottom)); width:48px;height:48px; }
+ .ax-recit-hero-descendre { bottom:max(90px,calc(env(safe-area-inset-bottom) + 76px)); width:48px;height:48px; }
 }
 @media(max-height:500px){ .ax-recit-scene-ouverture .ax-recit-hero-minimal {min-height:500px;} }
 .ax-recit-scene-sombre { --encre:#f6f2ff; --encre-2:#d7cdeb; --encre-3:#c9bddc; --ax-carte:#1c1729; --ax-ligne:#443758; --ax-vif:#c4aaff; --scene-accent:#c9abff; --scene-trait:#8061ca50; background:#141020 radial-gradient(ellipse at 76% 40%,#322150 0%,transparent 66%); }
