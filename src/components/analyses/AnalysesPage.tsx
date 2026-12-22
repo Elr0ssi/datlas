@@ -40,7 +40,7 @@ import "./analyses.css";
 import "./accueil-immersif.css";
 import { SceneOuverture, ScenePIB, SceneRoutes, SceneSuez, type DonneesRecit } from "./ScenesAccueil";
 import { GlobeRecit } from "./GlobeRecit";
-import { SceneChiffresCompact, TableauArticles, PourquoiAtlas } from "./AccueilDashboard";
+import { TableauArticles, PourquoiAtlas } from "./AccueilDashboard";
 import { SceneTempsReel } from "./AccueilTempsReel";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -759,8 +759,9 @@ export function AnalysesPage(props: Props) {
             <SceneRoutes infos={props.recit.infos}/>
             <ScenePIB asie={props.recit.asie} infos={props.recit.infos}/>
             <SceneSuez pause={pause} infos={props.recit.infos}/>
-            <SceneChiffresCompact reperes={props.reperes} annee={props.annee}/>
-            <SceneTempsReel pib={props.pib}/>
+          </div>
+          <div className="ax-recit-editorial">
+            <SceneTempsReel pib={props.pib} reperes={props.reperes} annee={props.annee}/>
             <TableauArticles cartes={props.une} pause={pause}/>
             <div className="ax-recit-rank-zone" id="classements">
               <div className="ax-recit-rank-scroll"><Classements classements={props.classements} annee={props.annee} dansPile/></div>
