@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { GlobeRecit, type VueGlobe, type InfosGlobe } from "./GlobeRecit";
 import { entreeEnPause } from "@/lib/rubriques-en-pause";
 import type { PaysCompare, Relief } from "@/app/lab/datlas-home-v2/config";
@@ -24,7 +24,36 @@ function Action({ href, enfants, gele = false }: { href: string; enfants: ReactN
 }
 
 export function SceneOuverture() {
-  return <header className="ax-recit-scene ax-recit-scene-ouverture" aria-labelledby="titre-accueil">
+  const section = useRef<HTMLElement>(null);
+  const horizon = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const scene=section.current, fond=horizon.current;
+    if (!scene || !fond) return;
+    const reduit=window.matchMedia("(prefers-reduced-motion: reduce)");
+    let raf=0, avant=-1;
+    const tic=()=>{
+      raf=0;
+      const rect=scene.getBoundingClientRect();
+      const p=reduit.matches ? 0 : Math.max(0,Math.min(1,-rect.top/Math.max(1,rect.height*.74)));
+      if (p===avant) return;
+      avant=p;
+      fond.style.setProperty("--horizon-opacity",String(Math.pow(1-p,1.35)));
+      fond.style.setProperty("--horizon-lift",`${-Math.round(155*p)}px`);
+    };
+    const plan=()=>{if(!raf)raf=requestAnimationFrame(tic);};
+    window.addEventListener("scroll",plan,{passive:true});
+    window.addEventListener("resize",plan,{passive:true});
+    reduit.addEventListener("change",plan);
+    tic();
+    return ()=>{cancelAnimationFrame(raf);window.removeEventListener("scroll",plan);window.removeEventListener("resize",plan);reduit.removeEventListener("change",plan);};
+  },[]);
+  return <header ref={section} className="ax-recit-scene ax-recit-scene-ouverture" aria-labelledby="titre-accueil">
+    <div ref={horizon} className="ax-recit-hero-horizon" aria-hidden="true">
+      <div className="ax-recit-hero-terre">
+        <div className="ax-recit-hero-terre-jour"/>
+        <div className="ax-recit-hero-terre-nuit"/>
+      </div>
+    </div>
     <div className="ax-recit-scene-interieur ax-recit-hero-minimal">
       <div className="ax-recit-hero-identite">
         <h1 id="titre-accueil" className="ax-recit-hero-nom">Datlas</h1>
