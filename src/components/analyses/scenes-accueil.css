@@ -4,11 +4,37 @@
 .ax-recit-scene-interieur { width:min(100%,1340px); box-sizing:border-box; margin:auto; padding:clamp(54px,8vw,130px) clamp(22px,6vw,82px); }
 .ax-recit-scene-duo { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); align-items:center; gap:clamp(24px,5vw,75px); }
 .ax-recit-scene .ax-recit-scene-texte { min-width:0; }
-/* Une ouverture typographique, centrée sur une seule promesse. Aucun globe
-   ni contenu supplémentaire avant le premier chapitre. */
-.ax-recit-scene-ouverture { background:none; }
+/* Un horizon terrestre décoratif derrière l’identité. Les deux images sont
+   des projections des textures géographiques déjà utilisées dans Datlas. */
+.ax-recit-scene-ouverture { background:none; overflow:hidden; isolation:isolate; }
+.ax-recit-hero-horizon {
+  position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+  opacity:var(--horizon-opacity,1);
+  transform:translate3d(0,var(--horizon-lift,0px),0);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);
+}
+.ax-recit-hero-terre {
+  position:absolute; left:50%; top:calc(50% + 95px); transform:translateX(-50%);
+  width:min(113vw,1580px); aspect-ratio:1600 / 950;
+}
+.ax-recit-hero-terre-jour,.ax-recit-hero-terre-nuit {
+  position:absolute; inset:0; background-position:center; background-size:100% 100%; background-repeat:no-repeat;
+  transition:opacity .55s ease;
+}
+.ax-recit-hero-terre-jour {background-image:url('/accueil/horizon-jour.webp');opacity:0;}
+.ax-recit-hero-terre-nuit {background-image:url('/accueil/horizon-nuit.webp');opacity:1;}
+html[data-concept="clair"] .ax-recit-hero-terre-jour {opacity:1;}
+html[data-concept="clair"] .ax-recit-hero-terre-nuit {opacity:0;}
+@media(max-width:600px){
+ .ax-recit-hero-terre{width:152vw;top:58%;}
+}
+@media(prefers-reduced-motion:reduce){
+ .ax-recit-hero-horizon{opacity:1;transform:none;}
+ .ax-recit-hero-terre-jour,.ax-recit-hero-terre-nuit{transition:none;}
+}
 .ax-recit-scene-ouverture .ax-recit-hero-minimal {
-  position:relative; min-height:100svh; display:grid; place-items:center;
+  position:relative; z-index:1; min-height:100svh; display:grid; place-items:center;
   padding:clamp(112px,14svh,148px) 24px; text-align:center;
 }
 .ax-recit-hero-identite { display:grid; justify-items:center; gap:clamp(16px,2.1vw,28px); }
@@ -19,11 +45,12 @@
 .ax-recit-hero-accroche {
   color:var(--encre-2); font-size:clamp(17px,2vw,27px); line-height:1.38;
   font-weight:460; letter-spacing:-.024em; text-wrap:balance; margin:0; max-width:100%;
+  text-shadow:0 1px 8px var(--fond);
 }
 .ax-recit-hero-descendre {
   display:grid; place-items:center; position:absolute; bottom:max(40px,env(safe-area-inset-bottom)); left:50%;
   transform:translateX(-50%); width:52px; height:52px; border:1px solid var(--ax-ligne);
-  border-radius:50%; color:var(--encre); transition:color .25s,border-color .25s,background .25s;
+  border-radius:50%; color:var(--encre); background:color-mix(in srgb,var(--fond) 78%,transparent); backdrop-filter:blur(8px); transition:color .25s,border-color .25s,background .25s;
 }
 .ax-recit-hero-descendre:hover { color:var(--ax-vif); border-color:var(--ax-vif); background:var(--ax-carte); }
 .ax-recit-hero-descendre:focus-visible { outline:2px solid var(--ax-vif); outline-offset:5px; }
