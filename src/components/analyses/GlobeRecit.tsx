@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import type { FeatureCollection, Polygon, MultiPolygon } from "geojson";
 import { countryFr } from "@/data/countryNamesFr";
-import { cities, connections, ease, passage, straits, type PaysCompare, type Relief } from "@/app/lab/datlas-home-v2/config";
+import { ease, type PaysCompare, type Relief, type Point } from "@/app/lab/datlas-home-v2/config";
+import { ROUTES, PASSAGES, VUES_PIB, indexVue, ecartLongitude, type Liaison } from "./recit-regions";
 import { geography, project, rad, type View } from "@/app/lab/datlas-home-v2/earth";
 import { carteRelief } from "@/app/lab/datlas-home-v2/relief";
 
@@ -17,7 +18,7 @@ const AUCUN: Relief[] = [];
 const AUCUNE: PaysCompare[] = [];
 let geoEnCours: Promise<FeatureCollection> | undefined;
 let fond: ReturnType<typeof geography> | undefined;
-export type InfosGlobe = Record<string, { pib?: string; pop?: string; annee: number }>;
+export type InfosGlobe = Record<string, { pib?: string; pop?: string; annee: number; valeur?:number; href?:string; zone?:number }>;
 const VIDE_INFOS: InfosGlobe = {};
 
 // Intersection du rayon de la caméra perspective avec la sphère, puis rotation inverse.
@@ -49,8 +50,20 @@ function paysAuPoint(geo:FeatureCollection, point:[number,number]) {
 }
 const NOMS: Record<Scene,string>={monde:"Globe mondial",atlantique:"Routes atlantiques",asie:"PIB par pays",suez:"Canal de Suez",comparaison:"Comparaison des PIB"};
 
-export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = VIDE_INFOS }: {
-  scene: Scene; asie?: Relief[]; comparaison?: PaysCompare[]; infos?: InfosGlobe;
+export type VueGlobe={index:number; pays:PaysCompare[]};
+function centrePays(geometry:Polygon|MultiPolygon):Point{
+  const polys=geometry.type==="Polygon"?[geometry.coordinates]:geometry.coordinates;
+  // Le plus grand anneau extérieur évite de placer la France en Guyane ou un archipel sur son antipode.
+  const anneau=polys.map(p=>p[0]).sort((a,b)=>aireApprox(b)-aireApprox(a))[0];
+  let x=0,y=0,z=0;
+  for(const [lon,lat] of anneau){x+=Math.cos(lat*rad)*Math.cos(lon*rad);y+=Math.cos(lat*rad)*Math.sin(lon*rad);z+=Math.sin(lat*rad)}
+  return [Math.atan2(y,x)/rad,Math.atan2(z,Math.hypot(x,y))/rad]
+}
+function aireApprox(r:number[][]){let a=0;for(let i=1;i<r.length;i++)a+=ecartLongitude(r[i][0],r[i-1][0])*(Math.sin(r[i][1]*rad)+Math.sin(r[i-1][1]*rad));return Math.abs(a)}
+function segmentDist(x:number,y:number,a:{x:number;y:number},b:{x:number;y:number}){const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-a.x-t*dx,y-a.y-t*dy)}
+function interpoler(a:Point,b:Point,t:number):Point{const l=a[0]+ecartLongitude(b[0],a[0])*t;return [l,a[1]+(b[1]-a[1])*t]}
+export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = VIDE_INFOS, autoRotate=false, decorative=false, onRegion }: {
+  scene: Scene; asie?: Relief[]; comparaison?: PaysCompare[]; infos?: InfosGlobe; autoRotate?:boolean; decorative?:boolean; onRegion?:(vue:VueGlobe)=>void;
 }) {
   const cadre = useRef<HTMLDivElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
@@ -69,51 +82,92 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
     let longitude=lon, latitude=lat;
     let vue:View|undefined, carte:FeatureCollection|undefined, survol:string|undefined, progression=0;
     let prise:{id:number;x:number;y:number;bouge:boolean}|undefined;
+    let derniereSouris:[number,number]|undefined;let tInfo=0;
     const contexte = indication.current;
     const bouton=reset.current;
-    const points=scene==="atlantique"?Object.entries(cities):scene==="suez"?Object.entries(straits):[];
+    const vues=scene==="atlantique"?ROUTES:scene==="suez"?PASSAGES:scene==="asie"?VUES_PIB:undefined;
+    const continu=!!vues||autoRotate;
+    let indice=vues?indexVue(vues,lon,lat):0;
+    let pointage=scene==="atlantique"?ROUTES[indice]:scene==="suez"?PASSAGES[indice]:null;
+    let points=pointage?.points??[], chemins=pointage?.routes??[];
+    let paysVisibles:PaysCompare[]=[];
     const details=new Map([...asie,...comparaison].map(p=>[p.nom,p]));
+    let tDernier=0, tRegion=0, tProbe=0, pauseJusqua=0, peinture:ReturnType<typeof carteRelief>|undefined;
+    let selectionRegion=new Set<string>();
+    const reliefCache=new Map<number,ReturnType<typeof carteRelief>>();
+    let candidats:PaysCompare[]=[];
+    let dessus=true;
+    function voirRegion(force=false){
+      if(!vues)return;
+      const prochain=indexVue(vues,longitude,latitude);
+      if(!force && prochain===indice)return;
+      indice=prochain;tRegion=0;
+      pointage=scene==="atlantique"?ROUTES[indice]:scene==="suez"?PASSAGES[indice]:null;
+      points=pointage?.points??[];chemins=pointage?.routes??[];
+      if(scene==="asie"&&carte){
+        paysVisibles=candidats.filter(p=>infos[p.nom]?.zone===indice).sort((a,b)=>b.valeur-a.valeur).slice(0,3);
+        selectionRegion=new Set(paysVisibles.map(p=>p.geo));
+        peinture=reliefCache.get(indice);
+        if(!peinture&&paysVisibles.length){peinture=carteRelief(carte,[],paysVisibles);reliefCache.set(indice,peinture)}
+      }
+      hote!.dataset.region=String(indice);
+      onRegion?.({index:indice,pays:paysVisibles});
+    }
+    function visibleReelle(){
+      const b=canvas!.getBoundingClientRect();
+      if(decorative)return b.bottom>0&&b.top<window.innerHeight&&b.right>0&&b.left<window.innerWidth;
+      const x=b.left+b.width*.5;
+      if(x<0||x>=window.innerWidth)return false;
+      for(const f of [.25,.5,.75]){
+        const y=b.top+b.height*f;
+        if(y>=0&&y<window.innerHeight){
+          const el=document.elementFromPoint(x,y);
+          if(el&&hote!.contains(el))return true;
+        }
+      }
+      return false;
+    }
+    function reevaluer(){dessus=visibleReelle();if(dessus)demander()}
+    function rafraichir(){tDernier=0;reevaluer()}
+
     function rotation(dx:number,dy:number){
       termine=true;
       longitude=((longitude-dx+540)%360+360)%360-180;
       latitude=Math.min(80,Math.max(-80,latitude+dy));
       hote!.dataset.orientation=longitude.toFixed(2)+","+latitude.toFixed(2);
-      demander();
+      pauseJusqua=performance.now()+1400;voirRegion();demander();
     }
     function cacher(){if(contexte) contexte.hidden=true;if(survol){survol=undefined;demander();}}
     function informer(x:number,y:number){
       if(!vue||!carte||!contexte) return;
       const ancien=survol;
-      const marque=points.map(([nom,coord])=>({nom,p:project(coord,vue!)}))
+      const marque=points.map(({nom,coord,detail})=>({nom,detail,p:project(coord,vue!)}))
         .find(m=>m.p.visible&&Math.hypot(m.p.x-x,m.p.y-y)<14);
       let liaison:string|undefined;
-      if(!marque&&scene==="atlantique"){
-        for(let i=0;i<connections.length&&!liaison;i++){
-          const [a,b]=connections[i], p=project(cities[a],vue), q=project(cities[b],vue);
-          if(!p.visible||!q.visible) continue;
-          const fin=ease(Math.max(0,Math.min(1,progression*1.5-i*.1)));
-          const cx=(p.x+q.x)/2,cy=(p.y+q.y)/2-36;
-          for(let j=1;j<=36;j++){
-            const t=fin*j/36,d=1-t;
-            if(Math.hypot(d*d*p.x+2*d*t*cx+t*t*q.x-x,d*d*p.y+2*d*t*cy+t*t*q.y-y)<7){
-              liaison=a+" ↔ "+b;break;
-            }
+      if(!marque&&chemins.length){
+        chemins.forEach((ligne,k)=>{
+          if(liaison)return;
+          const total=(ligne.chemin.length-1)*18;
+          const max=Math.min(total,total*ease(Math.max(0,Math.min(1,progression*1.5-k*.14))));
+          let avant=project(ligne.chemin[0],vue!);
+          for(let j=1;j<=Math.ceil(max)&&!liaison;j++){
+            const pos=Math.min(j,max)/18,i=Math.min(ligne.chemin.length-2,Math.floor(pos));
+            const point=project(interpoler(ligne.chemin[i],ligne.chemin[i+1],pos-i),vue!);
+            if(point.visible&&avant.visible&&segmentDist(x,y,avant,point)<9)liaison=ligne.nom;
+            avant=point;
           }
-        }
+        });
       }
       let label="", valeur="";
       if(marque){
-        label=marque.nom;
-        valeur=scene==="suez"?
-          (marque.nom==="Canal de Suez"?"Relie la Méditerranée à la mer Rouge":marque.nom==="Bab el-Mandeb"?"Entre la mer Rouge et le golfe d’Aden":"Entre l’Égypte, le Soudan et la péninsule Arabique"):
-          "Ville repère · liaison illustrative";
+        label=marque.nom; valeur=marque.detail;
         survol=undefined;
       } else if(liaison) {label=liaison;valeur="Liaison illustrative · aucun volume de trafic mesuré";survol=undefined;} else {
         const coord=inverse(x,y,vue);
         survol=coord?paysAuPoint(carte,coord):undefined;
         if(!survol){cacher(); if(ancien) demander();return;}
         label=countryFr(survol);
-        const d=details.get(survol), f=infos[survol];
+        const d=scene==="comparaison"?details.get(survol):undefined, f=infos[survol];
         valeur=d?`PIB : ${d.texte} · ${d.annee}`:f&&(f.pib||f.pop)?
           [f.pib&&`PIB : ${f.pib}`,f.pop&&`Population : ${f.pop}`,String(f.annee)].filter(Boolean).join(" · "):"Pays ou territoire · fond Natural Earth";
       }
@@ -129,7 +183,7 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
       if(e.button!==0) return;
       const [x,y]=position(e);
       if(!vue||!inverse(x,y,vue)) return;
-      prise={id:e.pointerId,x,y,bouge:false};
+      prise={id:e.pointerId,x,y,bouge:false};derniereSouris=undefined;
       canvas!.setPointerCapture(e.pointerId);
       cacher(); hote!.dataset.prise="oui";
     }
@@ -139,46 +193,62 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
         const dx=x-prise.x,dy=y-prise.y;
         if(Math.abs(dx)+Math.abs(dy)>.5){prise.bouge=true;rotation(dx*.34,dy*.34);}
         prise.x=x;prise.y=y;
-      }else if(e.pointerType==="mouse") informer(x,y);
+      }else if(e.pointerType==="mouse"){derniereSouris=[x,y];informer(x,y)}
     }
     function relacher(e:PointerEvent){
       if(!prise||prise.id!==e.pointerId) return;
       const clic=!prise.bouge && e.type==="pointerup";
       prise=undefined;delete hote!.dataset.prise;
       if(canvas!.hasPointerCapture(e.pointerId))canvas!.releasePointerCapture(e.pointerId);
-      if(clic){const [x,y]=position(e);informer(x,y);}
+      if(clic){const [x,y]=position(e);pauseJusqua=performance.now()+2400;informer(x,y);}
       else cacher();
     }
+    function quitter(){derniereSouris=undefined;cacher()}
     function clavier(e:KeyboardEvent){
       const deltas:Record<string,[number,number]>={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-10],ArrowDown:[0,10]};
       if(!deltas[e.key])return;
       e.preventDefault();cacher();rotation(...deltas[e.key]);
     }
     function recentrer(){
-      longitude=lon;latitude=lat;termine=true;cacher();hote!.dataset.orientation=longitude.toFixed(2)+","+latitude.toFixed(2);demander();
+      longitude=lon;latitude=lat;termine=true;cacher();voirRegion(true);pauseJusqua=performance.now()+900;hote!.dataset.orientation=longitude.toFixed(2)+","+latitude.toFixed(2);demander();
     }
 
     function demander() {
-      if (actif && enVue && pret && !frame) frame = requestAnimationFrame(dessiner);
+      if (actif && enVue && dessus && !document.hidden && pret && !frame) frame = requestAnimationFrame(dessiner);
     }
     function dessiner(temps: number) {
       frame = 0;
-      if (!hote || !canvas || !ctx || !fond || !enVue) return;
+      if (!hote || !canvas || !ctx || !fond || !enVue || document.hidden) {tDernier=0;return;}
+      if(temps-tProbe>160){tProbe=temps;dessus=visibleReelle()}
+      if(!dessus){tDernier=0;return}
+      // Limiter à 30 images/s ; la caméra progresse selon le temps réel, jamais par nombre d’images.
+      if(tDernier&&temps-tDernier<30){demander();return}
+      const dt=tDernier?Math.min(64,temps-tDernier):0;tDernier=temps;
+      if(continu&&!reduit.matches&&!prise&&temps>pauseJusqua){
+        if(!derniereSouris&&contexte&&!contexte.hidden)cacher();
+        longitude=((longitude+dt*.0075+540)%360+360)%360-180;
+        if(vues){const cible=vues[indexVue(vues,longitude,latitude)];latitude+=(cible.lat-latitude)*Math.min(1,dt/1400)}
+        voirRegion();
+      }
+      hote.dataset.orientation=longitude.toFixed(2)+","+latitude.toFixed(2);
+      tRegion+=dt;
       const w = hote.clientWidth, h = hote.clientHeight;
       if (!w || !h) return;
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.6);
+      const ratio = Math.min(window.devicePixelRatio || 1, decorative ? 1 : 1.6);
       if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
         canvas.width = Math.round(w * ratio);
         canvas.height = Math.round(h * ratio);
       }
       depart ??= temps;
       const t = termine || reduit.matches ? 1 : Math.min(1, (temps - depart) / 2650);
+      const tR=reduit.matches?1:Math.min(1,tRegion/2300);
       const reveal = ease(t);
-      progression=t;
+      progression=tR;
       const nuit = hote.closest(".ax-recit-scene-sombre") !== null || document.documentElement.dataset.concept !== "clair";
       const r = Math.min(w,h) * taille;
       const v: View = { cx:w/2, cy:h*.54, r, lon:(longitude - 22 * (1-reveal))*rad, lat:latitude*rad };
       vue=v;
+      if(derniereSouris&&temps-tInfo>130){tInfo=temps;informer(...derniereSouris)}
       ctx.setTransform(ratio,0,0,ratio,0,0);
       ctx.clearRect(0,0,w,h);
       if (scene === "monde") {
@@ -192,8 +262,10 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
         ctx.stroke();
         ctx.restore();
       }
-      fond(ctx,v,scene === "asie" ? .2 : 0,survol ? .38 : scene === "comparaison" ? .22 : 0,nuit,survol ? new Set([...geoChoisie,survol]) : scene === "comparaison" ? geoChoisie : VIDE);
-      relief?.(ctx,v,scene === "asie" ? 1 : 0,scene === "comparaison" ? 1 : 0,nuit,t,choix,t);
+      const sel=scene==="asie"?selectionRegion:scene==="comparaison"?geoChoisie:VIDE;
+      fond(ctx,v,0,survol ? .38 : scene==="asie" ? .22 : scene==="comparaison" ? .22 : 0,nuit,survol?new Set([...sel,survol]):sel);
+      relief?.(ctx,v,0,scene==="comparaison"?1:0,nuit,t,choix,t);
+      peinture?.(ctx,v,0,1,nuit,tR,{selection:paysVisibles.map(p=>p.nom),cible:null,version:indice},tR);
 
       ctx.save();
       ctx.lineWidth = 1.7;
@@ -207,45 +279,32 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
         ctx.ellipse(0,0,r*1.25,r*.35,0,0,Math.PI);
         ctx.stroke();
       }
-      if (scene === "atlantique") connections.forEach(([a,b],i) => {
-        const p = project(cities[a],v), q = project(cities[b],v);
-        if (!p.visible || !q.visible) return;
-        const tArc = ease(Math.max(0,Math.min(1,t*1.5-i*.1)));
-        const cx = (p.x+q.x)/2, cy = (p.y+q.y)/2 - 36;
-        ctx.beginPath();
-        ctx.moveTo(p.x,p.y);
-        for (let k=1; k<=24; k++) {
-          const s=tArc*k/24, d=1-s;
-          ctx.lineTo(d*d*p.x+2*d*s*cx+s*s*q.x,d*d*p.y+2*d*s*cy+s*s*q.y);
-        }
-        ctx.stroke();
-        ctx.fillStyle = nuit ? "#decfff" : "#652fde";
-        ctx.beginPath(); ctx.arc(p.x,p.y,2.5,0,2*Math.PI); ctx.fill();
-      });
-      if (scene === "suez") {
-        ctx.strokeStyle = nuit ? "#ffa9cd" : "#a31167";
-        ctx.lineWidth = 2.8;
-        ctx.beginPath();
-        const avance = t * (passage.length - 1);
-        for (let i=0; i<Math.ceil(avance);i++) {
-          const a=project(passage[i],v), b=project(passage[i+1],v);
-          if (!a.visible || !b.visible) continue;
-          const part=Math.min(1,avance-i);
-          ctx.moveTo(a.x,a.y);
-          ctx.lineTo(a.x+part*(b.x-a.x),a.y+part*(b.y-a.y));
-        }
-        ctx.stroke();
+      if (chemins.length) {
+        ctx.strokeStyle=scene==="suez"?(nuit?"#ffa9cd":"#a31167"):(nuit?"#decfff":"#652fde");
+        ctx.lineWidth=scene==="suez"?2.6:1.75;
+        chemins.forEach((ligne,i)=>{
+          const fraction=ease(Math.max(0,Math.min(1,tR*1.5-i*.14)));
+          const total=(ligne.chemin.length-1)*18;
+          let avant=project(ligne.chemin[0],v);
+          ctx.beginPath();
+          for(let j=1;j<=Math.ceil(total*fraction);j++){
+            const pos=Math.min(j,total*fraction)/18, k=Math.min(ligne.chemin.length-2,Math.floor(pos));
+            const point=project(interpoler(ligne.chemin[k],ligne.chemin[k+1],pos-k),v);
+            if(point.visible&&avant.visible){ctx.moveTo(avant.x,avant.y);ctx.lineTo(point.x,point.y)} avant=point;
+          }
+          ctx.stroke();
+        });
       }
       ctx.restore();
       // Repères clairs sur la surface, y compris au terme de l'animation.
       ctx.fillStyle=nuit?"#f1e7ff":"#6033df";
-      for(const [,coord] of points){
+      for(const {coord} of points){
         const p=project(coord,v);
         if(p.visible){ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();}
       }
       hote.dataset.peint = "oui";
-      if(t<1) demander();
-      else termine=true;
+      if(t>=1)termine=true;
+      if(t<1 || (vues&&tR<1) || (continu&&!reduit.matches)) demander();
     }
     function charger() {
       geoEnCours ??= fetch("/geo/ne_110m_admin_0_countries.geojson").then(r => {
@@ -256,15 +315,20 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
         if (!actif || pret) return;
         carte=g;
         fond ??= geography(g,true);
-        if (asie.length || comparaison.length) relief=carteRelief(g,asie,comparaison);
-        pret=true;
+        if (scene==="comparaison" && comparaison.length) relief=carteRelief(g,[],comparaison);
+        if(scene==="asie")candidats=g.features.flatMap(f=>{
+          const nom=f.properties?.name as string|undefined, d=nom?infos[nom]:undefined;
+          if(!nom||!d?.valeur||!d.pib||!d.href||(f.geometry.type!=="Polygon"&&f.geometry.type!=="MultiPolygon"))return [];
+          const centre=centrePays(f.geometry as Polygon|MultiPolygon);return [{nom,geo:nom,centre,fr:countryFr(nom),valeur:d.valeur,texte:d.pib,annee:d.annee,href:d.href}];
+        });
+        voirRegion(true);pret=true;dessus=visibleReelle();
         demander();
       }).catch(() => { /* Le repère d'attente et le texte restent visibles. */ });
     }
     const io = new IntersectionObserver(([entree]) => {
       enVue=!!entree?.isIntersecting;
-      if(enVue) {if(!pret) charger(); else demander();}
-      else {cacher(); if(frame) {cancelAnimationFrame(frame); frame=0; depart=null;}}
+      if(enVue) {dessus=visibleReelle();if(!pret) charger(); else demander();}
+      else {cacher(); if(frame) {cancelAnimationFrame(frame); frame=0; depart=null;tDernier=0;}}
     }, { threshold: .12 });
     const dimensions=new ResizeObserver(demander);
     const theme=new MutationObserver(demander);
@@ -272,31 +336,37 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
     dimensions.observe(hote);
     theme.observe(document.documentElement,{attributes:true,attributeFilter:["data-concept"]});
     reduit.addEventListener("change",demander);
+    document.addEventListener("visibilitychange",rafraichir);
+    window.addEventListener("scroll",reevaluer,{passive:true});
+    window.addEventListener("resize",reevaluer,{passive:true});
+    if(!decorative){
     canvas.addEventListener("pointerdown",descendre);
     canvas.addEventListener("pointermove",bouger);
     canvas.addEventListener("pointerup",relacher);
     canvas.addEventListener("pointercancel",relacher);
-    canvas.addEventListener("pointerleave",cacher);
+    canvas.addEventListener("pointerleave",quitter);
     canvas.addEventListener("keydown",clavier);
     bouton?.addEventListener("click",recentrer);
+    }
     return () => {
       actif=false;
       cancelAnimationFrame(frame);
       io.disconnect(); dimensions.disconnect(); theme.disconnect();
       reduit.removeEventListener("change",demander);
+      document.removeEventListener("visibilitychange",rafraichir);window.removeEventListener("scroll",reevaluer);window.removeEventListener("resize",reevaluer);
       canvas.removeEventListener("pointerdown",descendre);
       canvas.removeEventListener("pointermove",bouger);
       canvas.removeEventListener("pointerup",relacher);
       canvas.removeEventListener("pointercancel",relacher);
-      canvas.removeEventListener("pointerleave",cacher);
+      canvas.removeEventListener("pointerleave",quitter);
       canvas.removeEventListener("keydown",clavier);
       bouton?.removeEventListener("click",recentrer);
     };
-  },[scene,asie,comparaison,infos]);
-  return <div ref={cadre} className="ax-recit-globe">
+  },[scene,asie,comparaison,infos,autoRotate,decorative,onRegion]);
+  return <div ref={cadre} className="ax-recit-globe" aria-hidden={decorative||undefined}>
     <i className="ax-recit-orbite" aria-hidden="true"/>
-    <canvas ref={toile} tabIndex={0} role="img" aria-label={NOMS[scene]+" · glissez ou utilisez les flèches pour tourner. Les données détaillées sont disponibles dans les liens de la section."}/>
+    <canvas ref={toile} tabIndex={decorative?undefined:0} role={decorative?undefined:"img"} aria-label={NOMS[scene]+" · glissez ou utilisez les flèches pour tourner. Les données détaillées sont disponibles dans les liens de la section."}/>
     <div ref={indication} className="ax-recit-globe-info" hidden><strong/><span/></div>
-    <div className="ax-recit-globe-aide"><span>Glisser pour tourner · Survoler ou toucher</span><button ref={reset} type="button" aria-label={NOMS[scene]+" : recentrer"}>↺</button></div>
+    {!decorative&&<div className="ax-recit-globe-aide"><span>Glisser pour tourner · Survoler ou toucher</span><button ref={reset} type="button" aria-label={NOMS[scene]+" : recentrer"}>↺</button></div>}
   </div>;
 }

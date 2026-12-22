@@ -1,11 +1,13 @@
 "use client";
 
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
-import { GlobeRecit, type InfosGlobe } from "./GlobeRecit";
+import { useState, type CSSProperties, type ReactNode } from "react";
+import { GlobeRecit, type VueGlobe, type InfosGlobe } from "./GlobeRecit";
 import { entreeEnPause } from "@/lib/rubriques-en-pause";
 import type { PaysCompare, Relief } from "@/app/lab/datlas-home-v2/config";
 import "./scenes-accueil.css";
+import { ROUTES,PASSAGES,VUES_PIB,SOURCE_ROUTES,SOURCE_PASSAGES } from "./recit-regions";
+import "./recit-regions.css";
 
 export type DonneesRecit = { asie: Relief[]; comparaison: PaysCompare[]; infos: InfosGlobe };
 
@@ -40,15 +42,20 @@ export function SceneOuverture({ reperes, infos }: { reperes: Repere[]; infos: I
 }
 
 export function SceneRoutes({ infos }: { infos: InfosGlobe }) {
-  return <SceneAccueil id="routes-atlantiques" classe="ax-recit-scene-sombre">
+  const [vue,setVue]=useState<VueGlobe>({index:0,pays:[]});
+  const region=ROUTES[vue.index];
+  return <SceneAccueil id="routes-atlantiques" classe="ax-recit-scene-sombre ax-recit-scene-rotation">
     <div className="ax-recit-scene-duo">
       <div className="ax-recit-scene-texte">
-        <h2 id="routes-atlantiques-titre" className="ax-recit-scene-titre">Routes<br/> atlantiques.</h2>
-        <p>De New York à Paris, de São Paulo à Lagos : changez d’échelle pour lire les relations entre les économies.</p>
+        <h2 id="routes-atlantiques-titre" className="ax-recit-scene-titre ax-recit-titre-rotation"><span key={vue.index}>{region.titre}</span></h2>
+        <div className="ax-recit-region-corps" key={vue.index}>
+          <p>{region.intro}</p>
+          <ul className="ax-recit-region-reperes">{region.routes.map(r=><li key={r.nom}>{r.nom}</li>)}</ul>
+        </div>
         <Action href="/classements/balance-commerciale" enfants="Explorer les balances commerciales"/>
-        <small className="ax-recit-scene-note">Liaisons schématiques, pas des flux mesurés.</small>
+        <small className="ax-recit-scene-note">Exemples de liaisons schématiques, pas des flux mesurés. <a href={SOURCE_ROUTES}>CNUCED</a></small>
       </div>
-      <GlobeRecit infos={infos} scene="atlantique"/>
+      <GlobeRecit infos={infos} scene="atlantique" onRegion={setVue}/>
     </div>
   </SceneAccueil>;
 }
@@ -63,29 +70,40 @@ function Barres({ pays }: { pays: (Relief | PaysCompare)[] }) {
 }
 
 export function ScenePIB({ asie, infos }: { asie: Relief[]; infos: InfosGlobe }) {
-  return <SceneAccueil id="pib-par-pays" classe="ax-recit-scene-violet">
+  const [vue,setVue]=useState<VueGlobe>({index:0,pays:[]});
+  const region=VUES_PIB[vue.index], pays=vue.pays.length?vue.pays:asie;
+  return <SceneAccueil id="pib-par-pays" classe="ax-recit-scene-violet ax-recit-scene-rotation">
     <div className="ax-recit-scene-duo">
       <div className="ax-recit-scene-texte">
-        <h2 id="pib-par-pays-titre" className="ax-recit-scene-titre">PIB par pays.</h2>
-        <p>La Chine, le Japon et l’Inde à la même échelle : le relief traduit le PIB total de chaque pays, pas sa répartition locale.</p>
-        <Barres pays={asie}/>
+        <h2 id="pib-par-pays-titre" className="ax-recit-scene-titre ax-recit-titre-rotation">PIB par pays.</h2>
+        <div className="ax-recit-region-corps" key={vue.index}>
+          <h3 className="ax-recit-region-nom">{region.titre}</h3>
+          <p>Plus grands PIB disponibles de la zone. Le relief traduit le PIB national, pas sa répartition locale.</p>
+          <Barres pays={pays}/>
+        </div>
         <Action href="/economie#globe" enfants="Ouvrir le globe économie"/>
+        <small className="ax-recit-scene-note">PIB nominal en dollars · Banque mondiale / FMI, socle Datlas</small>
       </div>
-      <GlobeRecit infos={infos} scene="asie" asie={asie}/>
+      <GlobeRecit infos={infos} scene="asie" asie={asie} onRegion={setVue}/>
     </div>
   </SceneAccueil>;
 }
 
 export function SceneSuez({ pause, infos }: { pause: boolean; infos: InfosGlobe }) {
-  return <SceneAccueil id="suez" classe="ax-recit-scene-sombre">
+  const [vue,setVue]=useState<VueGlobe>({index:0,pays:[]});
+  const region=PASSAGES[vue.index];
+  return <SceneAccueil id="suez" classe="ax-recit-scene-sombre ax-recit-scene-rotation">
     <div className="ax-recit-scene-duo">
       <div className="ax-recit-scene-texte">
-        <h2 id="suez-titre" className="ax-recit-scene-titre">Le passage<br/> de Suez.</h2>
-        <p>Un canal relie la Méditerranée à la mer Rouge. Sur le globe, on voit pourquoi ce passage compte pour les échanges entre l’Europe et l’Asie.</p>
-        <small className="ax-recit-scene-note">Tracé schématique, sans suivi du trafic.</small>
+        <h2 id="suez-titre" className="ax-recit-scene-titre ax-recit-titre-rotation"><span key={vue.index}>{region.titre}</span></h2>
+        <div className="ax-recit-region-corps" key={vue.index}>
+          <p>{region.intro}</p>
+          <ul className="ax-recit-region-reperes">{region.points.map(r=><li key={r.nom}>{r.nom} <small>{r.detail}</small></li>)}</ul>
+        </div>
+        <small className="ax-recit-scene-note">Tracés schématiques, sans suivi du trafic. <a href={SOURCE_PASSAGES}>EIA</a> · <a href={SOURCE_ROUTES}>CNUCED</a></small>
         <Action href="/conflits" enfants={pause ? "Conflits · en préparation" : "Explorer les conflits"} gele={pause}/>
       </div>
-      <GlobeRecit infos={infos} scene="suez"/>
+      <GlobeRecit infos={infos} scene="suez" onRegion={setVue}/>
     </div>
   </SceneAccueil>;
 }

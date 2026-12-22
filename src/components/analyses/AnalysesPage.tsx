@@ -38,7 +38,9 @@ import type { Repere } from "@/data/concept/conceptGeo";
 import "@/components/concept/concept.css";
 import "./analyses.css";
 import "./accueil-immersif.css";
-import { SceneComparaison, SceneOuverture, ScenePIB, SceneRoutes, SceneSuez, SceneChiffres, PourquoiAccueil, type DonneesRecit } from "./ScenesAccueil";
+import { SceneOuverture, ScenePIB, SceneRoutes, SceneSuez, type DonneesRecit } from "./ScenesAccueil";
+import { GlobeRecit } from "./GlobeRecit";
+import { SceneChiffresCompact, TableauArticles, PourquoiAtlas } from "./AccueilDashboard";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ANALYSES, LA PAGE D'ACCUEIL DE DEMAIN, EN ESSAI
@@ -756,24 +758,22 @@ export function AnalysesPage(props: Props) {
             <SceneRoutes infos={props.recit.infos}/>
             <ScenePIB asie={props.recit.asie} infos={props.recit.infos}/>
             <SceneSuez pause={pause} infos={props.recit.infos}/>
-            <SceneChiffres reperes={props.reperes} annee={props.annee}/>
-            <div className="ax-recit-scene ax-recit-scene-articles">
-              <div className="ax-recit-scene-interieur">
-                <Phares cartes={props.une} pause={pause}/>
-              </div>
-            </div>
-            <SceneComparaison pays={props.recit.comparaison} infos={props.recit.infos}/>
+            <SceneChiffresCompact reperes={props.reperes} annee={props.annee}/>
+            <TableauArticles cartes={props.une} pause={pause}/>
             <div className="ax-recit-rank-zone" id="classements">
               <div className="ax-recit-rank-scroll"><Classements classements={props.classements} annee={props.annee} dansPile/></div>
               <div className="ax-recit-rank-simple ax-recit-scene"><div className="ax-recit-scene-interieur"><ClassementsDansLeFil classements={props.classements} annee={props.annee}/></div></div>
             </div>
           </div>
           <div className="ax-col ax-recit-scenes-fin">
-            <PourquoiAccueil dette={props.dette} rang={props.rangDetteFrance} annee={props.annee}/>
+            <PourquoiAtlas dette={props.dette} rang={props.rangDetteFrance} annee={props.annee}/>
             <div className="sg ax-faq"><Faq titre="Questions fréquentes" questions={FAQ_ACCUEIL}/></div>
           </div>
         </main>
         <Pied />
+        <div className="ax-recit-finale" aria-hidden="true">
+          <GlobeRecit scene="monde" autoRotate decorative />
+        </div>
       </div>
     );
   }
