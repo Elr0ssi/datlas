@@ -4,7 +4,7 @@ export const FAQ_ACCUEIL: QR[] = [
   {
     id: "datlas-definition",
     q: "Qu’est-ce que Datlas ?",
-    r: "Datlas est un atlas de données publiques qui permet de comparer les pays par PIB, population, dette et autres indicateurs. Ses cartes, classements et articles expliquent ce que les chiffres mesurent et à quelle période ils se rapportent.",
+    r: "Datlas est l’atlas des données publiques pour comprendre le monde et comparer les pays par PIB, population, dette et autres indicateurs. Ses cartes, classements et articles expliquent ce que les chiffres mesurent et à quelle période ils se rapportent.",
     sources: [{ label: "À propos de Datlas", href: "/a-propos" }],
   },
   {

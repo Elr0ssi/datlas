@@ -745,16 +745,11 @@ export function AnalysesPage(props: Props) {
   const racine = useRef<HTMLDivElement>(null);
   useApparitions(racine);
   if (props.recit && props.variante !== "texte" && !props.ouvertureTest) {
-    const pib = props.reperes.find(r => r.nom === "PIB mondial");
-    const pop = props.reperes.find(r => r.nom === "Population");
     return (
       <div className="cg ax ax-ed ax-recits" ref={racine}>
         <EnTete />
         <main>
-          <SceneOuverture infos={props.recit.infos} reperes={[
-            { libelle:"PIB couvert", valeur:pib?.valeur ?? "–", note:pib?.note ?? String(props.pib.annee) },
-            { libelle:"Population couverte", valeur:pop?.valeur ?? "–", note:pop?.note ?? String(props.annee) },
-          ]}/>
+          <SceneOuverture />
           <div className="ax-recit-stack">
             <SceneRoutes infos={props.recit.infos}/>
             <ScenePIB asie={props.recit.asie} infos={props.recit.infos}/>

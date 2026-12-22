@@ -4,8 +4,41 @@
 .ax-recit-scene-interieur { width:min(100%,1340px); box-sizing:border-box; margin:auto; padding:clamp(54px,8vw,130px) clamp(22px,6vw,82px); }
 .ax-recit-scene-duo { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); align-items:center; gap:clamp(24px,5vw,75px); }
 .ax-recit-scene .ax-recit-scene-texte { min-width:0; }
-.ax-recit-scene-ouverture { background:radial-gradient(ellipse at 82% 45%,#a27af021,transparent 58%); }
-.ax-recit-scene-ouverture .ax-recit-scene-interieur { min-height:100svh; padding-top:clamp(105px,11vw,180px); }
+/* Une ouverture typographique, centrée sur une seule promesse. Aucun globe
+   ni contenu supplémentaire avant le premier chapitre. */
+.ax-recit-scene-ouverture { background:none; }
+.ax-recit-scene-ouverture .ax-recit-hero-minimal {
+  position:relative; min-height:100svh; display:grid; place-items:center;
+  padding:clamp(112px,14svh,148px) 24px; text-align:center;
+}
+.ax-recit-hero-identite { display:grid; justify-items:center; gap:clamp(16px,2.1vw,28px); }
+.ax-recit-hero-nom {
+  color:var(--encre); font-size:clamp(84px,13vw,184px); line-height:.9;
+  letter-spacing:-.075em; font-weight:690; margin:0;
+}
+.ax-recit-hero-accroche {
+  color:var(--encre-2); font-size:clamp(17px,2vw,27px); line-height:1.38;
+  font-weight:460; letter-spacing:-.024em; text-wrap:balance; margin:0; max-width:100%;
+}
+.ax-recit-hero-descendre {
+  display:grid; place-items:center; position:absolute; bottom:max(40px,env(safe-area-inset-bottom)); left:50%;
+  transform:translateX(-50%); width:52px; height:52px; border:1px solid var(--ax-ligne);
+  border-radius:50%; color:var(--encre); transition:color .25s,border-color .25s,background .25s;
+}
+.ax-recit-hero-descendre:hover { color:var(--ax-vif); border-color:var(--ax-vif); background:var(--ax-carte); }
+.ax-recit-hero-descendre:focus-visible { outline:2px solid var(--ax-vif); outline-offset:5px; }
+@media(prefers-reduced-motion:no-preference){
+ .ax-recit-hero-identite { animation:ax-recit-hero-entree 1.15s cubic-bezier(.16,1,.3,1) both; }
+ .ax-recit-hero-descendre svg { animation:ax-recit-hero-fleche 2.4s ease-in-out infinite; }
+}
+@keyframes ax-recit-hero-entree { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+@keyframes ax-recit-hero-fleche { 0%,100%{transform:translateY(-2px)} 50%{transform:translateY(3px)} }
+@media(max-width:600px){
+ .ax-recit-hero-nom { font-size:clamp(70px,22vw,115px); }
+ .ax-recit-hero-accroche { font-size:clamp(17px,4.5vw,22px); max-width:27ch; }
+ .ax-recit-hero-descendre { bottom:max(90px,calc(env(safe-area-inset-bottom) + 76px)); width:48px;height:48px; }
+}
+@media(max-height:500px){ .ax-recit-scene-ouverture .ax-recit-hero-minimal {min-height:500px;} }
 .ax-recit-scene-sombre { --encre:#f6f2ff; --encre-2:#d7cdeb; --encre-3:#c9bddc; --ax-carte:#1c1729; --ax-ligne:#443758; --ax-vif:#c4aaff; --scene-accent:#c9abff; --scene-trait:#8061ca50; background:#141020 radial-gradient(ellipse at 76% 40%,#322150 0%,transparent 66%); }
 .ax-recit-scene-violet { background:radial-gradient(ellipse at 90% 50%,#9f74ef1c,transparent 70%); }
 html:not([data-concept="clair"]) .ax-recit-scene:not(.ax-recit-scene-sombre) { --scene-accent:#c9abff; }
@@ -55,8 +88,6 @@ html:not([data-concept="clair"]) .ax-recit-scene:not(.ax-recit-scene-sombre) { -
   .ax-recit-scene-interieur { padding-inline:clamp(19px,5vw,40px); }
   .ax-recit-scene-duo { grid-template-columns:1fr; gap:7px; }
   .ax-recit-scene .ax-recit-globe { width:min(100%,550px); margin-inline:auto; }
-  .ax-recit-scene-ouverture .ax-recit-scene-interieur { min-height:0; padding-top:102px; padding-bottom:30px; }
-  .ax-recit-scene-ouverture .ax-recit-globe { margin-block:-9px; }
   .ax-recit-scene-reperes { margin-top:1rem; padding-top:.85rem; }
 }
 
@@ -141,7 +172,6 @@ html:not([data-concept="clair"]) .ax-recit-scene:not(.ax-recit-scene-sombre) { -
   .ax-recits .ax-recit-stack .ax-recit-scene-duo {min-height:min(65svh,600px);}
   .ax-recits .ax-recit-stack .ax-recit-scene-duo {padding-block:26px;}
 }
-.ax-recits .ax-recit-scene-ouverture .ax-recit-scene-texte { animation:ax-recit-scene-entree 1.65s cubic-bezier(.16,1,.3,1) both; }
 @keyframes ax-recit-scene-entree {from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
 @supports(animation-timeline:view()) {
   @media(prefers-reduced-motion:no-preference) {
@@ -250,7 +280,6 @@ html:not([data-concept="clair"]) .ax-recit-scene:not(.ax-recit-scene-sombre) { -
  .ax-recits .ax-recit-pourquoi-exemple>div+div{border-left:0;border-top:1px solid var(--ax-ligne)}
  .ax-recits .ax-recit-globe-aide span{font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){.ax-recits .ax-recit-scene-ouverture .ax-recit-scene-texte{animation:none}}
 /* Une légère superposition sur les téléphones hauts seulement : sur écran
    court le contenu reste entièrement visible dans le flux normal. */
 @media(max-width:800px) and (min-height:820px) and (prefers-reduced-motion:no-preference) {

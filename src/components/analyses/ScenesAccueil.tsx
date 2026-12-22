@@ -11,8 +11,6 @@ import "./recit-regions.css";
 
 export type DonneesRecit = { asie: Relief[]; comparaison: PaysCompare[]; infos: InfosGlobe };
 
-type Repere = { libelle: string; valeur: string; note: string };
-
 export function SceneAccueil({ id, classe = "", children }: { id: string; classe?: string; children: ReactNode }) {
   return <section id={id} className={`ax-recit-scene ${classe}`} aria-labelledby={`${id}-titre`}>
     <div className="ax-recit-scene-interieur">{children}</div>
@@ -25,18 +23,16 @@ function Action({ href, enfants, gele = false }: { href: string; enfants: ReactN
   </a>;
 }
 
-export function SceneOuverture({ reperes, infos }: { reperes: Repere[]; infos: InfosGlobe }) {
+export function SceneOuverture() {
   return <header className="ax-recit-scene ax-recit-scene-ouverture" aria-labelledby="titre-accueil">
-    <div className="ax-recit-scene-interieur ax-recit-scene-duo">
-      <div className="ax-recit-scene-texte">
-        <h1 id="titre-accueil" className="ax-recit-scene-titre"><span className="sr-only">Datlas : </span>Le monde<br/> en chiffres.</h1>
-        <p>Datlas, l’atlas des données publiques pour comprendre le monde et comparer les pays.</p>
-        <a className="ax-recit-scene-action ax-recit-scene-principale" href="#routes-atlantiques">Explorer <ArrowDown size={17} aria-hidden="true"/></a>
-        <dl className="ax-recit-scene-reperes">
-          {reperes.map(r=><div key={r.libelle}><dt>{r.libelle}</dt><dd>{r.valeur}<small>{r.note}</small></dd></div>)}
-        </dl>
+    <div className="ax-recit-scene-interieur ax-recit-hero-minimal">
+      <div className="ax-recit-hero-identite">
+        <h1 id="titre-accueil" className="ax-recit-hero-nom">Datlas</h1>
+        <p className="ax-recit-hero-accroche">Données mondiales, interactives et expliquées.</p>
       </div>
-      <GlobeRecit infos={infos} scene="monde"/>
+      <a className="ax-recit-hero-descendre" href="#routes-atlantiques" aria-label="Découvrir les cartes et les données de Datlas">
+        <ArrowDown size={25} strokeWidth={1.5} aria-hidden="true"/>
+      </a>
     </div>
   </header>;
 }
