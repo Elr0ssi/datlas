@@ -19,7 +19,9 @@ import {
   Users,
 } from "lucide-react";
 import { EnTete, Pied } from "@/components/concept/pieces";
-import { Phares, type CarteUne } from "./Une";
+import type { CarteUne } from "./Une";
+import { Roue } from "./Roue";
+import { Horizon } from "./Horizon";
 import { GlobesCarrousel } from "./GlobesCarrousel";
 import { ForumAccueil, type DebatAccueil } from "./ForumAccueil";
 import { TexteVivant } from "./TexteVivant";
@@ -705,9 +707,9 @@ export function AnalysesPage(props: Props) {
       </div>
 
       <div className="ax-col">
-        <Phares cartes={props.une} />
+        <Roue cartes={props.une} />
         <GlobesCarrousel globes={props.globes} />
-        <DonneesCles pib={props.pib} population={props.population} variante="C" />
+        <DonneesCles pib={props.pib} population={props.population} variante="D" />
         <Classements donnees={props.donnees} annee={props.annee} />
         <ForumAccueil debats={props.debats} />
         <Pourquoi dette={props.dette} donnees={props.donnees} annee={props.annee} />
@@ -739,14 +741,8 @@ export function AnalysesPage(props: Props) {
         </Rev>
       </div>
 
-      {/* Un horizon pour finir : la moitié d'une planète qui se lève. */}
-      <div className="ax-horizon" aria-hidden="true">
-        <span className="ax-hz-etoiles" />
-        <span className="ax-hz-aurore" />
-        <span className="ax-hz-orbite ax-hz-orbite-1"><em /></span>
-        <span className="ax-hz-orbite ax-hz-orbite-2"><em /></span>
-        <span className="ax-hz-astre"><i /><b /><u /></span>
-      </div>
+      {/* Un horizon pour finir : la moitié du globe de l'ouverture, floue, et ses orbites. */}
+      <Horizon />
 
       <Pied />
     </div>

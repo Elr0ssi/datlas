@@ -15,7 +15,7 @@ import "./une.css";
    Tous les chiffres sont calculés côté serveur, à partir des données du site.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-export type Teinte = "ukraine" | "vin" | "alliances" | "avenir" | "dette" | "peuple";
+export type Teinte = "ukraine" | "vin" | "alliances" | "avenir" | "dette" | "peuple" | "lecture";
 
 export type Visuel =
   | { type: "anneau"; part: number; legende: string }

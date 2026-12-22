@@ -1,0 +1,118 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   LA ROUE DES ARTICLES : des affiches en anneau 3D, dans un grand cadre
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ro-cadre {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 3.6vw, 48px) clamp(20px, 3.6vw, 48px) clamp(22px, 3vw, 36px);
+  border-radius: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--ax-ligne);
+  background:
+    radial-gradient(60% 55% at 50% 62%, color-mix(in srgb, var(--ax-vif) 14%, transparent), transparent 70%),
+    var(--ax-carte);
+  box-shadow: var(--ax-ombre);
+}
+.ro-tete { display: flex; justify-content: space-between; align-items: end; gap: 16px; position: relative; z-index: 2; }
+.ro-sur { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--encre-3); }
+.ro .ax-h2 em { font-style: italic; font-weight: 500; font-family: Georgia, "Times New Roman", serif; color: var(--ax-vif); }
+.ro-nav { display: flex; gap: 8px; }
+.ro-nav button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ax-ligne); background: var(--ax-carte); color: var(--encre); cursor: pointer; transition: background 0.3s, color 0.3s, transform 0.3s var(--ax-ease); }
+.ro-nav button:hover { background: var(--encre); color: var(--ax-carte); transform: scale(1.06); }
+
+.ro-scene {
+  --w: clamp(210px, 19vw, 262px);
+  --h: calc(var(--w) * 1.36);
+  position: relative;
+  height: calc(var(--h) + 120px);
+  margin: 10px -48px 0;
+  perspective: 1500px;
+  perspective-origin: 50% 30%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.ro-scene[data-tient] { cursor: grabbing; }
+.ro-scene:focus-visible { outline: 2px solid var(--ax-vif); outline-offset: -6px; border-radius: 24px; }
+.ro-anneau {
+  --r: calc(var(--w) / (2 * tan(180deg / var(--n))) * 1.12);
+  position: absolute;
+  left: 50%;
+  top: 46px;
+  width: var(--w);
+  height: var(--h);
+  margin-left: calc(var(--w) / -2);
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateX(-4deg) rotateY(var(--a, 0deg));
+}
+.ro-c {
+  --z: 0px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 22px;
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(calc(var(--r) + var(--z)));
+  transition: box-shadow 0.4s, --z 0.4s;
+  box-shadow: 0 18px 40px -22px rgba(30, 14, 80, 0.55);
+  -webkit-user-drag: none;
+}
+@property --z { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.ro-c:hover, .ro-c:focus-visible { --z: 34px; box-shadow: 0 30px 60px -24px rgba(30, 14, 80, 0.7); }
+.ro-c[data-face] { box-shadow: 0 30px 70px -26px rgba(30, 14, 80, 0.75); }
+.ro-ukraine { background: linear-gradient(145deg, #2271f5, #1236ad); }
+.ro-alliances { background: linear-gradient(135deg, #8152ff, #4b20bc); }
+.ro-dette { background: linear-gradient(150deg, #ff9a76, #ff776e); color: #381228; }
+.ro-vin { background: linear-gradient(150deg, #9b2452, #561030); }
+.ro-avenir { background: linear-gradient(150deg, #ffc35c, #ff8a2a); color: #3a1600; }
+.ro-peuple { background: linear-gradient(150deg, #22b98f, #0b6f59); }
+.ro-lecture { background: linear-gradient(150deg, #2d3762, #141a33); }
+.ro-h { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; }
+.ro-h svg { transition: transform 0.4s var(--ax-ease); }
+.ro-c:hover .ro-h svg { transform: translate(3px, -3px); }
+.ro-ill { width: 100%; height: auto; aspect-ratio: 360 / 200; margin: 4px 0 2px; overflow: visible; }
+.ro-t { font-size: clamp(16px, 1.35vw, 19px); font-weight: 780; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; }
+.ro-p { margin-top: auto; font-size: 12.5px; line-height: 1.35; opacity: 0.9; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ro-p b { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+
+/* Les illustrations : un mouvement lent sur l'affiche de face, un geste au survol. */
+.ro-fleur, .ro-temple, .ro-grappe, .ro-globe, .ro-soleil { transform-box: fill-box; transform-origin: center; transition: transform 0.8s var(--ax-ease); }
+.ro-orbite { transform: rotate(-20deg); transform-box: fill-box; transform-origin: center; transition: transform 0.8s var(--ax-ease); }
+.ro-c:hover .ro-orbite { transform: rotate(22deg); }
+.ro-c[data-face] .ro-fleur { animation: ro-tourne 24s linear infinite; }
+.ro-c:hover .ro-fleur { animation-duration: 5s; }
+.ro-c:hover .ro-temple { transform: scale(0.88); }
+.ro-c:hover .ro-grappe { transform: rotate(-8deg) scale(1.06); }
+.ro-c:hover .ro-globe { transform: scaleX(-1); }
+.ro-c:hover .ro-soleil { transform: translateY(-10px) scale(1.12); }
+.ro-barre { transform-box: fill-box; transform-origin: bottom; transition: transform 0.6s var(--ax-ease); transition-delay: calc(var(--i) * 60ms); }
+.ro-c:hover .ro-barre { transform: scaleY(1.18); }
+.ro-fleche { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ro-c:hover .ro-fleche { animation: ro-trace 0.9s var(--ax-ease); }
+.ro-perso { transform-box: fill-box; transform-origin: bottom; }
+.ro-c:hover .ro-perso { animation: ro-saut 0.7s ease; animation-delay: calc(mod(var(--k), 7) * 50ms); }
+@keyframes ro-tourne { to { transform: rotate(360deg); } }
+@keyframes ro-trace { from { stroke-dashoffset: 1; } }
+@keyframes ro-saut { 40% { transform: translateY(-8px); } }
+
+.ro-liste { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ro-pied { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: -24px; }
+.ro-aide { font-size: 12.5px; color: var(--encre-3); }
+.ro-aide::before { content: "↔"; margin-right: 8px; }
+
+@media (max-width: 700px) {
+  .ro-scene { --w: clamp(176px, 50vw, 220px); margin-inline: -20px; perspective: 1100px; }
+  .ro-anneau { --r: calc(var(--w) / (2 * tan(180deg / var(--n))) * 1.02); }
+  .ro-nav button { width: 40px; height: 40px; }
+  .ro-pied { flex-direction: column-reverse; align-items: center; margin-top: -30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ro-c, .ro-c * { animation: none !important; transition: none !important; }
+}

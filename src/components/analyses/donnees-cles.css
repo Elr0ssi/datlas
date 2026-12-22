@@ -91,3 +91,89 @@
 @media (max-width: 560px) {
   .cle-C { border-radius: 22px; }
 }
+
+/* ── D · Cadran : panneau nuit, cadran de l'année, compteurs en registre ── */
+.cle-D {
+  --encre: #f5f3ff;
+  --encre-2: #cbc5e6;
+  --encre-3: #9790b5;
+  --dc-or: #c9b6ff;
+  position: relative;
+  overflow: hidden;
+  margin-top: clamp(70px, 12vh, 140px);
+  padding: clamp(28px, 5vw, 68px) !important;
+  border-radius: clamp(24px, 3vw, 38px);
+  background: radial-gradient(120% 90% at 0% 0%, #2a1f5c 0%, transparent 55%), linear-gradient(160deg, #15112e 0%, #0b0918 70%);
+  color: var(--encre);
+  isolation: isolate;
+}
+/* Une trame de méridiens très discrète, comme un fond de carte. */
+.cle-D::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  background-image: radial-gradient(rgba(201, 182, 255, 0.16) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(70% 80% at 85% 50%, #000, transparent 75%);
+  mask-image: radial-gradient(70% 80% at 85% 50%, #000, transparent 75%);
+}
+.cle-D .ax-h2 { color: var(--encre); }
+.cle-D .cle-sur { color: var(--dc-or); }
+.cle-d { display: grid; grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.6fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.cle-d-g { display: grid; gap: 28px; position: sticky; top: 110px; }
+.cle-d-intro { margin: 0; max-width: 32ch; font-size: 15.5px; line-height: 1.6; color: var(--encre-2); }
+.cle-d-cadran { position: relative; width: min(100%, 280px); aspect-ratio: 1; }
+.cle-d-cadran svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.cle-d-cadran circle { fill: none; stroke-width: 5; }
+.cle-d-piste { stroke: rgba(201, 182, 255, 0.14); }
+.cle-d-arc { stroke: var(--dc-or); stroke-linecap: round; transition: stroke-dashoffset 2.4s cubic-bezier(0.65, 0, 0.35, 1); }
+.cle-d-mois { stroke: rgba(201, 182, 255, 0.35); stroke-width: 1; }
+.cle-d-centre { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 4px; }
+.cle-d-centre b { font-size: clamp(30px, 3vw, 42px); font-weight: 800; letter-spacing: -0.04em; }
+.cle-d-centre span { font-size: 12.5px; color: var(--encre-3); max-width: 15ch; margin-inline: auto; line-height: 1.35; }
+
+.cle-d-l { list-style: none; margin: 0; padding: 0; }
+.cle-d-t {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: clamp(16px, 2.2vh, 22px) clamp(0px, 1.2vw, 18px);
+  border-top: 1px solid rgba(201, 182, 255, 0.14);
+  border-radius: 16px;
+  transition: background 0.4s ease;
+}
+.cle-d-t:last-child { border-bottom: 1px solid rgba(201, 182, 255, 0.14); }
+.cle-d-t:hover { background: rgba(201, 182, 255, 0.06); border-top-color: transparent; }
+.cle-d-t:hover + .cle-d-t { border-top-color: transparent; }
+.cle-d-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cle-D .cle-nom { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--encre-3); }
+.cle-d-rythme { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(201, 182, 255, 0.22); font-size: 12px; font-weight: 650; color: var(--encre-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cle-d-rythme i { width: 6px; height: 6px; border-radius: 50%; background: var(--dc-or); animation: cle-bat 1s ease-in-out infinite; }
+@keyframes cle-bat { 0%, 100% { transform: scale(0.7); opacity: 0.5; } 15% { transform: scale(1.25); opacity: 1; } }
+.cle-d-v { font-size: clamp(28px, 3.4vw, 50px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; transition: color 0.4s ease; }
+.cle-d-t:hover .cle-d-v { color: var(--dc-or); }
+.cle-d-p { font-size: 14px; color: var(--encre-2); }
+/* À l'arrivée, les lignes montent l'une après l'autre. */
+.cle-D .cle-d-t { animation: cle-monte 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 90ms); animation-play-state: paused; }
+.cle-D[data-vu] .cle-d-t { animation-play-state: running; }
+@keyframes cle-monte { from { opacity: 0; transform: translateY(22px); } }
+@media (max-width: 860px) {
+  .cle-d { grid-template-columns: 1fr; }
+  .cle-d-g { position: static; grid-template-columns: 1fr 150px; align-items: center; }
+  .cle-d-cadran { width: 150px; }
+  .cle-d-centre b { font-size: 22px; }
+  .cle-d-centre span { font-size: 10.5px; }
+  .cle-d-v { font-size: clamp(22px, 7.4vw, 34px); }
+  .cle-d-rythme { font-size: 11px; }
+}
+@media (max-width: 520px) {
+  .cle-D { border-radius: 22px; }
+  .cle-d-g { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .cle-d-h { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cle-D .cle-d-t { animation: none; }
+  .cle-d-rythme i { animation: none; }
+}

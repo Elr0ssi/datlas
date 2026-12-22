@@ -15,6 +15,7 @@ import { ficheRessource, ressourceParSlug } from "@/data/seo/ressources";
 import { CATALOGUE_UNE, adresseUne } from "@/articles/une/catalogue";
 import { avenir, blocs, peuples, ukraineRessources } from "@/articles/une/donnees";
 import { DEBATS } from "@/data/community/debates";
+import { tousLesArticles } from "@/data/articles-catalogue";
 import type { DebatAccueil } from "@/components/analyses/ForumAccueil";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -130,6 +131,10 @@ function cartesUne(): CarteUne[] {
       items: top.map((l) => ({ nom: l.fr, v: l.pop, texte: `${nf(l.pop / 1e9, 2)} Md` })),
     },
   });
+  /* La roue des articles : quelques autres articles de référence du catalogue, sans chiffre inventé (le chapô seul). */
+  const vus = new Set(cartes.map((c) => c.href.split("#")[0]));
+  for (const f of tousLesArticles().filter((f) => f.vedette && !vus.has(f.href)).slice(0, 4))
+    cartes.push({ href: f.href, rubrique: f.rubrique, titre: f.titre, chiffre: "", legende: f.chapo, teinte: "lecture" });
   return cartes;
 }
 

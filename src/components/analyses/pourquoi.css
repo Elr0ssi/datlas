@@ -1,62 +1,70 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   POURQUOI DATLAS : le comparateur « ailleurs / ici », encre et filets
+   POURQUOI DATLAS : l'anatomie d'un chiffre, puis trois engagements
    ═══════════════════════════════════════════════════════════════════════════ */
+.pq-g { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.pq-sur { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ax-vif); }
+.pq-sous { margin: 16px 0 0; max-width: 36ch; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; color: var(--encre-2); }
+.pq-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; padding: 12px 20px; border-radius: 999px; background: var(--encre); color: var(--ax-carte); font-weight: 700; font-size: 14.5px; text-decoration: none; transition: gap 0.3s var(--ax-ease), transform 0.3s var(--ax-ease); }
+.pq-cta:hover { gap: 12px; transform: translateY(-2px); }
 
-.pq { --pq-filet: color-mix(in srgb, var(--encre) 14%, transparent); padding-top: clamp(100px, 16vh, 180px); }
-.pq-tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(22px, 4vh, 36px); }
-.pq-sous { margin: 0; max-width: 40ch; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.45; color: var(--encre-2); }
-
-.pq-cadre {
-  position: relative; height: clamp(380px, 56vh, 520px); border-radius: 28px; overflow: hidden;
-  border: 1px solid var(--pq-filet); cursor: ew-resize; user-select: none; touch-action: pan-y;
+/* Le schéma : un chiffre au centre, quatre notes aux coins, reliées par des fils. */
+.pq-ana {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto minmax(150px, 1fr) auto;
+  gap: 18px clamp(40px, 8vw, 140px);
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: clamp(24px, 3vw, 34px);
+  border: 1px solid var(--ax-ligne);
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--ax-vif) 12%, transparent), transparent 55%),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--encre) 4%, transparent) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--encre) 4%, transparent) 0 1px, transparent 1px 28px),
+    var(--ax-carte);
+  box-shadow: var(--ax-ombre);
+  min-height: 430px;
 }
-.pq-face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(24px, 5vw, 72px); }
+.pq-fils { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pq-fils path { fill: none; stroke: var(--ax-vif); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; opacity: 0.7; transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(0.5s + var(--i) * 0.35s); }
+.pq-vu .pq-fils path { stroke-dashoffset: 0; }
+.pq-coeur { grid-column: 1 / -1; grid-row: 2; justify-self: center; align-self: center; position: relative; z-index: 1; display: grid; justify-items: center; gap: 4px; padding: 18px 26px; border-radius: 22px; background: var(--ax-carte); border: 1px solid var(--ax-ligne); box-shadow: 0 24px 50px -30px rgba(40, 20, 110, 0.6); }
+.pq-coeur-l { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--encre-3); }
+.pq-coeur b { font-size: clamp(46px, 5.4vw, 84px); font-weight: 800; letter-spacing: -0.06em; line-height: 0.95; font-variant-numeric: tabular-nums; }
+.pq-coeur small { font-size: 0.4em; letter-spacing: -0.02em; color: var(--encre-2); }
+.pq-vu .pq-coeur { animation: pq-pouls 1.2s var(--ax-ease) 0.2s; }
+@keyframes pq-pouls { 40% { transform: scale(1.04); } }
+.pq-notes { display: contents; list-style: none; }
+.pq-note { position: relative; z-index: 1; display: grid; gap: 2px; align-self: start; max-width: 230px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--ax-carte) 92%, transparent); border: 1px solid var(--ax-ligne); opacity: 0; transform: translateY(10px) scale(0.96); transition: opacity 0.6s ease, transform 0.7s var(--ax-ease), border-color 0.3s; transition-delay: calc(1.1s + var(--i) * 0.35s); }
+.pq-note:hover { border-color: var(--ax-vif); }
+.pq-vu .pq-note { opacity: 1; transform: none; }
+.pq-note-0 { grid-column: 1; grid-row: 1; }
+.pq-note-1 { grid-column: 2; grid-row: 1; justify-self: end; }
+.pq-note-2 { grid-column: 1; grid-row: 3; align-self: end; }
+.pq-note-3 { grid-column: 2; grid-row: 3; justify-self: end; align-self: end; }
+.pq-note-k { font-size: 11px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ax-vif); }
+.pq-note b { font-size: clamp(18px, 1.6vw, 23px); font-weight: 780; letter-spacing: -0.03em; }
+.pq-note-d { font-size: 12.5px; line-height: 1.35; color: var(--encre-3); }
 
-/* Ailleurs : du gris, un fil de dépêche */
-.pq-ailleurs { background: color-mix(in srgb, var(--encre) 5%, var(--ax-carte, #fff)); color: var(--encre-3); }
-.pq-depeche { margin: 0; max-width: 24ch; font-size: clamp(24px, 2.8vw, 38px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; color: var(--encre-2); }
-.pq-vide { margin: 0; font-size: 15px; font-style: italic; }
+/* Trois engagements, chacun avec son pictogramme */
+.pq-engagements { list-style: none; margin: clamp(36px, 6vh, 60px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pq-engagements li { display: grid; gap: 8px; align-content: start; padding: clamp(20px, 2vw, 26px); border-radius: 22px; border: 1px solid var(--ax-ligne); background: var(--ax-carte); transition: transform 0.4s var(--ax-ease), border-color 0.4s; }
+.pq-engagements li:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--ax-vif) 50%, transparent); }
+.pq-ic { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 8px; border-radius: 15px; color: var(--ax-vif); background: var(--ax-doux); transition: transform 0.5s var(--ax-ease); }
+.pq-engagements li:hover .pq-ic { transform: rotate(-8deg) scale(1.08); }
+.pq-engagements b { font-size: 19px; font-weight: 780; letter-spacing: -0.03em; }
+.pq-engagements li > span:last-child { font-size: 14.5px; line-height: 1.55; color: var(--encre-2); }
 
-/* Sur Datlas : le même chiffre, à sa place. Il n'occupe que ce qui est à droite du curseur. */
-.pq-datlas { background: var(--ax-carte, #fff); clip-path: inset(0 0 0 var(--p)); padding-left: max(clamp(24px, 5vw, 72px), calc(var(--p) + 40px)); }
-.pq-n { margin: 0; font-size: clamp(56px, 7vw, 108px); font-weight: 800; letter-spacing: -0.06em; line-height: 0.92; font-variant-numeric: tabular-nums; }
-.pq-n small { font-size: 0.36em; letter-spacing: -0.02em; color: var(--encre-2); }
-.pq-contexte { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 520px; border-top: 2px solid var(--encre); }
-.pq-contexte li { padding: 10px 0; border-bottom: 1px solid var(--pq-filet); font-size: 15px; color: var(--encre-2); }
-.pq-contexte b { color: var(--encre); font-variant-numeric: tabular-nums; margin-right: 4px; }
-.pq-contexte .pq-src { font-size: 12.5px; color: var(--encre-3); border-bottom: 0; }
-.pq-cta { display: inline-flex; align-items: center; gap: 8px; width: max-content; font-weight: 700; color: var(--encre); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
-.pq-cta svg { transition: transform 0.3s ease; }
-.pq-cta:hover svg { transform: translateX(4px); }
-
-.pq-badge { align-self: flex-start; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid currentColor; }
-.pq-badge-d { color: var(--ax-vif); }
-
-/* La poignée : un trait et un rond, rien de plus. */
-.pq-poignee { position: absolute; top: 0; bottom: 0; left: var(--p); width: 0; pointer-events: none; }
-.pq-poignee::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--encre); }
-.pq-poignee span {
-  position: absolute; top: 50%; left: 0; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%;
-  background: var(--ax-carte, #fff); border: 2px solid var(--encre);
-}
-.pq-poignee span::before, .pq-poignee span::after {
-  content: ""; position: absolute; top: 50%; width: 0; height: 0; translate: 0 -50%; border: 5px solid transparent;
-}
-.pq-poignee span::before { left: 8px; border-right-color: var(--encre); }
-.pq-poignee span::after { right: 8px; border-left-color: var(--encre); }
-.pq-range { position: absolute; inset: auto 0 0 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; pointer-events: none; }
-.pq-range:focus-visible + * , .pq-cadre:has(.pq-range:focus-visible) { outline: 2px solid var(--ax-vif); outline-offset: 3px; }
-
-/* Les trois engagements, en filets */
-.pq-engagements { list-style: none; counter-reset: pq; margin: clamp(28px, 5vh, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); }
-.pq-engagements li { counter-increment: pq; display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid var(--pq-filet); }
-.pq-engagements b { font-size: 18px; letter-spacing: -0.02em; }
-.pq-engagements b::before { content: counter(pq, decimal-leading-zero); margin-right: 10px; font-size: 13px; color: var(--ax-vif); }
-.pq-engagements span { font-size: 14.5px; line-height: 1.5; color: var(--encre-2); }
-
-@media (max-width: 760px) {
-  .pq-cadre { height: 520px; }
-  .pq-face { justify-content: flex-start; padding-top: 28px; }
-  .pq-datlas { padding-left: max(22px, calc(var(--p) + 26px)); }
+@media (max-width: 900px) {
+  .pq-g { grid-template-columns: 1fr; }
+  .pq-ana { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; gap: 10px; }
+  .pq-fils { display: none; }
+  .pq-coeur { grid-column: 1; grid-row: auto; justify-self: stretch; margin-bottom: 8px; }
+  .pq-note, .pq-note-0, .pq-note-1, .pq-note-2, .pq-note-3 { grid-column: 1; grid-row: auto; justify-self: stretch; max-width: none; transition-delay: calc(0.3s + var(--i) * 0.15s); }
   .pq-engagements { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pq-fils path { transition: none; stroke-dashoffset: 0; }
+  .pq-note { transition: none; opacity: 1; transform: none; }
+  .pq-vu .pq-coeur { animation: none; }
 }
