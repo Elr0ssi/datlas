@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight, BarChart3, BookOpen, CheckCircle2, Database, Globe2, Layers3, Scale, TrendingUp } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, BarChart3, BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Database, Globe2, Layers3, Scale, TrendingUp } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { entreeEnPause, rubriqueEnPause } from "@/lib/rubriques-en-pause";
 import { SceneAccueil } from "./ScenesAccueil";
 import type { CarteUne } from "./Une";
@@ -42,26 +43,122 @@ export function SceneChiffresCompact({ reperes, annee }: { reperes: Repere[]; an
   </SceneAccueil>;
 }
 
-/** Small, orthogonal dashboard; all original article destinations remain available in preview. */
+/** Decorative editorial symbols; never interpreted as a data chart. */
+function MotifArticle({ theme }: { theme: CarteUne["teinte"] }) {
+  return <svg className="ax-db-article-motif" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" strokeWidth="1.25">
+      {theme === "ukraine" ? <g transform="translate(60 60)">
+        {Array.from({ length: 16 }, (_, i) => <ellipse key={i} cx="0" cy="-35" rx="8" ry="22" transform={`rotate(${i * 22.5})`}/>)}
+        <circle r="20"/><circle r="13"/>
+      </g> : theme === "vin" ? <g>
+        <path d="M56 12Q87 12 88 38M56 12Q62 28 59 37"/>
+        {[[42,42],[61,42],[80,42],[51,61],[70,61],[61,80]].map(([x,y])=><circle key={x+','+y} cx={x} cy={y} r="11"/>)}
+      </g> : theme === "alliances" ? <g transform="translate(60 60)">
+        <circle r="46"/><ellipse rx="23" ry="46"/><ellipse rx="46" ry="23"/><path d="M-46 0H46M0-46V46"/><ellipse rx="58" ry="16" transform="rotate(-30)"/>
+      </g> : theme === "avenir" ? <g>
+        <circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="32"/><path d="M24 89L80 34M60 34H80V54M44 76L59 61"/>
+      </g> : theme === "dette" ? <g>
+        <path d="M14 43L60 13 106 43ZM19 48H101M19 93H101M12 101H108M27 50V91M43 50V91M60 50V91M77 50V91M93 50V91"/>
+      </g> : <g>
+        {Array.from({ length: 9 }, (_, i) => <g key={i} transform={`translate(${21+(i%3)*39} ${18+Math.floor(i/3)*40})`}><circle r="7"/><path d="M-13 22V15A13 13 0 0 1 13 15V22"/></g>)}
+      </g>}
+    </g>
+  </svg>;
+}
+
+/** A circular strip of reading cards. The server and no-script view keep the
+ * complete article grid; only the enhanced view rearranges it as a wheel. */
 export function TableauArticles({ cartes, pause = false }: { cartes: CarteUne[]; pause?: boolean }) {
+  const n = cartes.length;
+  const [ready, setReady] = useState(false);
+  const [active, setActive] = useState(0);
+  const [offset, setOffset] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const gesture = useRef<{ id: number; x: number; y: number; step: number; horizontal: boolean; delta: number } | null>(null);
+  const suppressClick = useRef(0);
+  const wrap = (index: number) => n ? ((index % n) + n) % n : 0;
+  useEffect(() => { setReady(true); }, []);
+  const move = (delta: number) => { if (n > 1) setActive(i => wrap(i + delta)); };
+  const onDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!ready || n <= 1 || !e.isPrimary || e.button !== 0) return;
+    gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, step: Math.max(125, Math.min(280, e.currentTarget.clientWidth * .28)), horizontal: false, delta: 0 };
+  };
+  const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.horizontal) {
+      if (Math.abs(dy) > 9 && Math.abs(dy) > Math.abs(dx)) { gesture.current = null; return; }
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+      g.horizontal = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setDragging(true);
+    }
+    g.delta = Math.max(-2.2, Math.min(2.2, -dx / g.step));
+    setOffset(g.delta);
+  };
+  const finish = (e: ReactPointerEvent<HTMLDivElement>, cancelled = false) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    gesture.current = null;
+    if (g.horizontal) {
+      // A real drag never opens a link, including the synthetic click that
+      // a browser can emit after a touch or mouse release.
+      suppressClick.current = performance.now() + 350;
+      if (!cancelled && Math.abs(g.delta) >= .16) move(Math.sign(g.delta) * Math.max(1, Math.round(Math.abs(g.delta))));
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+      setDragging(false); setOffset(0);
+    }
+  };
   return <SceneAccueil id="phares" classe="ax-db-scene ax-db-articles-scene">
     <div className="ax-db-header">
       <h2 id="phares-titre">Les articles phares</h2>
       <a className="ax-db-tous" href={pause ? undefined : "/articles"} {...(pause ? entreeEnPause : {})}>{pause ? "En préparation" : <>Tous les articles <ArrowUpRight size={14} aria-hidden="true"/></>}</a>
     </div>
-    <ul className="ax-db-articles">
-      {cartes.map(c => {
-        const gele = pause && rubriqueEnPause(c.href);
-        return <li key={c.href}>
-          <a className="ax-db-article" href={gele ? undefined : c.href} {...(gele ? entreeEnPause : {})}>
-            <span className="ax-db-article-head"><span>{c.rubrique}</span>{gele ? <span className="ax-db-attente">En préparation</span> : <ArrowUpRight size={16} aria-hidden="true"/>}</span>
-            <strong className="ax-db-article-chiffre">{c.chiffre}</strong>
-            <span className="ax-db-article-legende">{c.legende}</span>
-            <h3>{c.titre}</h3>
-          </a>
-        </li>;
-      })}
-    </ul>
+    <div className="ax-db-wheel" data-ready={ready ? "oui" : undefined} role="region" aria-roledescription={ready ? "carrousel" : undefined} aria-label="Sélection d’articles phares"
+      onKeyDown={e => { if (ready && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); move(e.key === "ArrowRight" ? 1 : -1); } }}>
+      <div className="ax-db-wheel-stage" data-dragging={dragging ? "oui" : undefined}
+        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={finish} onPointerCancel={e => finish(e, true)}
+        onLostPointerCapture={e => { if (e.target === e.currentTarget) finish(e, true); }} onPointerLeave={e => { if (!gesture.current?.horizontal) finish(e, true); }}
+        onDragStart={e => e.preventDefault()}
+        onClickCapture={e => { if (performance.now() < suppressClick.current) { e.preventDefault(); e.stopPropagation(); } }}>
+        <div className="ax-db-wheel-orbit" aria-hidden="true"/>
+        <ul className="ax-db-articles">
+          {cartes.map((c, i) => {
+            const gele = pause && rubriqueEnPause(c.href);
+            let distance = i - active - offset;
+            if (n) distance = ((distance + n / 2) % n + n) % n - n / 2;
+            const d = Math.abs(distance), angle = Math.min(d, 2.45) * .68;
+            const centre = i === active;
+            const hidden = ready && d > 2.05;
+            const style = {
+              "--wheel-x": Math.sign(distance) * Math.sin(angle),
+              "--wheel-y": `${Math.min(1, 1 - Math.cos(angle)) * 55}px`,
+              "--wheel-scale": Math.max(.69, 1 - d * .115),
+              "--wheel-tilt": `${distance * 6}deg`,
+              "--wheel-depth": `${-Math.sign(distance) * Math.min(d, 2) * 12}deg`,
+              "--wheel-alpha": d > 2.05 ? 0 : 1,
+              zIndex: Math.max(1, 20 - Math.round(d * 5)),
+            } as CSSProperties;
+            return <li key={c.href} style={style} data-centre={centre ? "oui" : undefined} data-teinte={c.teinte} aria-hidden={hidden ? true : undefined}>
+              <a className="ax-db-article" href={gele ? undefined : c.href} {...(gele ? entreeEnPause : {})} draggable={false}
+                tabIndex={hidden || gele ? -1 : undefined}>
+                <span className="ax-db-article-head"><span>{c.rubrique}</span>{gele ? <span className="ax-db-attente">En préparation</span> : <ArrowUpRight size={16} aria-hidden="true"/>}</span>
+                <div className="ax-db-article-stat"><strong className="ax-db-article-chiffre">{c.chiffre}</strong>
+                <span className="ax-db-article-legende">{c.legende}</span></div>
+                <h3>{c.titre}</h3>
+                <MotifArticle theme={c.teinte}/>
+              </a>
+            </li>;
+          })}
+        </ul>
+      </div>
+      {ready && n > 1 && <div className="ax-db-wheel-controls" role="group" aria-label="Parcourir les articles">
+        <button type="button" aria-label="Article précédent" onClick={() => move(-1)}><ChevronLeft size={19} strokeWidth={1.7}/></button>
+        <span className="ax-db-wheel-count" aria-live="polite" aria-atomic="true"><strong>{String(wrap(active) + 1).padStart(2, "0")}</strong><span> / {String(n).padStart(2, "0")}</span><span className="sr-only"> — {cartes[wrap(active)]?.titre}</span></span>
+        <button type="button" aria-label="Article suivant" onClick={() => move(1)}><ChevronRight size={19} strokeWidth={1.7}/></button>
+      </div>}
+    </div>
   </SceneAccueil>;
 }
 

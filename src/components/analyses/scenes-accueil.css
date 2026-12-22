@@ -454,3 +454,52 @@ html:not([data-concept="clair"]) .ax-recit-scene:not(.ax-recit-scene-sombre) { -
  .ax-recits .ax-recit-stack #routes-atlantiques .ax-recit-region-heading{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:12px;align-items:center}
  .ax-recits .ax-recit-stack #routes-atlantiques .ax-recit-region-heading .ax-recit-scene-action{max-width:110px;font-size:11px}
 }
+
+/* Palmarès d'accueil : un seul cadre, podium centré dans chaque marche.
+   On conserve le défilement et la hiérarchie des trois places. */
+.ax-recits .ax-recit-rank-zone .ax-cl2-carte,
+.ax-recits .ax-recit-rank-zone .ax-recit-palmares-carte {
+  border:0;
+  box-shadow:none;
+  background:transparent;
+}
+.ax-recits .ax-recit-rank-zone .ax-pod2-c {
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.ax-recits .ax-recit-rank-zone .ax-pod2-n {
+  justify-content:center;
+  align-items:center;
+  min-height:2em;
+  width:100%;
+}
+.ax-recits .ax-recit-rank-zone .ax-pod2-v {
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.ax-recits .ax-recit-rank-zone .ax-recit-palmares-carte li {
+  padding-block:.5rem;
+}
+@media(min-width:820px) and (min-height:780px) {
+  .ax-recits .ax-recit-rank-zone .ax-pod2-c{min-height:108px;gap:7px}
+  .ax-recits .ax-recit-rank-zone .ax-pod2-1{min-height:152px}
+  .ax-recits .ax-recit-rank-zone .ax-pod2-2{min-height:130px}
+  .ax-recits .ax-recit-rank-zone .ax-cl2-carte .ax-suite{margin-top:14px;gap:7px}
+  .ax-recits .ax-recit-rank-zone .ax-suite li{padding-block:10px;min-height:39px}
+}
+@media(min-width:820px) and (min-height:600px) and (max-height:779px) {
+  .ax-recits .ax-recit-rank-zone .ax-pod2-c{min-height:clamp(72px,11.4svh,88px);gap:4px}
+  .ax-recits .ax-recit-rank-zone .ax-pod2-1{min-height:clamp(100px,15.2svh,118px)}
+  .ax-recits .ax-recit-rank-zone .ax-pod2-2{min-height:clamp(86px,13.3svh,104px)}
+  .ax-recits .ax-recit-rank-zone .ax-cl2-carte .ax-suite{margin-top:10px;gap:5px}
+  .ax-recits .ax-recit-rank-zone .ax-suite li{padding-block:6px;min-height:clamp(28px,4.3svh,34px)}
+}
+@media(max-width:819px) and (min-height:740px) {
+  .ax-recits .ax-recit-rank-zone .ax-pod2-c{min-height:72px}
+  .ax-recits .ax-recit-rank-zone .ax-pod2-1{min-height:104px}
+  .ax-recits .ax-recit-rank-zone .ax-pod2-2{min-height:88px}
+  .ax-recits .ax-recit-rank-zone .ax-cl2-carte .ax-suite{margin-top:10px;gap:5px}
+  .ax-recits .ax-recit-rank-zone .ax-suite li{min-height:30px}
+}

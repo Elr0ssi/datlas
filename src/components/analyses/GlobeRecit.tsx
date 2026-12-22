@@ -245,7 +245,10 @@ export function GlobeRecit({ scene, asie = AUCUN, comparaison = AUCUNE, infos = 
         if(!survol){cacher(); if(ancien) demander();return;}
         label=countryFr(survol);
         const d=scene==="comparaison"?details.get(survol):undefined, f=infos[survol];
-        valeur=d?`PIB : ${d.texte} · ${d.annee}`:f&&(f.pib||f.pop)?
+        // Dans les deux scènes maritimes, un pays survolé est un repère
+        // géographique : les chiffres économiques restent dans la scène PIB.
+        const maritime=scene==="atlantique"||scene==="suez";
+        valeur=maritime?"Pays ou territoire · fond Natural Earth":d?`PIB : ${d.texte} · ${d.annee}`:f&&(f.pib||f.pop)?
           [f.pib&&`PIB : ${f.pib}`,f.pop&&`Population : ${f.pop}`,String(f.annee)].filter(Boolean).join(" · "):"Pays ou territoire · fond Natural Earth";
       }
       contexte.querySelector("strong")!.textContent=label;
