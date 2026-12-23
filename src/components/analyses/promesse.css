@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    LA PROMESSE : trois affiches, puis deux portes d'entrée
    ═══════════════════════════════════════════════════════════════════════════ */
-.pm { padding: clamp(48px, 10svh, 110px) 0 clamp(40px, 8svh, 90px); }
+.pm { padding: clamp(48px, 10svh, 110px) 0 clamp(90px, 16svh, 180px); }
 .pm-tete { text-align: center; margin-bottom: clamp(24px, 5svh, 48px); }
 .pm .ax-h2 { margin: 0; font-size: clamp(32px, 4.4vw, 62px); letter-spacing: -0.045em; line-height: 1.04; text-wrap: balance; }
 .pm .ax-h2 em { font-style: italic; font-weight: 500; font-family: Georgia, "Times New Roman", serif; color: var(--ax-vif); }

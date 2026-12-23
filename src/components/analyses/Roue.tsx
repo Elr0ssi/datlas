@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CarteUne, Teinte } from "./Une";
 import "./roue.css";
@@ -20,7 +21,8 @@ import "./roue.css";
 function Illustration({ t }: { t: Teinte }) {
   if (t === "ukraine")
     return (
-      <g transform="translate(180 100)" className="ro-fleur">
+      <g transform="translate(180 100)">
+      <g className="ro-fleur">
         {Array.from({ length: 24 }, (_, i) => (
           <path key={i} transform={`rotate(${(i * 360) / 24})`} d="M0 -24 Q-22 -66 0 -92 Q22 -66 0 -24" fill={i % 2 ? "#ffb719" : "#ffe36e"} />
         ))}
@@ -28,6 +30,7 @@ function Illustration({ t }: { t: Teinte }) {
         {Array.from({ length: 90 }, (_, i) => (
           <circle key={i} transform={`rotate(${i * 137.5})`} cx={Math.sqrt(i) * 4} r="1.8" fill="#ffca30" />
         ))}
+      </g>
       </g>
     );
   if (t === "alliances")
@@ -116,6 +119,9 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
   const scene = useRef<HTMLDivElement>(null);
   const anneau = useRef<HTMLDivElement>(null);
   const piloter = useRef<(pas: number) => void>(() => {});
+  const router = useRouter();
+  const aller = useRef(router.push);
+  aller.current = router.push;
   const n = cartes.length;
 
   useEffect(() => {
@@ -205,8 +211,10 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
     let departX = 0;
     let finGlisse = 0;
     let roulait = false;
+    let visee: HTMLAnchorElement | null = null;
     const bas = (e: PointerEvent) => {
       if (e.button !== 0) return;
+      visee = (e.target as HTMLElement).closest?.("a.ro-c") ?? null;
       roulait = Math.abs(vitesse) > 2 || (cible !== null && Math.abs(cible - angle) > 0.5);
       tient = true;
       bouge = 0;
@@ -238,12 +246,17 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
       delete sc.dataset.tient;
       if (Math.abs(vitesse) <= 2) caler();
     };
-    /* Un glissé n'est pas un clic : il n'ouvre pas l'article. */
+    /* Le lien natif ne part jamais d'ici : un glissé, une roue qui tourne ou se
+       cale, et rien ne se passe, ni chargement ni page. Seul un vrai clic, sur
+       la même affiche du début à la fin, roue arrêtée, ouvre l'article. */
     const clic = (e: MouseEvent) => {
-      if (bouge > 6 || roulait || performance.now() - finGlisse < 400) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
+      if (e.detail === 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const sous = (document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null)?.closest?.("a.ro-c");
+      const net = bouge <= 6 && !roulait && performance.now() - finGlisse >= 400;
+      if (net && visee && sous === visee) aller.current(visee.getAttribute("href") ?? "/");
+      visee = null;
     };
     /* Au survol, la roue s'arrête et se cale : l'affiche visée ne fuit plus. */
     const entre = () => {
@@ -308,6 +321,7 @@ export function Roue({ cartes }: { cartes: CarteUne[] }) {
         <div
           className="ro-scene"
           ref={scene}
+          data-sans-chargement=""
           role="region"
           aria-roledescription="carrousel"
           aria-label="Articles à la une, à faire tourner"

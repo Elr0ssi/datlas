@@ -112,3 +112,6 @@
 @media (prefers-reduced-motion: reduce) {
   .tr-l { transition: opacity 0.3s; transform: none !important; }
 }
+/* Le panneau tient dans l'écran : centré, plus compact, jamais plus haut que la fenêtre. */
+.tr { align-content: center; padding-bottom: clamp(24px, 5svh, 48px); }
+.tr-panneau { max-height: calc(100svh - clamp(84px, 11svh, 104px) - clamp(24px, 5svh, 48px)); padding-block: clamp(18px, 2.8svh, 34px); }

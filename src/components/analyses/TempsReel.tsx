@@ -109,7 +109,7 @@ export function TempsReel({ pib, population }: { pib: { total: number }; populat
         <div className="tr-panneau">
           <div className="tr-g">
             <h2 id="temps-reel-t" className="ax-h2">
-              Le monde, en ce moment
+              Le monde en temps réel
             </h2>
             <p className="tr-intro">Chaque compteur avance au rythme mesuré pour l&apos;année, depuis le 1er janvier à minuit.</p>
             <Annee />
