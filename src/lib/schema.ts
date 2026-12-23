@@ -1,7 +1,45 @@
 import { SITE_URL as siteUrl } from "@/lib/site";
 
+/* Licence des compilations Datlas, déjà déclarée sur les jeux ci-dessous. */
+export const LICENCE_DATLAS = "https://creativecommons.org/licenses/by/4.0/";
+
+type Noeud = Record<string, unknown>;
+const estDataset = (n: Noeud) => n["@type"] === "Dataset" || (Array.isArray(n["@type"]) && (n["@type"] as unknown[]).includes("Dataset"));
+const nomDe = (c: unknown): string | null =>
+  c && typeof c === "object" && typeof (c as Noeud).name === "string" ? ((c as Noeud).name as string) : null;
+
+/* Google Dataset Search exige, pour chaque Dataset : description, creator, license,
+   et un isPartOf qui soit une adresse ou un autre Dataset. Ce passage complète
+   chaque bloc au moment du rendu, sans toucher aux pages une à une. Les sources
+   citées (isBasedOn) ne sont pas nos jeux : elles deviennent de simples œuvres
+   citées, pour ne pas leur prêter une licence qui n'est pas la nôtre. */
+function completer(v: unknown, cle?: string): unknown {
+  if (Array.isArray(v)) return v.map((x) => completer(x, cle));
+  if (!v || typeof v !== "object") return v;
+  const n: Noeud = {};
+  for (const [k, x] of Object.entries(v as Noeud)) n[k] = completer(x, k);
+  if (!estDataset(n)) return n;
+  if (cle === "isBasedOn") return { ...n, "@type": "CreativeWork" };
+  if (!n.creator) n.creator = { "@type": "Organization", name: "Datlas", url: siteUrl };
+  if (!n.license) n.license = LICENCE_DATLAS;
+  if (!n.isAccessibleForFree) n.isAccessibleForFree = true;
+  const parent = n.isPartOf as Noeud | undefined;
+  if (parent && typeof parent === "object" && !estDataset(parent)) {
+    const adresse = (parent["@id"] ?? parent.url) as string | undefined;
+    if (adresse) n.isPartOf = adresse;
+    else delete n.isPartOf;
+  }
+  if (typeof n.description !== "string" || n.description.length < 50) {
+    const source = nomDe(n.creator) ?? "Datlas";
+    const periode = typeof n.temporalCoverage === "string" ? `, période ${n.temporalCoverage.replace("/", " à ")}` : "";
+    const lieu = typeof n.spatialCoverage === "string" ? `, ${n.spatialCoverage}` : "";
+    n.description = `${n.name ?? "Données"}${lieu}${periode}. Source : ${source}. Données publiques présentées et consultables gratuitement sur Datlas.`;
+  }
+  return n;
+}
+
 export function jsonLdString(value: object): string {
-  return JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+  return JSON.stringify(completer(value)).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 }
 
 export const DATASET_SCHEMAS: Record<string, object> = {
